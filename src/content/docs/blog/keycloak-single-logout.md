@@ -21,7 +21,7 @@ sidebar:
 
 **不适用**：SAML 客户端（SAML Single Logout 用 Redirect/POST binding，参数语义与 OIDC 完全不同，见 [SAML 2.0 协议详解](/docs/protocols/saml2/)）；仍在用 `Admin URL` 回调格式的旧 Keycloak Java adapter——Keycloak 文档明确这种回调格式不是 OIDC 标准，只被 legacy adapter 或 Elytron WildFly OIDC adapter 支持。
 
-会话分层、Token 刷新与吊销的整体模型见 [IAM 会话管理](/docs/advanced-topics/iam-session-management/)；本文只解决「为什么这个客户端没被通知」和「怎么验证通知到了」。
+会话分层、Token 刷新与吊销的整体模型见 [IAM 会话管理](/docs/advanced-topics/iam-session-management/)。OIDC 三份登出规范各停在哪，见 [单点登录](/docs/core-capabilities/sso-single-sign-on/) 的单点登出一节。本文只解决「为什么这个客户端没被通知」和「怎么验证通知到了」。
 
 ## 四种登出机制覆盖的范围不同
 
