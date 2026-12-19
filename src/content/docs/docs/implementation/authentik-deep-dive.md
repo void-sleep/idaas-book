@@ -1,226 +1,56 @@
 ---
-title: "Authentik 是 Python 生态的开源 IAM"
-description: "Authentik 开源 IAM 平台深度解析：Django 技术栈架构、可视化流程构建器、Outpost 代理机制及与 Keycloak 的对比选型"
+title: "Authentik 用 Flow 编排认证，本身不是反代网关"
+description: "Authentik 是可自建的开源身份提供方，用 Flow 编排登录，用 Outpost 接 LDAP、RADIUS 和代理认证。本页只写它干什么、不干什么，以及和 Keycloak、oauth2-proxy、Pomerium 的边界。"
 date: 2026-07-08T00:00:00+08:00
+lastmod: 2026-12-19T00:00:00+08:00
 sidebar:
   order: 48
 ---
 
+Authentik 是一台可以自己部署的身份提供方（Identity Provider，IdP）和单点登录（SSO）平台。官方文档把它写成：存储或导入用户，把用户登录到应用；也可以把用户供应到别的系统，或在不会走单点登录的应用前面放一道登录。见 [Welcome to authentik](https://docs.goauthentik.io/) 和 [Key concepts](https://docs.goauthentik.io/docs/core/concepts/)。
 
-Authentik 是一个用 Python/Django 编写的开源身份提供方与 SSO 平台，2020 年由 Jens Langhammer 创建。开源核心以 MIT 发布，企业目录另有许可，见 [LICENSE](https://github.com/goauthentik/authentik/blob/main/LICENSE)。当前稳定版以 [GitHub Releases](https://github.com/goauthentik/authentik/releases) 为准。它的核心差异点在于：用**可视化流程构建器（Flow Builder）**替代硬编码的认证逻辑，用 **Outpost 代理** 将认证能力延伸到任意网络边界，同时保持 Python 生态的灵活性和可编程性。
+开源核心以 [MIT](https://github.com/goauthentik/authentik/blob/main/LICENSE) 发布。`authentik/enterprise/` 目录另有企业许可，生产使用要有对应座位的订阅，见 [Enterprise LICENSE](https://github.com/goauthentik/authentik/blob/main/authentik/enterprise/LICENSE)。官方把产品分成两套：开源项目，以及带支持中心和额外能力的 Enterprise。见上文欢迎页。许可证允许自建和改源码，不等于免运维。当前稳定版以 [GitHub Releases](https://github.com/goauthentik/authentik/releases) 为准。
 
-## 核心设计思路
+## 它干什么
 
-Authentik 的设计围绕三个核心概念展开：
+应用把浏览器送到 Authentik。用户在它那里登录。认证成功后，应用收到身份，再自己决定这个人能看哪些业务数据。这套基本动作见官方 [Key concepts](https://docs.goauthentik.io/docs/core/concepts/) 里 Grafana 登录的例子。
 
-1. **Flow（流程）**：一切认证行为——登录、注册、MFA 验证、密码重置、用户设置——都是可拖拽编排的流程。你可以像搭积木一样组合"用户名密码验证 → TOTP 验证 → 用户信息确认"形成一条完整的登录流水线。
-2. **Outpost（前哨）**：Authentik 核心不直接面向外部流量，而是通过 Go 编写的轻量 Outpost 代理（LDAP Outpost、Proxy Outpost、Radius Outpost）部署在目标网络内，作为认证网关。
-3. **Policy / Binding（策略与绑定）**：权限控制通过表达式策略实现，支持 Python 表达式、用户属性、IP 范围等条件，策略可绑定到 Flow、应用、属性映射等任何资源上。
+登录、注册、授权、恢复账号这些过程，在 Authentik 里都是 Flow：一串 Stage，每一步做一次核对或判断。Policy 是可复用的检查，绑到 Flow、Stage 或应用上，决定某一步跑不跑、某个人能不能进这个应用。见 [Flows](https://docs.goauthentik.io/docs/add-secure-apps/flows-stages/flow/) 和 [Policies](https://docs.goauthentik.io/docs/customize/policies/)。不同应用可以绑不同的认证流，不用为此改应用代码。
 
-## 架构全景
+应用怎么跟 Authentik 说话，由 Provider 决定。OAuth 2.0 / OpenID Connect、SAML、WS-Federation 让应用把用户送过来登录。LDAP、RADIUS、Proxy、远程访问由 Outpost 跑。SCIM 等 Provider 把用户和组供应到下游。见 [Providers](https://docs.goauthentik.io/docs/add-secure-apps/providers/)。这些是它作为 IdP 的边界，不是功能清单。
 
-```mermaid
-flowchart TB
-    subgraph "用户侧"
-        U[用户浏览器]
-        APP[下游应用]
-    end
+用户可以是 Authentik 本地账号，也可以从 Source 进来：LDAP / Active Directory、外部 IdP，或别的系统通过 SCIM 推过来。Source 把用户带进 Authentik；Provider 把 Authentik 接到应用。两个方向不要混。见 [Sources and providers](https://docs.goauthentik.io/docs/core/concepts/#sources-and-providers)。
 
-    subgraph "Authentik 核心"
-        WS[Web Server\nDjango + Channels]
-        DB[(PostgreSQL)]
-        REDIS[(Redis\n缓存 + WebSocket)]
-        CELERY[Celery Worker\n后台任务]
-    end
+一套部署必须有 server、worker 和 PostgreSQL。外部 Outpost 可选。见 [Architecture](https://docs.goauthentik.io/docs/core/architecture/)。本页不写安装步骤。
 
-    subgraph "Outpost 层"
-        PO[Proxy Outpost\nGo 反向代理]
-        LO[LDAP Outpost\nGo LDAP 服务器]
-        RO[Radius Outpost]
-    end
+## 它不干什么
 
-    U -->|HTTPS| PO
-    U -->|登录页面| WS
-    APP -->|LDAP 认证| LO
-    PO -->|OAuth2/OIDC/SAML| WS
-    LO -->|内部 API| WS
-    RO -->|内部 API| WS
-    WS --> DB
-    WS --> REDIS
-    WS --> CELERY
+Authentik 不是业务系统的授权引擎。令牌或请求头里可以带组和属性，最终「这个人能不能改这张订单」仍由应用或网关执行。它也不是零信任里的策略执行点（PEP）：网关放行、应用鉴权，和 Authentik 签发身份是三件事。
 
-    style WS fill:#4a90d9,color:#fff
-    style PO fill:#e67e22,color:#fff
-    style LO fill:#e67e22,color:#fff
-```
+它不替代企业目录。已有 AD / LDAP 时，常见做法是让目录继续管账号，用 LDAP Source 把用户导进来。要让只会讲 LDAP 的应用来查 Authentik 里的用户，走的是 LDAP Provider，不是 Source。见 [LDAP Provider](https://docs.goauthentik.io/docs/add-secure-apps/providers/ldap/) 和 [Sources](https://docs.goauthentik.io/docs/users-sources/sources/)。
 
-核心（Django + PostgreSQL + Redis）负责策略决策、用户管理和流程编排；Outpost 负责协议转换和流量代理。两者通过内部 API 通信，Outpost 可部署在完全不同的网络区域。
+它不是独立的反代网关。Proxy Provider 可以让 Outpost 代理流量，也可以让你已有的反向代理只来问「这个请求登录了没有」。见 [Proxy provider](https://docs.goauthentik.io/docs/add-secure-apps/providers/proxy/)。这是 IdP 上的一种 Provider，不是另一台只做入口认证的网关。应用已经会讲 OIDC 或 SAML 时，不必为了登录再套一层代理。
 
-## 关键功能
+它也不是托管服务。PostgreSQL、反向代理、证书、升级和备份都在你这边。官方把 Docker Compose 写成测试和小规模生产的起步方式，见 [Docker Compose installation](https://docs.goauthentik.io/docs/install-config/install/docker-compose/)。没有人值班这些事，自建带来的是运维负担。
 
-### 可视化流程构建器（Flow Builder）
+## 和相邻软件差在哪
 
-这是 Authentik 最突出的差异化能力。每一个认证流程都是一张有向图：
+和 [Keycloak](/docs/fundamentals/what-is-keycloak/) 比，两者都是可自建的完整 IAM：自有用户库、管理面、OIDC 与 SAML 下游。差别在认证流怎么改，以及谁把 LDAP、RADIUS、代理认证当成一等公民。Keycloak 的配置按 Realm 隔离，扩展走 SPI，见 [Keycloak 的身份配置按 Realm 隔离，扩展走 SPI](/docs/implementation/keycloak-architecture/)。Authentik 用 Flow 和 Stage 编排登录，用 Outpost 把 LDAP、RADIUS、Proxy、远程访问这些 Provider 跑在目标网络里。见 [Outposts](https://docs.goauthentik.io/docs/add-secure-apps/outposts/)。Keycloak 以 [Apache License 2.0](https://github.com/keycloak/keycloak/blob/main/LICENSE.txt) 发布；Authentik 开源核心是 MIT，企业目录另算。已经有 Keycloak 运维经验、应用全部能走标准 OIDC / SAML 时，不必为了换一种认证流编排方式再引入 Authentik。
 
-```mermaid
-flowchart LR
-    START((开始)) --> LOGIN[用户名/密码] --> MFA_CHOICE{需要 MFA?}
-    MFA_CHOICE -->|是| TOTP[TOTP 验证] --> CONSENT[用户同意]
-    MFA_CHOICE -->|否| CONSENT
-    CONSENT --> REDIRECT[重定向回应用]
-```
+和 [oauth2-proxy](/docs/implementation/oauth2-proxy-deep-dive/)、[Pomerium](/docs/implementation/pomerium-deep-dive/) 比，后两者站在应用前面做入口认证。oauth2-proxy 不存用户、不管密码、不签发令牌，只把没登录的请求送去 IdP。Pomerium 把认证和授权做进反向代理，IdP 另外部署。Authentik 是那台 IdP。它的 Proxy Outpost 可以替不会走协议的应用挡一道登录，这时它和网关做的是同一类入口事，但用户库、Flow 和令牌仍在 Authentik 核心。已经有 Keycloak 或 Authentik 当 IdP、只想给没有登录页的 HTTP 应用加一道门时，先看网关，不要把 Authentik 本身当成反代。
 
-你可以为不同应用绑定不同的认证策略：GitLab 只要求密码登录，而 Kubernetes Dashboard 额外要求 TOTP + WebAuthn。这些不需要改代码，在管理界面拖拽配置即可。
+和 [Dex](/docs/implementation/dex-identity/) 比，Dex 是 OIDC 身份代理：把上游身份转成下游可用的令牌，不接管用户库。Authentik 是完整 IdP。只需要把某个上游目录转成 OIDC、不想运维完整 IAM 时，先看 Dex。
 
-已有内置 Stage 类型：用户名密码、TOTP、WebAuthn/Passkey、Duo、短信、邮箱验证码、验证码（Captcha）、用户信息确认、Prompt（自定义输入）、用户写入/更新等。
+开源身份软件怎么按职责选，看[开源身份软件按职责选型，不按功能多少排名](/docs/advanced-topics/opensource-iam-comparison/)。本页不排名。
 
-### Outpost 代理架构
+## 何时用
 
-Outpost 是 Go 语言编写的轻量级代理，负责协议层面的实际工作：
+需要自建身份服务器、应用能走 OIDC / SAML，并且登录流要按应用拆成不同的 Stage 组合时，再评估 Authentik。还有只会讲 LDAP 或 RADIUS 的应用，或者有不会走单点登录、只能在入口拦请求的内部站点时，也可以评估。这些由 Outpost 承担，核心仍是 IdP。
 
-| Outpost 类型 | 作用 | 部署位置 |
-|---|---|---|
-| **Proxy Outpost** | 反向代理 + 认证网关，支持 OAuth2/OIDC/SAML | 应用前端网络 |
-| **LDAP Outpost** | 将 Authentik 用户暴露为 LDAP 服务 | 需要 LDAP 集成的网络 |
-| **Radius Outpost** | 支持 RADIUS 协议（网络设备认证） | 网络设备可达区域 |
+应用全部能走标准 OIDC / SAML、团队已经在运维 Keycloak，并且不需要 Flow 这套编排时，先看 Keycloak。只需要把上游身份转成 OIDC 时，先看 Dex。已经有 IdP、只缺入口登录门时，看 oauth2-proxy 或 Pomerium。团队不接受自建值班时，自建不是默认答案。
 
-每个 Outpost 通过 WebSocket + 内部 API 与核心保持连接，核心下发配置和策略更新。Outpost 是无状态的，可水平扩展。
-
-### 协议支持
-
-- **OAuth 2.0 / OpenID Connect**：完整 Provider 实现，支持授权码、PKCE、Client Credentials、Device Code 等流程
-- **SAML 2.0**：IdP 角色，支持 SP 元数据导入
-- **LDAP**：通过 LDAP Outpost 暴露，兼容 LDAP 客户端和传统应用
-- **Proxy**：通过 Proxy Outpost 为任意 HTTP 应用提供认证网关
-- **SCIM**：支持用户/组同步到下游应用
-
-### 多租户与 RBAC
-
-Authentik 原生支持多租户，每个租户可以有独立的用户、组、应用和流程。权限模型基于 RBAC + 表达式策略：
-
-- 用户 → 组 → 角色
-- 表达式策略可叠加到任何对象上（基于用户属性、IP、时间等）
-- 策略可绑定到 Flow、应用、属性映射
-
-## 快速部署（Docker Compose）
-
-官方推荐 Docker Compose 起步，搭配 PostgreSQL 和 Redis：
-
-```yaml
-# docker-compose.yml（最小示例）
-version: "3.8"
-services:
-  postgresql:
-    image: docker.io/library/postgres:16-alpine
-    environment:
-      POSTGRES_DB: authentik
-      POSTGRES_USER: authentik
-      POSTGRES_PASSWORD: changeme
-    volumes:
-      - pg_data:/var/lib/postgresql/data
-
-  redis:
-    image: docker.io/library/redis:alpine
-
-  server:
-    image: ghcr.io/goauthentik/server:2026.5.3   # 示例版本；部署前以官方发布页为准
-    command: server
-    environment:
-      AUTHENTIK_REDIS__HOST: redis
-      AUTHENTIK_POSTGRESQL__HOST: postgresql
-      AUTHENTIK_POSTGRESQL__USER: authentik
-      AUTHENTIK_POSTGRESQL__PASSWORD: changeme
-      AUTHENTIK_POSTGRESQL__NAME: authentik
-      AUTHENTIK_SECRET_KEY: "请生成一个长随机字符串"
-    ports:
-      - "9000:9000"
-    depends_on:
-      - postgresql
-      - redis
-
-  worker:
-    image: ghcr.io/goauthentik/server:2026.5.3   # 示例版本；部署前以官方发布页为准
-    command: worker
-    environment:
-      AUTHENTIK_REDIS__HOST: redis
-      AUTHENTIK_POSTGRESQL__HOST: postgresql
-      AUTHENTIK_POSTGRESQL__USER: authentik
-      AUTHENTIK_POSTGRESQL__PASSWORD: changeme
-      AUTHENTIK_POSTGRESQL__NAME: authentik
-      AUTHENTIK_SECRET_KEY: "请生成一个长随机字符串"
-    depends_on:
-      - postgresql
-      - redis
-
-volumes:
-  pg_data:
-```
-
-启动后访问 `http://localhost:9000/if/flow/initial-setup/` 完成初始化，设置管理员账号和密码。
-
-生产环境建议：PostgreSQL 使用外部托管或主从复制，Redis 使用 Sentinel/Cluster，Server 和 Worker 水平扩展，前置 Nginx/Traefik 处理 TLS 终结。
-
-## Authentik vs Keycloak 对比
-
-| 维度 | Authentik | Keycloak |
-|---|---|---|
-| **技术栈** | Python/Django + Go Outpost | Java/Quarkus |
-| **版本** | 以 [Authentik Releases](https://github.com/goauthentik/authentik/releases) 为准 | 以 [Keycloak Downloads](https://www.keycloak.org/downloads) 为准 |
-| **许可证** | MIT（核心），企业功能需商业许可 | Apache 2.0 |
-| **认证流程** | 可视化 Flow Builder，拖拽编排 | 认证流程通过 SPI + Authentication Flow 配置 |
-| **协议支持** | OIDC、SAML、LDAP、Proxy、RADIUS | OIDC、SAML、LDAP、Kerberos |
-| **用户管理** | Web UI + API + SCIM | Web UI + Admin REST API + SCIM |
-| **扩展性** | Python 表达式策略 + Celery 任务 | Java SPI 插件 + Event Listener |
-| **部署复杂度** | Docker Compose 起步，K8s 可用 Helm | Operator/Helm，K8s 原生 |
-| **多租户** | 原生支持 | 通过 Realm 实现 |
-| **资源占用** | 中等（Django + 多个 Outpost） | 较低（Quarkus 单体） |
-| **维护方** | 社区项目 | Red Hat |
-| **中文体验** | 界面支持中文，文档以英文为主 | 界面支持中文（翻译生硬），中文社区资源更多 |
-
-### 选择建议
-
-**选 Authentik 的场景**：
-- 团队以 Python 技术栈为主，需要灵活定制认证流程
-- 有大量传统 LDAP 应用需要接入现代 IAM
-- 需要可视化流程编排，降低认证逻辑的运维门槛
-- 多租户 SaaS 场景需要独立的租户隔离
-
-**选 Keycloak 的场景**：
-- 需要较全的协议覆盖和成熟的生态
-- 团队熟悉 Java 生态，需要 SPI 级别深度定制
-- 已有 Keycloak 运维经验或 Red Hat 技术栈
-- 需要支撑 10 万+ 用户的超大规模场景
-
-**两者都选**：可以用 Keycloak 做主 IdP，Authentik 做特定应用的认证网关（通过 OIDC 联合），或在不同业务线按技术栈分开部署。
-
-## 常见问题（FAQ）
-
-### Authentik 的 Flow Builder 会不会有性能问题？
-
-Flow 本质是状态机，每次登录请求按流程定义逐步执行。单步 Stage 的执行开销很小（毫秒级），实际瓶颈通常在数据库和 Redis 上。生产环境通过水平扩展 Worker 和 Server 进程来承载并发。
-
-### 从 Keycloak 迁移到 Authentik 需要多久？
-
-取决于集成复杂度。如果下游应用都走标准 OIDC/SAML，迁移主要是：导出用户 → 重建应用配置 → 切换回调地址 → 并行运行验证。用户密码可以通过兼容哈希格式导入（Authentik 支持 PBKDF2、bcrypt 等常见格式）。激进迁移 2-3 天，保守迁移 1-2 周渐进切换。
-
-### Authentik 支持 Kubernetes 部署吗？
-
-支持。官方提供 Helm Chart：`helm repo add authentik https://charts.goauthentik.io`，可以在 K8s 上部署 Server、Worker 和 Outpost。Outpost 支持以 Sidecar 或独立 Deployment 方式运行。
-
-### Outpost 挂了会影响核心认证吗？
-
-LDAP/Proxy Outpost 挂了只影响通过该 Outpost 接入的应用，核心的 OIDC/SAML 端点不受影响（这些由 Server 直接处理，不经过 Outpost）。Outpost 本身是无状态的，重启会自动从核心拉取最新配置，恢复时间通常在秒级。
-
-### Authentik 能替换 Okta/Auth0 吗？
-
-对中小规模团队可以。Authentik 覆盖了 SSO、MFA、用户生命周期管理等核心 IDaaS 能力，成本几乎为零（自建基础设施）。但缺少 Okta 的数千个预置应用集成、自适应 MFA、Workflows 编排等企业特性。对于需要企业 SLA 和数据合规认证的场景，商业 IDaaS 仍然是更稳妥的选择。
-
-## 小结
-
-Authentik 用 Python 技术栈 + 可视化流程 + Outpost 代理的组合，在开源 IAM 领域提供了一个与 Keycloak 有足够差异化的选择。它的 Flow Builder 降低了认证流程的运维门槛，Outpost 架构让身份能力可以延伸到网络边界之外。如果你的团队以 Python/Go 为主，或者需要快速搭建一个灵活、可编排的中等规模 IAM 系统，Authentik 值得认真评估。
-
-更多源码和文档参见 [Authentik GitHub](https://github.com/goauthentik/authentik)，部署示例参考 [官方文档](https://docs.goauthentik.io)。如需对比其他方案，参见本书 [IDaaS 方案对比](/docs/implementation/other-idaas-solutions/)。
+`authentik/enterprise/` 里的能力不在 MIT 核心里。选型时先核对你要的是开源核心还是 Enterprise，不要把两套许可当成同一件事。
 
 ## 本页停在哪
 
-本页停在 Authentik 的定位、架构、部署和与 Keycloak 的对比。下一页读 [Zitadel 是事件驱动、多租户原生的开源 IAM](/docs/implementation/zitadel-deep-dive/)。
+本页只回答 Authentik 干什么、不干什么，以及和 Keycloak、oauth2-proxy、Pomerium、Dex 的边界。安装、Flow 配置和 Outpost 部署以官方文档为准，见 [Installation and Configuration](https://docs.goauthentik.io/docs/install-config/)。本书还没有 Authentik 的可复现方案页。Keycloak 的产品定位见 [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)。入口网关见 [IAM 网关 oauth2-proxy 深度介绍](/docs/implementation/oauth2-proxy-deep-dive/) 和 [Pomerium 深度介绍 — 开源版身份感知代理与代理认证实践](/docs/implementation/pomerium-deep-dive/)。下一页读 [Zitadel 是事件驱动、多租户原生的开源 IAM](/docs/implementation/zitadel-deep-dive/)。

@@ -31,7 +31,7 @@ sidebar:
 |------|------|------|----------|
 | Keycloak | 完整开源 IAM 服务器 | 自建运行时；不管网关放行 | [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/) |
 | Casdoor | 完整开源 IAM | 自建用户库和管理面 | [Casdoor 用 AI-First 架构做开源 IAM](/docs/implementation/casdoor-deep-dive/) |
-| Authentik | 完整开源 IAM，认证流可视化编排 | 自建 IAM，不是反代网关本身 | [Authentik 是 Python 生态的开源 IAM](/docs/implementation/authentik-deep-dive/) |
+| Authentik | 完整开源 IAM，认证流可视化编排 | 自建 IAM，不是反代网关本身 | [Authentik 用 Flow 编排认证，本身不是反代网关](/docs/implementation/authentik-deep-dive/) |
 | Zitadel | 完整开源 IAM，多租户是一等公民 | 许可证 AGPL-3.0 | [Zitadel 是事件驱动、多租户原生的开源 IAM](/docs/implementation/zitadel-deep-dive/) |
 | Logto | 面向客户身份的开源 CIAM | 客户身份，不是企业目录 IAM | [Logto — 面向 SaaS 和 AI 应用的现代开源身份基础设施](/docs/implementation/logto-deep-dive/) |
 | Ory | 按组件拼的身份与授权栈 | 多组件协同，无单进程管理台 | [Ory 开源身份栈深度解析 — Hydra、Kratos、Keto 云原生 IAM 架构](/docs/implementation/ory-deep-dive/) |
