@@ -518,7 +518,7 @@ kcadm.sh get clients/<client-id> -r myrealm > client-backup.json
 - [Keycloak + oauth2-proxy 集成实战指南](/docs/solution-blogs/keycloak-oauth2-proxy/)：Nginx Ingress auth-url 模式的完整方案
 - [Keycloak 重定向循环与 401 排错指南](/blog/keycloak-redirect-loop-troubleshooting/)：Cookie、TLS 终结、SameSite 问题的系统化排查
 - [oauth2-proxy 深度介绍](/docs/implementation/oauth2-proxy-deep-dive/)：架构原理、Provider 选型、安全加固
-- [第 18 章：IDaaS 集成模式与实践](/docs/implementation/integration-patterns/)：网关模式与其他集成模式的对比
+- [IDaaS 集成模式与实践](/docs/implementation/integration-patterns/)：网关模式与其他集成模式的对比
 - [Traefik ForwardAuth 官方文档](https://doc.traefik.io/traefik/middlewares/http/forwardauth/)
 - [oauth2-proxy Keycloak OIDC Provider 文档](https://oauth2-proxy.github.io/oauth2-proxy/configuration/providers/keycloak_oidc)
 
