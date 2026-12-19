@@ -250,7 +250,7 @@
 &lt;/ol&gt;
 &lt;p&gt;&lt;strong&gt;适用&lt;/strong&gt;：Keycloak 26.x 的 OIDC 客户端，浏览器应用或 oauth2-proxy 之类的认证网关；想弄清 RP-Initiated Logout 与 Back-Channel / Front-Channel Logout 各自负责哪一层会话。&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;不适用&lt;/strong&gt;：SAML 客户端（SAML Single Logout 用 Redirect/POST binding，参数语义与 OIDC 完全不同，见 &lt;a href=&quot;https://idaas.xlabs.club/docs/protocols/saml2/&quot;&gt;SAML 2.0 协议详解&lt;/a&gt;）；仍在用 &lt;code dir=&quot;auto&quot;&gt;Admin URL&lt;/code&gt; 回调格式的旧 Keycloak Java adapter——Keycloak 文档明确这种回调格式不是 OIDC 标准，只被 legacy adapter 或 Elytron WildFly OIDC adapter 支持。&lt;/p&gt;
-&lt;p&gt;会话分层、Token 刷新与吊销的整体模型见 &lt;a href=&quot;https://idaas.xlabs.club/docs/advanced-topics/iam-session-management/&quot;&gt;IAM 会话管理&lt;/a&gt;；本文只解决「为什么这个客户端没被通知」和「怎么验证通知到了」。&lt;/p&gt;
+&lt;p&gt;会话分层、Token 刷新与吊销的整体模型见 &lt;a href=&quot;https://idaas.xlabs.club/docs/advanced-topics/iam-session-management/&quot;&gt;IAM 会话管理&lt;/a&gt;。OIDC 三份登出规范各停在哪，见 &lt;a href=&quot;https://idaas.xlabs.club/docs/core-capabilities/sso-single-sign-on/&quot;&gt;单点登录&lt;/a&gt; 的单点登出一节。本文只解决「为什么这个客户端没被通知」和「怎么验证通知到了」。&lt;/p&gt;
 &lt;div&gt;&lt;h2 id=&quot;四种登出机制覆盖的范围不同&quot;&gt;四种登出机制覆盖的范围不同&lt;/h2&gt;&lt;/div&gt;
 &lt;table&gt;
 &lt;thead&gt;

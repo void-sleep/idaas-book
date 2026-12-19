@@ -177,7 +177,22 @@
 <tr>
 <td><strong><a href="/docs/core-capabilities/sso-single-sign-on/">SLO</a></strong></td>
 <td>Single Logout</td>
-<td>单点登出</td>
+<td>单点登出。OIDC 里 RP-Initiated 把登出送到 OP；Front-Channel 和 Back-Channel 是 OP 通知其他 RP 的两条路</td>
+</tr>
+<tr>
+<td><strong><a href="/docs/core-capabilities/sso-single-sign-on/">RP-Initiated Logout</a></strong></td>
+<td>OpenID Connect RP-Initiated Logout 1.0</td>
+<td>RP 请求 OP 登出 End-User。停在 OP 侧登出请求，不单独清掉其他 RP 会话</td>
+</tr>
+<tr>
+<td><strong><a href="/docs/core-capabilities/sso-single-sign-on/">Front-Channel Logout</a></strong></td>
+<td>OpenID Connect Front-Channel Logout 1.0</td>
+<td>OP 经 User Agent 通知 RP。停在正在登出的那个浏览器</td>
+</tr>
+<tr>
+<td><strong><a href="/docs/core-capabilities/sso-single-sign-on/">Back-Channel Logout</a></strong></td>
+<td>OpenID Connect Back-Channel Logout 1.0</td>
+<td>OP 向 RP POST Logout Token。停在已登记且 OP 可达的 logout URI</td>
 </tr>
 <tr>
 <td><strong><a href="/docs/core-capabilities/multi-factor-authentication/">FIDO2</a></strong></td>
