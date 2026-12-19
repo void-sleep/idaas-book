@@ -30,6 +30,8 @@ sidebar:
 | **[JAR](/docs/protocols/par-jar-jarm/)** | JWT-Secured Authorization Request | 把授权请求参数放进签名、并可选加密的 Request Object（RFC 9101）；按值传递时参数仍可出现在浏览器 URL |
 | **[JARM](/docs/protocols/par-jar-jarm/)** | JWT Secured Authorization Response Mode for OAuth 2.0 | 把授权响应参数装进 JWT 返回（OpenID Foundation Final）；不是请求保护机制 |
 | **[PKCE](/docs/protocols/oauth2-authorization-code-pkce/)** | Proof Key for Code Exchange | OAuth 2.0 授权码增强（RFC 7636） |
+| **[公开客户端](/docs/protocols/oauth2-deep-dive/)** | Public Client | 保管不了客户端凭证的 OAuth 客户端（RFC 6749 §2.1），典型是原生应用或浏览器应用；安装包或前端包里有 secret 字符串，也不等于机密客户端 |
+| **[机密客户端](/docs/protocols/oauth2-deep-dive/)** | Confidential Client | 能保管客户端凭证的 OAuth 客户端（RFC 6749 §2.1），典型是服务端应用；Client Credentials 只给这类客户端 |
 | **[DPoP](/docs/protocols/oauth2-dpop/)** | Demonstrating Proof of Possession | Token 持有证明（RFC 9449） |
 | **[Token Exchange](/docs/protocols/oauth2-token-exchange/)** | OAuth 2.0 Token Exchange | 用已有安全令牌换新令牌（RFC 8693），通常改 audience 或 scope；delegation 保留 actor，impersonation 让接收方把调用方当成 subject |
 | **[SLO](/docs/core-capabilities/sso-single-sign-on/)** | Single Logout | 单点登出 |
