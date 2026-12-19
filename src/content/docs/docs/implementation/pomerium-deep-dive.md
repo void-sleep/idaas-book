@@ -542,3 +542,7 @@ spec:
 - GitHub 仓库与 Release：<https://github.com/pomerium/pomerium>
 - 上游验签示例应用：<https://github.com/pomerium/verify>
 - 相关主题：[Pomerium Core 代理认证实战：Keycloak + JWT 验签](/docs/solution-blogs/pomerium-core-keycloak-proxy-auth/)、[oauth2-proxy 深度介绍](/docs/implementation/oauth2-proxy-deep-dive/)、[Traefik ForwardAuth + Keycloak](/docs/solution-blogs/traefik-forwardauth-keycloak/)、[零信任身份架构](/docs/advanced-topics/zero-trust-identity/)、[JWT 深度解析](/docs/protocols/jwt-deep-dive/)
+
+## 本页停在哪
+
+本页停在 Pomerium Core 的代理认证、部署和上游验签。下一页读 [Ory 开源身份栈](/docs/implementation/ory-deep-dive/)。

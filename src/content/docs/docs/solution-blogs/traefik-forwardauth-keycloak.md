@@ -521,3 +521,7 @@ kcadm.sh get clients/<client-id> -r myrealm > client-backup.json
 - [第 18 章：IDaaS 集成模式与实践](/docs/implementation/integration-patterns/)：网关模式与其他集成模式的对比
 - [Traefik ForwardAuth 官方文档](https://doc.traefik.io/traefik/middlewares/http/forwardauth/)
 - [oauth2-proxy Keycloak OIDC Provider 文档](https://oauth2-proxy.github.io/oauth2-proxy/configuration/providers/keycloak_oidc)
+
+## 本页停在哪
+
+本页停在 Traefik ForwardAuth 接 oauth2-proxy 的配置与排错。下一页读 [IAM 网关认证：Envoy Gateway 原生 OIDC + Keycloak](/docs/solution-blogs/envoy-gateway-oidc-keycloak/)。

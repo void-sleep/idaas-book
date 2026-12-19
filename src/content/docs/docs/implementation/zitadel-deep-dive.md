@@ -254,3 +254,7 @@ Zitadel 是一个设计理念先进的开源 IAM：事件溯源提供了天然�
 > - [Keycloak 核心架构](/docs/implementation/keycloak-architecture/) — 了解 Keycloak 的 Realm/Client/User Federation 设计
 > - [IDaaS 方案全景对比](/docs/implementation/other-idaas-solutions/) — Zitadel、Keycloak、Authentik、Casdoor 等方案的综合选型框架
 > - [授权模型深度对比 — RBAC、ABAC 与 ReBAC](/docs/advanced-topics/authorization-models/) — 为 Zitadel 的 RBAC + Policy 授权模型提供理论背景
+
+## 本页停在哪
+
+本页停在 Zitadel 的定位、多租户模型和与 Keycloak 的对比。下一页读 [SuperTokens](/docs/implementation/supertokens-deep-dive/)。

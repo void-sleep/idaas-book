@@ -38,3 +38,7 @@ sidebar:
 | 运维 / SRE | [Kubernetes](/docs/implementation/kubernetes-production/) → [性能与扩展](/docs/advanced-topics/performance-and-scaling/) → [Keycloak 排障](/docs/keycloak/troubleshooting/) |
 
 要直接动手，先看 [Keycloak 的身份配置按 Realm 隔离，扩展走 SPI](/docs/implementation/keycloak-architecture/)，再按 [Keycloak 实战](/docs/keycloak/) 配置。
+
+## 本页停在哪
+
+本页只说明适合谁读、各部分写什么、按角色从哪开始。下一页读 [IDaaS 基础](/docs/fundamentals/)。

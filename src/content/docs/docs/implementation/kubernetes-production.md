@@ -419,3 +419,7 @@ spec:
 - [Keycloak 高可用集群部署与灾难恢复实战](/docs/solution-blogs/keycloak-ha-dr/) — 多节点集群、JGroups 发现机制、InfiniSpan 缓存一致性、备份恢复演练流程
 - [Keycloak 用 Prometheus 指标做启用、采集与告警](/docs/solution-blogs/keycloak-prometheus-metrics/) — 监控指标采集和告警规则
 - [IDaaS 性能与扩展性](/docs/advanced-topics/performance-and-scaling/) — 缓存策略与容量规划
+
+## 本页停在哪
+
+本页停在 Keycloak 在 Kubernetes 上的 Operator / Helm、高可用、备份和上线检查。下一页读 [Casdoor 用 AI-First 架构做开源 IAM](/docs/implementation/casdoor-deep-dive/)。

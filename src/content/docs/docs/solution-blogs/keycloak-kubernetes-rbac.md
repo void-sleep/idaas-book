@@ -260,3 +260,7 @@ kubectl config use-context <oidc-context>
 - [Keycloak Kubernetes 生产部署](/docs/implementation/kubernetes-production/)：Operator、Helm 和高可用部署
 - [Keycloak 细粒度权限与授权策略实战](/docs/solution-blogs/keycloak-fine-grained-authz/)：Groups vs Roles 的深入分析
 - [Keycloak 重定向循环与 401 排错指南](/blog/keycloak-redirect-loop-troubleshooting/)：如果 OIDC 回调阶段出问题
+
+## 本页停在哪
+
+本页停在 Keycloak 直连 Kubernetes OIDC 与 RBAC 绑定。下一页读 [Dex + Keycloak 联合身份](/docs/solution-blogs/dex-keycloak-federation/)。

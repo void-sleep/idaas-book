@@ -194,3 +194,5 @@ Admin Console 的 “Sign out all active sessions”（admin REST：`POST /admin
 - [Keycloak Server Administration Guide：OIDC Logout](https://www.keycloak.org/docs/latest/server_admin/)：四种登出机制、客户端 Logout settings 行为、`Admin URL` 的适用范围
 - Keycloak 源码 `LogoutEndpoint`、`UserResource`、`OIDCConfigAttributes`（main 分支）：错误文本、确认页判定、客户端属性名与管理员登出实现
 - [oauth2-proxy Endpoints 文档](https://oauth2-proxy.github.io/oauth2-proxy/features/endpoints/)：`/oauth2/sign_out` 语义、`rd` / `X-Auth-Request-Redirect`、`--whitelist-domain` 与 `{id_token}` 占位符
+
+这篇停在 RP-Initiated、Back-Channel 和 oauth2-proxy 登出不彻底的原因与修复。会话超时字段怎么取值，看 [IAM 会话超时排错](/blog/keycloak-session-timeouts/)。

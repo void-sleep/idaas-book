@@ -285,3 +285,7 @@ IAM 的一个常见坑是：用户登录时，IAM 去 LDAP 查询组成员关系
 ## 小结
 
 LDAP 和目录服务是 IAM 基础设施的「身份水源」——对于大多数企业来说，Active Directory 仍然是员工的权威身份源。IAM 平台的核心能力之一就是与这些目录服务无缝集成：通过 LDAP/LDAPS 读取已有身份数据，再通过 OIDC/SAML 向现代应用暴露标准化的身份服务。关于 Keycloak 对接 LDAP/AD 的具体配置步骤、同步策略和排错方法，参见 [Keycloak LDAP / AD 用户联邦实战指南](/docs/solution-blogs/keycloak-ldap-ad-federation/)。
+
+## 本页停在哪
+
+本页停在 LDAP / AD 作为身份源的协议、集成和传输安全。下一页读 [OAuth 2.0 DPoP](/docs/protocols/oauth2-dpop/)。

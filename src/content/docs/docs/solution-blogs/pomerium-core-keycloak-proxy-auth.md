@@ -224,3 +224,7 @@ kubectl -n pomerium rollout restart deploy/pomerium   # 或 systemctl restart po
 - [Traefik ForwardAuth + Keycloak + oauth2-proxy](/docs/solution-blogs/traefik-forwardauth-keycloak/)
 - [零信任 IAM：JWT 与 Introspection 的边界](/docs/advanced-topics/zero-trust-identity/)
 - [Keycloak + oauth2-proxy 集成指南](/docs/solution-blogs/keycloak-oauth2-proxy/)
+
+## 本页停在哪
+
+本页停在 Pomerium Core 对接 Keycloak 的配置、上游验签和回滚。下一页读 [IAM BFF 模式与 SPA Token 安全](/docs/solution-blogs/iam-bff-spa-token-architecture/)。

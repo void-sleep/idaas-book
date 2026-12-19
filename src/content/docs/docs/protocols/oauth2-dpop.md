@@ -255,3 +255,7 @@ DPoP 将 OAuth 2.0 的安全性从"持有 Token 即有权"提升到"持有 Token
 - [OAuth 2.1 相比 OAuth 2.0 的变化](/docs/protocols/oauth2.1-changes/)：DPoP 在 OAuth 2.1 中的定位
 - [OAuth 2.0 用授权模式签发和约束令牌](/docs/protocols/oauth2-deep-dive/)：OAuth 2.0 完整流程
 - [IAM 协议选型指南](/docs/advanced-topics/iam-protocol-selection-guide/)：协议选型决策框架
+
+## 本页停在哪
+
+本页只讲 DPoP 的持有证明、流程和 Keycloak 配置。下一页读 [核心能力](/docs/core-capabilities/)。

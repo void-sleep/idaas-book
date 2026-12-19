@@ -308,3 +308,7 @@ Passkey 是基于 WebAuthn/FIDO2 的**产品化品牌名称**（由 Apple/Google
 - [IAM 安全最佳实践](/docs/advanced-topics/security-best-practices/)：包括 Token 安全、会话安全、审计日志等
 - [W3C WebAuthn Level 3](https://www.w3.org/TR/webauthn-3/)：WebAuthn 规范最新版
 - [FIDO Alliance Passkey 白皮书](https://fidoalliance.org/white-paper-multiple-authenticators-for-reducing-account-recovery-needs-for-fido-enabled-consumer-accounts/)：多认证器降低账户恢复需求
+
+## 本页停在哪
+
+本页停在 Keycloak 上的 Passkey 配置、恢复和回滚。下一页读 [多因素认证（MFA）](/docs/core-capabilities/multi-factor-authentication/)。

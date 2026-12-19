@@ -194,3 +194,7 @@ NIST SP 800-63B 和等保 2.0 都从"定期强制改密"转向"凭证泄露检�
 - [SCIM 协议：用户生命周期管理](/docs/protocols/scim-protocol/) — 自动化的用户开通与禁用
 - [IAM RBAC、ABAC、ReBAC 授权模型对比](/docs/advanced-topics/authorization-models/) — 细粒度权限模型选型
 - [Keycloak 安全功能详解](/docs/keycloak/security-features/) — Brute Force Detection、Password Policies、MFA 配置
+
+## 本页停在哪
+
+本页停在等保 2.0 里身份鉴别、访问控制和审计的对照与 Checklist。下一页读 [DID 与 VC](/docs/advanced-topics/future-of-idaas/)。

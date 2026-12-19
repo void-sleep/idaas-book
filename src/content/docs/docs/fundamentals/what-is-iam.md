@@ -224,3 +224,7 @@ curl --fail-with-body -sS "$ISSUER/.well-known/openid-configuration" \
 一个最小的演练记录至少应回答三个问题：**主认证链路坏在哪里、谁可以取用紧急凭证、恢复后如何确认它已失效**。如果系统只支持一个不可轮换的超级管理员，风险不在于缺少一张架构图，而在于无法安全地完成回滚。此时应把账号分离、审批、轮换和审计列为上线前整改项，而不是把管理员密码长期作为备用方案。
 
 该演练还要和 Token 策略分开记录：资源服务只验证 JWT 签名和 `exp` 时，IAM 短暂不可用可能不会立即阻断已经签发的 Token；是否允许这段窗口，应在[会话与 Token 生命周期设计](/docs/advanced-topics/iam-session-management/)中明确。IAM 的组件边界、故障域和恢复顺序则应回写到[IAM 架构设计指南](/docs/advanced-topics/iam-architecture-design/)，不要只存在值班人员的记忆里。
+
+## 本页停在哪
+
+本页停在 IAM 管什么、核心能力、最小验收和 Break-glass 演练。下一页读 [什么是 IDaaS](/docs/fundamentals/what-is-idaas/)。

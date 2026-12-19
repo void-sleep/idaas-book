@@ -191,3 +191,7 @@ Logto 是否原生支持 LDAP 用户联邦，以当前版本的官方文档为�
 - [IAM 协议选型指南](/docs/advanced-topics/iam-protocol-selection-guide/) —— OAuth 2.0、OIDC、SAML 的对比与决策树
 - [Keycloak 架构深度解析](/docs/implementation/keycloak-architecture/) —— Keycloak 的内部机制与 Realm 模型
 - [Ory 深度介绍](/docs/implementation/ory-deep-dive/) —— Ory Hydra/Kratos/Keto 云原生身份栈
+
+## 本页停在哪
+
+本页停在 Logto 的 CIAM 定位、部署和与 Keycloak 的对比。下一页读 [Hanko 以 Passkey 为先做开源认证](/docs/implementation/hanko-deep-dive/)。

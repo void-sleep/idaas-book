@@ -382,3 +382,7 @@ oauth2-proxy --config=/etc/oauth2-proxy.cfg --config-test && echo "config OK"
 - 本站排错速查：[IAM 网关 oauth2-proxy 常见错误排错](/blog/oauth2-proxy-common-errors/)
 - 本站 Keycloak 架构：[Keycloak 架构深度解析](/docs/implementation/keycloak-architecture/)
 - 本站 K8s 生产部署：[Keycloak Kubernetes 生产环境部署](/docs/implementation/kubernetes-production/)
+
+## 本页停在哪
+
+本页停在 oauth2-proxy 的入口认证、Cookie / Session 和安全边界。下一页读 [Pomerium 深度介绍](/docs/implementation/pomerium-deep-dive/)。

@@ -41,3 +41,7 @@ sidebar:
 - **缓存不一致**：集群 `loginFailures`/`users` 缓存栈配置不当，导致暴力检测或用户更新跨节点不生效。
 
 本页停在症状到文章的索引，不写各故障的配置步骤。按上表进入对应博客。会话分层见 [IAM 会话管理与 Token 生命周期](/docs/advanced-topics/iam-session-management/)；刷新后跳到另一节点又掉登录、或日志出现 `SuspectException` / `JGRP000006`，见 [Keycloak 集群缓存深度调优与排错指南](/docs/solution-blogs/keycloak-cluster-cache-tuning/)。
+
+## 本页停在哪
+
+本页只按症状索引故障，不展开各故障的复现与修复。下一页读 [Keycloak HTTPS Required 错误与反向代理排错指南](/blog/keycloak-https-required/)。

@@ -277,3 +277,7 @@ curl -fsS https://auth.example.com/health/ready
 - [IAM 会话管理](/docs/advanced-topics/iam-session-management/)
 - [第 19 章：Keycloak Kubernetes 生产部署](/docs/implementation/kubernetes-production/)（已更新至 26.7.0）
 - [Keycloak 高可用集群部署与灾难恢复](/docs/solution-blogs/keycloak-ha-dr/)
+
+## 本页停在哪
+
+本页停在 26.7.0 的功能变化和升级前检查。下一页读 [Keycloak 26.7.3 安全补丁解读](/docs/solution-blogs/keycloak-26-7-3-security-patch/)。

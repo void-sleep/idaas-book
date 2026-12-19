@@ -225,3 +225,7 @@ quarkus.log.category."org.keycloak.events".level=DEBUG
 2. **认证可用性告警必须有**——哪怕只配一条"5 分钟内没有成功登录事件 → 告警"的反向指标（heartbeat check），也比零监控强。
 
 其余 Metrics/Traces/Dashboard 可以逐步加，但上面两条必须第一天就有。
+
+## 本页停在哪
+
+本页停在指标、审计日志、追踪和告警。下一页读 [IAM 安全合规与等保 2.0](/docs/advanced-topics/iam-compliance-dengbao/)。

@@ -173,3 +173,7 @@ kubectl -n keycloak patch keycloak production-keycloak \
 - [Keycloak 升级指南](https://www.keycloak.org/docs/latest/upgrading/index.html)
 - [CVE-2026-35563 相关 issue #50785](https://github.com/keycloak/keycloak/issues/50785)
 - [Keycloak Downloads（部署前复核最新版本）](https://www.keycloak.org/downloads)
+
+## 本页停在哪
+
+本页停在 26.7.3 的升级判断、验证和回滚。下一页读 [Keycloak 生产环境完整部署路线图](/docs/solution-blogs/keycloak-production-roadmap/)。

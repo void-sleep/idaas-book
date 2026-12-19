@@ -241,3 +241,7 @@ Keycloak 在 Realm Settings → Tokens → **Remember Me** 中控制此功能。
 ## 小结
 
 IAM 会话管理是"信任的窗口管理"——既要保证用户在不反复登录的前提下顺畅使用（Access Token 刷新），又要确保这个窗口不会成为攻击者的入口（短有效期的 Token + Refresh Token Rotation + Reuse Detection）。三层会话（IDP Session / 应用 Session / Token）各有生命周期，通过 OIDC 的 RP-Initiated Logout + Backchannel Logout 实现协调登出。关键原则：**Token 越短越好，刷新越频繁越安全，登出必须传播到所有层**。
+
+## 本页停在哪
+
+本页停在会话和 Token 的生命周期、刷新与吊销。下一页读 [多租户 IAM 架构](/docs/advanced-topics/multi-tenant-iam/)。

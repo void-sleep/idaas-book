@@ -81,3 +81,7 @@ sequenceDiagram
 - 白名单内网 IP 段（通过自定义 Authenticator 实现）
 - 结合 WAF/API Gateway 做外层速率限制，Keycloak 做内层账户保护
 - 定期检查 `EVENT_LOG` 表中的 `LOGIN_ERROR` 事件，识别被攻击的账号
+
+## 本页停在哪
+
+本页停在登录失败锁定、解锁和生产建议。下一页读 [MFA / OTP / WebAuthn 多因子认证](/docs/keycloak/security-features/mfa/)。

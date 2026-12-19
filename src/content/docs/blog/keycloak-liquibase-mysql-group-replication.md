@@ -117,3 +117,5 @@ done
 - 在 Kubernetes 中为 Keycloak Pod 配置 `initContainer` 做数据库就绪检查
 - MySQL GR 集群设置合理的故障转移超时，避免 Keycloak 启动窗口与 GR 切换窗口重叠
 - 生产环境建议使用 PostgreSQL，避免 MySQL GR 的只读状态问题
+
+这篇停在 MySQL Group Replication 下 Liquibase 迁移失败的原因和串行化。生产库选 PostgreSQL 时，看 [Keycloak 生产数据库配置指南](/docs/solution-blogs/keycloak-postgresql-config/)。

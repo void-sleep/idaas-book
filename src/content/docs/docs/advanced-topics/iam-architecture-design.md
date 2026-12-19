@@ -474,3 +474,7 @@ IAM 架构设计不是一次性决策。组织在成长，应用在增加，安�
 > **架构选好了，协议怎么选？** 协议和架构是 IAM 的两个决策维度——协议决定"用什么语言"传递身份信息，架构决定"用什么结构"组织身份系统。继续阅读 [IAM 协议选型指南](/docs/advanced-topics/iam-protocol-selection-guide/)，用决策树确定 OAuth 2.0、OIDC、SAML、LDAP、SCIM 在你架构中的角色。
 >
 > **架构和协议都定了，用哪个开源 IAM？** 参见 [开源 IAM 对比与选型指南](/docs/advanced-topics/opensource-iam-comparison/)——Keycloak、Casdoor、Zitadel、Authentik、Ory、Dex、CAS 的功能矩阵与场景推荐。
+
+## 本页停在哪
+
+本页停在中心化、联邦、去中心化架构和选型。下一页读 [IAM 认证协议选型](/docs/advanced-topics/iam-protocol-selection-guide/)。

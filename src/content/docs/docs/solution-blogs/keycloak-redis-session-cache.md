@@ -293,3 +293,7 @@ Redis 挂掉后，Keycloak 节点还能继续处理已缓存在本地的 Session
 - Keycloak 26.7 Release Notes (multi-cluster HA without external cache): <https://www.keycloak.org/2026/07/keycloak-2670-released.html>
 - Infinispan Remote Cache Configuration: <https://infinispan.org/docs/stable/titles/configuring/configuring.html>
 - Redis production deployment guide (Bitnami Helm): <https://github.com/bitnami/charts/tree/main/bitnami/redis>
+
+## 本页停在哪
+
+本页停在 Redis 外部会话缓存的配置、验证和回滚。下一页读 [Keycloak 用 Prometheus 指标做启用、采集与告警](/docs/solution-blogs/keycloak-prometheus-metrics/)。

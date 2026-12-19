@@ -212,3 +212,7 @@ Rule: 允许访问 IF
 5. 默认拒绝（Deny by Default）——什么都不声明，默认就是不能访问。
 6. 在 API 网关、应用中间件、业务逻辑三层都进行授权检查。
 7. 授权模型选型直接影响 IAM 系统的可维护性——RBAC 简单但易角色爆炸，ABAC 灵活但策略复杂，ReBAC 适合关系密集型场景。完整的授权模型对比见 [IAM RBAC、ABAC、ReBAC 授权模型对比与选型指南](/docs/advanced-topics/authorization-models/)。
+
+## 本页停在哪
+
+本页停在认证与授权的区别、关系和实践要点。下一页读 [身份生命周期管理](/docs/fundamentals/identity-lifecycle/)。

@@ -358,3 +358,7 @@ Keycloak 的 SAML 签名证书在 Realm Settings > Keys > SAML 2.0 Identity Prov
 - [SAML 2.0 协议详解](/docs/protocols/saml2/) — SAML 协议细节
 - [身份联邦与中介](/docs/core-capabilities/identity-federation-brokering/) — 跨域身份联合
 - [Keycloak 架构深度解析](/docs/implementation/keycloak-architecture/) — Keycloak 内部架构
+
+## 本页停在哪
+
+本页停在 OIDC、SAML 与 OAuth 的身份键、会话和属性映射。下一页读 [Keycloak 社交登录配置](/docs/solution-blogs/keycloak-social-identity-providers/)。

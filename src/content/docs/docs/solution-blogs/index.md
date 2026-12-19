@@ -62,3 +62,7 @@ sidebar:
 | [IAM BFF 模式与 SPA Token 安全：架构选择与并发刷新排错](/docs/solution-blogs/iam-bff-spa-token-architecture/) | RFC 10017 三种浏览器端架构（BFF / Token-Mediating Backend / 浏览器 OAuth 客户端）、Session Cookie 与 CSRF 硬性要求、Keycloak 刷新轮换的 `reuse_id` 语义、并发刷新 `invalid_grant` 排错、单飞刷新实现与回滚 |
 | [IAM：Keycloak Hostname v2 配置与 v1 选项迁移](/docs/solution-blogs/keycloak-hostname-v2-config/) | hostname v1 移除清单、v1→v2 选项映射、backchannel 行为反转、四种拓扑最小配置、Operator CR 字段、启动校验错误文本、issuer/邮件链接排错与回滚 |
 | [Keycloak PAR 实战：IAM 授权请求参数不该出现在浏览器 URL 里](/docs/solution-blogs/keycloak-par-pushed-authorization-requests/) | RFC 9126、`require.pushed.authorization.requests` vs fapi-2 `secure-par-content`、`request_uri` 60 秒有效期与消费时机、`Pushed Authorization Request is only allowed.` 排错、oauth2-proxy / Dex / kube-apiserver 支持现状、回滚 |
+
+## 本页停在哪
+
+本页只列解决方案笔记的入口，不展开各篇配置。下一页读 [IAM 网关：Keycloak + oauth2-proxy 集成指南](/docs/solution-blogs/keycloak-oauth2-proxy/)。

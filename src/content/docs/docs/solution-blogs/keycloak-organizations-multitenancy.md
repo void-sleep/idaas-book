@@ -238,3 +238,7 @@ Organizations 解决的是配置与运维上的重复：不必为每个客户建
 - [多租户 IAM 架构设计与方案对比](/docs/advanced-topics/multi-tenant-iam/)
 - [Keycloak LDAP / AD 用户联邦](/docs/solution-blogs/keycloak-ldap-ad-federation/)
 - [身份联邦与代理](/docs/core-capabilities/identity-federation-brokering/)
+
+## 本页停在哪
+
+本页停在 Organizations 的成员生命周期、claim 映射和回滚。下一页读 [多租户 IAM 架构](/docs/advanced-topics/multi-tenant-iam/)。

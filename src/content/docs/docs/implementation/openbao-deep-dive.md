@@ -307,3 +307,7 @@ CLI 方面，`bao` 命令是 `vault` 的 drop-in 替换，脚本中的 `vault` �
 - [IAM 安全最佳实践](/docs/advanced-topics/security-best-practices/)：密钥管理与凭证轮换
 - [Kubernetes 生产部署](/docs/implementation/kubernetes-production/)：OpenBao on K8s 部署考量
 - [Keycloak 架构与部署](/docs/implementation/keycloak-architecture/)：人的身份管理
+
+## 本页停在哪
+
+本页停在 OpenBao 的密钥与机器身份定位，以及和 Vault、Keycloak 的边界。下一页读 [Keycloak 实战指南](/docs/keycloak/)。

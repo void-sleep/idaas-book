@@ -612,3 +612,7 @@ kcadm.sh get clients/<client-id> -r <realm> > client-backup.json
 - [oauth2-proxy Integration：Nginx auth_request 与 Set-Cookie 分片转发](https://oauth2-proxy.github.io/oauth2-proxy/configuration/integrations/nginx)
 - [oauth2-proxy Issue #2808：audience 缺失时的错误处理](https://github.com/oauth2-proxy/oauth2-proxy/issues/2808)
 - [Keycloak 反向代理配置](https://www.keycloak.org/server/reverseproxy)
+
+## 本页停在哪
+
+本页停在 Keycloak + oauth2-proxy 的最小配置、验证和回滚。下一页读 [IAM 入口认证：Traefik ForwardAuth + Keycloak + oauth2-proxy](/docs/solution-blogs/traefik-forwardauth-keycloak/)。

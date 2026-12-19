@@ -324,3 +324,7 @@ NIST 建议至少包含前 10,000 个最常见密码。可以从 [Have I Been Pw
 - [Keycloak MFA / 多因子认证](/docs/keycloak/security-features/mfa/)：TOTP 与 WebAuthn/Passkey 配置
 - [Passkey / WebAuthn / FIDO2 IAM 企业落地指南](/docs/solution-blogs/keycloak-passkey-webauthn/)：无密码认证的完整部署路径
 - [IAM 最小权限原则落地指南](/docs/solution-blogs/iam-least-privilege-guide/)：权限反模式、JIT 访问与权限审计
+
+## 本页停在哪
+
+本页停在 NIST SP 800-63B 与等保 2.0 在 Keycloak 里的密码策略落地。下一页读 [Keycloak 密码策略](/docs/keycloak/security-features/password-policies/)。

@@ -250,3 +250,7 @@ kubectl -n keycloak rollout status statefulset/keycloak   # 确认回滚后 Pod 
 - [Red Hat build of Keycloak — Migration changes](https://docs.redhat.com/en/documentation/red_hat_build_of_keycloak/26.0/html/upgrading_guide/migration-changes)：v1 → v2 选项对照表、backchannel 行为变化
 - `HostnameV2ProviderFactory` 与 `HostnameV2PropertyMappers`（Keycloak `26.7.3` tag）：本文的启动错误文本与 misconfiguration 警告取自上游源码校验逻辑
 - [Keycloak Operator — Advanced configuration](https://www.keycloak.org/operator/advanced-configuration)：CR `spec.hostname` 字段
+
+## 本页停在哪
+
+本页停在 hostname v2 的选项映射、拓扑配置和回滚。下一页读 [Keycloak 高可用集群部署与灾难恢复](/docs/solution-blogs/keycloak-ha-dr/)。

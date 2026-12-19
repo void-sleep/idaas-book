@@ -224,3 +224,7 @@ CIAM 的核心不是注册，是**用户生命周期的自主管理**：用户�
 - [Logto 深度介绍](/docs/implementation/logto-deep-dive/)
 - [IAM 架构设计指南](/docs/advanced-topics/iam-architecture-design/)
 - [IAM 基础概念](/docs/fundamentals/iam-fundamentals/)
+
+## 本页停在哪
+
+本页停在员工身份与客户身份的需求、架构和选型差异。下一页读 [IAM 条件访问与自适应认证](/docs/advanced-topics/iam-conditional-access/)。

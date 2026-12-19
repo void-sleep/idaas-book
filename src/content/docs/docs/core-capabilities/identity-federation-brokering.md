@@ -296,3 +296,7 @@ SSO（单点登录）是联邦实现的效果之一，但二者不是同一个�
 不需要写任何桥接代码——只需要在 Keycloak 中配置 Identity Provider（接收侧）和 Client（输出侧），Keycloak 会在内部完成断言格式转换和令牌签发。关于多协议共存时的用户身份统一、会话传播和属性映射等实操细节，参见 [IAM 多协议集成实战](/docs/solution-blogs/iam-multi-protocol-integration/)。
 
 身份联邦和身份代理是 IDaaS "连接一切"的核心机制。联邦让跨组织边界的身份互信成为可能，代理让用户可以选择自己喜欢的方式登录。在实际架构中，Keycloak 作为身份代理是最常见的选择之一，它能在复杂的企业环境中充当"身份路由器"，将不同的身份源聚合为统一的、标准化的身份服务。
+
+## 本页停在哪
+
+本页停在联邦、代理、拓扑和协议桥接。下一页读 [IDaaS 审计与合规](/docs/core-capabilities/audit-and-compliance/)。

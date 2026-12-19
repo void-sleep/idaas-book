@@ -280,3 +280,7 @@ BFF 是 RFC 10017 §6.1 定义的**应用架构**，它自己就是 OAuth 客户
 - keycloak PR #51798 — 按客户端覆盖 `revoke.refresh.token` / `refresh.token.max.reuse`（已合入 main，随 26.8 发布）：<https://github.com/keycloak/keycloak/pull/51798>
 - Keycloak Server Administration Guide — Session and token timeouts（`Revoke Refresh Token` 字段语义）：<https://www.keycloak.org/docs/latest/server_admin/index.html#_timeouts>
 - oauth2-proxy 配置参考（Header Options，`set-xauthrequest` / `pass-access-token`）：<https://oauth2-proxy.github.io/oauth2-proxy/configuration/overview/>
+
+## 本页停在哪
+
+本页停在 BFF 的 Cookie / CSRF 要求、单飞刷新和回滚。下一页读 [OAuth 2.0 Token Introspection 实践](/docs/solution-blogs/oauth2-token-introspection-guide/)。

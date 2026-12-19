@@ -298,3 +298,7 @@ SSO 的性能瓶颈主要集中在 IdP 端：
 | **Token Introspection 高频** | 资源服务器频繁回调 IdP 验证 Access Token | 用本地 JWT 校验代替 introspection（共享 JWKS）、缓存 JWKS 公钥 |
 
 对于 Keycloak 生产环境，[Keycloak 生产运维检查清单](/docs/solution-blogs/keycloak-operations-checklist/) 中有更详细的调优参数。
+
+## 本页停在哪
+
+本页停在 SSO 的模式和登出。下一页读 [多因素认证（MFA）](/docs/core-capabilities/multi-factor-authentication/)。

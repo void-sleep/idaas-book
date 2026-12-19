@@ -220,3 +220,7 @@ LDAP/Proxy Outpost 挂了只影响通过该 Outpost 接入的应用，核心的 
 Authentik 用 Python 技术栈 + 可视化流程 + Outpost 代理的组合，在开源 IAM 领域提供了一个与 Keycloak 有足够差异化的选择。它的 Flow Builder 降低了认证流程的运维门槛，Outpost 架构让身份能力可以延伸到网络边界之外。如果你的团队以 Python/Go 为主，或者需要快速搭建一个灵活、可编排的中等规模 IAM 系统，Authentik 值得认真评估。
 
 更多源码和文档参见 [Authentik GitHub](https://github.com/goauthentik/authentik)，部署示例参考 [官方文档](https://docs.goauthentik.io)。如需对比其他方案，参见本书 [IDaaS 方案对比](/docs/implementation/other-idaas-solutions/)。
+
+## 本页停在哪
+
+本页停在 Authentik 的定位、架构、部署和与 Keycloak 的对比。下一页读 [Zitadel 是事件驱动、多租户原生的开源 IAM](/docs/implementation/zitadel-deep-dive/)。

@@ -127,3 +127,7 @@ $                         匹配到字符串结尾
 ## 结论
 
 Keycloak User Profile 的 `pattern` validator 适合做企业注册入口的第一道筛选：配置简单，错误能在属性提交时反馈，规则也能随 Realm 配置管理。推荐把它和邮箱验证、企业 IdP 或邀请制结合使用；单独依赖正则，只能限制邮箱字符串的形状，不能建立邮箱所有权或企业成员资格。
+
+## 本页停在哪
+
+本页停在用 User Profile 正则限制注册邮箱后缀。下一页读 [IAM 密码策略实战](/docs/solution-blogs/iam-password-policy-guide/)。

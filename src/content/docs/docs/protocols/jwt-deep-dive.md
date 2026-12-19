@@ -320,3 +320,7 @@ oauth2-proxy 会验证 ID Token 中的 `aud` 字段。如果 Keycloak 客户端�
 - [IAM 协议选型指南](/docs/advanced-topics/iam-protocol-selection-guide/)——在做认证协议选型决策
 - [IAM 会话管理](/docs/advanced-topics/iam-session-management/)——JWT 在 IAM 会话生命周期中的位置
 - RFC 7519 (JWT)、RFC 7515 (JWS)、RFC 7516 (JWE)、RFC 7517 (JWK)
+
+## 本页停在哪
+
+本页停在 JWT 的结构、声明、验证和常见攻击。下一页读 [OpenID Connect](/docs/protocols/openid-connect/)。

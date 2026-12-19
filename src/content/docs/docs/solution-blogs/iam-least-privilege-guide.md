@@ -204,3 +204,7 @@ printf '%s' "$TOKEN" | cut -d'.' -f2 | base64 -d 2>/dev/null | jq '.resource_acc
 - [Keycloak 细粒度权限与授权策略实战](/docs/solution-blogs/keycloak-fine-grained-authz/)：Authorization Services 的配置实操
 - [IAM 安全合规与等保 2.0 要求](/docs/advanced-topics/iam-compliance-dengbao/)：最小权限的合规视角
 - [IAM 安全最佳实践](/docs/advanced-topics/security-best-practices/)：包括 Token 保护、密钥管理、攻击面防御
+
+## 本页停在哪
+
+本页停在最小权限的反模式、JIT 和审计。下一页读 [IAM RBAC、ABAC、ReBAC 授权模型](/docs/advanced-topics/authorization-models/)。

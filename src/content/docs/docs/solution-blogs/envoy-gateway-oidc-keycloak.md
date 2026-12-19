@@ -339,3 +339,7 @@ kubectl delete securitypolicy myapp-oidc
 - `envoyproxy/gateway` v1.9.1 源码 [`api/v1alpha1/oidc_types.go`](https://github.com/envoyproxy/gateway/blob/v1.9.1/api/v1alpha1/oidc_types.go)：`OIDCClientSecretKey` / `OIDCClientIDKey` 常量、`ClientSecret` 必填、`issuer` 的 HTTPS 正则校验、`redirectURL` 默认值、`refreshToken` 默认 true、`defaultTokenTTL` 默认 0、`csrfTokenTTL` 默认 10 分钟、`denyRedirect`、`forwardIDToken` 与 `forwardAccessToken` 的互斥校验、`cookieConfig.sameSite`
 - [envoyproxy/gateway#7844 — PKCE verification fails during token exchange with Keycloak](https://github.com/envoyproxy/gateway/issues/7844)（2026-01-17 关闭）：路由优先级导致静态资源被 OIDC 拦截、并发授权流互相覆盖 PKCE 的根因与拆分路由的修复、EG 要求 client secret
 - [envoyproxy/gateway#7205 — csrf token validation failed when multiple requests on the same OIDC protected domain are accessed at the same time](https://github.com/envoyproxy/gateway/issues/7205)（2025-12-31 关闭）：并发请求下 CSRF 校验失败的同类问题
+
+## 本页停在哪
+
+本页停在 Envoy Gateway 原生 OIDC 的配置、PKCE 失败和回滚。下一页读 [Pomerium Core 代理认证实战](/docs/solution-blogs/pomerium-core-keycloak-proxy-auth/)。

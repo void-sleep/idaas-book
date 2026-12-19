@@ -272,3 +272,7 @@ Azure AD（Entra ID）的 SCIM Provisioning 功能可作为 SCIM Client 向支�
 - Keycloak Server Administration Guide — https://www.keycloak.org/docs/latest/server_admin/
 - Azure AD SCIM Provisioning 文档 — https://learn.microsoft.com/en-us/entra/identity/app-provisioning/use-scim-to-provision-users-and-groups
 - Keycloak Production Configuration — https://www.keycloak.org/server/configuration-production
+
+## 本页停在哪
+
+本页停在 SCIM 从 HR 到应用的供应、排错和回滚。下一页读 [身份生命周期管理](/docs/fundamentals/identity-lifecycle/)。

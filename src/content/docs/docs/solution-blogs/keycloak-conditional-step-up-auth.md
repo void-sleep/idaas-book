@@ -308,3 +308,7 @@ kcadm.sh update realms/myrealm -s 'browserFlow=browser'
 - [IAM 条件访问与自适应认证策略设计](/docs/advanced-topics/iam-conditional-access/)：条件访问的策略模型与设计方法论
 - [Keycloak 细粒度权限与授权策略实战](/docs/solution-blogs/keycloak-fine-grained-authz/)：认证之后，授权怎么配
 - [Keycloak 官方文档 — Server Administration Guide — Authentication Flows](https://www.keycloak.org/docs/latest/server_admin/#_authentication-flows)
+
+## 本页停在哪
+
+本页停在按角色、IP 和场景做条件 OTP 与 Step-Up。下一页读 [IAM 条件访问与自适应认证](/docs/advanced-topics/iam-conditional-access/)。

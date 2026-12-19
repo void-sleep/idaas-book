@@ -232,3 +232,7 @@ Hanko 不是全栈企业 IAM。它做应用侧认证与用户管理，Passkey �
 如果你的项目需要快速搭建用户认证、不想维护密码逻辑、也暂时不需要企业级 IAM 能力（LDAP、SCIM、细粒度 RBAC），Hanko 值得评估。如果你的需求更重——企业 SSO、身份联邦、多协议授权——Keycloak 或 Authentik 是更稳妥的选择。
 
 更多信息参见 [Hanko GitHub](https://github.com/teamhanko/hanko)、[Hanko 官方文档](https://docs.hanko.io)、[Passkeys.io](https://www.passkeys.io)（Hanko 维护的 Passkey 体验站）。关于其他开源 IAM 方案，参考本书 [IDaaS 方案全景对比](/docs/implementation/other-idaas-solutions/)。
+
+## 本页停在哪
+
+本页停在 Hanko 的 Passkey 认证定位、部署和与 Keycloak 的互补。下一页读 [OpenBao 是身份驱动的密钥管理与加密引擎](/docs/implementation/openbao-deep-dive/)。

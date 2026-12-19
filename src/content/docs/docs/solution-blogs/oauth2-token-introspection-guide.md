@@ -415,3 +415,7 @@ plugins:
 > - [IAM 会话管理与 Token 生命周期](/docs/advanced-topics/iam-session-management/)：Token 刷新、吊销与会话联动
 > - [Keycloak 生产巡检与运维清单](/docs/solution-blogs/keycloak-operations-checklist/)：日常监控 Introspection 端点的健康状态
 > - RFC 7662 (OAuth 2.0 Token Introspection)
+
+## 本页停在哪
+
+本页停在 JWT 本地验证与 Introspection 的选择、网关集成和排错。下一页读 [OAuth 2.0 设备授权流程](/docs/solution-blogs/oauth2-device-authorization-grant/)。

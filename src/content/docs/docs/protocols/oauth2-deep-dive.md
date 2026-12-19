@@ -337,3 +337,7 @@ OAuth 2.0 是 IDaaS 世界的"授权语言"。理解它不仅仅是记住四种�
 - [OpenID Connect](/docs/protocols/openid-connect/)：在 OAuth 2.0 之上构建的身份认证层
 - [Keycloak 细粒度权限与授权策略](/docs/solution-blogs/keycloak-fine-grained-authz/)：基于 OAuth Scope 的 RBAC/ABAC 实战落地
 - [RBAC、ABAC、ReBAC 授权模型对比](/docs/advanced-topics/authorization-models/)：OAuth Scope 设计与授权模型的协同
+
+## 本页停在哪
+
+本页停在 OAuth 2.0 的授权模式、令牌和安全边界。下一页读 [OAuth 2.0 授权码流程与 PKCE](/docs/protocols/oauth2-authorization-code-pkce/)。

@@ -53,3 +53,7 @@ sidebar:
 为便于搜索引擎与 AI Agent 检索，本章覆盖的关键词包括：Keycloak、IAM、IDaaS、SSO、单点登录、OpenID Connect、OIDC、OAuth 2.0、SAML、MFA、OTP、TOTP、主题定制、Themes、Keycloakify、React 主题、FreeMarker、Admin REST API、用户管理、密码策略、暴力破解检测、Brute Force、SPI、Service Provider Interface、认证流、Authentication Flow、事件监听、Event Listener、身份联邦、Identity Brokering、多租户、Multi-Tenant、密钥轮换、Key Rotation、Grafana SSO、GitLab SSO、Jenkins SSO、NGINX Ingress OAuth2、Vault JWT Auth、Harbor OIDC、MinIO OIDC、Nextcloud OIDC、Kubernetes。
 
 [keycloak]: https://www.keycloak.org
+
+## 本页停在哪
+
+本页只列 Keycloak 实战的入口，不展开各小节步骤。下一页读 [Keycloak 入门先跑通 start-dev 和管理控制台](/docs/keycloak/getting-started/)。
