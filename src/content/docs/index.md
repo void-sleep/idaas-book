@@ -2,7 +2,7 @@
 title: "IDaaS Book"
 description: "中文 IDaaS / IAM 专业书籍：从身份基础与 OAuth、OIDC、SAML，写到单点登录、权限治理、安全与零信任落地。"
 date: 2023-09-07T16:33:54+02:00
-lastmod: 2026-12-19T00:00:00+08:00
+lastmod: 2026-12-20T00:00:00+08:00
 ---
 
 中文 IDaaS / IAM 专业书籍：从身份基础与 OAuth、OIDC、SAML，写到单点登录、权限治理、安全与零信任落地。
@@ -31,7 +31,7 @@ lastmod: 2026-12-19T00:00:00+08:00
 | RBAC 够用吗？何时需要 ABAC 或 ReBAC？ | [授权模型](/docs/advanced-topics/authorization-models/) |
 | 多租户怎么设计账号体系？ | [集成模式](/docs/implementation/integration-patterns/) · [身份生命周期](/docs/fundamentals/identity-lifecycle/) |
 | 入职要建号、离职要回收，用户供应从哪读？ | 阶段见 [身份生命周期](/docs/fundamentals/identity-lifecycle/)；协议见 [SCIM](/docs/protocols/scim-protocol/)；配置与失败路径见 [SCIM 实战](/docs/solution-blogs/iam-scim-provisioning-guide/) |
-| 零信任是什么，怎么落地？ | [零信任](/docs/advanced-topics/zero-trust-identity/) |
+| 零信任是什么，怎么落地？ | [零信任 IAM 架构 — 身份驱动的持续安全验证体系](/docs/advanced-topics/zero-trust-identity/) → [IAM 条件访问与自适应认证策略设计 — 从策略模型到落地实践](/docs/advanced-topics/iam-conditional-access/) → [SPIFFE 给工作负载签发可验证身份](/docs/protocols/spiffe/) → [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/) |
 | 等保和 ISO 27001 对身份系统有什么要求？ | [审计与合规](/docs/core-capabilities/audit-and-compliance/) |
 
 ## 各部分
@@ -59,7 +59,7 @@ lastmod: 2026-12-19T00:00:00+08:00
 | 身份平台选型 | [IDaaS 市场先分成托管服务与开源自建](/docs/implementation/other-idaas-solutions/) → [开源身份软件按职责选型，不按功能多少排名](/docs/advanced-topics/opensource-iam-comparison/) → [实现与实践](/docs/implementation/) → [Kubernetes](/docs/implementation/kubernetes-production/) |
 | 权限治理 | [认证与授权](/docs/fundamentals/authentication-vs-authorization/) → [授权模型](/docs/advanced-topics/authorization-models/) → [最小权限](/docs/solution-blogs/iam-least-privilege-guide/) → [Keycloak 细粒度权限](/docs/solution-blogs/keycloak-fine-grained-authz/) → [审计与合规](/docs/core-capabilities/audit-and-compliance/) |
 | 机器身份 | [机器身份证明非人客户端是谁，不是人的登录](/docs/core-capabilities/machine-identity/) → [OAuth 2.0](/docs/protocols/oauth2-deep-dive/) → [协议选型](/docs/advanced-topics/iam-protocol-selection-guide/) → [Keycloak Admin API](/docs/keycloak/admin-api/) → [OpenBao](/docs/implementation/openbao-deep-dive/) |
-| 安全增强 | [MFA](/docs/core-capabilities/multi-factor-authentication/) → [安全实践](/docs/advanced-topics/security-best-practices/) → [零信任](/docs/advanced-topics/zero-trust-identity/) |
+| 安全增强 | [多因素认证要求至少两类不同因素](/docs/core-capabilities/multi-factor-authentication/) → [IAM / IDaaS 安全最佳实践 — 密钥管理、令牌保护与攻击面防御](/docs/advanced-topics/security-best-practices/) → [零信任 IAM 架构 — 身份驱动的持续安全验证体系](/docs/advanced-topics/zero-trust-identity/) → [IAM 条件访问与自适应认证策略设计 — 从策略模型到落地实践](/docs/advanced-topics/iam-conditional-access/) → [SPIFFE 给工作负载签发可验证身份](/docs/protocols/spiffe/) → [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/) |
 
 机器身份的能力边界见 [机器身份证明非人客户端是谁，不是人的登录](/docs/core-capabilities/machine-identity/)。客户端凭证、Keycloak 服务账号和 OpenBao 的密钥定位仍在后续页。
 

@@ -7,7 +7,7 @@ sidebar:
 ---
 
 
-本页讲零信任架构，以及从身份认证走到持续策略判断的路径。基础防护见[安全实践](/docs/advanced-topics/security-best-practices/)，按信号加验见[条件访问](/docs/advanced-topics/iam-conditional-access/)。
+本页讲零信任架构，以及从身份认证走到持续策略判断的路径。基础防护见[安全实践](/docs/advanced-topics/security-best-practices/)，按信号加验见[条件访问](/docs/advanced-topics/iam-conditional-access/)。工作负载身份见 [SPIFFE 给工作负载签发可验证身份](/docs/protocols/spiffe/)，网关执行点见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。
 
 ## 从城堡到零信任
 
