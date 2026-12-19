@@ -1,344 +1,233 @@
 ---
-title: "Dex 在 Kubernetes 里把上游身份转成 OIDC"
-description: "Dex 是什么？Kubernetes 生态的 OIDC 身份代理。连接 LDAP/SAML/OIDC 上游到 OIDC 下游。对比 Keycloak/OAuth2 Proxy/Pomerium，附完整集成配置。"
+title: "用 Dex 把 OpenLDAP 接到 Kubernetes OIDC"
+description: "用 Dex v2.46.1 把 OpenLDAP 用户签成 OIDC 令牌：前置、配置、discovery 与登录验证，以及 issuer 路径、LDAP 明文端口和 redirect URI 失败路径。"
 date: 2026-07-09T00:00:00+08:00
+lastmod: 2026-12-19T00:00:00+08:00
 ---
 
+这条笔记把 OpenLDAP 里的用户，经 Dex 签成 OIDC ID Token。Kubernetes API Server 若信任同一个 issuer，就能用令牌里的用户名和 `groups` 做认证。Dex 干什么、不干什么，见 [Dex 把上游身份转成 OIDC，不接管用户库](/docs/implementation/dex-identity/)。上游已经是 Keycloak 时，走 [Dex + Keycloak 联合身份](/docs/solution-blogs/dex-keycloak-federation/)，不要在本页再配一层 LDAP。
 
-## Dex 是什么
+下面命令在 2026-12-19 用 Docker 跑过：Dex `ghcr.io/dexidp/dex:v2.46.1`，OpenLDAP `osixia/openldap:1.5.0`。改 kube-apiserver、装 kubelogin、对真实集群执行 `kubectl` 的步骤没有跑，文中单独标明。
 
-**Dex** 是 CNCF 沙箱项目，一个**身份联邦代理（Identity Federation Proxy）**。它的核心作用是：**把各种上游身份协议（LDAP、SAML、OIDC、GitHub、Google 等）统一转换成下游的 OpenID Connect**。
+## 前置
 
-一句话：**Dex 不管理用户，它只是把「各种身份」翻译成「OIDC Token」的翻译官。**
+- Docker，能拉上面两个镜像。
+- 本机 `1389`、`5556` 空闲。
+- 生产环境 LDAP 走 LDAPS（636）或 StartTLS。本实验为了先看到失败路径，LDAP 容器只开了明文 389，并且 Dex 配了 `insecureNoSSL: true`。官方写明：389 会把口令暴露在网上，这个开关以后可能直接删掉。见 [LDAP connector](https://dexidp.io/docs/connectors/ldap/)。
+- Kubernetes 侧需要：API Server 能访问 Dex 的 HTTPS issuer；浏览器也能打开同一个 issuer。本机没有改任何集群。
 
-```
-上游身份源（多种协议）           Dex                   下游应用（仅 OIDC）
-┌─────────────────┐      ┌──────────┐      ┌─────────────────┐
-│ LDAP / AD        │─────▶│          │─────▶│ Kubernetes      │
-│ SAML IdP         │─────▶│   Dex    │─────▶│ Grafana         │
-│ GitHub / Google  │─────▶│          │─────▶│ ArgoCD          │
-│ OIDC Provider    │─────▶│          │─────▶│ 你的应用         │
-└─────────────────┘      └──────────┘      └─────────────────┘
-```
+## 起 OpenLDAP 并写入测试用户
 
-### 为什么需要 Dex
+```bash
+docker network create idaas-dex-net
 
-典型的 Kubernetes 集群认证困境：
-
-```
-你的公司用 LDAP/AD → 但 Kubernetes 只支持 OIDC
-你的客户用 SAML IdP → 但 ArgoCD 只支持 OIDC
-你的团队用 GitHub → 但 Grafana 只支持 OIDC
+docker run -d --name idaas-dex-ldap --network idaas-dex-net \
+  -e LDAP_ORGANISATION="Example Org" \
+  -e LDAP_DOMAIN="example.org" \
+  -e LDAP_ADMIN_PASSWORD="admin" \
+  -p 1389:389 \
+  osixia/openldap:1.5.0
 ```
 
-Dex 解决的就是这个 **协议翻译** 问题。它不是 IAM 平台（Keycloak 才是），它是 IAM 协议桥梁。
+等目录起来后写入用户和组。`userPassword: foo` 只用于本实验。
 
-## Dex vs 同类工具
+```ldif
+dn: ou=People,dc=example,dc=org
+objectClass: organizationalUnit
+ou: People
 
-### Dex vs Keycloak
+dn: ou=Groups,dc=example,dc=org
+objectClass: organizationalUnit
+ou: Groups
 
-| 维度 | Dex | Keycloak |
-|------|-----|----------|
-| **定位** | 身份代理/协议翻译 | 全功能 IAM 平台 |
-| **用户管理** | ❌ 不存用户 | ✅ 内建用户存储 |
-| **自建用户** | ❌ 无本地用户 | ✅ 内建用户数据库 |
-| **MFA** | ❌ 依赖上游 | ✅ TOTP/WebAuthn |
-| **授权** | ❌ 无 | ✅ RBAC/ABAC |
-| **管理UI** | ❌ 无 | ✅ Admin Console |
-| **上游连接器** | LDAP/SAML/OIDC/GitHub/Google/Microsoft/LinkedIn... | LDAP/SAML/OIDC/社交登录 |
-| **下游协议** | 仅 OIDC | OIDC + SAML |
-| **资源消耗** | 极低（~50MB 内存） | 中等（~512MB+） |
-| **代码量** | ~20k 行 Go | ~100 万行 Java |
+dn: uid=janedoe,ou=People,dc=example,dc=org
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: janedoe
+sn: Doe
+givenName: Jane
+cn: Jane Doe
+displayName: Jane Doe
+mail: janedoe@example.com
+uidNumber: 10000
+gidNumber: 10000
+homeDirectory: /home/janedoe
+userPassword: foo
 
-> **选择原则**：如果你已经有用户存储（LDAP/AD/已有 IdP），只需要把它的协议翻译成 OIDC——用 Dex。如果你需要创建和管理用户、定义角色权限、配置 MFA——用 Keycloak。
+dn: cn=k8s-users,ou=Groups,dc=example,dc=org
+objectClass: groupOfNames
+cn: k8s-users
+member: uid=janedoe,ou=People,dc=example,dc=org
+```
 
-### Dex vs OAuth2 Proxy
+```bash
+docker cp seed.ldif idaas-dex-ldap:/tmp/seed.ldif
+docker exec idaas-dex-ldap ldapadd -x -H ldap://localhost:389 \
+  -D cn=admin,dc=example,dc=org -w admin -f /tmp/seed.ldif
 
-| 维度 | Dex | OAuth2 Proxy |
-|------|-----|-------------|
-| **定位** | 身份代理（协议翻译） | 反向代理（认证网关） |
-| **工作方式** | 转换协议，签发 JWT | 拦截请求，验证 Session |
-| **支持上游** | 10+ 连接器 | GitHub/Google/OIDC/Keycloak |
-| **下游协议** | OIDC | 无（注入 Header 到应用） |
-| **典型场景** | K8s API Server、ArgoCD、Grafana | 保护没有内置认证的 Web 应用 |
-| **粒度** | 集群级/应用级 | 应用级/路径级 |
+docker exec idaas-dex-ldap ldapwhoami -x -H ldap://localhost:389 \
+  -D uid=janedoe,ou=People,dc=example,dc=org -w foo
+```
 
-> OAuth2 Proxy 和 Dex 经常一起用：Dex 做协议翻译，OAuth2 Proxy 在应用前面做网关认证。
+本机这次 `ldapwhoami` 返回 `dn:uid=janedoe,ou=People,dc=example,dc=org`。用户绑不上，后面 Dex 登录也会失败，先修目录。
 
-### Dex vs Pomerium
+## 写 Dex 配置并启动
 
-| 维度 | Dex | Pomerium |
-|------|-----|----------|
-| **定位** | 身份联邦代理 | 企业 SSO 网关 |
-| **下游协议** | OIDC | HTTP 反向代理 |
-| **策略引擎** | ❌ 无 | ✅ Rego/OPA |
-| **运维复杂度** | 极低 | 中等 |
-
-## Dex 的上游连接器
-
-Dex 通过 **Connector** 插件连接上游。内置连接器：
-
-| 连接器 | 用途 |
-|--------|------|
-| **LDAP** | 对接企业 AD / OpenLDAP |
-| **SAML** | 对接企业 SAML IdP（Okta/Auth0/ADFS） |
-| **OIDC** | 对接其他 OIDC Provider（含 Keycloak） |
-| **GitHub** | GitHub 组织/团队 → OIDC CLAIM |
-| **Google** | Google Workspace 账号 |
-| **Microsoft** | Azure AD / Microsoft 365 |
-| **GitLab** | GitLab 组织 |
-| **Bitbucket Cloud** | Atlassian 账号 |
-| **OpenShift** | OpenShift 集群 |
-| **Atlassian Crowd** | Crowd 用户目录 |
-
-### 连接器配置示例
-
-**LDAP 连接器：**
+`issuer` 必须带路径 `/dex`，并和客户端、以及以后 kube-apiserver 里写的 URL 完全一致。容器之间用 Docker 网络名 `idaas-dex-ldap:389` 访问目录。
 
 ```yaml
-connectors:
-  - type: ldap
-    id: ldap
-    name: Company LDAP
-    config:
-      host: ldap.example.com:636
-      insecureNoSSL: false
-      bindDN: cn=dex,ou=services,dc=example,dc=com
-      bindPW: /etc/dex/ldap-bind-password
-      usernamePrompt: Email Address
-      userSearch:
-        baseDN: ou=users,dc=example,dc=com
-        filter: "(objectClass=person)"
-        username: mail
-        idAttr: DN
-        emailAttr: mail
-        nameAttr: displayName
-      groupSearch:
-        baseDN: ou=groups,dc=example,dc=com
-        filter: "(objectClass=groupOfNames)"
-        userMatchers:
-          - userAttr: DN
-            groupAttr: member
-        nameAttr: cn
-```
-
-**SAML 连接器（对接 Okta）：**
-
-```yaml
-connectors:
-  - type: saml
-    id: okta
-    name: Okta
-    config:
-      ssoURL: https://your-org.okta.com/app/xxx/sso/saml
-      caData: /etc/dex/okta-ca.pem
-      usernameAttr: email
-      emailAttr: email
-      groupsAttr: groups
-```
-
-**OIDC 连接器（对接 Keycloak）：**
-
-```yaml
-connectors:
-  - type: oidc
-    id: keycloak
-    name: Keycloak
-    config:
-      issuer: https://keycloak.example.com/realms/myrealm
-      clientID: dex
-      clientSecret: /etc/dex/keycloak-client-secret
-      redirectURI: https://dex.example.com/callback
-      insecureEnableGroups: true
-      userNameKey: preferred_username
-```
-
-## Dex + Kubernetes 完整集成
-
-### 架构
-
-```
-企业 LDAP/AD
-     │
-     ▼ LDAP
-   Dex ──────▶ Kubernetes API Server (OIDC)
-     │                    │
-     ▼ OIDC               ▼ JWT 认证
-  kubectl ─────▶ kubectl 使用 Dex 签发的 JWT 操作集群
-```
-
-### 步骤 1：配置 Dex
-
-`dex-config.yaml`：
-
-```yaml
-issuer: https://dex.example.com
+issuer: http://127.0.0.1:5556/dex
 storage:
-  type: kubernetes
+  type: sqlite3
   config:
-    inCluster: true
+    file: /tmp/dex.db
 web:
   http: 0.0.0.0:5556
 connectors:
-  - type: ldap
-    id: ldap
-    name: LDAP
-    config:
-      host: ldap.example.com:636
-      # ... LDAP 配置同上
-
+- type: ldap
+  name: OpenLDAP
+  id: ldap
+  config:
+    host: idaas-dex-ldap:389
+    insecureNoSSL: true
+    bindDN: cn=admin,dc=example,dc=org
+    bindPW: admin
+    usernamePrompt: Email Address
+    userSearch:
+      baseDN: ou=People,dc=example,dc=org
+      filter: "(objectClass=person)"
+      username: mail
+      idAttr: DN
+      emailAttr: mail
+      nameAttr: cn
+    groupSearch:
+      baseDN: ou=Groups,dc=example,dc=org
+      filter: "(objectClass=groupOfNames)"
+      userMatchers:
+      - userAttr: DN
+        groupAttr: member
+      nameAttr: cn
 staticClients:
-  - id: kubernetes
-    redirectURIs:
-      - http://localhost:8000  # kubectl callback
-    name: Kubernetes
-    secret: <generated-secret>
-
+- id: kubernetes
+  redirectURIs:
+  - 'http://127.0.0.1:8000'
+  name: Kubernetes
+  secret: kubernetes-secret
 oauth2:
   skipApprovalScreen: true
 ```
 
-### 步骤 2：配置 Kubernetes API Server
+`bindPW` 写的是口令本身。口令里若有 `$`，官方要求改放到环境变量，再把变量名写进 `bindPW`。
+
+```bash
+docker run -d --name idaas-dex --network idaas-dex-net \
+  -p 5556:5556 \
+  -v "$PWD/config.yaml:/etc/dex/config.yaml:ro" \
+  ghcr.io/dexidp/dex:v2.46.1 dex serve /etc/dex/config.yaml
+```
+
+日志里应出现 `dex_version=v2.46.1`、`config connector connector_id=ldap`，以及 `listening on ... 5556`。
+
+生产环境把 `storage.type` 换成 `kubernetes`、PostgreSQL 或 MySQL，不要用 `memory`。issuer 改成 HTTPS。官方 Kubernetes 指南要求 API Server 信任 Dex 的证书，见 [Kubernetes Authentication Through Dex](https://dexidp.io/docs/guides/kubernetes/)。
+
+## 验证 discovery 和登录
+
+```bash
+curl -sS http://127.0.0.1:5556/dex/.well-known/openid-configuration
+curl -sS http://127.0.0.1:5556/dex/keys
+```
+
+本机 discovery 返回的 `issuer` 是 `http://127.0.0.1:5556/dex`，`scopes_supported` 含 `groups`，JWKS 里有 1 把 RSA 公钥。
+
+浏览器打开：
+
+```text
+http://127.0.0.1:5556/dex/auth?client_id=kubernetes&redirect_uri=http://127.0.0.1:8000&response_type=code&scope=openid%20email%20groups%20profile&state=lab
+```
+
+用 `janedoe@example.com` / `foo` 登录。Dex 会 303 到 `http://127.0.0.1:8000?code=...&state=lab`。本机没有在 8000 起回调服务，所以浏览器最后会连接失败；地址栏里的 `code` 仍可用。
+
+```bash
+curl -sS -X POST http://127.0.0.1:5556/dex/token \
+  -d 'grant_type=authorization_code' \
+  -d 'code=粘贴上一步的 code' \
+  -d 'redirect_uri=http://127.0.0.1:8000' \
+  -d 'client_id=kubernetes' \
+  -d 'client_secret=kubernetes-secret'
+```
+
+解开 ID Token 的 payload 后，本机看到：
+
+```json
+{
+  "iss": "http://127.0.0.1:5556/dex",
+  "aud": "kubernetes",
+  "email": "janedoe@example.com",
+  "name": "Jane Doe",
+  "groups": ["k8s-users"]
+}
+```
+
+Dex 日志对应一行 `login successful`，`groups=[k8s-users]`。没有 `groups` 时，先查 `groupSearch` 的 `baseDN`、`userMatchers`，以及登录请求有没有带 `groups` scope。
+
+## Kubernetes 侧（未跑）
+
+下面步骤没有在本机集群执行。kube-apiserver 仍可用旧的 OIDC 参数，issuer 必须等于 Dex discovery 里的值：
+
+```text
+--oidc-issuer-url=https://dex.example.com/dex
+--oidc-client-id=kubernetes
+--oidc-username-claim=email
+--oidc-groups-claim=groups
+--oidc-ca-file=/etc/kubernetes/pki/dex-ca.crt
+```
+
+Kubernetes 1.30 以后也可以改用 `AuthenticationConfiguration`。客户端不要再写已移除的 `auth-provider: oidc`。用 [kubelogin](https://github.com/int128/kubelogin) 做 exec 插件：
 
 ```yaml
-# kube-apiserver.yaml
-spec:
-  containers:
-  - command:
-    - kube-apiserver
-    - --oidc-issuer-url=https://dex.example.com
-    - --oidc-client-id=kubernetes
-    - --oidc-username-claim=email
-    - --oidc-groups-claim=groups
+users:
+  - name: oidc
+    user:
+      exec:
+        apiVersion: client.authentication.k8s.io/v1
+        command: kubectl
+        args:
+          - oidc-login
+          - get-token
+          - --oidc-issuer-url=https://dex.example.com/dex
+          - --oidc-client-id=kubernetes
 ```
 
-### 步骤 3：生成 kubeconfig
+kubelogin 的 `redirectURIs` 要包含它实际监听的本地地址，常见是 `http://localhost:8000` 和 `http://localhost:18000`。只写了实验里的 `http://127.0.0.1:8000` 时，换一种回调地址会失败。本机 `kubectl` 是 v1.38.0，没有安装 `kubectl oidc-login`。
+
+RBAC 绑的是组名。若 API Server 加了 `--oidc-groups-prefix=oidc:`，Binding 里的组要写成 `oidc:k8s-users`。
+
+## 失败路径
+
+| 现象 | 本机看到的结果 | 处理 |
+|------|----------------|------|
+| discovery 少了 `/dex` | `GET /.well-known/openid-configuration` 返回 404 | issuer、curl、kube-apiserver 都带 `/dex` |
+| 密码错 | 登录页 401，`Invalid Email Address and password.`；日志 `invalid password for user` | 先用 `ldapwhoami` 确认目录口令 |
+| LDAP 仍走 389，但没写 `insecureNoSSL: true` | Dex 能启动，discovery 仍 200；登录 500，`Login error`；日志 `LDAP Result Code 200 "Network Error": EOF` | 改 LDAPS，或仅在隔离实验里打开该开关 |
+| `redirect_uri` 未登记 | 400，`Unregistered redirect_uri.` | 与 `staticClients.redirectURIs` 逐字一致 |
+| `client_id` 写错 | 400，`Invalid client_id provided.` | 对上 `staticClients.id` |
+| 换 token 时 secret 错 | 401，`{"error":"invalid_client","error_description":"Invalid client credentials."}` | 对上 `staticClients.secret` |
+| 用户能登录但 RBAC 仍 403 | 本页未在集群复现 | 查 ID Token 是否含 `groups`，以及 Binding 是否带了 groups prefix |
+
+`email` claim 为空时，把 `--oidc-username-claim` 改成别的字段前，先确认 LDAP `emailAttr` 真能读到 `mail`。
+
+## 回滚
+
+实验环境：
 
 ```bash
-# 安装 dex-k8s-authenticator 或手动配置
-kubectl config set-credentials dex-user \
-  --auth-provider=oidc \
-  --auth-provider-arg=idp-issuer-url=https://dex.example.com \
-  --auth-provider-arg=client-id=kubernetes \
-  --auth-provider-arg=client-secret=<secret> \
-  --auth-provider-arg=id-token=<id-token> \
-  --auth-provider-arg=refresh-token=<refresh-token>
+docker rm -f idaas-dex idaas-dex-ldap
+docker network rm idaas-dex-net
 ```
 
-### 步骤 4：验证
+若已经改过 kube-apiserver：去掉 OIDC 参数或 `AuthenticationConfiguration` 里对应的 issuer，恢复原来的客户端证书或静态 kubeconfig。Dex 停掉后，旧的 exec 插件用户会立刻认证失败。回滚后用原来的凭据执行 `kubectl get pods`。这一步未在本机集群执行。
 
-```bash
-kubectl --user=dex-user get pods
-# 成功 → Dex 将 LDAP 用户身份转成了 K8s 可识别的 OIDC Token
-```
+## 本页停在哪
 
-## Dex 典型使用场景
-
-### 场景 1：统一 K8s 集群认证
-
-```
-┌─────────────────────────────────────────────────┐
-│                  Dex                             │
-│  LDAP ←── 员工     │           │                │
-│  GitHub ←── 外部协作者  ──▶ OIDC ──▶ K8s        │
-│  SAML ←── 合作伙伴  │           │                │
-└─────────────────────────────────────────────────┘
-```
-
-所有用户通过 Dex 统一接入 K8s 集群，不需要为每种身份源单独配置。
-
-### 场景 2：Dex + Keycloak 组合
-
-```
-Keycloak（用户管理 + MFA + RBAC）
-     │
-     ▼ OIDC
-   Dex（协议再次代理）
-     │
-     ▼ OIDC
-K8s / Grafana / ArgoCD / Harbor
-```
-
-为什么 Keycloak 已经支持 OIDC，还要 Dex？
-
-- **轻量级**：Dex 在集群内运行，消耗极低，可以按集群部署
-- **K8s 原生**：Dex 和 K8s API Server 的集成是常见且文档充分的 OIDC 方案
-- **简单**：Dex 的配置比 Keycloak 轻量得多，只做一件事
-
-### 场景 3：Multi-Cluster 统一认证
-
-```
-                     Dex（中央）
-                    /    |    \
-                   /     |     \
-            Cluster A  Cluster B  Cluster C
-```
-
-一个 Dex 实例，多个 K8s 集群共用。所有集群的 API Server 指向同一个 Dex issuer。
-
-## Dex vs Keycloak 决策树
-
-```
-你需要自建用户？ ──YES──▶ Keycloak
-    │
-    NO
-    │
-你需要 MFA？ ──YES──▶ Keycloak
-    │
-    NO
-    │
-你需要 RBAC/授权？ ──YES──▶ Keycloak
-    │
-    NO
-    │
-你只需要把 LDAP/SAML 转成 OIDC？ ──YES──▶ Dex
-```
-
-## Dex + OAuth2 Proxy + Keycloak 全栈方案
-
-```
-                  ┌─────────────┐
-                  │  Keycloak    │  用户管理·MFA·RBAC·多租户
-                  └──────┬──────┘
-                         │ OIDC
-                  ┌──────▼──────┐
-                  │    Dex       │  LDAP/AD/SAML → OIDC 协议翻译
-                  └──────┬──────┘
-                         │ OIDC
-                  ┌──────▼──────┐
-                  │ OAuth2 Proxy │  应用网关：拦截请求，验证 Session
-                  └──────┬──────┘
-                         │
-              ┌──────────┼──────────┐
-              ▼          ▼          ▼
-           Grafana    ArgoCD    你的应用
-```
-
-- **Keycloak**：用户全生命周期管理 + MFA + RBAC
-- **Dex**：把企业 LDAP/AD 翻译成 OIDC（Keycloak 也能接 LDAP，但 Dex 更轻量且 K8s 原生支持更好）
-- **OAuth2 Proxy**：在应用前面拦截未认证请求，无缝注入用户身份 Header
-
-## 常见问题
-
-### Q1：Dex 能替代 Keycloak 吗？
-
-不能。Dex 不做用户管理、不做 MFA、不做授权。它是一个协议翻译器，不是 IAM 平台。如果只需要把 LDAP 翻译成 OIDC——用 Dex。如果需要完整的 IAM——用 Keycloak。
-
-### Q2：Dex 和 OAuth2 Proxy 有什么区别？
-
-Dex 是「身份协议翻译器」（上游 LDAP/SAML → 下游 OIDC Token），OAuth2 Proxy 是「认证反向代理」（拦截 HTTP 请求 → 验证 Cookie/Token → 注入身份 Header）。两者经常一起用：Dex 签发 Token，OAuth2 Proxy 验证 Token。
-
-### Q3：Dex 支持多租户吗？
-
-Dex 本身没有多租户概念。但你可以部署多个 Dex 实例指向不同的上游连接器。多租户需求建议用 Keycloak 的 Realm。
-
-### Q4：Dex 的性能如何？
-
-Dex 极其轻量。单个实例通常使用 < 50MB 内存，可以处理数百 req/s。存储可以用内存（开发）、Kubernetes CRD、etcd 或 SQL 数据库。
-
-### Q5：已经用了 Keycloak，还需要 Dex 吗？
-
-大部分情况下不需要——Keycloak 本身支持 OIDC，可以直接对接 K8s。但在以下场景中 Dex 仍有价值：
-- 需要极端轻量的集群级认证代理（每个集群部署一个 Dex 比每个集群部署 Keycloak 省资源）
-- K8s OIDC 集成的成熟度：Dex + K8s 的组合是社区中测试最充分的方案
-- 简化配置：Dex 的配置比 Keycloak 简单得多，适合只需要一个 OIDC endpoint 的场景
+本页只记录 OpenLDAP → Dex → OIDC 令牌的实验步骤、验证和失败路径。Dex 的定位见 [Dex 把上游身份转成 OIDC，不接管用户库](/docs/implementation/dex-identity/)。Keycloak 当上游见 [Dex + Keycloak 联合身份](/docs/solution-blogs/dex-keycloak-federation/)。单集群且用户已在 Keycloak 时，见 [Keycloak 直连 Kubernetes OIDC](/docs/solution-blogs/keycloak-kubernetes-rbac/)。
