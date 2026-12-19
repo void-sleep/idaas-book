@@ -10,7 +10,7 @@ sidebar:
 
 NIST 术语表把 non-person entity（NPE）写成：“An entity related to information technology with a digital identity that acts in cyberspace, but is not a human actor.” 它可以是组织、硬件、软件或信息制品。见 [non-person entity (NPE)](https://csrc.nist.gov/glossary/term/non_person_entity)。本书把机器身份收在这类非人行动者上。设备身份另有信号来源，本页不展开。
 
-人怎么登录、怎么保持会话，见 [IAM 单点登录（SSO）架构模式、会话管理与跨域方案](/docs/core-capabilities/sso-single-sign-on/) 和 [多因素认证要求至少两类不同因素](/docs/core-capabilities/multi-factor-authentication/)。账号从创建走到注销，见 [身份生命周期从创建管到注销](/docs/fundamentals/identity-lifecycle/)。SPIFFE 协议见 [SPIFFE 给工作负载签发可验证身份](/docs/protocols/spiffe/)。密钥引擎见 [OpenBao 管机器密钥，不是给人登录的身份提供方](/docs/implementation/openbao-deep-dive/)。客户端向授权服务器换访问令牌，见 [OAuth 2.0 用授权模式签发和约束令牌](/docs/protocols/oauth2-deep-dive/)。零信任把身份当成访问决策的输入，见 [零信任 IAM 架构](/docs/advanced-topics/zero-trust-identity/)。本页不写产品部署，也不写密钥与证书在身份系统中的角色。
+人怎么登录、怎么保持会话，见 [IAM 单点登录（SSO）架构模式、会话管理与跨域方案](/docs/core-capabilities/sso-single-sign-on/) 和 [多因素认证要求至少两类不同因素](/docs/core-capabilities/multi-factor-authentication/)。账号从创建走到注销，见 [身份生命周期从创建管到注销](/docs/fundamentals/identity-lifecycle/)。SPIFFE 协议见 [SPIFFE 给工作负载签发可验证身份](/docs/protocols/spiffe/)。密钥引擎见 [OpenBao 管机器密钥，不是给人登录的身份提供方](/docs/implementation/openbao-deep-dive/)。客户端向授权服务器换访问令牌，见 [OAuth 2.0 用授权模式签发和约束令牌](/docs/protocols/oauth2-deep-dive/)。零信任把身份当成访问决策的输入，见 [零信任 IAM 架构](/docs/advanced-topics/zero-trust-identity/)。密钥与证书各自证明什么，见 [密钥与证书证明来源和对端，不是会话本身](/docs/core-capabilities/keys-and-certificates/)。本页不写产品部署。
 
 ## 机器身份回答谁在调用
 
@@ -42,7 +42,7 @@ SPIFFE 解决工作负载怎么命名、怎么出示、怎么取回身份。它�
 
 进程配置文件里有一串数据库密码，只说明它持有秘密。对端仍可能不知道这个进程是谁。反过来，工作负载出示了可核对的身份，也不等于数据库密码、TLS 私钥或 API Key 已经从配置里拿掉。密钥库可以保管这些材料；保管秘密和控制谁能证明自己，是两件事。
 
-密钥与证书在身份系统里扮演什么角色，不在本页。
+密钥与证书在身份系统里各自证明什么，见 [密钥与证书证明来源和对端，不是会话本身](/docs/core-capabilities/keys-and-certificates/)。
 
 ## 一次能核对的机器身份要对上这些对象
 
@@ -62,7 +62,7 @@ SPIFFE 解决工作负载怎么命名、怎么出示、怎么取回身份。它�
 
 你要解决的是 SPIFFE ID 怎么写、SVID 怎么验、Workload API 怎么取回身份，去读 SPIFFE 协议页。
 
-你要解决的是数据库密码、API Key、证书放哪、怎么轮换，去读 OpenBao 定位页。密钥与证书的能力页还没写，不要把本页当成那一页。
+你要解决的是数据库密码、API Key、证书放哪、怎么轮换，去读 OpenBao 定位页。签名密钥、TLS 证书和加密密钥各自证明什么，去读 [密钥与证书证明来源和对端，不是会话本身](/docs/core-capabilities/keys-and-certificates/)。
 
 你要解决的是每一次访问是否仍值得信任，去读零信任页。机器身份可以给那套架构提供非人调用方的身份输入，不能单独实现零信任。服务间 mTLS 怎么落地，也不在本页。
 
@@ -70,4 +70,4 @@ SPIFFE 解决工作负载怎么命名、怎么出示、怎么取回身份。它�
 
 ## 本页停在哪
 
-本页写机器身份和工作负载身份是什么，以及它们和人的身份、SPIFFE、密钥管理的边界。下一页读 [实现与实践](/docs/implementation/)。
+本页写机器身份和工作负载身份是什么，以及它们和人的身份、SPIFFE、密钥管理的边界。下一页读 [密钥与证书证明来源和对端，不是会话本身](/docs/core-capabilities/keys-and-certificates/)。

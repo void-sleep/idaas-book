@@ -87,6 +87,8 @@ sidebar:
 | **[PAM](/docs/core-capabilities/privileged-access/)** | Privileged Access Management | 特权访问管理。控制特权账号和特权会话：谁能获得提升后的访问、能用多久、走哪条路径、留下什么记录。最小权限是规则，零信任是架构；PAM 不是二者的别名 |
 | **[机器身份](/docs/core-capabilities/machine-identity/)** | Machine Identity | 服务、工作负载或非人客户端证明自己是谁。不是人的登录，也不是密钥管理本身 |
 | **[工作负载身份](/docs/core-capabilities/machine-identity/)** | Workload Identity | 机器身份里针对运行中进程的那一类。SPIFFE 是其中一种协议，不是这个能力的全部 |
+| **[密钥](/docs/core-capabilities/keys-and-certificates/)** | Cryptographic Key | 签名密钥证明令牌或断言来自签发方；加密密钥保护数据或令牌。加密不是认证，密钥库也不是这项能力本身 |
+| **[证书](/docs/core-capabilities/keys-and-certificates/)** | Certificate | 把公钥绑到主体的数据结构。TLS 证书认证服务器，mTLS 还可认证客户端。证书不是用户会话 |
 | **AM** | Access Management | 访问管理 |
 | **DAG** | Directed Acyclic Graph | 有向无环图（认证流结构） |
 
