@@ -1,13 +1,13 @@
 ---
 title: "零信任 IAM 架构 — 身份驱动的持续安全验证体系"
-description: "本页讲零信任架构：身份作为访问决策输入，以及 NIST SP 800-207 的 PE、PA、PEP。按信号加验、密钥会话防护和网关执行分别在其他页。"
+description: "本页讲零信任架构：NIST SP 800-207 的 PE、PA、PEP 各停在哪，以及 IdP、网关、应用为何不能互相替代。按信号加验和密钥会话防护分别在其他页。"
 date: 2024-05-05T00:00:00+08:00
 sidebar:
   order: 55
 ---
 
 
-本页讲零信任架构：身份作为访问决策输入，以及 NIST SP 800-207 里 PE、PA、PEP 的位置。密钥、令牌、会话和攻击面见[安全实践](/docs/advanced-topics/security-best-practices/)。按当前信号决定放行、拦截或加验见[条件访问](/docs/advanced-topics/iam-conditional-access/)。入口网关干什么、不干什么见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。工作负载身份见 [SPIFFE 给工作负载签发可验证身份](/docs/protocols/spiffe/)。
+本页讲零信任架构：身份作为访问决策输入，以及 NIST SP 800-207 里 PE、PA、PEP 的位置。读完应能判断：Keycloak 签发令牌，不是 PEP。密钥、令牌、会话和攻击面见[安全实践](/docs/advanced-topics/security-best-practices/)。按当前信号决定放行、拦截或加验见[条件访问](/docs/advanced-topics/iam-conditional-access/)。入口网关干什么、不干什么见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。工作负载身份见 [SPIFFE 给工作负载签发可验证身份](/docs/protocols/spiffe/)。
 
 ## 从城堡到零信任
 
@@ -125,7 +125,7 @@ graph TD
 
 ### NIST SP 800-207 架构模型
 
-NIST SP 800-207（2020-08）定义的零信任架构（ZTA）核心逻辑组件为 **PE / PA / PEP**（注意：NIST 用的是 PE/PA/PEP，而非 XACML 的 PDP/PEP/PIP 术语，二者概念相通但术语不同，不应混用）：
+NIST SP 800-207（2020-08）定义的零信任架构（ZTA）核心逻辑组件为 **PE / PA / PEP**。NIST 用的是 PE/PA/PEP，不是 XACML 的 PDP/PEP/PIP；概念相通，术语不要混用。AuthZEN 也用 PDP/PEP，见 [AuthZEN 用标准接口询问授权决策](/docs/protocols/authzen/)。出版物原文与 DOI 见 [NIST SP 800-207](https://doi.org/10.6028/NIST.SP.800-207)。
 
 ```mermaid
 graph TD
@@ -158,12 +158,28 @@ graph TD
     PEP -->|"执行"| DATA
 ```
 
-- **PE**（Policy Engine，策略引擎）：基于信任算法与各数据源做出访问决策
-- **PA**（Policy Administrator，策略管理器）：依据 PE 的决策向 PEP 下发允许/拒绝命令或会话令牌
-- **PEP**（Policy Enforcement Point，策略执行点）：位于资源前后，执行访问决策
-- **数据源**：身份与凭证管理系统、CDM（持续诊断与缓解）、威胁情报、活动日志、企业合规等（承担 XACML 中 PIP 的角色）
+- **PE**（Policy Engine，策略引擎）：对给定主体是否授予资源访问做出最终决定。它用企业策略，以及 CDM、威胁情报等外部输入，送进信任算法，以授予、拒绝或撤销访问。PE 做出并记录决定（批准或拒绝），由 PA 执行。
+- **PA**（Policy Administrator，策略管理器）：通过对相关 PEP 发命令，建立和/或拆除主体与资源之间的通信路径。它会生成客户端访问企业资源所用的会话特定认证令牌或凭证。会话获授权且请求已认证时，PA 配置 PEP 让会话开始；会话被拒绝或先前批准被撤回时，PA 通知 PEP 关闭连接。
+- **PEP**（Policy Enforcement Point，策略执行点）：启用、监视并最终终止主体与企业资源之间的连接。PEP 与 PA 通信，转发请求和/或接收策略更新。它可以是客户端代理、资源前网关，或充当通信路径守门人的单一门户。
+- **数据源**：给 PE 提供输入和策略规则。NIST 列出 CDM、行业合规、威胁情报、网络与系统活动日志、数据访问策略、企业 PKI、ID 管理系统、SIEM。ID 管理系统负责创建、存储和管理企业用户账户与身份记录。
 
-图中的 IAM / PAM 只表示身份与特权访问可作为策略输入。PAM 控制特权账号和特权会话，定义见 [PAM 管特权账号和特权会话，不是最小权限本身](/docs/core-capabilities/privileged-access/)。它不是零信任的别名。
+以上四条按 NIST SP 800-207 第 3 节的组件描述压缩，不是另写一套定义。图中的 IAM / PAM 只表示身份与特权访问可作为策略输入。PAM 控制特权账号和特权会话，定义见 [PAM 管特权账号和特权会话，不是最小权限本身](/docs/core-capabilities/privileged-access/)。它不是零信任的别名。
+
+### PE、PA、PEP 与 IdP、网关、应用各停在哪
+
+NIST 把这些组件写成逻辑组件：一个资产可以承担多个逻辑角色，一个逻辑组件也可以由多台系统组成。下面把常见软件放到这些停点上。这是架构落位，NIST 没有给 Keycloak、Pomerium 或某个应用点名。
+
+PE 根据策略和数据源授予、拒绝或撤销访问，并记录决定。第 3.4 节把控制面写成用来判断、授予或拒绝资源访问，并建立通信路径；应用和业务数据走数据面。第 3.4.1 节进一步写明：策略引擎、策略管理器和 PEP 在与数据面逻辑分离的控制面上通信。按这个划分，PE 停在决定，不站在请求路径上丢包。
+
+PA 拿到 PE 的决定后，指挥 PEP 打开或关闭路径，并可签发会话凭证。路径开闭仍由 PEP 执行。
+
+PEP 启用、监视并终止主体与资源之间的连接。它执行访问。用户账户和身份记录在 ID 管理系统，不在 PEP。
+
+身份提供方（Identity Provider，IdP）认证人、签发令牌。Keycloak 这类身份服务器可以给 PE 提供身份记录。NIST 第 3.3 节把主体库写成请求者是谁，并写明这些主体和属性应编码存放在 ID 管理系统和策略库中。签发令牌发生在登录和令牌端点。资源请求要过的是 PEP 启用或终止的那条连接。Keycloak 签发令牌，所以它不是 PEP。同一判断也写在 [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)：网关放行、应用鉴权，和 Keycloak 签发令牌是三件事。
+
+Pomerium、oauth2-proxy 和反向代理认证可以在 HTTP 入口当 PEP。NIST 把资源前控制访问的网关组件写成 PEP 的一种形态。请求先到它们，它们决定这次 HTTP 请求能不能进。它们自己不是 IdP。见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/) 和 [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/)。
+
+应用或资源服务器在网关放行之后，仍要授权业务动作。网关放行只说明这次请求过了入口。订单能不能改，仍由应用判断。入口网关页也写了同一边界。
 
 ### Google BeyondCorp
 
@@ -285,12 +301,7 @@ RFC 9470 定义了资源服务向客户端返回认证不足挑战的协议语�
 
 **Q3: 零信任 IAM 架构中 Keycloak 能扮演什么角色？**
 
-Keycloak 在零信任 IAM 架构中承担三个核心角色：
-1. **身份提供方（IdP）**：提供 OIDC/SAML 认证、MFA、身份联邦——这是零信任架构中"身份数据源"的核心
-2. **策略信息点（PIP）**：通过 Token Introspection Endpoint、UserInfo Endpoint 向 PEP/策略引擎提供用户属性、角色、组信息
-3. **会话与 Token 管控**：通过 Admin API 实现 Token 吊销、Session 失效、强制重新认证——支撑持续验证机制
-
-Keycloak 不做 PEP（策略执行点），这一层通常由网关/代理（如 oauth2-proxy、Pomerium、Nginx auth_request、Traefik ForwardAuth）或 Service Mesh（Istio AuthorizationPolicy）承担。
+Keycloak 认证人、签发 OIDC / SAML 令牌，并把用户、组、角色提供给决策侧。NIST SP 800-207 把 ID 管理系统列为策略引擎的数据源。签发令牌不是在资源路径上启用或终止连接，所以 Keycloak 不是 PEP。判断步骤见上文「PE、PA、PEP 与 IdP、网关、应用各停在哪」。HTTP 入口上的执行点可以是网关，见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/) 和 [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/)。
 
 **Q4: 零信任 IAM 和等保 2.0 的关系是什么？**
 
@@ -306,4 +317,4 @@ Keycloak 不做 PEP（策略执行点），这一层通常由网关/代理（如
 
 ## 本页停在哪
 
-本页停在零信任架构，以及 PE、PA、PEP 在访问路径上的位置。密钥和会话防护见[安全实践](/docs/advanced-topics/security-best-practices/)，按信号加验见[条件访问](/docs/advanced-topics/iam-conditional-access/)，入口网关见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。下一页读 [IAM 架构设计指南](/docs/advanced-topics/iam-architecture-design/)。
+本页停在零信任架构，以及 PE、PA、PEP 与 IdP、网关、应用各自停在哪。密钥和会话防护见[安全实践](/docs/advanced-topics/security-best-practices/)，按信号加验见[条件访问](/docs/advanced-topics/iam-conditional-access/)，入口网关见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。下一页读 [IAM 架构设计指南 — 从单体到零信任的演进](/docs/advanced-topics/iam-architecture-design/)。
