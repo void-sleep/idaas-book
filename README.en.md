@@ -15,6 +15,14 @@ An identity system is more than a login page. Where accounts come from, how auth
 
 The text starts with identity and access management fundamentals, then why OAuth, OIDC, SAML, and related protocols work the way they do, then SSO, multi-factor authentication, federation, audit, authorization models, security practice, and Zero Trust. Implementation is its own part and will keep expanding with the field. The book is not tied to a single product.
 
+## Why this book
+
+Material on identity is scattered across protocol documents, product manuals, and troubleshooting notes. This book gathers fundamentals, protocols, capabilities, and production practice into one readable line, so the field is easier to grasp.
+
+The hard part of starting is the boundaries: authentication and authorization, OAuth and OIDC, SSO and federation. The text separates those questions and says where to begin.
+
+In production the same problems return: choosing a path, configuring it, and diagnosing failures. Implementation, solution notes, and the blog record common approaches and failure paths, so readers can avoid the usual detours.
+
 ## What it covers
 
 - [Guide](https://idaas.xlabs.club/docs/): sections and where to start.
