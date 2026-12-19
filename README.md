@@ -42,7 +42,8 @@
 .
 ├── astro.config.mjs          # 站点与侧栏
 ├── docs/
-│   └── guidelines/           # 给 agents 用的规范
+│   ├── guidelines/           # 给 agents 用的规范
+│   └── tasks/                # TODO
 ├── public/                   # 静态文件
 ├── src/
 │   ├── assets/               # 需处理的资源
