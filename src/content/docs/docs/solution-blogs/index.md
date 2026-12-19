@@ -19,6 +19,7 @@ sidebar:
 - 生产运维：[Keycloak 高可用集群部署与灾难恢复实战](/docs/solution-blogs/keycloak-ha-dr/)、[Keycloak 用 Prometheus 指标做启用、采集与告警](/docs/solution-blogs/keycloak-prometheus-metrics/)、[Keycloak 生产巡检与运维清单 — IAM 运维日常健康检查与应急处理](/docs/solution-blogs/keycloak-operations-checklist/)
 - 工作负载身份：[SPIRE 签发 SVID 后，mTLS 仍要核对 SPIFFE ID](/docs/solution-blogs/spire-mtls-svid/)
 - Authentik OIDC：[Authentik 签发 OIDC 身份后，应用仍要核对回调与声明](/docs/solution-blogs/authentik-oidc-login/)
+- Casdoor OIDC：[Casdoor 签发 OIDC 身份后，应用仍要核对组织与回调](/docs/solution-blogs/casdoor-oidc-login/)
 
 **已覆盖主题：**
 
@@ -66,6 +67,7 @@ sidebar:
 | [Keycloak PAR 实战：IAM 授权请求参数不该出现在浏览器 URL 里](/docs/solution-blogs/keycloak-par-pushed-authorization-requests/) | RFC 9126、`require.pushed.authorization.requests` vs fapi-2 `secure-par-content`、`request_uri` 60 秒有效期与消费时机、`Pushed Authorization Request is only allowed.` 排错、oauth2-proxy / Dex / kube-apiserver 支持现状、回滚 |
 | [SPIRE 签发 SVID 后，mTLS 仍要核对 SPIFFE ID](/docs/solution-blogs/spire-mtls-svid/) | SPIRE 1.16.1、X.509-SVID、SPIFFE ID、服务间 mTLS、未证明工作负载、信任域不一致、SVID 过期、回滚 |
 | [Authentik 签发 OIDC 身份后，应用仍要核对回调与声明](/docs/solution-blogs/authentik-oidc-login/) | Authentik 2026.11.1、OIDC、redirect URI、confidential / public client、Flow / Policy 拒绝、Proxy Outpost、Enterprise 许可、回滚 |
+| [Casdoor 签发 OIDC 身份后，应用仍要核对组织与回调](/docs/solution-blogs/casdoor-oidc-login/) | Casdoor v4.38.0、OIDC、redirect URI、组织与应用、client secret、forward-auth、edition-required、回滚 |
 
 ## 本页停在哪
 

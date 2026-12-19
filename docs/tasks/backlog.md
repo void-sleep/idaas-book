@@ -91,7 +91,7 @@
 ## P1 方案与失败路径
 
 - [x] 64. 补 Authentik 可复现方案与失败路径。
-- [ ] 65. 补 Casdoor 可复现方案与失败路径。
+- [x] 65. 补 Casdoor 可复现方案与失败路径。
 - [ ] 66. 补 Authelia 与反代的可复现方案与失败路径。
 - [ ] 67. 补 OpenFGA 或 SpiceDB 的授权落地笔记。
 - [ ] 68. 补 FreeIPA 或 OpenLDAP 作为身份源的可复现笔记。
