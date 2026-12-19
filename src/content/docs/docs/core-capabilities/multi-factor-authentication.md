@@ -1,13 +1,13 @@
 ---
 title: "多因素认证（MFA）— IAM 安全核心：TOTP、FIDO2、WebAuthn 与自适应认证"
-description: "IAM 多因素认证实现指南：TOTP 动态口令、FIDO2/WebAuthn/Passkey 无密码认证、自适应认证策略及 Keycloak 等主流 IdP 的 MFA 配置方法"
+description: "本页比较多因素认证方法及适用条件，并划清 MFA 与 WebAuthn、FIDO2、通行密钥的边界。MFA 要求至少两类因素；WebAuthn 是浏览器接口；FIDO2 合称该接口与 CTAP；Passkey 是凭据，不是第四种协议。"
 date: 2024-03-02T00:00:00+08:00
 sidebar:
   order: 32
 ---
 
 
-本页比较 MFA 方法及适用条件。Passkey 在 Keycloak 上的配置、恢复和踩坑见 [Passkey 落地](/docs/solution-blogs/keycloak-passkey-webauthn/)。
+本页比较 MFA 方法及适用条件，并划清 MFA、WebAuthn、FIDO2 与通行密钥（Passkey）的边界。MFA 是认证要求，不是协议。WebAuthn 是 W3C 的浏览器 API；FIDO2 是 WebAuthn 与 CTAP 的合称；Passkey 是凭据。Keycloak 上的配置、恢复和踩坑见 [Passkey / WebAuthn / FIDO2 IAM 企业落地指南](/docs/solution-blogs/keycloak-passkey-webauthn/)。
 
 ## 密码已死？
 
@@ -73,32 +73,47 @@ MFA 要求使用至少两个**不同类型**的因素。密码 + 确认密码 = 
 - MFA 疲劳攻击（攻击者反复发送通知直到用户误点批准）
 - 依赖厂商 App
 
-### FIDO2 / WebAuthn
+### WebAuthn、FIDO2 与 Passkey
 
-新一代无密码/二因素认证标准。
+这几个名字不在同一层。混用会把认证要求、浏览器 API、认证器协议和凭据写成同一种 MFA 方法。
 
-**核心原理**：使用公私钥对。私钥由认证器在本地生成与保护，**默认不发送给服务器**（服务器只存公钥）。根据认证器类型，凭据分为两类：**设备绑定凭据**（device-bound credential，如多数硬件安全密钥的本地凭据）的私钥不离开设备；而 **Passkey（可同步凭据 / multi-device credential）** 会经平台 sync fabric（Apple iCloud Keychain、Google Password Manager 等）在用户自有设备间端到端加密同步——但绝不会发送给依赖方（RP）。
+| 名称 | 它是什么 | 它不是什么 |
+|------|----------|------------|
+| MFA | 一次认证用到至少两类因素，例如知识、持有、固有 | 不是一份协议，也不指定必须用哪一种凭据 |
+| WebAuthn | W3C 的 Web Authentication API。依赖方（RP）用它创建和使用公钥凭据 | 不是 MFA 策略，也不规定客户端如何连接外置认证器 |
+| CTAP | FIDO 联盟的 Client to Authenticator Protocol，管客户端与漫游认证器之间的通信 | 不是网页调用的 API |
+| FIDO2 | WebAuthn 与 CTAP 的合称 | 不是 Passkey 的别名 |
+| 通行密钥（Passkey） | 基于 FIDO 标准的认证凭据 | 不是第四种协议，也不等于“已经做了 MFA” |
+
+[WebAuthn Level 3](https://www.w3.org/TR/webauthn-3/)（W3C Recommendation，2026-08-25）定义的是供 Web 应用创建和使用作用域公钥凭据的 API，用来强认证用户。规范同时写明：除 API 外，它还定义依赖方服务器与认证器之间的请求-响应密码协议，并称之为 WebAuthn/FIDO2 protocol。FIDO 联盟的[规范总览](https://fidoalliance.org/specifications/)写明：CTAP 与 W3C WebAuthn 互补，二者合称 FIDO2；FIDO2 可用于无密码、第二因素和多因素体验。
+
+FIDO 联盟的 [Passkeys](https://fidoalliance.org/passkeys/) 页把 Passkey 定义为基于 FIDO 标准的认证凭据，可存在手机、电脑或硬件安全密钥上。同一页写明：Passkey 建立在 FIDO2 规范之上；部署时沿用通常称为 FIDO2 的标准，即 WebAuthn 与 CTAP；WebAuthn 覆盖管理 Passkey 的浏览器 API。Passkey 可以在用户设备间同步，也可以绑定在单一设备上。需要区分时，经云服务在用户设备间同步的称为 synced passkey，从不离开单一设备的称为 device-bound passkey。
+
+WebAuthn Level 3 把 Passkey 与客户端可发现凭据（discoverable credential，旧称 resident key）列为同一术语：依赖方在不提供 credential ID 时，认证器仍能凭 RP ID 找出该凭据并签名。这和“是否允许备份”不是同一条轴。规范用 backup eligibility 区分 multi-device credential 与 single-device credential。可同步的 Passkey 属于前者。FIDO 联盟把安全密钥上的 Passkey 归入 device-bound passkey，对应后者。服务器侧凭据（non-discoverable credential）仍是 WebAuthn 公钥凭据，认证时必须由依赖方给出 credential ID，因此它走 WebAuthn，但不按该规范的 Passkey 定义来叫。
+
+因此：启用 WebAuthn 不等于已经满足 MFA。一次 WebAuthn 断言证明的是用户控制了已注册凭据的私钥，并完成了用户在场或用户验证。用户验证可以是 PIN 或生物识别。RP 若要求 User Verification，持有因素之外才加上知识或固有因素。只做用户在场、不验证用户时，不能把它写成双因素。反过来，Passkey 也可以作为主登录，替换密码，而不必再叠一层 TOTP。FIDO 联盟写明，Passkey 的主用途是替换作为第一因素的密码；因为它防钓鱼且易用，也可以替换密码加短信验证码这类旧 MFA 流程。
+
+**核心原理**：认证器生成并保管凭据密钥对。私钥绑定在管理该凭据的认证器上；WebAuthn 写明，私钥期望不暴露给其他任何一方。依赖方在注册时保存凭据公钥。可同步的 Passkey 经云服务在用户设备间同步，私钥不会发给 RP。
 
 **注册流程**：
-1. 网站请求注册
-2. 用户进行本地验证（指纹/PIN/Windows Hello）
-3. 设备生成公私钥对，私钥安全存储
-4. 公钥发送给网站存储
+1. RP 发起注册，并给出 challenge 与 RP ID
+2. 用户完成授权手势（用户在场，或 PIN / 生物识别等用户验证）
+3. 认证器生成密钥对
+4. RP 保存凭据公钥和 credential ID
 
 **认证流程**：
-1. 网站请求认证，发送 challenge
-2. 用户本地验证
-3. 设备用私钥对 challenge 签名
-4. 网站用存储的公钥验证签名
+1. RP 发起认证，发送 challenge
+2. 用户完成授权手势
+3. 认证器用私钥对 challenge 及认证器数据签名
+4. RP 用已存公钥验证签名，并核对 RP ID 与 origin
 
-**为什么 FIDO2 更强**：
-- **防钓鱼（Phishing-Resistant）**：凭据与 Relying Party ID（rpId，依赖方域名 eTLD+1）绑定，浏览器只允许在匹配 rpId 的站点调用认证器，签名数据包含 origin 与 rpId，服务器端必须严格校验二者，攻击者无法在假冒网站上完成认证
-- **无共享密钥**：服务器只存公钥，数据泄露也不影响认证安全
-- **跨设备**：Passkey（可同步凭据）的私钥可通过平台（Apple/Google/Microsoft）在用户自有设备间端到端加密同步
+凭据与 RP ID 绑定：公钥凭据只能用于注册时那个 RP ID 所标识的实体。默认 RP ID 是调用方 origin 的有效域名；调用方可以改成该有效域名的可注册后缀，或与之相等。浏览器只在匹配的站点上调用认证器。这是 WebAuthn 防钓鱼的机制，不是另配一种 MFA。
 
-**实现方式**：
-- **Platform Authenticator**：设备内置（Windows Hello、Apple Touch ID/Face ID、Android 生物识别）
-- **Cross-Platform Authenticator**：外部硬件（YubiKey、Feitian ePass）
+**认证器位置**：
+- **平台认证器**：做在客户端设备内，例如笔记本上的指纹传感器
+- **漫游认证器**：设备外，经 USB、BLE 或 NFC 接入，例如安全密钥
+
+Keycloak 上的注册、认证流、恢复和回滚见 [Passkey / WebAuthn / FIDO2 IAM 企业落地指南](/docs/solution-blogs/keycloak-passkey-webauthn/)。本页不写那些步骤。
 
 ### 硬件安全密钥
 
@@ -190,7 +205,7 @@ MFA 的终点是无密码。当前主要趋势：
 
 ### 通行密钥（Passkey）
 
-FIDO2 的消费者友好名称。Apple、Google、Microsoft 联合推动，并自 2022 年起在各自平台原生支持、规模化普及。用户用指纹或面部在注册的设备上完成认证，Passkey 通过平台账户（iCloud Keychain、Google Password Manager、Microsoft 账户）端到端加密跨设备同步；FIDO 联盟也已推出跨平台凭证导出/导入标准，逐步打通不同生态间的 Passkey 迁移。
+Passkey 是凭据，不是 FIDO2 的别名。边界见上文「WebAuthn、FIDO2 与 Passkey」。无密码登录可以用 Passkey 替换密码；是否还要第二因素，由 RP 的认证策略决定，不由“用了 Passkey”自动成立。
 
 ### 实现策略
 
@@ -213,7 +228,7 @@ FIDO2 的消费者友好名称。Apple、Google、Microsoft 联合推动，并�
 - 自定义 SPI 实现短信验证码
 - 基于角色的条件认证（管理员 vs 普通用户有不同的 Flow）
 
-> 完整的条件认证（按角色/IP/场景分级）和 Step-Up 二次认证配置步骤，见 [Keycloak 条件认证与 Step-Up 实战](/docs/solution-blogs/keycloak-conditional-step-up-auth/)——涵盖三种常用模式：基于角色的条件 OTP、基于 IP 位置的条件 MFA、敏感操作 Step-Up 认证。Passkey/WebAuthn/FIDO2 从协议到 Keycloak 配置的完整指南（含 Mermaid 流程图、企业部署策略和常见错误排错），参见 [Passkey / WebAuthn / FIDO2 IAM 企业落地指南](/docs/solution-blogs/keycloak-passkey-webauthn/)。
+> 完整的条件认证（按角色/IP/场景分级）和 Step-Up 二次认证配置步骤，见 [Keycloak 条件认证与 Step-Up 实战](/docs/solution-blogs/keycloak-conditional-step-up-auth/)——涵盖三种常用模式：基于角色的条件 OTP、基于 IP 位置的条件 MFA、敏感操作 Step-Up 认证。Keycloak 上的 Passkey 配置、恢复和回滚见 [Passkey / WebAuthn / FIDO2 IAM 企业落地指南](/docs/solution-blogs/keycloak-passkey-webauthn/)。协议边界以本页为准，不在那篇笔记里重写。
 
 ## 小结
 
@@ -232,4 +247,4 @@ A: 恢复机制没设计好。用户换手机、丢 YubiKey、出差没带硬件
 
 ## 本页停在哪
 
-本页比较 MFA 方法及适用条件。下一页读 [身份联邦与代理](/docs/core-capabilities/identity-federation-brokering/)。
+本页比较 MFA 方法及适用条件，并划清 MFA、WebAuthn、FIDO2 与 Passkey 的边界。下一页读 [身份联邦与代理](/docs/core-capabilities/identity-federation-brokering/)。
