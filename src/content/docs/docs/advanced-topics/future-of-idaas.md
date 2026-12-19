@@ -40,7 +40,7 @@ IdP 是必需的中间人              没有必需的中间人
 
 ## DID（Decentralized Identifier，去中心化标识符）
 
-DID 是 W3C 推荐标准（DID Core 1.0，2021 年成为 W3C Recommendation），是一种新型的全球唯一标识符，不由任何中心机构签发。
+DID 是 W3C 推荐标准（DID Core 1.0，2022-07-19 成为 W3C Recommendation），是一种新型的全球唯一标识符，不由任何中心机构签发。
 
 ### DID 的格式
 
@@ -214,7 +214,7 @@ VC 可以设置有效期，过期后需要签发者重新签发。
 - 公私部门都必须接受 EUDI Wallet
 - 隐私和选择性披露是核心要求
 
-EUDI Wallet 的 [Architecture and Reference Framework](https://eu-digital-identity-wallet.github.io/eudi-doc-architecture-and-reference-framework/latest/main/05-data-model-and-data-exchange-protocols/) 第 5.8 节写明，PID 和 attestation 的签发走 OpenID4VCI。第 5.7 节写明，远程出示走 OpenID4VP；近场出示另走 ISO/IEC 18013-5。OpenID4VP 本身是框架，ARF 要求用 HAIP 这类 profile 才能互操作。本页不把这两份协议写成中国落地路径。中国落地约束见 [中国落地要单独核对等保、信创和工作入口](/docs/advanced-topics/china-landing-constraints/)。
+EUDI Wallet 的 [Architecture and Reference Framework](https://eudi.dev/latest/main/05-data-model-and-data-exchange-protocols/) 第 5.8 节写明，PID 和 attestation 的签发走 OpenID4VCI。第 5.7.1 节写明，近场出示走 ISO/IEC 18013-5；远程出示可以走 OpenID4VP，也可以走 ISO/IEC 18013-7。OpenID4VP 本身是框架，ARF 要求用 HAIP 这类 profile 才能互操作。本页不把这两份协议写成中国落地路径。中国落地约束见 [中国落地要单独核对等保、信创和工作入口](/docs/advanced-topics/china-landing-constraints/)。
 
 ## 对 IDaaS 的影响
 
@@ -239,7 +239,7 @@ EUDI Wallet 的 [Architecture and Reference Framework](https://eu-digital-identi
 ## 当前挑战
 
 1. **用户体验**：管理私钥对普通用户来说仍然困难
-2. **配套规范并不齐步**：DID Core 1.0（2021 Recommendation）、VC Data Model 1.1（2022）与 2.0（2024 Recommendation）已是正式推荐标准。OpenID4VCI 1.0 与 OpenID4VP 1.0 已是 Final。选择性披露、BBS、状态机制等配套规范仍在演进
+2. **配套规范并不齐步**：DID Core 1.0（2022-07-19 Recommendation）、VC Data Model 1.1（2022-03-03）与 2.0（2025-05-15 Recommendation）已是正式推荐标准。OpenID4VCI 1.0 与 OpenID4VP 1.0 已是 Final。选择性披露、BBS、状态机制等配套规范仍在演进
 3. **恢复机制**：设备丢失后如何安全地恢复身份？
 4. **法规合规**：GDPR 的被遗忘权与区块链的不可篡改性之间的矛盾
 5. **大规模采用**：从"早期采用者"到"主流"还有很长的路

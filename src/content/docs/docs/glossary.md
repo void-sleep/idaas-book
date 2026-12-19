@@ -40,11 +40,11 @@ sidebar:
 | **[Back-Channel Logout](/docs/core-capabilities/sso-single-sign-on/)** | OpenID Connect Back-Channel Logout 1.0 | OP 向 RP POST Logout Token。停在已登记且 OP 可达的 logout URI |
 | **[FIDO2](/docs/core-capabilities/multi-factor-authentication/)** | Fast IDentity Online 2 | 无密码认证标准，= WebAuthn（W3C）+ CTAP2（FIDO Alliance） |
 | **[WebAuthn](/docs/core-capabilities/multi-factor-authentication/)** | Web Authentication | W3C 的 Web 认证 API（Recommendation） |
-| **[DID](/docs/advanced-topics/future-of-idaas/)** | Decentralized Identifier | 去中心化标识符（W3C Recommendation，2021） |
-| **[VC](/docs/advanced-topics/future-of-idaas/)** | Verifiable Credential | 可验证凭证（W3C Recommendation；1.1: 2022，2.0: 2024） |
+| **[DID](/docs/advanced-topics/future-of-idaas/)** | Decentralized Identifier | 去中心化标识符（W3C Recommendation，2022-07-19） |
+| **[VC](/docs/advanced-topics/future-of-idaas/)** | Verifiable Credential | 可验证凭证（W3C Recommendation；1.1: 2022-03-03，2.0: 2025-05-15） |
 | **[Device Flow](/docs/protocols/oauth2-deep-dive/)** | OAuth 2.0 Device Authorization Grant | 设备授权流（RFC 8628），适用于无浏览器或输入受限的设备 |
 | **[OpenID4VCI](/docs/advanced-topics/future-of-idaas/)** | OpenID for Verifiable Credential Issuance | 钱包用 OAuth 2.0 向 Credential Issuer 取可验证凭证。停在签发，不管出示 |
-| **[OpenID4VP](/docs/advanced-topics/future-of-idaas/)** | OpenID for Verifiable Presentations | 验证方向钱包请求出示，收回 VP Token。停在出示；EUDI Wallet 远程出示用这份协议 |
+| **[OpenID4VP](/docs/advanced-topics/future-of-idaas/)** | OpenID for Verifiable Presentations | 验证方向钱包请求出示，收回 VP Token。停在出示；EUDI Wallet 远程出示可用这份协议，也可用 ISO/IEC 18013-7 |
 | **mDL** | mobile Driver's License | 移动驾照（ISO 18013-5），可验证凭证在物理身份上的现实落地 |
 
 ## 认证与授权
