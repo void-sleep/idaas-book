@@ -201,7 +201,7 @@ Kubernetes 里，零信任要回答的是三处位置，不是一张 Ingress →
 
 入口网关是面向用户请求的一个 PEP。浏览器或外部客户端的 HTTP 请求先到 Ingress 或 API 网关；网关核对调用方，再决定是否把请求转进集群。没有登录页的 HTTP 应用，可以在这一层放网关。网关干什么、不干什么，见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/) 和 [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/)。
 
-集群内部，工作负载之间的身份靠双向 TLS（mTLS）出示，不靠 Pod IP。服务网格可以在 sidecar 或节点代理上终止 mTLS。服务间 mTLS 认证持钥对端，以及它和工作负载身份、SPIFFE、SPIRE、Istio 的边界，见 [服务间 mTLS 核对持钥对端，工作负载身份另核](/docs/core-capabilities/mtls-workload-identity/)。工作负载怎么命名、怎么取回可验证身份，见 [SPIFFE 给工作负载签发可验证身份](/docs/protocols/spiffe/)。非人客户端和人的登录不是同一份身份，见 [机器身份证明非人客户端是谁，不是人的登录](/docs/core-capabilities/machine-identity/)。证书证明对端持有对应私钥，加密保护内容；证书不是会话，加密也不是认证。见 [密钥与证书证明来源和对端，不是会话本身](/docs/core-capabilities/keys-and-certificates/)。
+集群内部，工作负载之间的身份靠双向 TLS（mTLS）出示，不靠 Pod IP。服务网格可以在 sidecar 或节点代理上终止 mTLS。Istio 作为服务网格干什么、不干什么，见 [Istio 终止网格 mTLS 并做授权，本身不是 IdP](/docs/implementation/istio-deep-dive/)。服务间 mTLS 认证持钥对端，以及它和工作负载身份、SPIFFE、SPIRE、Istio 的边界，见 [服务间 mTLS 核对持钥对端，工作负载身份另核](/docs/core-capabilities/mtls-workload-identity/)。工作负载怎么命名、怎么取回可验证身份，见 [SPIFFE 给工作负载签发可验证身份](/docs/protocols/spiffe/)。非人客户端和人的登录不是同一份身份，见 [机器身份证明非人客户端是谁，不是人的登录](/docs/core-capabilities/machine-identity/)。证书证明对端持有对应私钥，加密保护内容；证书不是会话，加密也不是认证。见 [密钥与证书证明来源和对端，不是会话本身](/docs/core-capabilities/keys-and-certificates/)。
 
 mTLS 核对完对端是谁之后，还要另做授权：这个工作负载能不能调用这条路径、这个方法。授权策略是单独的决策，不因为通道已经加密就自动允许。本页只写这三处位置。
 

@@ -9,7 +9,7 @@ sidebar:
 
 SPIRE 给已证明的工作负载签发短期 X.509-SVID。两端用这份 SVID 做服务间双向 TLS（mutual TLS，mTLS）时，通道只证明对端持有对应私钥，并且证书链能被本信任域的 bundle 核对。策略要点名的是证书 URI SAN 里的 SPIFFE ID。只验证链、不核对 SPIFFE ID，同一信任域里另一个工作负载的 SVID 也能把握手做完。
 
-本页在写作环境里跑过一次最小路径：Docker 24.0.6、Alpine 3.21、SPIRE 1.16.1 `linux-arm64-musl` 官方包。官方 Linux/macOS 快速入门现在在 [Quickstart for Linux and MacOS X](https://spiffe.io/docs/latest/try/getting-started-linux-macos-x/)；旧地址 `getting-started-linux-macos` 返回 404。SPIFFE ID、SVID、Workload API 的协议边界见 [SPIFFE 给工作负载签发可验证身份](/docs/protocols/spiffe/)。mTLS、工作负载身份、SPIRE、Istio 各停在哪，见 [服务间 mTLS 核对持钥对端，工作负载身份另核](/docs/core-capabilities/mtls-workload-identity/)。机器身份能力层见 [机器身份证明非人客户端是谁，不是人的登录](/docs/core-capabilities/machine-identity/)。本书还没有 Istio 专页。
+本页在写作环境里跑过一次最小路径：Docker 24.0.6、Alpine 3.21、SPIRE 1.16.1 `linux-arm64-musl` 官方包。官方 Linux/macOS 快速入门现在在 [Quickstart for Linux and MacOS X](https://spiffe.io/docs/latest/try/getting-started-linux-macos-x/)；旧地址 `getting-started-linux-macos` 返回 404。SPIFFE ID、SVID、Workload API 的协议边界见 [SPIFFE 给工作负载签发可验证身份](/docs/protocols/spiffe/)。mTLS、工作负载身份、SPIRE、Istio 各停在哪，见 [服务间 mTLS 核对持钥对端，工作负载身份另核](/docs/core-capabilities/mtls-workload-identity/)。机器身份能力层见 [机器身份证明非人客户端是谁，不是人的登录](/docs/core-capabilities/machine-identity/)。Istio 干什么、不干什么，见 [Istio 终止网格 mTLS 并做授权，本身不是 IdP](/docs/implementation/istio-deep-dive/)。
 
 ## 场景
 

@@ -23,6 +23,7 @@ sidebar:
 - [SuperTokens 把登录和会话做进应用，不是完整 IdP](/docs/implementation/supertokens-deep-dive/)
 - [Hanko 把 Passkey 登录做进应用，不是完整 IdP](/docs/implementation/hanko-deep-dive/)
 - [OpenBao 管机器密钥，不是给人登录的身份提供方](/docs/implementation/openbao-deep-dive/)
+- [Istio 终止网格 mTLS 并做授权，本身不是 IdP](/docs/implementation/istio-deep-dive/)
 
 集成见 [IDaaS 集成模式与实践 — 网关、BFF 与 Sidecar 架构模式](/docs/implementation/integration-patterns/)。生产部署见 [Kubernetes 生产部署：以 Keycloak 为例](/docs/implementation/kubernetes-production/)。架构决策见 [IAM 架构设计指南 — 从单体到零信任的演进](/docs/advanced-topics/iam-architecture-design/)。可复现的配置与失败路径见[解决方案](/docs/solution-blogs/)。
 

@@ -59,4 +59,4 @@ JWT/OIDC 认证方法可以接受外部 IdP 的登录结果，让人或工作负
 
 ## 本页停在哪
 
-本页只回答 OpenBao 干什么、不干什么，以及和 Keycloak 的边界。安装、引擎和认证方法以官方文档为准，见 [What is OpenBao?](https://openbao.org/docs/what-is-openbao/) 和 [OpenBao documentation](https://openbao.org/docs/)。本书还没有 OpenBao 的可复现方案页。Keycloak 的产品定位见 [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)。密钥引擎在选型里的位置见[开源身份软件按职责选型，不按功能多少排名](/docs/advanced-topics/opensource-iam-comparison/)。机器身份与 mTLS 的上下文见 [零信任身份架构](/docs/advanced-topics/zero-trust-identity/)。架构分层见 [IAM 架构设计指南](/docs/advanced-topics/iam-architecture-design/)。下一页读 [Keycloak 实战指南](/docs/keycloak/)。
+本页只回答 OpenBao 干什么、不干什么，以及和 Keycloak 的边界。安装、引擎和认证方法以官方文档为准，见 [What is OpenBao?](https://openbao.org/docs/what-is-openbao/) 和 [OpenBao documentation](https://openbao.org/docs/)。本书还没有 OpenBao 的可复现方案页。Keycloak 的产品定位见 [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)。密钥引擎在选型里的位置见[开源身份软件按职责选型，不按功能多少排名](/docs/advanced-topics/opensource-iam-comparison/)。机器身份与 mTLS 的上下文见 [零信任身份架构](/docs/advanced-topics/zero-trust-identity/)。架构分层见 [IAM 架构设计指南](/docs/advanced-topics/iam-architecture-design/)。下一页读 [Istio 终止网格 mTLS 并做授权，本身不是 IdP](/docs/implementation/istio-deep-dive/)。

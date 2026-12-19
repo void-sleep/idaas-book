@@ -137,6 +137,7 @@ sidebar:
 | **[oauth2-proxy](/docs/implementation/oauth2-proxy-deep-dive/)** | 反向代理前的 OAuth2 / OIDC 登录门（MIT）。不存储用户、不管理密码、不签发令牌。 |
 | **[Hanko](/docs/implementation/hanko-deep-dive/)** | Go 编写的开源认证与用户管理方案（AGPL-3.0），以 Passkey 为先；不是完整企业 IAM。 |
 | **[OpenBao](/docs/implementation/openbao-deep-dive/)** | HashiCorp Vault 的开源社区分支（MPL-2.0），身份驱动的密钥管理与加密引擎，管机器身份和密钥，不做人的登录。 |
+| **[Istio](/docs/implementation/istio-deep-dive/)** | 开源服务网格（Apache 2.0）。可终止服务间 mTLS 并执行授权策略；不是身份提供方。 |
 
 ## 安全概念
 

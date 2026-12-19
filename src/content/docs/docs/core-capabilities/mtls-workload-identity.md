@@ -54,7 +54,7 @@ Istio 安全页把认证分成两类。Peer authentication 用于服务间认证
 
 同一页写明：服务间请求走 mTLS 时，客户端侧代理和服务端侧代理建立 mutual TLS 连接；随后“The server side Envoy authorizes the request. If authorized, it forwards the traffic to the backend service”。授权策略在服务端代理上执行，返回 `ALLOW` 或 `DENY`。“For workloads without authorization policies applied, Istio allows all requests.” mTLS 核对完对端之后，没有授权策略时，请求仍会被放行。通道加密不等于授权。
 
-网格里的 mTLS 可以给零信任提供传输层认证。零信任架构仍要 PE、PA、PEP、身份输入和持续评估。本页不写 Istio 安装、策略 YAML 或迁移步骤。
+网格里的 mTLS 可以给零信任提供传输层认证。零信任架构仍要 PE、PA、PEP、身份输入和持续评估。本页不写 Istio 安装、策略 YAML 或迁移步骤。Istio 干什么、不干什么，见 [Istio 终止网格 mTLS 并做授权，本身不是 IdP](/docs/implementation/istio-deep-dive/)。
 
 ## 相邻边界不在这页
 
