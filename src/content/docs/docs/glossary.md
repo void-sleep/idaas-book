@@ -84,7 +84,7 @@ sidebar:
 | **[OP](/docs/protocols/openid-connect/)** | OpenID Provider | OIDC 的身份提供方 |
 | **[CIAM](/docs/advanced-topics/iam-vs-ciam-workforce/)** | Customer Identity and Access Management | 客户身份管理 |
 | **[IGA](/docs/core-capabilities/identity-governance/)** | Identity Governance and Administration | 身份治理与管理。审查现有账号和权限是否仍该保留，并留下谁批准过；不是 IAM、SSO 或 SCIM 的别名，生命周期阶段也不是这次审查本身 |
-| **PAM** | Privileged Access Management | 特权访问管理 |
+| **[PAM](/docs/core-capabilities/privileged-access/)** | Privileged Access Management | 特权访问管理。控制特权账号和特权会话：谁能获得提升后的访问、能用多久、走哪条路径、留下什么记录。最小权限是规则，零信任是架构；PAM 不是二者的别名 |
 | **AM** | Access Management | 访问管理 |
 | **DAG** | Directed Acyclic Graph | 有向无环图（认证流结构） |
 

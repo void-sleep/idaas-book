@@ -178,6 +178,8 @@ graph TD
 - **PEP**（Policy Enforcement Point，策略执行点）：位于资源前后，执行访问决策
 - **数据源**：身份与凭证管理系统、CDM（持续诊断与缓解）、威胁情报、活动日志、企业合规等（承担 XACML 中 PIP 的角色）
 
+图中的 IAM / PAM 只表示身份与特权访问可作为策略输入。PAM 控制特权账号和特权会话，定义见 [PAM 管特权账号和特权会话，不是最小权限本身](/docs/core-capabilities/privileged-access/)。它不是零信任的别名。
+
 ### Google BeyondCorp
 
 Google 的零信任实现（BeyondCorp，2014–2017 系列论文）：
