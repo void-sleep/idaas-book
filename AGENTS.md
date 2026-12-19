@@ -22,7 +22,7 @@
 
 ## 写作风格
 
-- 读取并遵循项目 skill `tech-docs-blog-writing`（`npx skills add https://github.com/void-sleep/agent-skills --skill tech-docs-blog-writing`）
+- 读取并遵循项目 skill `.agents/skills/tech-docs-blog-writing`
 
 ## Git 提交规范
 

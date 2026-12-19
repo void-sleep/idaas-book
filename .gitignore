@@ -15,7 +15,6 @@ dist
 .vscode/
 
 # Installed skills (external dependencies)
-.agents/
 .claude/
 agent/
 skills-lock.json
