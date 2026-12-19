@@ -15,7 +15,7 @@ sidebar:
 - [Dex 把上游身份转成 OIDC，不接管用户库](/docs/implementation/dex-identity/)
 - [Authentik 用 Flow 编排认证，本身不是反代网关](/docs/implementation/authentik-deep-dive/)
 - [Casdoor 自己存用户并签发令牌，不是认证代理](/docs/implementation/casdoor-deep-dive/)
-- [Zitadel 是事件驱动、多租户原生的开源 IAM](/docs/implementation/zitadel-deep-dive/)
+- [Zitadel 用组织隔离租户，本身不是反代网关](/docs/implementation/zitadel-deep-dive/)
 - [Logto — 面向 SaaS 和 AI 应用的现代开源身份基础设施](/docs/implementation/logto-deep-dive/)
 - [Ory 开源身份栈深度解析 — Hydra、Kratos、Keto 云原生 IAM 架构](/docs/implementation/ory-deep-dive/)
 - [Pomerium 深度介绍 — 开源版身份感知代理与代理认证实践](/docs/implementation/pomerium-deep-dive/)
