@@ -219,7 +219,7 @@ Hanko 使用服务器端 Session（不是 JWT 自包含 Token），Session ID �
 
 ### Hanko 能对接企业微信/飞书/钉钉吗？
 
-不直接支持。Hanko 的 OAuth SSO 支持 Google、Apple、GitHub 以及自定义 OIDC Provider。如果你需要对接企业微信/飞书/钉钉，可以用 Keycloak 作为中间 IDP，通过 Keycloak 的 Identity Provider 功能连接这些平台，然后用 Keycloak 作为 Hanko 的自定义 OIDC Provider。
+不直接支持。Hanko 的 OAuth SSO 支持 Google、Apple、GitHub 以及自定义 OIDC Provider。如果你需要对接企业微信/飞书/钉钉，可以用 Keycloak 作为中间 IdP，通过 Keycloak 的 Identity Provider 功能连接这些平台，然后用 Keycloak 作为 Hanko 的自定义 OIDC Provider。
 
 ### Hanko 适合多少用户规模？
 

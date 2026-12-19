@@ -15,7 +15,7 @@ Logto 的核心差异点在于：把 OIDC / OAuth 2.1 的复杂性封装成开�
 
 1. **协议封装而非暴露**：开发者不需要理解 OAuth 2.0 的 grant type、PKCE 或 ID Token 结构就能接入。SDK 提供 `signIn()` 一个 API，由 Logto 处理背后的协议细节。
 2. **多租户一等公民**：Organization 模板不是后期补丁，而是从第一天就设计的数据隔离层，每个租户可以有独立的 SSO 连接器、用户池和 RBAC 策略。
-3. **AI Agent 原生支持**：Logto 通过 MCP（Model Context Protocol）将身份能力暴露给 AI Agent，让 agent 能够代替用户登录、管理资源和执行授权操作——这是目前主流开源 IDP 中独有的能力。
+3. **AI Agent 原生支持**：Logto 通过 MCP（Model Context Protocol）将身份能力暴露给 AI Agent，让 agent 能够代替用户登录、管理资源和执行授权操作——这是目前主流开源 IdP 中独有的能力。
 4. **Cloud + OSS 统一代码库**：Logto Cloud 和开源版共用同一代码库，不会出现「开源版功能阉割」的问题。Cloud 版额外提供托管、自动扩缩容和 SLA 保障。
 
 ## 架构全景
@@ -63,7 +63,7 @@ flowchart TB
 
 Logto 的核心服务拆分为两块：**Auth Service**（处理 OIDC/OAuth 2.1/SAML 协议流）和 **Management API**（管理用户、角色、组织、连接器等资源）。两者共用 PostgreSQL 数据库。管理控制台本身是一个 React SPA，通过 Management API 与后端通信。
 
-与传统 IDP 的一个关键架构差异：Logto 没有像 Keycloak 的 Infinispan 那样引入分布式缓存层，而是将状态完全托管给 PostgreSQL，适合中小规模部署（单实例可支撑 100 万+ 用户），大流量场景可通过读写分离和连接池扩展。
+与传统 IdP 的一个关键架构差异：Logto 没有像 Keycloak 的 Infinispan 那样引入分布式缓存层，而是将状态完全托管给 PostgreSQL，适合中小规模部署（单实例可支撑 100 万+ 用户），大流量场景可通过读写分离和连接池扩展。
 
 ## 核心功能模块
 

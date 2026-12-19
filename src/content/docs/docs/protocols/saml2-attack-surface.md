@@ -36,10 +36,10 @@ XSW 是 SAML 历史上最著名也最危险的攻击类别（CVE-2012-0053 等�
 sequenceDiagram
     actor Attacker as 攻击者
     participant SP as Service Provider
-    participant IDP as Identity Provider
+    participant IdP as IdP
 
-    Note over Attacker,IDP: 攻击者先从合法流程中捕获一个有效 SAML Response
-    IDP->>Attacker: 正常 SSO 流程：签发 SAML Response<br/>（含合法用户 Bob 的身份断言）
+    Note over Attacker,IdP: 攻击者先从合法流程中捕获一个有效 SAML Response
+    IdP->>Attacker: 正常 SSO 流程：签发 SAML Response<br/>（含合法用户 Bob 的身份断言）
 
     Note over Attacker: 攻击者构造 XSW 攻击负载<br/>——在原始 Response 的签名外<br/>插入伪造断言（Admin 角色）
 
@@ -100,10 +100,10 @@ sequenceDiagram
     actor User as 用户
     actor Attacker as 攻击者
     participant SP as Service Provider
-    participant IDP as Identity Provider
+    participant IdP as IdP
 
-    User->>IDP: 正常登录
-    IDP->>User: SAML Response（含用户 Bob 的断言）
+    User->>IdP: 正常登录
+    IdP->>User: SAML Response（含用户 Bob 的断言）
     Note over User: 断言通过浏览器 POST 传递给 SP
 
     Note over Attacker: ⚠️ 攻击者通过中间人/日志/浏览器扩展<br/>捕获了同一个 SAML Response

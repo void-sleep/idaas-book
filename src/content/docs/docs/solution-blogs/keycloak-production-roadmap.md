@@ -267,7 +267,7 @@ kc.sh export --realm=your-realm --dir=/backups/realms
 
 ## 第七步：安全加固
 
-IDP 是整个 IAM 体系的安全基石，被攻破 = 所有应用失守。
+IdP 是整个 IAM 体系的安全基石，被攻破 = 所有应用失守。
 
 ### 强制措施（不可省略）
 

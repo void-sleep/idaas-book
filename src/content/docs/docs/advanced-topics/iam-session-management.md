@@ -17,7 +17,7 @@ IAM 系统中，"会话" 是连接认证与授权的桥梁。一次登录不只�
 
 | 会话层 | 含义 | 生命周期 |
 |--------|------|---------|
-| **IDP 会话** | 用户在 IDP（如 Keycloak）的登录状态 | 用户登出或超时 |
+| **IdP 会话** | 用户在 IdP（如 Keycloak）的登录状态 | 用户登出或超时 |
 | **应用会话** | 用户在某应用内的登录状态 | 应用自身管理 |
 | **Token 会话** | Access Token / Refresh Token 的有效期 | Token 过期或吊销 |
 
@@ -30,15 +30,15 @@ OAuth 2.0 / OIDC 的会话本质上是 Token 的生命周期管理。三个核�
 ```mermaid
 sequenceDiagram
     participant U as 用户/客户端
-    participant IDP as IDP (Keycloak)
+    participant IdP as IdP (Keycloak)
     participant App as 应用
     participant RS as 资源服务器
 
     Note over U,RS: 第一阶段：认证与授权
-    U->>IDP: 1. 登录请求（OIDC Authorization Code + PKCE）
-    IDP->>U: 2. 返回授权码（Authorization Code）
-    U->>IDP: 3. 授权码换取 Token（Token Endpoint）
-    IDP->>U: 4. Access Token + Refresh Token + ID Token
+    U->>IdP: 1. 登录请求（OIDC Authorization Code + PKCE）
+    IdP->>U: 2. 返回授权码（Authorization Code）
+    U->>IdP: 3. 授权码换取 Token（Token Endpoint）
+    IdP->>U: 4. Access Token + Refresh Token + ID Token
 
     Note over U,RS: 第二阶段：使用 Access Token
     U->>RS: 5. API 请求 (Authorization: Bearer <AT>)
@@ -46,14 +46,14 @@ sequenceDiagram
     RS->>U: 7. 返回资源
 
     Note over U,RS: 第三阶段：Token 过期 → 刷新
-    U->>IDP: 8. Refresh Token 请求新 Access Token
-    IDP->>IDP: 9. 验证 Refresh Token + 轮换
-    IDP->>U: 10. 新 Access Token + 新 Refresh Token
+    U->>IdP: 8. Refresh Token 请求新 Access Token
+    IdP->>IdP: 9. 验证 Refresh Token + 轮换
+    IdP->>U: 10. 新 Access Token + 新 Refresh Token
 
     Note over U,RS: 第四阶段：用户登出
-    U->>IDP: 11. 登出请求（/logout, 含 id_token_hint）
-    IDP->>IDP: 12. 销毁 IDP Session；按部署策略撤销/拒绝后续 Token
-    IDP->>App: 13. 可选：Backchannel Logout 通知
+    U->>IdP: 11. 登出请求（/logout, 含 id_token_hint）
+    IdP->>IdP: 12. 销毁 IdP Session；按部署策略撤销/拒绝后续 Token
+    IdP->>App: 13. 可选：Backchannel Logout 通知
 ```
 
 ### Access Token（访问令牌）
@@ -62,7 +62,7 @@ Access Token 是访问资源的"通行证"——资源服务器用它来判断"�
 
 - **格式**：通常是 JWT（自包含），也可以是 Opaque（引用型，需 Introspection）
 - **有效期**：由 IAM/Realm 配置决定；越短通常越能缩小泄露窗口，但会增加刷新频率
-- **验证方式**：资源服务器用 IDP 公钥验证签名（RS256/ES256），不依赖 IDP 在线
+- **验证方式**：资源服务器用 IdP 公钥验证签名（RS256/ES256），不依赖 IdP 在线
 - **关键声明**：`sub`（用户）、`iss`（签发者）、`aud`（接收方）、`exp`（过期时间）、`scope`（权限范围）、`iat`（签发时间）
 
 在生产环境中，一个常见的坑是资源服务器没有正确验证 `aud`（audience）。这会导致本来发给应用 A 的 Token 被应用 B 接受——OAuth 2.0 的 audience 约束就是为了防止这种跨应用 Token 复用。在 Keycloak 中，如果没有为 client 配置 audience mapper，Token 的 `aud` 可能默认是 `account`，导致接收方报 `expected audience` 错误。
@@ -73,7 +73,7 @@ Refresh Token 是获取新 Access Token 的凭证——它让用户不必反复�
 
 - **核心机制**：Refresh Token Rotation——每次使用后发放新 Token，旧 Token 立即失效
 - **Reuse Detection**：如果同一个 Refresh Token 被使用两次，说明可能被盗。此时立即吊销该用户的所有 Token
-- **有效期**：通常几小时到几天，比 Access Token 长但不应超过 IDP Session 的绝对超时时间
+- **有效期**：通常几小时到几天，比 Access Token 长但不应超过 IdP Session 的绝对超时时间
 - **存储**：Web 应用用 HttpOnly Secure Cookie；SPA 用 BFF（Backend For Frontend）模式——SPA 不应直接持有 Refresh Token
 
 Refresh Token Rotation 是 OAuth 2.0 Security BCP（最佳实践）中的核心防护措施。Keycloak 是否轮换由 Realm 的 **Revoke Refresh Token** 配置决定；启用后，刷新请求会撤销旧 Refresh Token 并签发新的 Refresh Token。不要把“支持该能力”误写成“所有部署默认已启用”。
@@ -90,16 +90,16 @@ ID Token 专用于 OIDC 认证流程——它告诉客户端"你是谁"，而不
 
 单点登录（SSO）的会话管理涉及两个层面的协调。
 
-### IDP-Initiated SSO 中的会话
+### IdP-Initiated SSO 中的会话
 
-当用户已登录 IDP（存在有效 IDP Session），访问新应用时：
+当用户已登录 IdP（存在有效 IdP Session），访问新应用时：
 
-1. 应用将用户重定向到 IDP 的 `/authorize` 端点
-2. IDP 检测到已有有效 Session，跳过认证步骤
+1. 应用将用户重定向到 IdP 的 `/authorize` 端点
+2. IdP 检测到已有有效 Session，跳过认证步骤
 3. 直接签发新 Token 给应用
 4. 用户无感知登录新应用
 
-这就是 SSO 的核心体验：一次认证，多应用免登。但这也意味着 IDP Session 是所有应用安全的基础——一旦 IDP Session 被劫持（如 Cookie 窃取），攻击者就可以访问所有已授权的应用。
+这就是 SSO 的核心体验：一次认证，多应用免登。但这也意味着 IdP Session 是所有应用安全的基础——一旦 IdP Session 被劫持（如 Cookie 窃取），攻击者就可以访问所有已授权的应用。
 
 ### SP-Initiated 登出与传播
 
@@ -107,9 +107,9 @@ OIDC 定义了三种登出机制：
 
 | 机制 | 说明 | 适用场景 |
 |------|------|---------|
-| **RP-Initiated Logout** | 用户从应用发起登出，应用重定向到 IDP 的 `/logout`，IDP 销毁 Session 后可选重定向回应用 | 基础场景，需要 `id_token_hint` 参数 |
-| **Backchannel Logout** | IDP 通过后端直连通知所有已登录的应用销毁 Session | 敏感应用，需要应用支持 Backchannel Logout URI |
-| **Frontchannel Logout** | IDP 通过 iframe 在前端通知应用登出（已基本被 Backchannel 替代） | 遗留场景，受第三方 Cookie 限制影响 |
+| **RP-Initiated Logout** | 用户从应用发起登出，应用重定向到 IdP 的 `/logout`，IdP 销毁 Session 后可选重定向回应用 | 基础场景，需要 `id_token_hint` 参数 |
+| **Backchannel Logout** | IdP 通过后端直连通知所有已登录的应用销毁 Session | 敏感应用，需要应用支持 Backchannel Logout URI |
+| **Frontchannel Logout** | IdP 通过 iframe 在前端通知应用登出（已基本被 Backchannel 替代） | 遗留场景，受第三方 Cookie 限制影响 |
 
 在生产中，合理的策略是：**RP-Initiated Logout 作为基础 + Backchannel Logout 覆盖敏感应用**。Keycloak 在 Admin Console 的 Client 设置中可配置 Backchannel Logout URL，但该字段与 Front-Channel Logout 是同一客户端上的互斥开关，配了 URL 却没关开关时不会有任何登出请求发出。
 
@@ -136,7 +136,7 @@ Keycloak 的会话超时分散在两个 Tab：**Realm Settings → Sessions** �
 
 | 场景 | 触发 | 吊销范围 |
 |------|------|---------|
-| 用户主动登出 | 用户点击登出 | 该用户的 IDP Session；Token 是否立即失效取决于撤销与校验策略 |
+| 用户主动登出 | 用户点击登出 | 该用户的 IdP Session；Token 是否立即失效取决于撤销与校验策略 |
 | 密码修改 | 用户修改密码 | 该用户的所有 Session（可通过 Realm Settings 启用） |
 | 管理员吊销 | Admin Console 中 `Revoke` | 指定 Session |
 | 安全事件 | 风险检测触发 | 指定用户或所有用户 |
@@ -187,7 +187,7 @@ Keycloak 的 Admin Console → Sessions 中可以看到当前所有活跃 Sessio
 | 刷新机制 | Refresh Token + Rotation | 无标准刷新，需重新发起 SAML Request |
 | 登出 | RP-Initiated + Backchannel | SLO（Single Logout），SOAP 绑定较重 |
 | 移动/SPA 支持 | 原生支持 | 困难（重定向 + POST 绑定） |
-| 会话状态 | 无状态（Token 自包含） | 通常需要 IDP 端状态 |
+| 会话状态 | 无状态（Token 自包含） | 通常需要 IdP 端状态 |
 
 简单说：OIDC 的会话模型更现代、更轻量，适合微服务和移动场景；SAML 的会话模型更重但提供了更完整的 SLO 规范——代价是实现复杂度高。
 
@@ -208,7 +208,7 @@ IAM 会话固定（Session Fixation）是指攻击者在用户登录前先获取
 Keycloak 对此的防护是：**登录成功后更换会话 ID**。在 Authentication Flow 中，认证完成时 Keycloak 会重新分配 `AUTH_SESSION_ID`，旧的未认证会话 ID 失效。但要注意：
 
 - **自定义认证 SPI 如果绕过了会话 ID 轮换**，会重新引入该漏洞
-- **通过 Identity Provider 登录（Brokered Login）**时，首次从外部 IDP 返回后也会发生会话 ID 更换
+- **通过 Identity Provider 登录（Brokered Login）**时，首次从外部 IdP 返回后也会发生会话 ID 更换
 - 在反向代理层（Nginx/Traefik）不应缓存 `KEYCLOAK_SESSION` / `AUTH_SESSION_ID` Cookie
 
 ### Q6：IAM 系统中「记住我（Remember Me）」和「Keep Me Signed In」怎么实现？
@@ -217,7 +217,7 @@ Keycloak 对此的防护是：**登录成功后更换会话 ID**。在 Authentic
 
 | 功能 | 作用 | 实现方式 | 安全风险 |
 |------|------|---------|---------|
-| **Remember Me** | 用户关浏览器再打开时，自动恢复 IDP 会话 | 持久化 Cookie（`KEYCLOAK_REMEMBER_ME`），浏览器关闭不删除 | Cookie 泄露 = 长期账户劫持 |
+| **Remember Me** | 用户关浏览器再打开时，自动恢复 IdP 会话 | 持久化 Cookie（`KEYCLOAK_REMEMBER_ME`），浏览器关闭不删除 | Cookie 泄露 = 长期账户劫持 |
 | **Keep Me Signed In** | 用户关浏览器后，Access Token 过期但可用 Refresh Token 续期 | 长有效期 Refresh Token + Silent Refresh（iframe） | Refresh Token 泄露风险 |
 
 Keycloak 在 Realm Settings → Tokens → **Remember Me** 中控制此功能。开启后，登录页会显示「记住我」复选框。`KEYCLOAK_REMEMBER_ME` Cookie 的 Max-Age 在 Realm Settings → Tokens → `Remember Me (token idle timeout)` 控制（默认 30 天）。
@@ -240,7 +240,7 @@ Keycloak 在 Realm Settings → Tokens → **Remember Me** 中控制此功能。
 
 ## 小结
 
-IAM 会话管理是"信任的窗口管理"——既要保证用户在不反复登录的前提下顺畅使用（Access Token 刷新），又要确保这个窗口不会成为攻击者的入口（短有效期的 Token + Refresh Token Rotation + Reuse Detection）。三层会话（IDP Session / 应用 Session / Token）各有生命周期，通过 OIDC 的 RP-Initiated Logout + Backchannel Logout 实现协调登出。关键原则：**Token 越短越好，刷新越频繁越安全，登出必须传播到所有层**。
+IAM 会话管理是"信任的窗口管理"——既要保证用户在不反复登录的前提下顺畅使用（Access Token 刷新），又要确保这个窗口不会成为攻击者的入口（短有效期的 Token + Refresh Token Rotation + Reuse Detection）。三层会话（IdP Session / 应用 Session / Token）各有生命周期，通过 OIDC 的 RP-Initiated Logout + Backchannel Logout 实现协调登出。关键原则：**Token 越短越好，刷新越频繁越安全，登出必须传播到所有层**。
 
 ## 本页停在哪
 

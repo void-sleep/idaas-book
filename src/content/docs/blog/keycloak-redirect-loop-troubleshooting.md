@@ -350,7 +350,7 @@ kubectl rollout undo deployment/oauth2-proxy -n auth
 
 ### IAM 系统可以把 `SameSite=Strict` 作为默认值吗？
 
-不能直接假设可以。OIDC 登录通常需要从身份提供者返回应用回调端点；`Strict` 会缩小跨站请求携带 Cookie 的范围，可能使回调后的会话不可用。对常见的顶级 GET 回调，`Lax` 通常更符合需求，但最终应在目标浏览器的 Network/Storage 面板中验证，而不是只凭配置文件判断。
+不能直接假设可以。OIDC 登录通常需要从身份提供方返回应用回调端点；`Strict` 会缩小跨站请求携带 Cookie 的范围，可能使回调后的会话不可用。对常见的顶级 GET 回调，`Lax` 通常更符合需求，但最终应在目标浏览器的 Network/Storage 面板中验证，而不是只凭配置文件判断。
 
 ### IAM 网关为什么不应该只靠扩大 Cookie Domain 修复登录？
 

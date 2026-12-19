@@ -1,6 +1,6 @@
 ---
 title: "Zitadel 是事件驱动、多租户原生的开源 IAM"
-description: "Zitadel 开源 IAM 平台详解：Go 语言事件驱动架构、CQRS 模式、原生多租户设计、FIDO2/Passkeys 支持及与 Keycloak 的架构对比选型"
+description: "Zitadel 开源 IAM 平台详解：Go 语言事件驱动架构、CQRS 模式、原生多租户设计、FIDO2/Passkey 支持及与 Keycloak 的架构对比选型"
 date: 2026-07-08T00:00:00+08:00
 sidebar:
   order: 49
@@ -106,7 +106,7 @@ Zitadel 的协议支持全面且现代化：
 | SCIM | 实验性 | 用户/组生命周期管理 |
 | LDAP | 通过 LDAP 服务组件 | 为传统应用提供 LDAP 绑定认证 |
 
-FIDO2/WebAuthn 支持是 Zitadel 从早期版本就内置的能力，支持平台认证器（如 Touch ID、Windows Hello）和跨平台认证器（如 YubiKey）。Passkeys 作为 FIDO2 的演进，也被完整支持。
+FIDO2/WebAuthn 支持是 Zitadel 从早期版本就内置的能力，支持平台认证器（如 Touch ID、Windows Hello）和跨平台认证器（如 YubiKey）。Passkey 作为 FIDO2 的演进，也被完整支持。
 
 ## 多租户模型
 
@@ -192,7 +192,7 @@ volumes:
 | **审计能力** | 天然完整审计（所有操作都是事件） | 依赖 Event Listener 扩展 |
 | **多租户** | 原生三层模型（Instance/Org/Project） | Realm 隔离，较重量级 |
 | **协议支持** | OIDC、OAuth2、SAML、SCIM(实验)、LDAP | OIDC、OAuth2、SAML、LDAP、Kerberos |
-| **Passkeys** | 原生支持，集成度高 | 支持，需配置 WebAuthn |
+| **Passkey** | 原生支持，集成度高 | 支持，需配置 WebAuthn |
 | **部署** | 单二进制/Docker/K8s Helm | Operator/Helm/Docker |
 | **资源占用** | 较低（Go 单二进制 ~50MB） | 中等（JVM，~500MB 起步） |
 | **扩展性** | 读写分离可独立扩展 | 水平扩展（Infinispan 缓存同步） |
@@ -207,7 +207,7 @@ volumes:
 - 需要完整审计追踪（金融、医疗等合规行业）
 - 多租户 SaaS 平台，需要轻量租户隔离
 - 团队以 Go 技术栈为主
-- 看重 Passkeys/FIDO2 的原生体验
+- 看重 Passkey/FIDO2 的原生体验
 - 偏好事件驱动架构，愿意承担 CQRS 的学习成本
 
 **选 Keycloak 的场景**：
@@ -228,7 +228,7 @@ v4.16.0（2026-07-10）到 v4.17.1（2026-08-14）期间，Zitadel 引入了几�
 | v4.16.0 | **FIPS 140-3 合规构建**和运行时检查 | 金融、政府等要求 FIPS 加密合规的场景可用；需使用专用构建镜像 |
 | v4.16.0 | Invite Code 纳入 Secret Generators 管理 | 邀请码的长度、字符集、有效期可统一配置 |
 | v4.17.0 | **RFC 7591/7592 动态客户端注册和管理** | OIDC 客户端可通过标准 API 自动注册和轮换，不再需要手动在控制台创建每个 Client |
-| v4.17.0 | **Zitadel IdP 联合**（Sign in with Zitadel） | 一个 Zitadel 实例可以作为另一个 Zitadel 实例的身份提供者，支持多租户场景下的身份联邦 |
+| v4.17.0 | **Zitadel IdP 联合**（Sign in with Zitadel） | 一个 Zitadel 实例可以作为另一个 Zitadel 实例的身份提供方，支持多租户场景下的身份联邦 |
 | v4.17.0 | **Passkey 原生 App 链接** | 移动应用可通过原生链接唤起 Passkey 认证，不再依赖浏览器跳转 |
 | v4.17.0 | events2 表 autovacuum 调优 | PostgreSQL 事件表自动维护策略优化，减少大实例下的膨胀 |
 | v4.17.1 | 安全修复：停用组织用户阻止登录、Passkey 注册码权限检查、MFA 注册前强制提示 | 生产环境应尽快升级 |
@@ -246,7 +246,7 @@ v4.16.0（2026-07-10）到 v4.17.1（2026-08-14）期间，Zitadel 引入了几�
 
 ## 小结
 
-Zitadel 是一个设计理念先进的开源 IAM：事件溯源提供了天然的审计能力，CQRS 带来了读写分离的弹性，原生多租户让 SaaS 场景的租户管理变得简洁。它的 Go 技术栈和单二进制部署对云原生团队友好，FIDO2/Passkeys 的原生支持也比大部分竞品更到位。
+Zitadel 是一个设计理念先进的开源 IAM：事件溯源提供了天然的审计能力，CQRS 带来了读写分离的弹性，原生多租户让 SaaS 场景的租户管理变得简洁。它的 Go 技术栈和单二进制部署对云原生团队友好，FIDO2/Passkey 的原生支持也比大部分竞品更到位。
 
 代价是 AGPL-3.0 许可证对商业 SaaS 有约束，社区成熟度和中文资源仍远不及 Keycloak。如果你的团队能够接受事件驱动架构的学习曲线，并且在审计合规和多租户方面有明确需求，Zitadel 值得认真评估。
 

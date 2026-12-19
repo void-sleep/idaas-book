@@ -784,7 +784,7 @@ oauth2-proxy 是认证决策点。Nginx Ingress 用 `auth-url` 注解把每个�
 
 ### oauth2-proxy 和 Keycloak 的 IAM 职责怎么划分？
 
-Keycloak 是 IAM 的身份提供者（IDP）：管理用户、组、角色、密码策略、MFA、身份联邦。oauth2-proxy 是策略执行点（PEP）：在流量入口拦住未认证请求，发起 OIDC 登录，向后端透传认证结果。两者配合形成完整的 IAM 认证链路——Keycloak 管「你是谁」，oauth2-proxy 管「你能不能进这个应用」。
+Keycloak 是 IAM 的身份提供方（IdP）：管理用户、组、角色、密码策略、MFA、身份联邦。oauth2-proxy 是策略执行点（PEP）：在流量入口拦住未认证请求，发起 OIDC 登录，向后端透传认证结果。两者配合形成完整的 IAM 认证链路——Keycloak 管「你是谁」，oauth2-proxy 管「你能不能进这个应用」。
 
 ### 多副本 oauth2-proxy 一定要 Redis 吗？
 

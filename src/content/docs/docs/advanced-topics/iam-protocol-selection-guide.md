@@ -171,7 +171,7 @@ graph TD
 | 考量 | 答案 |
 |------|------|
 | 推荐协议 | **OIDC**（Google/Apple 已经支持 OIDC）；微信使用的是变种 OAuth 2.0 |
-| IDP 端配置 | 在 Keycloak Identity Provider 中添加 Google / Apple / 微信，它们会自动处理协议适配 |
+| IdP 端配置 | 在 Keycloak Identity Provider 中添加 Google / Apple / 微信，它们会自动处理协议适配 |
 | 帐号关联 | 确保处理"同一个邮箱可能来自不同社交平台"的情况——Keycloak 的 Account Linking 可以解决 |
 
 ### 场景 7：两家公司合并后，员工需要互相访问对方的内部系统
@@ -181,7 +181,7 @@ graph TD
 | 考量 | 答案 |
 |------|------|
 | 推荐协议 | **SAML 2.0**（企业互信的传统方案）或 **OIDC Federation**（新方案） |
-| 为什么 SAML 是默认 | 两家公司很可能已经各自有 IdP，SAML 是企业 IDP 互信的标准协议 |
+| 为什么 SAML 是默认 | 两家公司很可能已经各自有 IdP，SAML 是企业 IdP 互信的标准协议 |
 | 实现架构 | IdP-to-IdP 联邦：A 的 IdP 配置 B 的 IdP 为 Trusted IdP，用户在 A 登录后访问 B 系统时由 B 的 IdP 信任 A 的断言 |
 | 新方案边界 | [OpenID Federation 1.0](https://openid.net/specs/openid-federation-1_0.html) 定义了基于 Trust Anchor 和 Entity Statement 的联邦信任配置；它不能自动替换已有 SAML 互信，是否采用要看参与方是否支持该规范及其信任运营方式 |
 

@@ -15,7 +15,7 @@ sidebar:
 
 ## 为什么需要它？
 
-在 IDaaS 体系里，认证和授权是 IDP 的事，但你的应用可能根本没写登录逻辑。oauth2-proxy 的价值在于：
+在 IDaaS 体系里，认证和授权是 IdP 的事，但你的应用可能根本没写登录逻辑。oauth2-proxy 的价值在于：
 
 - **零代码改造**：给老应用、静态站点、容器化服务加 OIDC 登录，不用改一行业务代码。
 - **入口层统一**：Ingress/反向代理层统一拦截，不用每个服务自己实现 OAuth 回调、Token 刷新、Session 管理。
@@ -29,7 +29,7 @@ sequenceDiagram
     participant Ingress as Nginx Ingress/Traefik
     participant O2P as oauth2-proxy
     participant App as 后端应用
-    participant IDP as Keycloak (IDP)
+    participant IdP as Keycloak (IdP)
 
     Browser->>Ingress: GET /app
     Ingress->>O2P: GET /oauth2/auth (auth_request)
@@ -38,12 +38,12 @@ sequenceDiagram
         O2P-->>Ingress: 401 → /oauth2/start
         Ingress-->>Browser: 302 /oauth2/start
         Browser->>O2P: GET /oauth2/start
-        O2P-->>Browser: 302 → IDP 登录页
-        Browser->>IDP: 登录
-        IDP-->>Browser: 302 /oauth2/callback?code=...
+        O2P-->>Browser: 302 → IdP 登录页
+        Browser->>IdP: 登录
+        IdP-->>Browser: 302 /oauth2/callback?code=...
         Browser->>O2P: GET /oauth2/callback
-        O2P->>IDP: 用 code 换 token
-        IDP-->>O2P: access_token + id_token
+        O2P->>IdP: 用 code 换 token
+        IdP-->>O2P: access_token + id_token
         O2P-->>Browser: Set-Cookie + 302 回到 /app
         Browser->>Ingress: GET /app (带 Cookie)
         Ingress->>O2P: GET /oauth2/auth (auth_request)
@@ -58,7 +58,7 @@ sequenceDiagram
 **流程要点：**
 
 1. 所有请求先经过 oauth2-proxy 的 `/oauth2/auth` 端点校验 Session Cookie。
-2. 没有有效 Cookie → 302 跳 `/oauth2/start` → 302 跳 IDP 登录页。
+2. 没有有效 Cookie → 302 跳 `/oauth2/start` → 302 跳 IdP 登录页。
 3. 登录成功后回到 `/oauth2/callback`，oauth2-proxy 用授权码换 Token，写入 Session Cookie。
 4. 后续请求携带 Cookie，oauth2-proxy 校验通过后返回 202，并在响应头中注入 `X-Auth-Request-User`、`X-Auth-Request-Email`、`X-Auth-Request-Groups` 等身份信息。
 5. Nginx Ingress（通过 `auth_request`）或 Traefik（通过 `ForwardAuth`）透传这些响应头到后端。
@@ -100,10 +100,10 @@ oauth2-proxy 不自己实现认证，而是委托给上游 Provider。它支持�
 
 | 类别 | Provider | 关键参数 |
 |------|----------|---------|
-| 企业 IDP | Keycloak OIDC、Azure AD、Okta、GitLab | `--provider=keycloak-oidc`，需配置 issuer、client-id、client-secret |
+| 企业 IdP | Keycloak OIDC、Azure AD、Okta、GitLab | `--provider=keycloak-oidc`，需配置 issuer、client-id、client-secret |
 | 社交登录 | Google、GitHub、Facebook、LinkedIn | `--provider=google`，OAuth 2.0 授权码流程 |
 | 通用 OIDC | 任意 OIDC Provider | `--provider=oidc`，需提供 `--oidc-issuer-url` |
-| 轻量 IDP | Dex（带 OIDC connector） | `--provider=oidc`，issuer 指向 Dex 的 discovery URL |
+| 轻量 IdP | Dex（带 OIDC connector） | `--provider=oidc`，issuer 指向 Dex 的 discovery URL |
 
 ### Session 与 Cookie
 
@@ -284,7 +284,7 @@ oauth2-proxy 从 v7.8.2（2025-03）到 v7.15.4（2026-08）经历了多个版�
 | v7.9.0 | 2025-04 | 修复 Keycloak OIDC Provider 从 access token 提取 role 的逻辑；支持 JWT 编码的 profile claims | 使用 `--allowed-role` 控制 Keycloak 访问的部署应验证角色提取行为 |
 | v7.10.0 | 2025-07 | GitHub/Gitea Provider 支持多个 org；Redis 空链接列表返回错误 | 多 org GitHub 集成可用；Redis 配置异常不再静默 |
 | v7.11.0 | 2025-11 | **安全修复**：`skip_auth_routes` 正则从匹配完整 URI 改为只匹配路径；修复 Alpha Config `$` 双重转义 | **必须审查白名单规则**——依赖查询参数匹配的 `skip_auth_routes` 会失效或行为改变 |
-| v7.13.0 | 2026-02 | OIDC Provider 刷新会话时改用 access_token 而非 id_token 验证；Header 名称归一化（`X-Forwarded-For` 与 `X_Forwarded_For` 等价处理） | 若 IDP 刷新时不签发新 id_token（符合 OIDC 规范），会话续期不再失败；自定义 Header 剥离规则需检查大小写兼容 |
+| v7.13.0 | 2026-02 | OIDC Provider 刷新会话时改用 access_token 而非 id_token 验证；Header 名称归一化（`X-Forwarded-For` 与 `X_Forwarded_For` 等价处理） | 若 IdP 刷新时不签发新 id_token（符合 OIDC 规范），会话续期不再失败；自定义 Header 剥离规则需检查大小写兼容 |
 | v7.14.0 | 2026-01 | Alpha Config YAML 结构变更：`injectRequestHeaders` 的 `values` 必须显式嵌套为 `claimSource`/`secretSource`/`valueSource` | 使用 Alpha Config 的部署升级前必须迁移 Header 注入配置格式 |
 | v7.15.0 | 2026-03 | 支持 OIDC JWT signing algorithm 配置；CSRF Cookie 使用 `CSRFExpire` 而非 `Expire` 校验；新增 `--config-test` 标志；支持从 ID Token/UserInfo 注入任意 claim 到 Session | `cookie-csrf-expire` 配置需检查；`--config-test` 可用于 CI/CD 配置预检 |
 | v7.15.2 | 2026-04 | **安全审计修复**：health check User-Agent 认证绕过（Critical）、`X-Forwarded-Uri` 伪造认证绕过（Critical）、fragment 路由评估（High）、malformed multi-@ email 验证绕过（Moderate）；新增 `--trusted-proxy-ip` 参数 | **必须升级**——旧版本存在多个认证绕过漏洞；`--trusted-proxy-ip` 是新的生产加固必选项 |

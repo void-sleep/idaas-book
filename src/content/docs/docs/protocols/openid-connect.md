@@ -161,7 +161,7 @@ Header.Payload.Signature
 ```mermaid
 sequenceDiagram
     actor User as 用户<br/>(End User)
-    participant RP as 客户端/RP<br/>(Relying Party)
+    participant RP as 客户端/RP
     participant OP as OpenID Provider<br/>(授权+认证服务器)
     participant UserInfo as UserInfo 端点
 
@@ -309,7 +309,7 @@ GET https://idp.example.com/.well-known/openid-configuration
 
 ### RP-Initiated Logout
 
-由客户端（Relying Party）发起的登出（[OpenID Connect RP-Initiated Logout 1.0](https://openid.net/specs/openid-connect-rpinitiated-1_0.html)）：
+由客户端（RP）发起的登出（[OpenID Connect RP-Initiated Logout 1.0](https://openid.net/specs/openid-connect-rpinitiated-1_0.html)）：
 
 ```
 GET /end_session?

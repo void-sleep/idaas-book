@@ -141,7 +141,7 @@ AAA 是 IAM 最经典的三要素模型：
 
 用户自主控制身份数据，通过区块链或分布式账本建立信任。这是 IAM 的未来方向之一，我们将在[去中心化身份](/docs/advanced-topics/future-of-idaas/)详细讨论。
 
-> 关于 IAM 架构的深入讨论——包括多租户架构、零信任 IAM、混合云部署和高可用设计，参见 [IAM 架构设计指南](/docs/advanced-topics/iam-architecture-design/)，其中包含 Mermaid 架构图和选型决策树。SaaS 平台和企业级多租户 IAM 的隔离模式（共享 IDP / 独立 Realm / 联邦 IDP）和选型指南见 [多租户 IAM 架构设计与方案对比](/docs/advanced-topics/multi-tenant-iam/)。
+> 关于 IAM 架构的深入讨论——包括多租户架构、零信任 IAM、混合云部署和高可用设计，参见 [IAM 架构设计指南](/docs/advanced-topics/iam-architecture-design/)，其中包含 Mermaid 架构图和选型决策树。SaaS 平台和企业级多租户 IAM 的隔离模式（共享 IdP / 独立 Realm / 联邦 IdP）和选型指南见 [多租户 IAM 架构设计与方案对比](/docs/advanced-topics/multi-tenant-iam/)。
 >
 > 关于认证协议的选型——OAuth 2.0、OIDC、SAML、LDAP、SCIM 该在什么场景下使用，参见 [IAM 协议选型指南](/docs/advanced-topics/iam-protocol-selection-guide/)，其中包含 10 种典型场景的选型推荐和决策树。
 
@@ -236,7 +236,7 @@ AAA 是 IAM 最经典的三要素模型：
 **新项目默认选 OIDC（基于 OAuth 2.0）。** 只有在以下情况才选 SAML：
 - 要对接的系统只支持 SAML（如老旧的 Salesforce SSO 配置、某些政府系统）
 - 组织已经在用 SAML 且迁移成本过高
-- 需要 IDP-Initiated SSO（用户从 IdP 门户点击应用图标跳转，不过 OIDC 通过第三方发起登录也能实现类似效果）
+- 需要 IdP-Initiated SSO（用户从 IdP 门户点击应用图标跳转，不过 OIDC 通过第三方发起登录也能实现类似效果）
 
 详细对比和选型决策见 [IAM 协议选型指南](/docs/advanced-topics/iam-protocol-selection-guide/)，其中包含 10 种典型场景的决策树和 OAuth 2.0 / OIDC / SAML / LDAP / SCIM 的对比速查表。
 

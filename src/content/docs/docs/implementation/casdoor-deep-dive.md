@@ -31,7 +31,7 @@ graph TB
     subgraph "外部系统"
         User[用户/应用]
         AI[AI Agent]
-        SP[第三方 IDP<br/>Google/GitHub/企业微信]
+        SP[第三方 IdP<br/>Google/GitHub/企业微信]
     end
 
     subgraph "Casdoor"
@@ -66,7 +66,7 @@ graph TB
 Casdoor 采用前后端分离架构：
 - **前端**：React 构建的 Web 管理控制台，支持品牌主题定制
 - **后端**：Go 语言 Beego 框架，提供完整 RESTful API
-- **认证层**：多协议支持，可同时作为 SP 和 IDP
+- **认证层**：多协议支持，可同时作为 SP 和 IdP
 - **授权层**：内置 Casbin 引擎，支持 ACL、RBAC、ABAC 多种模型
 - **AI 层**（v3.x 新增）：MCP Gateway + A2A 协议，面向 AI Agent 的身份网关
 
@@ -83,13 +83,13 @@ Casdoor 采用前后端分离架构：
 | CAS | 支持 | 兼容 Apereo CAS 协议 |
 | LDAP | 支持 | 可作为 LDAP 目录服务 |
 | SCIM 2.0 | 支持 | 用户自动同步/生命周期管理 |
-| WebAuthn / Passkeys | 支持 | 无密码认证 |
+| WebAuthn / Passkey | 支持 | 无密码认证 |
 | TOTP / MFA | 支持 | 多因素认证 |
 | Face ID | 支持 | 人脸识别认证 |
 
 ### 身份源集成
 
-Casdoor 支持对接多种第三方身份提供商（IDP），包括 Google、GitHub、Azure AD、企业微信、飞书、钉钉等，也支持自定义 OAuth/OIDC Provider 接入。
+Casdoor 支持对接多种第三方身份提供商（IdP），包括 Google、GitHub、Azure AD、企业微信、飞书、钉钉等，也支持自定义 OAuth/OIDC Provider 接入。
 
 ### 用户与组织管理
 
@@ -180,7 +180,7 @@ helm install casdoor casdoor/casdoor \
 | **前端体验** | 优秀 — 现代 React UI，原生中文 | 一般 — Angular，中文翻译生硬 |
 | **授权模型** | Casbin（ACL/RBAC/ABAC/RESTful）灵活但需手写模型文件 | 自有 RBAC + ABAC + 细粒度权限 |
 | **协议覆盖** | OAuth/OIDC/SAML/CAS/LDAP/SCIM | OAuth/OIDC/SAML/LDAP（无 CAS 原生支持） |
-| **身份联合** | 第三方 IDP 接入 | 内置 Identity Brokering + User Federation |
+| **身份联合** | 第三方 IdP 接入 | 内置 Identity Brokering + User Federation |
 | **多租户** | Organization 模型 | Realm 隔离 |
 | **集群/高可用** | 无状态 + 共享数据库，水平扩展 | 支持 Infinispan 集群缓存、多站点 |
 | **维护方** | Casbin 社区 | Red Hat |
@@ -204,7 +204,7 @@ helm install casdoor casdoor/casdoor \
 - 部署规模大，需要多站点/跨数据中心高可用
 - 合规要求严格，需要 Red Hat SSO 商业支持
 
-> Casdoor 和 Keycloak **不是互斥的**。可以用 Keycloak 做主 IDP，Casdoor 做面向 AI Agent 的身份网关，或反之用 Casdoor 做主 IDP、Keycloak 做特定场景的身份联邦节点。
+> Casdoor 和 Keycloak **不是互斥的**。可以用 Keycloak 做主 IdP，Casdoor 做面向 AI Agent 的身份网关，或反之用 Casdoor 做主 IdP、Keycloak 做特定场景的身份联邦节点。
 
 ## 适用与不适用
 

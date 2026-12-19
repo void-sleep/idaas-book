@@ -17,7 +17,7 @@ sidebar:
 
 ```mermaid
 graph LR
-    A[认证请求] --> B[IDP 验证身份]
+    A[认证请求] --> B[IdP 验证身份]
     B --> C[签发 JWT]
     C --> D1[Access Token<br/>访问 API]
     C --> D2[ID Token<br/>身份信息]
@@ -127,12 +127,12 @@ RFC 7519 写明：这些声明都不是在所有情况下强制使用或实现�
 ```mermaid
 sequenceDiagram
     participant Client as 客户端
-    participant IDP as 身份提供者 (IDP)
+    participant IdP as 身份提供方 (IdP)
     participant RS as 资源服务器 (API)
 
     Note over Client,RS: 1. Token 签发
-    Client->>IDP: 认证请求
-    IDP-->>Client: 签发 JWT（Access Token + ID Token）
+    Client->>IdP: 认证请求
+    IdP-->>Client: 签发 JWT（Access Token + ID Token）
 
     Note over Client,RS: 2. Token 使用
     Client->>RS: API 请求 + Authorization: Bearer <JWT>
@@ -144,8 +144,8 @@ sequenceDiagram
     RS-->>Client: 200 OK（验证通过）或 401（验证失败）
 
     Note over Client,RS: 4. Token 过期后
-    Client->>IDP: Refresh Token 换新 Access Token
-    IDP-->>Client: 新 JWT
+    Client->>IdP: Refresh Token 换新 Access Token
+    IdP-->>Client: 新 JWT
 ```
 
 验证流程的正确顺序：
@@ -310,7 +310,7 @@ oauth2-proxy 会验证 ID Token 中的 `aud` 字段。如果 Keycloak 客户端�
 
 ### Q5：HS256 和 RS256 怎么选？
 
-**生产环境永远选 RS256（或 ES256）**。HS256 是对称算法，签发和验证用同一个 secret——这个 secret 泄露后攻击者可以伪造任意 Token。RS256 是非对称算法，私钥只存在于 IDP，所有 API 用公钥验证，私钥泄露的风险面小得多。
+**生产环境永远选 RS256（或 ES256）**。HS256 是对称算法，签发和验证用同一个 secret——这个 secret 泄露后攻击者可以伪造任意 Token。RS256 是非对称算法，私钥只存在于 IdP，所有 API 用公钥验证，私钥泄露的风险面小得多。
 
 ## 延伸阅读
 
