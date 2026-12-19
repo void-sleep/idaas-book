@@ -65,6 +65,8 @@ sidebar:
 | **[Passkey](/docs/core-capabilities/multi-factor-authentication/)** | | 通行密钥，FIDO2/WebAuthn 的消费者友好名称，私钥可在用户设备间端到端加密同步（iCloud Keychain / Google Password Manager 等） |
 | **[AMR](/docs/protocols/openid-connect/)** | Authentication Methods Reference | 认证方法引用（OIDC Claim） |
 | **[ACR](/docs/protocols/openid-connect/)** | Authentication Context Class Reference | 认证强度级别引用（OIDC Claim） |
+| **[Step-Up](/docs/advanced-topics/rfc9470-step-up/)** | Step Up Authentication | 当前访问令牌对应的认证事件不够强或不够新时，资源服务器要求客户端取得满足要求的新令牌。RFC 9470 用 `insufficient_user_authentication` 挑战表达这件事；不是重新登录按钮，也不选 MFA 方法 |
+| **[RFC 9470](/docs/advanced-topics/rfc9470-step-up/)** | OAuth 2.0 Step Up Authentication Challenge Protocol | 资源服务器用 Bearer 挑战返回 `insufficient_user_authentication`，并用 `acr_values`、`max_age` 说明所需认证上下文和认证事件新鲜度 |
 | **[RBAC](/docs/advanced-topics/authorization-models/)** | Role-Based Access Control | 基于角色的访问控制 |
 | **[ABAC](/docs/advanced-topics/authorization-models/)** | Attribute-Based Access Control | 基于属性的访问控制 |
 | **[PBAC](/docs/advanced-topics/authorization-models/)** | Policy-Based Access Control | 基于策略的访问控制 |
