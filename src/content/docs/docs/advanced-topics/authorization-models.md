@@ -154,7 +154,7 @@ allow if {
 | 变更成本 | 改代码、重新发版 | 热更新策略，应用零改动 |
 | 治理 | 难以追溯「谁在何时改了什么策略」 | 策略有版本与变更历史 |
 
-典型实现仍是 [OPA](/docs/advanced-topics/authorization-models/#opaopen-policy-agent) / Rego、AWS Cedar 等；在合规密集型行业（金融、医疗、政务），把 RBAC 的静态角色与 PBAC 的动态策略叠加，是当前最主流的落地形态（见 20.7 选型决策树）。术语速查见[附录术语表](/docs/glossary/)。
+典型实现仍是 [OPA](/docs/advanced-topics/authorization-models/#opaopen-policy-agent) / Rego、AWS Cedar 等；在合规密集型行业（金融、医疗、政务），把 RBAC 的静态角色与 PBAC 的动态策略叠加，是当前最主流的落地形态（见[选型决策树](#选型决策树)）。术语速查见[术语表](/docs/glossary/)。
 
 ## IAM ReBAC（基于关系的访问控制）
 

@@ -226,7 +226,7 @@ SSO 是 IAM 体系中最直观的入口功能，也是最核心的能力之一�
 - **企业 IAM SSO**：用户在组织内部的 IdP（如 Keycloak、Azure AD）认证一次，访问所有内部应用。身份由企业内部管理，认证策略由企业控制。
 - **社交登录**：用户用第三方身份提供方（Google、GitHub、微信）的账号登录你的应用。你的应用是 SP，Google 是 IdP——身份在第三方手里，你只能信任他们的认证结论。
 
-在企业 IAM 实践中，常见做法是用身份代理（Identity Broker）模式把两者整合：Keycloak 作为中心 IdP，后端同时接入 AD/LDAP（企业身份）和 Google/GitHub/微信（社交身份），前端应用只需要对接 Keycloak 一种协议。这就是本章 10.2 的"模式三"。
+在企业 IAM 实践中，常见做法是用身份代理（Identity Broker）模式把两者整合：Keycloak 作为中心 IdP，后端同时接入 AD/LDAP（企业身份）和 Google/GitHub/微信（社交身份），前端应用只需要对接 Keycloak 一种协议。这就是本页[IAM SSO 的三种实现模式](#iam-sso-的三种实现模式)里的"模式三"。
 
 ### Q2：SSO 选了 OIDC 还是 SAML？哪个更适合企业 IAM？
 

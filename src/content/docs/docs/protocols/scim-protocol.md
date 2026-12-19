@@ -358,7 +358,7 @@ SCIM 同样用于离职用户的清理：
 
 ## SCIM 用户生命周期管理实践
 
-SCIM 的价值不只在于标准化 API，更在于它能够将身份生命周期的关键动作系统化。结合[第 4 章](/docs/fundamentals/identity-lifecycle/)的生命周期模型，下面把 SCIM 操作映射到每个阶段。
+SCIM 的价值不只在于标准化 API，更在于它能够将身份生命周期的关键动作系统化。结合[身份生命周期管理](/docs/fundamentals/identity-lifecycle/)的生命周期模型，下面把 SCIM 操作映射到每个阶段。
 
 ### 生命周期与 SCIM 操作对照
 
