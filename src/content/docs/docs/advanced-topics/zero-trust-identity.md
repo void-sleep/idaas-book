@@ -179,7 +179,7 @@ PEP 启用、监视并终止主体与资源之间的连接。它执行访问。�
 
 Pomerium、oauth2-proxy 和反向代理认证可以在 HTTP 入口当 PEP。NIST 把资源前控制访问的网关组件写成 PEP 的一种形态。请求先到它们，它们决定这次 HTTP 请求能不能进。它们自己不是 IdP。见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/) 和 [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/)。
 
-应用或资源服务器在网关放行之后，仍要授权业务动作。网关放行只说明这次请求过了入口。订单能不能改，仍由应用判断。入口网关页也写了同一边界。
+应用或资源服务器在网关放行之后，仍要授权业务动作。网关放行只说明这次请求过了入口。订单能不能改，仍由应用判断。入口网关页也写了同一边界。网关放行不等于授权，也不等于 Step-Up 已完成，失败路径见 [网关放行不等于授权，也不等于 Step-Up 已完成](/docs/advanced-topics/gateway-pep-failure-paths/)。
 
 ### Google BeyondCorp
 

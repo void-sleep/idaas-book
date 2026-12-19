@@ -31,7 +31,7 @@ Pomerium Core 是自管的数据面。配置、IdP 对接、证书、存储和�
 
 Pomerium 不是 IdP。它不存企业用户库，不签发给应用当登录源的 OIDC / SAML 令牌，也不替代 Keycloak 这类身份服务器。用户在哪登录、密码和多因素怎么管，仍在你接上的 IdP。
 
-它不是业务系统的授权引擎。策略可以决定这次请求能不能进某条路由；订单能不能改，仍由应用自己判断。上游若要用身份做二次授权，应先验签。
+它不是业务系统的授权引擎。策略可以决定这次请求能不能进某条路由；订单能不能改，仍由应用自己判断。上游若要用身份做二次授权，应先验签。网关放行不等于授权，也不等于 Step-Up 已完成，失败路径见 [网关放行不等于授权，也不等于 Step-Up 已完成](/docs/advanced-topics/gateway-pep-failure-paths/)。
 
 oauth2-proxy 通常挂在已有反向代理后面，用 `auth_request` 或 ForwardAuth 回答「有没有登录」。Pomerium 自己就是反向代理和数据面。官方升级说明写明：v0.21 起移除了 forward auth。见 Upgrading。把 Pomerium 配成 Nginx `auth_request` 后端的旧教程，对当前版本不成立。
 
