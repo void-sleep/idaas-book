@@ -422,4 +422,4 @@ spec:
 
 ## 本页停在哪
 
-本页停在 Keycloak 在 Kubernetes 上的 Operator / Helm、高可用、备份和上线检查。下一页读 [Casdoor 用 AI-First 架构做开源 IAM](/docs/implementation/casdoor-deep-dive/)。
+本页停在 Keycloak 在 Kubernetes 上的 Operator / Helm、高可用、备份和上线检查。下一页读 [Casdoor 自己存用户并签发令牌，不是认证代理](/docs/implementation/casdoor-deep-dive/)。

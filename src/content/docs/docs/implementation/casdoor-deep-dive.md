@@ -1,240 +1,62 @@
 ---
-title: "Casdoor 用 AI-First 架构做开源 IAM"
-description: "Casdoor 开源 IAM 平台详解：Go + React 架构、Casbin 授权引擎集成、OAuth/OIDC/SAML 多协议支持、Docker/Helm 部署及与 Keycloak 对比选型"
+title: "Casdoor 自己存用户并签发令牌，不是认证代理"
+description: "Casdoor 是可自建的开源身份与访问管理平台：应用把登录交给它，由它认证用户并签发令牌。本页只写它干什么、不干什么，以及和 Keycloak、Authentik 的边界。"
 date: 2026-07-08T00:00:00+08:00
 lastmod: 2026-12-19T00:00:00+08:00
 sidebar:
   order: 47
 ---
 
+Casdoor 是一台可以自己部署的身份与访问管理（IAM）和单点登录（SSO）平台。官方文档把这件事写成：应用把用户送到 Casdoor 登录，Casdoor 通过 OAuth 2.0、OpenID Connect、SAML 或 CAS 把已验证的身份交回应用；用户、应用、登录页和身份源在网页管理控制台里管。见 [What is Casdoor](https://casdoor.ai/docs/overview)。
 
-## Casdoor 简介
+开源部分以 [Apache License 2.0](https://github.com/casdoor/casdoor/blob/master/LICENSE) 发布。仓库里名为 `ee` 的目录（`ee/` 和 `web/src/ee/`）另有 [Casdoor Enterprise License](https://github.com/casdoor/casdoor/blob/master/ee/LICENSE)。官方 README 写明：构建产物会带上这些代码；没有许可证密钥时它们保持关闭，Casdoor 按开源版运行。见 [casdoor/casdoor](https://github.com/casdoor/casdoor)。许可证允许自建和改源码，不等于免运维。当前稳定版以 [GitHub Releases](https://github.com/casdoor/casdoor/releases) 为准。
 
-Casdoor 是 [Casbin](https://casbin.org/) 社区推出的开源身份与访问管理（IAM）平台，以 [Apache 2.0](https://github.com/casdoor/casdoor/blob/master/LICENSE) 发布。当前稳定版以 [GitHub Releases](https://github.com/casdoor/casdoor/releases) 为准。
+## 它干什么
 
-一句话定位：**UI-first、支持多协议、内置 Casbin 授权的轻量级 IAM 服务器**。它在 2025-2026 年逐步引入 MCP Gateway 和 A2A 协议支持，转向 "AI-First" 路线——这意味着 Casdoor 不仅能做人应用的认证中心，也在尝试成为 AI Agent 之间的身份与授权网关。
+应用把浏览器送到 Casdoor。用户在它那里登录。认证成功后，应用收到令牌或断言，再自己决定这个人能看哪些业务数据。官方概览用 OAuth 2.0 授权码流程说明这条路：应用把浏览器重定向到授权端点，用户登录，Casdoor 带着一次性 `code` 送回，应用后端再换令牌。见上文 What is Casdoor。
 
-| 维度 | 信息 |
-|------|------|
-| 项目 | [github.com/casdoor/casdoor](https://github.com/casdoor/casdoor) |
-| 语言 | Go (后端) + React (前端) |
-| 数据库 | MySQL、PostgreSQL、SQLite（快速试用） |
-| 缓存 | 可选 Redis |
-| 许可证 | Apache 2.0 |
-| 文档 | [casdoor.ai](https://casdoor.ai) |
-| 在线 Demo | [door.casdoor.com](https://door.casdoor.com)（只读）/ [demo.casdoor.com](https://demo.casdoor.com)（可写，约 5 分钟重置） |
+配置按四个对象组织：Organization、User、Application、Provider。Organization 装着用户和应用；用户通过某个 Application 登录；Application 用 Provider 提供登录方式和发信。见 [Core concepts](https://casdoor.ai/docs/basic/core-concepts)。一个用户只属于一个 Organization，登录后可以打开该组织下的全部应用，不必再登一次。见 [Organizations](https://casdoor.ai/docs/organization/overview)。
 
-## 核心架构
+应用怎么跟 Casdoor 说话，由协议决定。新应用官方建议走 OAuth 2.0 / OpenID Connect。只支持 SAML 的系统走 SAML。只支持 CAS 的遗留应用走 CAS。见 [Connect an application to Casdoor](https://casdoor.ai/docs/how-to-connect/overview)。只会讲 LDAP 或 RADIUS 的系统，官方概览写明 Casdoor 也可以当 LDAP 服务器和 RADIUS 服务器。见 What is Casdoor 和 [LDAP server](https://casdoor.ai/docs/ldap/ldapserver)。这些是它作为身份提供方（Identity Provider，IdP）的边界，不是功能清单。
 
-```mermaid
-graph TB
-    subgraph "外部系统"
-        User[用户/应用]
-        AI[AI Agent]
-        SP[第三方 IdP<br/>Google/GitHub/企业微信]
-    end
+身份可以来自 Casdoor 自己的用户库，也可以从外部身份提供方进来：OAuth、OIDC、SAML。LDAP / Active Directory 用户由 Syncer 同步进 Casdoor，登录时口令仍到 LDAP 核对，Casdoor 不存 LDAP 口令。见 [LDAP](https://casdoor.ai/docs/ldap/overview)。Provider 把外部账号带进登录页；Application 把 Casdoor 接到你的应用。两个方向不要混。
 
-    subgraph "Casdoor"
-        UI[React Web UI]
-        API[RESTful API Server<br/>Go + Beego]
-        AuthN[认证引擎<br/>OAuth/OIDC/SAML/CAS/LDAP]
-        AuthZ[授权引擎<br/>Casbin]
-        Store[(数据存储<br/>MySQL/PostgreSQL)]
-        MCP[MCP Gateway<br/>A2A Protocol]
-    end
+权限默认较宽：组织里的用户可以打开该组织的全部应用。要限制谁能进哪个应用、谁能碰哪份资源，用 Permission。Casdoor 的权限建在 [Casbin](https://casbin.apache.org/) 上，模型可以是 ACL、RBAC、ABAC。应用自己不跑 Casbin，而是调用 Casdoor 暴露的接口，例如 `/api/enforce`。见 [Permissions](https://casdoor.ai/docs/permission/overview)。令牌或接口可以给出判定，最终「这个人能不能改这张订单」仍由应用执行。
 
-    subgraph "下游应用"
-        App1[Web 应用]
-        App2[移动 App]
-        App3[AI Agent 工具]
-    end
+运行时是一个 Go 二进制加一份 SQL 数据库。管理控制台和登录页是 React。见 What is Casdoor 的 Architecture。本页不写安装步骤。
 
-    User --> UI
-    User --> API
-    AI --> MCP
-    MCP --> API
-    SP --> AuthN
-    API --> AuthN
-    API --> AuthZ
-    AuthN --> Store
-    AuthZ --> Store
-    AuthN --> App1
-    AuthN --> App2
-    AuthZ --> App3
-```
+官方概览还写了 MCP：Casdoor 把自己的管理 API 暴露成 MCP 服务器，并可以作为 MCP 服务器的 OAuth 2.1 授权服务器。见 What is Casdoor。这是 IdP 上的接入面，不改变它作为用户库和令牌签发方的定位。
 
-Casdoor 采用前后端分离架构：
-- **前端**：React 构建的 Web 管理控制台，支持品牌主题定制
-- **后端**：Go 语言 Beego 框架，提供完整 RESTful API
-- **认证层**：多协议支持，可同时作为 SP 和 IdP
-- **授权层**：内置 Casbin 引擎，支持 ACL、RBAC、ABAC 多种模型
-- **AI 层**（v3.x 新增）：MCP Gateway + A2A 协议，面向 AI Agent 的身份网关
+## 它不干什么
 
-> Casdoor **不是**反向代理或网关，它是独立的认证授权服务器——这一点和 oauth2-proxy、Authelia、Pomerium 定位不同。它需要应用主动对接 OIDC/OAuth/SAML 协议，而不是在反向代理层拦截未认证请求。
+Casdoor 不是认证代理，也不是嵌进应用的库。官方 README 写明：它是完整的身份提供方；它存用户、签发令牌、提供管理控制台，应用把登录完全委托出去，自己不碰密码。见 [casdoor/casdoor](https://github.com/casdoor/casdoor)。只需要在已有反向代理前面加一道登录页时，官方也写了：更小的工具可能更合适。
 
-## 功能特性
+它也不是独立的反代网关。Sites 可以把域名指到上游，并可选挂上一个 Casdoor 应用做登录。见 [Sites](https://casdoor.ai/docs/site/overview)。这是 IdP 上的一种入口，用户库和令牌仍在 Casdoor。应用已经会讲 OIDC 或 SAML 时，不必为了登录再套一层代理。
 
-### 认证协议
+它不是业务系统的授权引擎。Casbin 权限可以回答「这个主体能不能对这个对象做这个动作」，应用或网关仍要执行放行。它也不是零信任里的策略执行点（PEP）：网关放行、应用鉴权，和 Casdoor 签发身份是三件事。
 
-| 协议 | 支持程度 | 说明 |
-|------|----------|------|
-| OAuth 2.0 / OIDC | 完整支持 | 可作为 Provider，支持授权码、PKCE、Client Credentials 等 |
-| SAML 2.0 | 支持 | 企业 SSO 集成 |
-| CAS | 支持 | 兼容 Apereo CAS 协议 |
-| LDAP | 支持 | 可作为 LDAP 目录服务 |
-| SCIM 2.0 | 支持 | 用户自动同步/生命周期管理 |
-| WebAuthn / Passkey | 支持 | 无密码认证 |
-| TOTP / MFA | 支持 | 多因素认证 |
-| Face ID | 支持 | 人脸识别认证 |
+它不替代企业目录。已有 AD / LDAP 时，常见做法是让目录继续管账号，用 Syncer 把用户导进来，登录时仍向 LDAP 核口令。见 LDAP 概览。要让只会讲 LDAP 的应用来查 Casdoor 里的用户，走的是 LDAP 服务器，不是 Syncer。见 LDAP server。
 
-### 身份源集成
+它也不是托管服务。数据库、反向代理、证书、升级和备份都在你这边。官方把 all-in-one Docker 镜像写成评估用，数据在容器里，容器没了数据也没了，不用于生产。见 README 的 Try it in 30 seconds。没有人值班这些事，自建带来的是运维负担。
 
-Casdoor 支持对接多种第三方身份提供商（IdP），包括 Google、GitHub、Azure AD、企业微信、飞书、钉钉等，也支持自定义 OAuth/OIDC Provider 接入。
+## 和相邻软件差在哪
 
-### 用户与组织管理
+和 [Keycloak](/docs/fundamentals/what-is-keycloak/) 比，两者都是可自建的完整 IAM：自有用户库、管理面、OIDC 与 SAML 下游。差别在运行时和授权怎么写。Keycloak 的配置按 Realm 隔离，扩展走 SPI，见 [Keycloak 的身份配置按 Realm 隔离，扩展走 SPI](/docs/implementation/keycloak-architecture/)。Casdoor 用 Organization 装用户和应用，权限用 Casbin 模型，见上文 Permissions。Keycloak 以 [Apache License 2.0](https://github.com/keycloak/keycloak/blob/main/LICENSE.txt) 发布；Casdoor 开源部分同样是 Apache 2.0，`ee` 目录另算。已经有 Keycloak 运维经验、应用全部能走标准 OIDC / SAML 时，不必为了换一种控制台再引入 Casdoor。官方自己也维护了对照页，见 [Casdoor vs. alternatives](https://casdoor.ai/docs/comparison/overview)；本书不按那张表排名。
 
-- 多租户（Organization）能力：不同组织的用户、应用、角色隔离
-- Web UI 管理控制台，非技术人员也可操作
-- 支持批量导入用户、自定义用户属性
+和 [Authentik](/docs/implementation/authentik-deep-dive/) 比，两者都是可自建的完整 IdP。Authentik 用 Flow 和 Stage 编排登录，用 Outpost 把 LDAP、RADIUS、Proxy 跑在目标网络里。Casdoor 把组织、应用、登录页和 Provider 放进同一套网页控制台，权限走 Casbin。Authentik 开源核心是 MIT，企业目录另算。已经按 Flow 运维 Authentik、应用全部能走标准协议时，不必为了 Casbin 再换一台 IdP，除非你确实要把授权模型写成 Casbin。
 
-### 授权（Casbin 集成）
+和 [oauth2-proxy](/docs/implementation/oauth2-proxy-deep-dive/)、[Pomerium](/docs/implementation/pomerium-deep-dive/) 比，后两者站在应用前面做入口认证。oauth2-proxy 不存用户、不管密码、不签发令牌。Pomerium 把认证和授权做进反向代理，IdP 另外部署。Casdoor 是那台 IdP。已经有 Keycloak、Authentik 或 Casdoor 当 IdP、只想给没有登录页的 HTTP 应用加一道门时，先看网关，不要把 Casdoor 本身当成反代。
 
-这是 Casdoor 区别于其他 IAM 的一个特点——它和 Casbin 同出一源，深度集成：
+开源身份软件怎么按职责选，看[开源身份软件按职责选型，不按功能多少排名](/docs/advanced-topics/opensource-iam-comparison/)。本页不排名。
 
-- 支持 ACL、RBAC、ABAC、RESTful 等多种策略模型
-- 授权策略使用 Casbin 的 PERM 模型（Policy、Effect、Request、Matchers），用 `.conf` 文件定义
-- 支持动态策略加载、角色继承、资源层级
-- 可以通过 Casdoor 的 API 在运行时更新策略
+## 何时用
 
-### AI-First 能力（v3.x）
+需要自建身份服务器、要自己管用户库、应用能走 OIDC / SAML / CAS，并且希望权限用 Casbin 模型来写时，再评估 Casdoor。还有只会讲 LDAP 或 RADIUS、必须由身份服务器直接应答的系统时，也可以评估。这些是 IdP 的协议面，核心仍是用户库和令牌。
 
-- **MCP Gateway**：将 Casdoor 作为 MCP（Model Context Protocol）网关，AI Agent 通过标准接口获取身份和授权信息
-- **A2A Protocol**：Agent-to-Agent 通信协议支持
+应用全部能走标准 OIDC / SAML、团队已经在运维 Keycloak，并且不需要 Casbin 这套权限模型时，先看 Keycloak。登录流要按应用拆成不同的 Stage 组合，或要把 LDAP、RADIUS、代理认证放到 Outpost 里跑时，先看 Authentik。只需要把上游身份转成 OIDC 时，先看 Dex。已经有 IdP、只缺入口登录门时，看 oauth2-proxy 或 Pomerium。团队不接受自建值班时，自建不是默认答案。
 
-> 这些是「加分项」而非核心需求。如果你的场景只是传统 Web SSO，Casdoor 的 AI 特性暂时不是选型关键因素。但对于正在构建 AI Agent 系统的团队，Casdoor 是目前唯一同时覆盖传统 IAM + MCP 网关的开源方案。
-
-## 快速部署
-
-### SQLite 试用（1 分钟）
-
-```bash
-# 下载并运行（自带 SQLite，无需外部数据库）
-docker run -p 8000:8000 casbin/casdoor:latest
-# 访问 http://localhost:8000
-# 默认管理员: admin / 123
-```
-
-> ⚠️ SQLite 模式仅用于快速体验和开发测试，生产环境请使用 MySQL 或 PostgreSQL。
-
-### Docker Compose 生产部署
-
-```yaml
-version: '3'
-services:
-  casdoor:
-    image: casbin/casdoor:v3.108.0   # 示例版本；部署前以官方发布页为准
-    ports:
-      - "8000:8000"
-    volumes:
-      - ./conf:/conf
-    depends_on:
-      - postgres
-    environment:
-      RUNNING_IN_DOCKER: "true"
-
-  postgres:
-    image: postgres:16
-    environment:
-      POSTGRES_DB: casdoor
-      POSTGRES_USER: casdoor
-      POSTGRES_PASSWORD: <强密码>
-    volumes:
-      - pgdata:/var/lib/postgresql/data
-
-volumes:
-  pgdata:
-```
-
-配置文件 `conf/app.conf` 中指定数据库连接：
-
-```ini
-driverName = postgres
-dataSourceName = "user=casdoor password=<密码> host=postgres port=5432 sslmode=disable dbname=casdoor"
-```
-
-### Kubernetes Helm 部署
-
-```bash
-helm repo add casdoor https://casdoor.github.io/helm-charts
-helm install casdoor casdoor/casdoor \
-  --set database.driver=postgres \
-  --set database.dataSourceName="user=casdoor password=<密码> host=<pg-host> port=5432 sslmode=disable dbname=casdoor"
-```
-
-## 与 Keycloak 对比
-
-| 维度 | Casdoor | Keycloak |
-|------|---------|----------|
-| **语言/栈** | Go + React + Beego | Java + Quarkus + Angular |
-| **部署复杂度** | 低 — 单二进制，配置简单 | 中 — JVM 调优，需理解 Realm/Client 模型 |
-| **前端体验** | 优秀 — 现代 React UI，原生中文 | 一般 — Angular，中文翻译生硬 |
-| **授权模型** | Casbin（ACL/RBAC/ABAC/RESTful）灵活但需手写模型文件 | 自有 RBAC + ABAC + 细粒度权限 |
-| **协议覆盖** | OAuth/OIDC/SAML/CAS/LDAP/SCIM | OAuth/OIDC/SAML/LDAP（无 CAS 原生支持） |
-| **身份联合** | 第三方 IdP 接入 | 内置 Identity Brokering + User Federation |
-| **多租户** | Organization 模型 | Realm 隔离 |
-| **集群/高可用** | 无状态 + 共享数据库，水平扩展 | 支持 Infinispan 集群缓存、多站点 |
-| **维护方** | Casbin 社区 | Red Hat |
-| **SPI/扩展** | 有限 — 主要通过配置和 Casbin 模型扩展 | 丰富 — 17 个 SPI 接口 |
-| **AI 集成** | MCP Gateway + A2A 支持 | 无原生 AI 功能 |
-| **适合团队** | 小型-中型，Go 技术栈，国内场景 | 中大型企业，Java 生态，合规要求高 |
-
-### 选型建议
-
-**选 Casdoor，如果：**
-- 团队主要使用 Go 技术栈
-- 需要现代化 UI，对中文体验要求高
-- 已有或希望使用 Casbin 做细粒度授权
-- 部署规模在中小型（数百个应用、数万用户）
-- 想要简单、快速的部署体验（单二进制即跑）
-
-**选 Keycloak，如果：**
-- 需要完整的企业级 IAM 功能（Identity Brokering、User Federation、Kerberos）
-- 团队是 Java 生态，有 JVM 运维经验
-- 需要丰富的扩展点（SPI）
-- 部署规模大，需要多站点/跨数据中心高可用
-- 合规要求严格，需要 Red Hat SSO 商业支持
-
-> Casdoor 和 Keycloak **不是互斥的**。可以用 Keycloak 做主 IdP，Casdoor 做面向 AI Agent 的身份网关，或反之用 Casdoor 做主 IdP、Keycloak 做特定场景的身份联邦节点。
-
-## 适用与不适用
-
-| 适用场景 | 不适用场景 |
-|----------|------------|
-| 中小团队快速搭建 SSO | 已有深度定制的 Keycloak SPI（迁移成本高） |
-| Go 技术栈项目需要身份服务 | 需要 Kerberos/SPNEGO 集成（Keycloak 更合适） |
-| 需要灵活授权（Casbin ACL/RBAC/ABAC） | 仅需反向代理级认证拦截（用 oauth2-proxy 更轻） |
-| 国内场景，需要原生中文支持 | 多数据中心/跨区域高可用（Keycloak 更成熟） |
-| AI Agent 系统需要身份网关 | 仅需简单 LDAP 目录（直接用 OpenLDAP） |
-
-## 实践建议
-
-1. **从 SQLite 开始体验**：docker run 一条命令即可跑起来，10 分钟了解核心功能
-2. **生产环境用 PostgreSQL**：SQLite 不适合并发，MySQL/PostgreSQL 都支持良好
-3. **Casbin 模型需要学习成本**：如果不是确实需要灵活的授权策略，先用 Casdoor 内置的 RBAC 功能
-4. **关注版本更新**：Casdoor 更新较快（月级发布），升级前务必查看 Changelog 和数据库迁移说明
-5. **监控和日志**：Casdoor 自身提供审计日志，可以使用 Prometheus 拉取应用指标
-6. **备份策略**：定期备份数据库即可（Casdoor 是无状态服务，状态全在数据库中）
-
----
-
-## 延伸阅读
-
-- [Keycloak 架构](/docs/implementation/keycloak-architecture/)：与 Casdoor 的功能对比伴侣
-- [IDaaS 方案对比](/docs/implementation/other-idaas-solutions/)：开源与商业方案的完整选型框架
-- [SAML 2.0](/docs/protocols/saml2/)：Casdoor 支持的 SAML 企业 SSO 协议详解
-- [Casdoor 官方文档](https://casdoor.ai/docs/overview)
-- [Casbin 授权模型](https://casbin.org/docs/overview)
+`ee/` 里的能力不在 Apache 2.0 开源部分里。选型时先核对你要的是开源版还是企业版，不要把两套许可当成同一件事。
 
 ## 本页停在哪
 
-本页停在 Casdoor 的定位、架构、部署和与 Keycloak 的对比。下一页读 [Authentik 用 Flow 编排认证，本身不是反代网关](/docs/implementation/authentik-deep-dive/)。
+本页只回答 Casdoor 干什么、不干什么，以及和 Keycloak、Authentik、oauth2-proxy、Pomerium 的边界。安装、接应用和权限配置以官方文档为准，见 [What is Casdoor](https://casdoor.ai/docs/overview) 和 [Connect an application to Casdoor](https://casdoor.ai/docs/how-to-connect/overview)。本书还没有 Casdoor 的可复现方案页。Keycloak 的产品定位见 [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)。Authentik 的定位见 [Authentik 用 Flow 编排认证，本身不是反代网关](/docs/implementation/authentik-deep-dive/)。入口网关见 [IAM 网关 oauth2-proxy 深度介绍](/docs/implementation/oauth2-proxy-deep-dive/) 和 [Pomerium 深度介绍 — 开源版身份感知代理与代理认证实践](/docs/implementation/pomerium-deep-dive/)。下一页读 [Authentik 用 Flow 编排认证，本身不是反代网关](/docs/implementation/authentik-deep-dive/)。
