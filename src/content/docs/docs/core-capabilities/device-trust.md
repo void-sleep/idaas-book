@@ -26,7 +26,7 @@ NIST 术语表把 non-person entity（NPE）写成：“An entity related to inf
 
 MDM、企业移动管理（enterprise mobility management，EMM）和统一终端管理（unified endpoint management，UEM）是产出这些信号的一类系统，不是 IAM。NIST 术语表把 MDM 写成：“The administration of mobile devices such as smartphones, tablets, computers, laptops, and desktop computers.” 见 [mobile device management (MDM)](https://csrc.nist.gov/glossary/term/mobile_device_management)。SP 800-124r2 写明：“EMM, which is sometimes referred to as UEM (unified endpoint management), is a solution used to deploy, configure, and actively manage mobile devices in an enterprise environment.” 它可以按系统版本、是否越狱或 root、品牌型号或管理客户端版本，限制或阻止访问企业服务。这些动作发生在设备管理侧。IAM 要用的，是它们报出来的状态。
 
-代理或网关也可以观察到设备。NIST SP 800-207 把 PEP 写成可以是客户端上的代理，也可以是资源前的网关。它们处在请求路径上，能把看到的设备材料交给决策侧。观察到了，不等于决策已经做完。网关怎么当 PEP，见零信任页。本页不写 ZTNA 和 VPN。
+代理或网关也可以观察到设备。NIST SP 800-207 把 PEP 写成可以是客户端上的代理，也可以是资源前的网关。它们处在请求路径上，能把看到的设备材料交给决策侧。观察到了，不等于决策已经做完。网关怎么当 PEP，见零信任页。ZTNA 和 VPN 的接入边界见 [ZTNA 换的是接入路径，不是零信任本身](/docs/advanced-topics/ztna-vpn-boundary/)。
 
 ## IAM 用设备信号做访问输入
 
@@ -60,7 +60,7 @@ IAM 不因此变成 MDM。清单、配置、补丁推送、远程擦除，是设
 
 你要解决的是按当前信号放行、拦截或加验，去读条件访问页。本页只交代设备信号从哪来、IAM 用什么。
 
-你要解决的是每一次访问是否仍值得信任，以及 PE、PA、PEP 各停在哪，去读零信任页。设备信号可以给那套架构提供输入，不能单独实现零信任。接入方式是否改成 ZTNA、还是继续用 VPN，也不在本页。
+你要解决的是每一次访问是否仍值得信任，以及 PE、PA、PEP 各停在哪，去读零信任页。设备信号可以给那套架构提供输入，不能单独实现零信任。接入方式是否改成 ZTNA、还是继续用 VPN，见 [ZTNA 换的是接入路径，不是零信任本身](/docs/advanced-topics/ztna-vpn-boundary/)。
 
 ## 本页停在哪
 
