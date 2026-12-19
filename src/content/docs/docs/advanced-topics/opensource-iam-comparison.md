@@ -34,7 +34,7 @@ sidebar:
 | Authentik | 完整开源 IAM，认证流可视化编排 | 自建 IAM，不是反代网关本身 | [Authentik 用 Flow 编排认证，本身不是反代网关](/docs/implementation/authentik-deep-dive/) |
 | Zitadel | 完整开源 IAM，多租户是一等公民 | 许可证 AGPL-3.0 | [Zitadel 用组织隔离租户，本身不是反代网关](/docs/implementation/zitadel-deep-dive/) |
 | Logto | 面向客户身份的开源 CIAM | 客户身份，不是企业目录 IAM | [Logto 面向 SaaS 客户身份，不是企业目录 IAM](/docs/implementation/logto-deep-dive/) |
-| Ory | 按组件拼的身份与授权栈 | 多组件协同，无单进程管理台 | [Ory 开源身份栈深度解析 — Hydra、Kratos、Keto 云原生 IAM 架构](/docs/implementation/ory-deep-dive/) |
+| Ory | 按组件拼的身份与授权栈 | 多组件协同，无单进程管理台 | [Ory 按组件拼认证与授权，不是开箱即用 IAM](/docs/implementation/ory-deep-dive/) |
 | Apereo CAS | 以 Web SSO 为核心的认证服务器 | 完整认证服务器，配置面大 | [Apereo CAS 提供开源企业级 SSO](/docs/implementation/cas-apereo/) |
 | Dex | OIDC 身份代理 | 把上游身份转成 OIDC | [Dex 身份代理 — Kubernetes 原生 OIDC 联邦方案](/docs/implementation/dex-identity/) |
 | Pomerium | 身份感知代理 / 网关 | 入口代理，IdP 另外部署 | [Pomerium 深度介绍 — 开源版身份感知代理与代理认证实践](/docs/implementation/pomerium-deep-dive/) |

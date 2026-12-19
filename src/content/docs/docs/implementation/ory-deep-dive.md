@@ -1,396 +1,72 @@
 ---
-title: "Ory 开源身份栈深度解析 — Hydra、Kratos、Keto 云原生 IAM 架构"
-description: "Ory 开源身份栈解读：Hydra（OAuth2.1/OIDC）、Kratos（身份管理）、Keto（权限引擎）、Oathkeeper（零信任网关）及与 Keycloak 对比选型"
+title: "Ory 按组件拼认证与授权，不是开箱即用 IAM"
+description: "Ory 是可自建的开源身份组件栈：Hydra 管 OAuth 与 OIDC，Kratos 管身份，Keto 管权限，Oathkeeper 管入口。本页先写这套栈干什么、不干什么，以及和 Keycloak 的边界。"
 date: 2026-07-09T00:00:00+08:00
+lastmod: 2026-12-19T00:00:00+08:00
 sidebar:
   order: 52
 ---
 
+Ory 是一套可以自己部署的身份与访问管理（IAM）组件。官方把 Ory Open Source 写成：模块化的云原生服务器，分别解决认证、授权和访问控制；每个服务可以单独运行，也可以拼成一套完整栈。见 [Introduction to Ory Open Source](https://www.ory.com/docs/oss/getting-started)。本书把它放在「按组件拼的身份与授权栈」这一侧，不放在「一台完整身份服务器」那一侧。
 
-Ory 是一套用 Go 编写的云原生、API-first 身份基础设施组件，由 [Ory Corp](https://www.ory.sh) 维护。与 Keycloak 这样的「一体化」IAM 平台不同，Ory 将身份功能拆成多个独立微服务，各自聚焦一个领域：认证（OAuth2/OIDC）、用户管理、权限控制、访问网关。这种架构在云原生团队中很受欢迎——你可以只部署需要的部分，也可以全部组合起来替代自研或商业方案。
-
-各组件以 Apache 2.0 发布。当前稳定版以各自的 GitHub Releases 为准：
-- [Hydra](https://github.com/ory/hydra)：OAuth 2.1 / OIDC 服务器，见 [Hydra Releases](https://github.com/ory/hydra/releases)
-- [Kratos](https://github.com/ory/kratos)：用户认证与身份管理，见 [Kratos Releases](https://github.com/ory/kratos/releases)
-- [Keto](https://github.com/ory/keto)：Zanzibar 风格权限服务器，见 [Keto Releases](https://github.com/ory/keto/releases)
-- [Oathkeeper](https://github.com/ory/oathkeeper)：身份感知反向代理，见 [Oathkeeper Releases](https://github.com/ory/oathkeeper/releases)
-
-Ory Network 是官方托管服务，也可以全部自托管。OpenAI、SAP、ASICS 等公司都在生产环境使用。
-
-## 设计哲学
-
-Ory 的四条核心设计原则：
-
-1. **API-first，无强制 UI**：Kratos 和 Hydra 不提供登录页面——你可以用 React、Vue、原生移动端完全自定义认证界面。这与 Keycloak 的「开箱即用登录页」形成鲜明对比。
-2. **微服务拆分**：认证（Hydra）、身份（Kratos）、权限（Keto）、网关（Oathkeeper）独立部署、独立扩缩容、独立升级。不想要的功能直接不部署。
-3. **标准优先**：Hydra 是少数获得 [OpenID Certified](https://openid.net/certification/) 的 Go 实现之一，完整支持 OAuth 2.1、PKCE、DPoP、mTLS 等安全扩展。
-4. **云原生 DNA**：所有组件天然支持 PostgreSQL / MySQL / CockroachDB，通过环境变量或配置文件驱动，适合容器化与 Kubernetes。
-
-## 架构全景
-
-```mermaid
-flowchart TB
-    subgraph "用户侧"
-        U[用户浏览器]
-        APP[OAuth2 客户端应用]
-    end
-
-    subgraph "Ory 身份栈"
-        direction TB
-        
-        subgraph "Kratos — 身份管理"
-            KRATOS_API[Public API\n注册/登录/设置]
-            KRATOS_ADMIN[Admin API\n用户管理]
-            KRATOS_DB[(用户数据库)]
-        end
-
-        subgraph "Hydra — OAuth2/OIDC"
-            HYDRA_PUBLIC[Public API\n授权/Token]
-            HYDRA_ADMIN[Admin API\nClient 管理]
-            HYDRA_DB[(OAuth2 数据库)]
-        end
-
-        subgraph "Keto — 权限"
-            KETO_WRITE[Write API\n创建关系]
-            KETO_READ[Read API\n权限检查]
-            KETO_DB[(关系数据库)]
-        end
-
-        subgraph "Oathkeeper — 网关"
-            OK_JUDGE[Access Rules\n访问规则引擎]
-            OK_PROXY[Reverse Proxy\n反向代理]
-        end
-    end
-
-    subgraph "下游"
-        SVC[受保护的服务]
-    end
-
-    U -->|登录/注册| KRATOS_API
-    APP -->|OAuth2 授权| HYDRA_PUBLIC
-    HYDRA_PUBLIC -->|验证用户身份| KRATOS_API
-    HYDRA_ADMIN -->|管理 OAuth2 Client| HYDRA_DB
-    KRATOS_ADMIN --> KRATOS_DB
-    KETO_WRITE --> KETO_DB
-    KETO_READ --> KETO_DB
-    OK_JUDGE -->|权限决策| KETO_READ
-    OK_PROXY -->|验证 Token| HYDRA_PUBLIC
-    OK_PROXY --> SVC
-
-    style KRATOS_API fill:#4a90d9,color:#fff
-    style HYDRA_PUBLIC fill:#27ae60,color:#fff
-    style KETO_WRITE fill:#e67e22,color:#fff
-    style OK_PROXY fill:#8e44ad,color:#fff
-```
-
-上图展示了 Ory 各组件之间的关系：Kratos 负责"这个用户是谁"，Hydra 负责"给这个客户端发什么 Token"，Keto 负责"这个用户有没有权限做这件事"，Oathkeeper 在最外层做统一的认证鉴权入口。
-
-关键交互路径：
-1. 用户通过 Kratos API 注册/登录，Kratos 返回 session cookie
-2. 应用发起 OAuth2 授权码流，重定向到 Hydra
-3. Hydra 调用 Kratos 验证用户登录态
-4. 应用拿到 access token，通过 Oathkeeper 代理访问后端
-5. Oathkeeper 向 Hydra 验证 token、向 Keto 查询权限
-
-## 核心组件详解
-
-### Hydra — OAuth 2.1 / OpenID Connect 认证服务器
-
-Hydra **只做 OAuth2/OIDC 协议层面的认证和授权，不做用户管理**。
-
-这意味着 Hydra 没有内置的用户数据库、没有登录页面、没有注册流程。它通过 HTTP API 与 Kratos（或任何外部用户系统）集成，来验证"这个用户是谁"。
-
-**核心能力**：
-- 完整的 OAuth 2.0 / OAuth 2.1 / OIDC 协议实现
-- OpenID Certified（Go 生态中为数不多的认证实现之一）
-- 支持 Authorization Code + PKCE、Client Credentials、Refresh Token、Device Authorization Grant
-- 支持 DPoP (RFC 9449)、mTLS sender-constrained tokens、JWT Profile for OAuth 2.0
-- 原生支持 PAR (Pushed Authorization Requests, RFC 9126)
-- 内置 OAuth 2.0 动态客户端注册（RFC 7591）
-- 支持自定义 Claim、自定义 Consent 页面
-
-**适用场景**：
-- 已有用户系统，需要标准 OAuth2/OIDC 认证层（例如内部 API 网关需要颁发 JWT）
-- 微服务架构中需要一个轻量的 Token 发行和校验中心
-- 需要 OpenID Certification 的合规场景
-- 多租户 SaaS 平台需要为每个租户提供独立 OAuth2 端点
-
-**不适用场景**：
-- 没有现成用户系统的团队——需要同时部署 Kratos 或其他身份管理方案
-- 需要开箱即用登录页面的场景——Hydra 不提供 UI，需要自己开发
-- 需要 SAML 协议支持——Hydra 只做 OAuth2/OIDC（Ory 建议用外部 IdP 桥接）
-
-### Kratos — 云原生用户认证与身份管理
-
-Kratos 是 Ory 的用户身份管理组件，负责所有"与人相关"的事情：注册、登录、密码管理、MFA、社交登录、账户恢复。它同样遵循 API-first 原则——所有功能通过 REST API 暴露，前端完全由你控制。
-
-**核心能力**：
-- 多种认证方式：密码、WebAuthn/Passkey、TOTP、Magic Link、短信/邮件验证码、社交登录（GitHub、Google、Apple 等），SAML 2.0
-- 完整的账户生命周期：注册、邮箱验证、密码重置、账户恢复
-- Session 管理：支持 Cookie-based session 和 API Token
-- 身份 Schema：通过 JSON Schema 定义用户数据结构，支持自定义属性验证
-- 多因素认证（MFA）：可配置为强制或可选，支持 TOTP、WebAuthn、Lookup Secret
-- 自带管理 API：CLI 和 SDK 可用于批量导入和管理用户
-
-**身份 Schema 示例**：
-
-```yaml
-# identity.schema.json
-$schema: http://json-schema.org/draft-07/schema#
-type: object
-properties:
-  traits:
-    type: object
-    properties:
-      email:
-        type: string
-        format: email
-      name:
-        type: object
-        properties:
-          first:
-            type: string
-          last:
-            type: string
-    required:
-      - email
-```
-
-这个 Schema 机制是 Kratos 的一个重要特性——你可以定义用户需要哪些字段，Kratos 会自动验证注册和更新时的数据合法性，而不像 Keycloak 那样所有自定义属性都是扁平的键值对。
-
-**Keycloak 用户属性对比**：
-
-| 特性 | Keycloak | Kratos |
-|------|----------|--------|
-| 用户数据结构 | 扁平键值对属性 | JSON Schema 定义的结构化数据 |
-| 前端 UI | 内置 FTL 模板 | 无 UI，完全自定义 |
-| 社交登录 | 内置 Provider 配置 | 通过 API 配置，可扩展 |
-| MFA | 内置 TOTP、WebAuthn | TOTP、WebAuthn、Lookup Secret、自定义 |
-| 密码策略 | 内置策略引擎 | 通过 JSON Schema 和 Hook 实现 |
-| 扩展方式 | SPI (Java) | WebHook / API-first |
-
-### Keto — Zanzibar 风格权限引擎
-
-Keto 实现的是 Google 在 [Zanzibar 论文](https://research.google/pubs/pub48190/) 中描述的全局授权系统。它的核心理念是：**权限不是"用户有什么角色"，而是"主体对客体有什么关系"**。
-
-这是一个 ReBAC（Relationship-Based Access Control）的实现，比传统的 RBAC 更灵活：
-
-```
-// RBAC 思维
-user1 → role:admin → can:write → document:123
-
-// ReBAC（Keto/Zanzibar）思维
-user1 → owner → document:123  // user1 是 document:123 的 owner
-owner → can_write → document  // owner 关系意味着写权限
-
-// 查询：user1 能否写 document:123？
-// Keto 通过关系图推导：user1 → owner → document:123 → can_write ✓
-```
-
-**核心概念**：
-- **Object**：被访问的资源（如 document:123、project:abc）
-- **Relation**：对象之间的关系（owner、editor、viewer、parent）
-- **Subject**：执行操作的主体（用户、组、服务账号）
-- **Namespace**：对象类型定义（定义每种对象支持哪些关系）
-
-**Namespace 配置示例**：
-
-```yaml
-# keto_namespaces.yaml
-- name: Document
-  relations:
-    owner:
-    editor:
-      union:
-        - this: { owner }
-    viewer:
-      union:
-        - this: { editor }
-        - this: { owner }
-
-- name: Organization
-  relations:
-    member:
-    admin:
-      union:
-        - this: { member }
-```
-
-**适用场景**：
-- Google Drive 风格的共享权限模型（文档 → 文件夹 → 组织 → 域，权限层层继承）
-- 多租户 SaaS 平台中租户内复杂的资源权限
-- 需要"把这个文件夹的只读权限给这个用户组"这种细粒度控制
-
-**不适用场景**：
-- 简单的"管理员/普通用户"二分法——RBAC 更合适
-- 不需要跨对象权限推导的场景
-
-### Oathkeeper — 身份感知反向代理
-
-Oathkeeper 是 Ory 生态的 API 网关/反向代理，定位与 oauth2-proxy 和 Pomerium 类似但更偏向 API 鉴权而非用户应用代理。它通过 Access Rules 定义哪些路径需要什么认证和授权条件。
-
-**核心能力**：
-- 认证：验证 JWT、OAuth2 Token、Cookie Session
-- 授权：调用 Keto 做权限决策、调用远程服务做自定义鉴权
-- 数据变换：将认证后的用户信息注入 HTTP Header（类似 oauth2-proxy 的 `X-Auth-Request-*`）
-- 零信任：每个请求都经过完整的认证 + 鉴权链
-
-```yaml
-# Access Rule 示例
-- id: protect-api
-  match:
-    url: http://my-api.example.com/<**>
-    methods: [GET, POST, PUT, DELETE]
-  authenticators:
-    - handler: jwt
-      config:
-        jwks_urls:
-          - https://hydra.example.com/.well-known/jwks.json
-  authorizer:
-    handler: allow
-  mutators:
-    - handler: header
-      config:
-        headers:
-          X-User-ID: "{{ .Extra.user_id }}"
-          X-User-Email: "{{ .Extra.email }}"
-```
-
-## Ory Network vs 自托管
-
-Ory 提供了两种运行模式：
-
-| 维度 | Ory Network（托管） | 自托管 |
-|------|---------------------|--------|
-| 部署复杂度 | 零运维，开箱即用 | 需要自行管理所有组件 |
-| 可定制性 | UI 完全自定义，API 可控 | 完全控制 |
-| 高可用 | 内置 SLA | 需要自建 |
-| 数据控制 | 数据存储在 Ory Cloud | 数据在自己基础设施 |
-| 费用 | 按 MAU / API 调用计费 | 基础设施成本 |
-| 升级 | 自动 | 手动按节奏升级 |
-| 适合 | 快速启动、不想维护基础设施 | 合规要求、已有 K8s 基础设施 |
-
-## Ory vs Keycloak：选型对比
-
-这是最常被问到的问题。一个简单的概括：**Keycloak 是自成一体的 IAM 平台，Ory 是一套可自由组合的身份积木**。
-
-| 维度 | Keycloak | Ory |
-|------|----------|-----|
-| 架构 | 单体（Quarkus 后端） | 微服务（Hydra + Kratos + Keto + Oathkeeper） |
-| 语言 | Java (Quarkus) | Go |
-| 内置 UI | 完整的管理控制台 + 登录页 | 无（需自行开发） |
-| OAuth2/OIDC | 完整支持 | 完整支持 + OpenID Certified |
-| SAML 2.0 | 完整 IdP 支持 | 仅 Kratos 支持 SAML 作为登录方式 |
-| 用户管理 | 内置，开箱即用 | Kratos 负责，API-first |
-| 权限控制 | RBAC + 细粒度权限 | ReBAC (Keto/Zanzibar) |
-| 扩展性 | SPI 机制 | WebHook + API |
-| 部署复杂度 | 低（一个容器即可运行） | 高（至少 2-3 个服务） |
-| 学习曲线 | 中等 | 较高 |
-| 适合团队规模 | 1-3 人即可运维 | 最好 3-5 人有 Go 经验 |
-| 生产案例 | 全球众多银行、政府、企业 | OpenAI、SAP、ASICS |
-
-**选择 Keycloak 的信号**：
-- 需要一个"部署就能用"的完整 SSO 平台
-- 团队以 Java/DevOps 为主，不想写前端
-- 需要管理控制台、用户自助服务等开箱即用的功能
-- 需要 SAML IdP 能力
-- 对"一体化"感到安心
-
-**选择 Ory 的信号**：
-- 已有或准备自研前端，希望完全控制 UX
-- 团队以 Go/云原生为主，熟悉微服务治理
-- 只需要部分功能（如仅 OAuth2 服务器，已有用户系统）
-- 需要 Zanzibar 级别的细粒度权限
-- 多租户 SaaS 需要为每个租户提供独立的 OAuth2 端点
-
-## 快速部署（Docker Compose）
-
-以下配置启动 Ory 核心三件套（Hydra + Kratos + Keto），适合本地开发和评估：
-
-```yaml
-# docker-compose.yml（开发用途，非生产配置）
-version: "3.9"
-services:
-  postgres:
-    image: postgres:16
-    environment:
-      POSTGRES_USER: ory
-      POSTGRES_PASSWORD: secret
-      POSTGRES_DB: ory
-    ports:
-      - "5432:5432"
-
-  hydra:
-    image: oryd/hydra:v26.2.0
-    ports:
-      - "4444:4444"  # Public
-      - "4445:4445"  # Admin
-    command: serve all --dev
-    environment:
-      - DSN=postgres://ory:secret@postgres:5432/hydra?sslmode=disable
-      - URLS_SELF_ISSUER=https://localhost:4444
-      - URLS_CONSENT=https://localhost:3000/consent
-      - URLS_LOGIN=https://localhost:3000/login
-    depends_on:
-      - postgres
-
-  kratos:
-    image: oryd/kratos:v26.2.0
-    ports:
-      - "4433:4433"  # Public
-      - "4434:4434"  # Admin
-    command: serve -c /etc/config/kratos/kratos.yml --dev
-    volumes:
-      - ./kratos.yml:/etc/config/kratos/kratos.yml
-    environment:
-      - DSN=postgres://ory:secret@postgres:5432/kratos?sslmode=disable
-
-  keto:
-    image: oryd/keto:v26.2.0
-    ports:
-      - "4466:4466"  # Read
-      - "4467:4467"  # Write
-    command: serve -c /etc/config/keto/keto.yml
-    volumes:
-      - ./keto.yml:/etc/config/keto/keto.yml
-    environment:
-      - DSN=postgres://ory:secret@postgres:5432/keto?sslmode=disable
-```
-
-启动后验证：
-
-```bash
-# 检查 Hydra 就绪
-curl -s https://localhost:4444/health/alive | jq .
-
-# 检查 Kratos 就绪
-curl -s http://localhost:4433/health/alive | jq .
-```
-
-## 常见问题（FAQ）
-
-**Q: Ory 能完全替代 Keycloak 吗？**
-
-不能简单地说"能"或"不能"。如果你只需要 OAuth2/OIDC，Hydra 完全可以替代 Keycloak 的认证层。如果你还需要开箱即用的管理控制台、SAML IdP、内置登录页，就需要 Kratos + 前端开发，投入比 Keycloak 大。如果你的场景是"已有用户系统 + 需要 OAuth2 认证"，Ory 可能是更好的选择。
-
-**Q: Ory 适合小团队吗？**
-
-适合有 Go/云原生经验的小团队。Ory 的抽象干净、文档清晰，但你需要应付多个微服务的部署、监控、升级。如果团队只有 1-2 人且没有 Go 经验，Keycloak 的运维成本更低。
-
-**Q: Ory 支持 LDAP 吗？**
-
-Kratos 本身不直接连接 LDAP。Ory 的推荐做法是使用 [Ory Dockertest](https://github.com/ory/dockertest) 或通过 WebHook 集成外部 LDAP。如果需要直接在 IdP 层面使用 LDAP，Keycloak 的用户联邦功能更直接（参考 [Keycloak + LDAP/AD 用户联邦](/docs/solution-blogs/keycloak-ldap-ad-federation/)）。
-
-**Q: Hydra 的 OIDC Certification 是什么？**
-
-这是 OpenID Foundation 对 OIDC Provider 的一致性认证，确保实现严格符合 OpenID Connect 规范。Hydra 是少数获得该认证的 Go 实现之一，意味着如果你需要合规审计或与标准 OIDC 客户端集成，Hydra 的实现更可靠。
-
-## 小结
-
-Ory 代表了一种与 Keycloak 完全不同的 IAM 哲学：不追求"一个制品解决所有问题"，而是通过专注的微服务组合出你需要的身份能力。这种架构在现代云原生团队中越来越受欢迎——它与微服务、Kubernetes、API-first 的思维天然契合。
-
-如果你的团队已经在用 Go、习惯微服务治理、愿意在登录 UI 上投入前端资源，Ory 是一个值得认真评估的方案。如果你的首要目标是"部署即用"，Keycloak 仍然是更务实的选择。
+Hydra、Kratos、Keto、Oathkeeper 的仓库 LICENSE 都是 Apache License 2.0：[Hydra](https://github.com/ory/hydra/blob/master/LICENSE)、[Kratos](https://github.com/ory/kratos/blob/master/LICENSE)、[Keto](https://github.com/ory/keto/blob/master/LICENSE)、[Oathkeeper](https://github.com/ory/oathkeeper/blob/master/LICENSE)。官方也把核心服务写成 Apache 2.0。见上文 Open Source 介绍。许可证允许自建和改源码，不等于免运维。各组件当前稳定版分别以 [Hydra Releases](https://github.com/ory/hydra/releases)、[Kratos Releases](https://github.com/ory/kratos/releases)、[Keto Releases](https://github.com/ory/keto/releases)、[Oathkeeper Releases](https://github.com/ory/oathkeeper/releases) 为准。
+
+## 这套栈干什么
+
+应用需要身份能力时，Ory 让你按职责选服务。完整身份服务器会把管理台和登录页装在一起；Ory 把身份和会话、OAuth 2.0 / OpenID Connect（OIDC）、权限、入口访问控制拆成不同服务器。见上文 Open Source 介绍。
+
+典型拼法是：Kratos 认证用户并维持会话；Hydra 作为 OAuth 2.0 / OIDC 提供方，把登录委托给登录与同意应用；Keto 按关系回答权限；Oathkeeper 在 HTTP 入口拦请求。Hydra 的 README 写明：它是不带用户管理的独立 OAuth 2.0 / OIDC 服务器，可以接 Kratos，也可以接你已有的身份系统。见 [ory/hydra](https://github.com/ory/hydra)。
+
+交付分成三条。Ory Open Source 由你自建。Ory Enterprise License 仍是自建，但是商业许可，带企业能力和支持。Ory Network 由官方托管。见上文 Open Source 介绍和 [Ory Enterprise License](https://www.ory.com/docs/oel/getting-started)。本页不写安装步骤。
+
+## 各组件各干什么
+
+Hydra、Kratos、Keto、Oathkeeper 没有单独专页。下面只写各自的职责，配置和接口以官方文档为准。
+
+**Hydra** 是 OpenID Certified 的 OAuth 2.0 服务器和 OIDC 提供方，负责单点登录、API 访问授权、令牌签发和委托。它不存用户库，登录和同意由你自己的应用完成。见 [Ory Hydra](https://www.ory.com/docs/oss/hydra)、[login and consent](https://www.ory.com/docs/oauth2-oidc/custom-login-consent/flow) 和 [ory/hydra](https://github.com/ory/hydra)。
+
+**Kratos** 管身份、凭据和会话，并提供注册、登录、恢复、验证、资料和多因素认证这些自助流程。官方文档写明它不带 HTML 渲染引擎，登录界面由你自己做，或者走 Ory Network 的 Account Experience。凭据可以是密码、Passkey、验证码或社交登录。见 [Ory Kratos](https://www.ory.com/docs/oss/kratos/intro)、[Credentials](https://www.ory.com/docs/kratos/concepts/credentials) 和 [ory/kratos](https://github.com/ory/kratos)。
+
+**Keto** 按 Google Zanzibar 模型做基于关系的授权，用来回答细粒度权限。它是权限服务，不负责登录。见 [Ory Keto](https://www.ory.com/docs/oss/keto) 和 [ory/keto](https://github.com/ory/keto)。关系授权的模型见 [IAM RBAC、ABAC、ReBAC 授权模型对比与选型指南](/docs/advanced-topics/authorization-models/)。
+
+**Oathkeeper** 在网络入口按身份和策略控制访问：可以当反向代理，也可以给已有 API 网关当决策点。它可以单独用，也可以和 Hydra、Keto 或 Keycloak 一起用。见 [Ory Oathkeeper](https://www.ory.com/docs/oss/oathkeeper) 和 [ory/oathkeeper](https://github.com/ory/oathkeeper)。
+
+官方 Open Source 清单里还有 Polis：把企业 SAML / OIDC 身份提供方接成单点登录。见 [Ory Polis](https://www.ory.com/docs/oss/polis)。本书当前栈页只展开 Hydra、Kratos、Keto、Oathkeeper。
+
+## 它不干什么
+
+Ory 不是一台开箱即用的完整 IAM。开源 Kratos 不带登录页；Hydra 也不带用户库。你要自己准备界面，或者走官方托管。
+
+Hydra 不是用户目录，也不是 SAML 身份提供方（Identity Provider，IdP）。它只做 OAuth 2.0 / OIDC。客户企业要用自己的 SAML 或 OIDC 身份提供方登录时，看 Polis，不要把 Hydra 当成 SAML IdP。
+
+Kratos 不是企业目录。官方把 Kratos 的 B2B 组织和多租户写进企业许可，不在开源构建里。见 [Ory Enterprise License](https://www.ory.com/docs/oel/getting-started)。已有 AD / LDAP 时，不要默认 Kratos 能像 Keycloak 那样做用户联邦。
+
+Keto 不是业务系统的放行点。它可以回答「这个主体对这个对象有没有这条关系」，最终「这个人能不能改这张订单」仍由应用或网关执行。
+
+Oathkeeper 是入口代理，不是 IdP。它不存用户、不签发登录令牌。应用已经会讲 OIDC 时，不必为了登录再套一层代理。
+
+自建时，数据库、反向代理、证书、升级和备份都在你这边。没有人值班这些事，自建带来的是运维负担。
+
+## 和相邻软件差在哪
+
+和 [Keycloak](/docs/fundamentals/what-is-keycloak/) 比，Keycloak 是一台可自建的完整 IAM：自有用户库、管理面、登录页，应用走 OIDC、OAuth 2.0 或 SAML。配置按 Realm 隔离，扩展走 SPI，见 [Keycloak 的身份配置按 Realm 隔离，扩展走 SPI](/docs/implementation/keycloak-architecture/)。Ory 把这些职责拆到不同服务器：要令牌就运行 Hydra，要用户和会话就运行 Kratos，要关系权限就运行 Keto，要入口拦截就运行 Oathkeeper。Keycloak 以 [Apache License 2.0](https://github.com/keycloak/keycloak/blob/main/LICENSE.txt) 发布；Ory 这四个组件也是 Apache 2.0。已经有 Keycloak 运维经验、应用全部能走标准 OIDC / SAML、并且需要管理台和登录页时，不必为了换成多进程再引入 Ory。
+
+和 [Authentik](/docs/implementation/authentik-deep-dive/)、[Casdoor](/docs/implementation/casdoor-deep-dive/)、[Zitadel](/docs/implementation/zitadel-deep-dive/)、[Logto](/docs/implementation/logto-deep-dive/) 比，这些都是完整 IdP：应用把登录交给一台服务器。Ory 允许只部署其中一块。只需要一台带用户库和管理面的 IdP 时，先看这些完整产品，不要先拆 Ory。
+
+和 [Dex](/docs/implementation/dex-identity/) 比，Dex 是 OIDC 身份代理：把上游身份转成下游可用的令牌，不接管用户库。Hydra 也可以接已有用户系统，但它是 OAuth 2.0 / OIDC 服务器，不是「只做协议转换」的代理。只需要把 LDAP 或外部 IdP 转成 OIDC、不想运维完整栈时，先看 Dex。
+
+和 [oauth2-proxy](/docs/implementation/oauth2-proxy-deep-dive/)、[Pomerium](/docs/implementation/pomerium-deep-dive/) 比，后两者站在应用前面做入口认证。Oathkeeper 做的是同一类入口事，但它是 Ory 栈里的代理，不是整套栈。已经有 IdP、只想给没有登录页的 HTTP 应用加一道门时，先看网关；不要把 Hydra 或 Kratos 当成反代。
+
+开源身份软件怎么按职责选，看[开源身份软件按职责选型，不按功能多少排名](/docs/advanced-topics/opensource-iam-comparison/)。本页不排名。完全闭源的商业产品本书不展开介绍。
+
+## 何时用
+
+已有用户系统、只需要一台 OAuth 2.0 / OIDC 服务器时，评估 Hydra。要把注册、登录、会话做成 API、并且愿意自己做登录界面时，评估 Kratos。权限要按对象关系推导，而不是只靠角色时，评估 Keto。应用不会走协议、只能在 HTTP 入口拦请求时，评估 Oathkeeper。这几块都要、并且团队能值班多个服务时，再把它们拼成栈。
+
+需要一台部署就能用的完整 SSO、要管理台和登录页、或者要 SAML 身份提供方时，先看 Keycloak。只需要把上游身份转成 OIDC 时，先看 Dex。已经有 IdP、只缺入口登录门时，看 oauth2-proxy、Pomerium 或 Oathkeeper。团队不接受自建值班、也不走官方托管时，自建不是默认答案。
+
+开源构建、企业许可和 Ory Network 不是同一份能力清单。选型时先核对你要的是哪一条交付，不要把托管或企业版的能力直接当成开源默认能力。
 
 ## 本页停在哪
 
-本页停在 Ory 栈里 Hydra、Kratos、Keto、Oathkeeper 各自的职责。下一页读 [Logto](/docs/implementation/logto-deep-dive/)。
+本页先回答 Ory 这套栈干什么、不干什么，再写 Hydra、Kratos、Keto、Oathkeeper 各自的职责，以及和 Keycloak、完整 IdP、Dex、入口网关的边界。安装和接口以官方文档为准，见 [Introduction to Ory Open Source](https://www.ory.com/docs/oss/getting-started)。本书还没有 Ory 的可复现方案页，也没有把各组件拆成专页。Keycloak 的产品定位见 [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)。入口网关见 [IAM 网关 oauth2-proxy 深度介绍](/docs/implementation/oauth2-proxy-deep-dive/) 和 [Pomerium 深度介绍 — 开源版身份感知代理与代理认证实践](/docs/implementation/pomerium-deep-dive/)。下一页读 [Logto 面向 SaaS 客户身份，不是企业目录 IAM](/docs/implementation/logto-deep-dive/)。
