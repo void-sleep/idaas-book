@@ -16,7 +16,7 @@ OpenBao 的核心价值主张与 Vault 一脉相承：**集中管理所有密钥
 - **语言**：Go
 - **许可证**：MPL-2.0
 - **治理**：Linux Foundation / OpenSSF Sandbox
-- **最新稳定版**：2.5.x（2026 年 7 月）
+- **版本**：以 [GitHub Releases](https://github.com/openbao/openbao/releases) 为准
 - **GitHub**：[openbao/openbao](https://github.com/openbao/openbao)
 
 ## 为什么需要 OpenBao：IAM 视角

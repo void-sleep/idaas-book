@@ -9,7 +9,7 @@ sidebar:
 
 ## Zitadel 简介
 
-Zitadel 是一个用 Go 编写的开源身份与访问管理平台，截至 2026 年 8 月最新稳定版为 **v4.17.1**（AGPL-3.0 许可证），GitHub 约 14,800 星。项目的核心理念是"Identity infrastructure, simplified for you"——通过事件驱动架构和原生多租户设计，把身份基础设施的复杂性封装成简洁的 API 和管理界面。
+Zitadel 是一个用 Go 编写的开源身份与访问管理平台，以 [AGPL-3.0](https://github.com/zitadel/zitadel/blob/main/LICENSE) 发布。当前稳定版以 [GitHub Releases](https://github.com/zitadel/zitadel/releases) 为准。项目的核心理念是"Identity infrastructure, simplified for you"——通过事件驱动架构和原生多租户设计，把身份基础设施的复杂性封装成简洁的 API 和管理界面。
 
 一句话定位：**事件溯源架构 + CQRS + 原生多租户的开源 IAM，适合需要完整审计追踪和多租户隔离的服务型平台**。
 
@@ -145,7 +145,7 @@ Zitadel 的授权分两层：
 services:
   zitadel:
     restart: always
-    image: ghcr.io/zitadel/zitadel:v4.17.1
+    image: ghcr.io/zitadel/zitadel:v4.17.1   # 示例版本；部署前以官方发布页为准
     command: start-from-init --masterkey "MasterkeyNeedsToHave32Characters" --tlsMode disabled
     ports:
       - "8080:8080"
@@ -186,7 +186,7 @@ volumes:
 | 维度 | Zitadel | Keycloak |
 |---|---|---|
 | **技术栈** | Go + Angular | Java/Quarkus |
-| **最新版本** | v4.17.1 | 26.7.3（社区） |
+| **版本** | 以 [Zitadel Releases](https://github.com/zitadel/zitadel/releases) 为准 | 以 [Keycloak Downloads](https://www.keycloak.org/downloads) 为准 |
 | **许可证** | AGPL-3.0 | Apache 2.0 |
 | **数据模型** | 事件溯源 + CQRS | 传统 ORM（JPA/Hibernate） |
 | **审计能力** | 天然完整审计（所有操作都是事件） | 依赖 Event Listener 扩展 |

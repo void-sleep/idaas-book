@@ -9,7 +9,7 @@ sidebar:
 
 ## 什么是 oauth2-proxy？
 
-[oauth2-proxy](https://oauth2-proxy.github.io/oauth2-proxy/) 是一个开源的、轻量级的**身份感知反向代理**。它的工作很简单：拦在应用前面，检查每个 HTTP 请求是否带着有效会话；没有的话，把用户导向 OAuth2/OIDC Provider（比如 Keycloak、GitHub、Google、Dex）去登录，登录成功后再放行。
+[oauth2-proxy](https://oauth2-proxy.github.io/oauth2-proxy/) 是反向代理前的 OAuth2 / OIDC 登录门，以 [MIT](https://github.com/oauth2-proxy/oauth2-proxy/blob/master/LICENSE) 发布。它拦在应用前面，检查每个 HTTP 请求是否带着有效会话；没有的话，把用户导向 OAuth2/OIDC Provider（比如 Keycloak、GitHub、Google、Dex）去登录，登录成功后再放行。
 
 它不存储用户、不管理密码、不签发 Token——这些都是 Provider 的事。oauth2-proxy 只做一件事：**把没有身份的人挡在门外，把有身份的人放进来，并把用户信息（邮箱、用户名、组）通过 HTTP Header 传给后端应用**。
 
@@ -345,7 +345,7 @@ oauth2-proxy --config=/etc/oauth2-proxy.cfg --config-test && echo "config OK"
 - [ ] 启用 `--reverse-proxy` 时已设置 `--trusted-proxy-ip` 为受控代理 IP/CIDR（v7.15.2+ 生产必选项）。
 - [ ] `/oauth2` 路径已路由到 oauth2-proxy（不是只配了 `/oauth2/auth`）。
 - [ ] 若启用 `--signature-key`，已按实际 GAP-Signature 协议完成后端验签联调；没有该需求时不启用。
-- [ ] 镜像版本不低于 v7.15.4（截至 2026-08-24 的最新 release；v7.15.2 及后续版本修复了多个认证绕过/安全问题）。
+- [ ] 镜像版本不低于 v7.15.4（v7.15.2 及后续版本修复了多个认证绕过/安全问题）。当前稳定版以 [GitHub Releases](https://github.com/oauth2-proxy/oauth2-proxy/releases) 为准。
 - [ ] 若使用 Alpha Config，Header 注入配置已迁移到 v7.14.0+ 的嵌套格式。
 - [ ] 回滚方案：删除 Ingress 上的 `auth-url`/`auth-signin` 注解或 Traefik ForwardAuth middleware 引用，保留 oauth2-proxy 实例以便事后复盘。
 

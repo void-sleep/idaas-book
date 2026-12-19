@@ -2,7 +2,7 @@
 title: "Casdoor 用 AI-First 架构做开源 IAM"
 description: "Casdoor 开源 IAM 平台详解：Go + React 架构、Casbin 授权引擎集成、OAuth/OIDC/SAML 多协议支持、Docker/Helm 部署及与 Keycloak 对比选型"
 date: 2026-07-08T00:00:00+08:00
-lastmod: 2026-07-08T00:00:00+08:00
+lastmod: 2026-12-19T00:00:00+08:00
 sidebar:
   order: 47
 ---
@@ -10,7 +10,7 @@ sidebar:
 
 ## Casdoor 简介
 
-Casdoor 是 [Casbin](https://casbin.org/) 社区推出的开源身份与访问管理（IAM）平台，截至 2026 年 7 月最新稳定版为 **v3.108.0**（Apache 2.0 许可证），GitHub 约 13,900 星。
+Casdoor 是 [Casbin](https://casbin.org/) 社区推出的开源身份与访问管理（IAM）平台，以 [Apache 2.0](https://github.com/casdoor/casdoor/blob/master/LICENSE) 发布。当前稳定版以 [GitHub Releases](https://github.com/casdoor/casdoor/releases) 为准。
 
 一句话定位：**UI-first、支持多协议、内置 Casbin 授权的轻量级 IAM 服务器**。它在 2025-2026 年逐步引入 MCP Gateway 和 A2A 协议支持，转向 "AI-First" 路线——这意味着 Casdoor 不仅能做人应用的认证中心，也在尝试成为 AI Agent 之间的身份与授权网关。
 
@@ -132,7 +132,7 @@ docker run -p 8000:8000 casbin/casdoor:latest
 version: '3'
 services:
   casdoor:
-    image: casbin/casdoor:v3.108.0
+    image: casbin/casdoor:v3.108.0   # 示例版本；部署前以官方发布页为准
     ports:
       - "8000:8000"
     volumes:

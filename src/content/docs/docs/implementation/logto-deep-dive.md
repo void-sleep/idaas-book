@@ -7,7 +7,7 @@ sidebar:
 ---
 
 
-Logto 是一个用 TypeScript 编写的现代开源身份基础设施，2022 年由 Silverhand 团队创建，文中记录的稳定版为 **v1.41.0**（2026 年 6 月发布），部署前以官方发布页为准，GitHub 14k+ star，MPL-2.0 协议。它的定位非常明确：**为 SaaS 和 AI 应用提供开箱即用的 CIAM（客户身份与访问管理）**，而不是通用的企业 IAM。
+Logto 是一个用 TypeScript 编写的现代开源身份基础设施，2022 年由 Silverhand 团队创建，以 [MPL-2.0](https://github.com/logto-io/logto/blob/master/LICENSE) 发布。当前稳定版以 [GitHub Releases](https://github.com/logto-io/logto/releases) 为准。官方把它写成面向 SaaS 和 AI 应用的认证基础设施。本书把它放在 CIAM（客户身份与访问管理）一侧，而不是通用的企业目录 IAM。
 
 Logto 的核心差异点在于：把 OIDC / OAuth 2.1 的复杂性封装成开发者只需三步就能接入的 SDK，同时提供多租户（Organization）、企业 SSO、RBAC 和管理控制台，让你不必从头拼 Ory Hydra + Kratos + Keto 的组合。
 
@@ -176,7 +176,7 @@ Logto 官方目前没有提供 Helm Chart，但社区有 [logto-helm](https://gi
 两者都面向 CIAM 场景，但 Logto 是开源的（MPL-2.0），可以自部署，没有按 MAU 收费的账单焦虑。Auth0 的规则（Rules）和 Hooks 更灵活，但相应也更复杂。Logto 适合想快速上线、不想为身份层付费的团队；Auth0 适合预算充裕、不想运维身份服务的团队。
 
 ### Logto 支持 LDAP 吗？
-截至 v1.41.0，Logto 不原生支持 LDAP 用户联邦。如果企业有 AD/LDAP 目录服务，可以通过 LDAP → OIDC 的桥接方案（如 Dex、LemonLDAP）将 LDAP 转为 OIDC 后接入 Logto 的 Enterprise SSO 连接器。Keycloak 在这方面更成熟。
+Logto 是否原生支持 LDAP 用户联邦，以当前版本的官方文档为准，不要沿用旧版本笔记。如果企业有 AD/LDAP 目录服务，常见做法是用 Dex 这类桥把 LDAP 转成 OIDC，再接入 Logto 的 Enterprise SSO 连接器。Keycloak 在用户联邦上更成熟。
 
 ### Logto 的 PostgreSQL 需要多大规格？
 对于中小规模（10 万用户以下），2 vCPU + 4 GB RAM 的 PostgreSQL 实例足够。Logto 的表结构相对精简，没有复杂的缓存写入压力，IOPS 是主要瓶颈。建议开启 `pg_stat_statements` 监控慢查询。

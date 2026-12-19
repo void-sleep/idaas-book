@@ -30,7 +30,7 @@ sidebar:
 
 ## 使用 Keycloak Operator
 
-> 版本提示：Keycloak 官方 GitHub Release 当前可见的 26.7 补丁版本为 `26.7.3`（2026-08-31 发布，官方列为 20 项安全修复、6 项弱点修复和 19 项缺陷修复，集中在 FGAP v2 管理面授权与 OIDC 令牌语义）。安装 Operator 时应把 `keycloak-k8s-resources`、CRD 和 Keycloak 镜像固定到同一版本；不要把下面的版本号当作永久答案，部署前仍需复核 [keycloak.org/downloads](https://www.keycloak.org/downloads)、[Keycloak Releases](https://github.com/keycloak/keycloak/releases) 与 [Operator 安装文档](https://www.keycloak.org/operator/installation)。补丁版本之间的修复差异见 [Keycloak 26.7.3 安全补丁解读](/docs/solution-blogs/keycloak-26-7-3-security-patch/)。
+> 版本提示：当前稳定版以 [keycloak.org/downloads](https://www.keycloak.org/downloads) 和 [Keycloak Releases](https://github.com/keycloak/keycloak/releases) 为准。安装 Operator 时应把 `keycloak-k8s-resources`、CRD 和 Keycloak 镜像固定到同一版本；下面的 `26.7.3` 只是示例，不要当作永久答案。Operator 安装见 [Operator 安装文档](https://www.keycloak.org/operator/installation)。26.7.3 这一补丁本身的修复差异见 [Keycloak 26.7.3 安全补丁解读](/docs/solution-blogs/keycloak-26-7-3-security-patch/)。
 
 ### 安装 Operator
 

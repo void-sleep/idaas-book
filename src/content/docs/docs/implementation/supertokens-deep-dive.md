@@ -7,7 +7,7 @@ sidebar:
 ---
 
 
-SuperTokens 是一个开源的、面向开发者的用户认证与会话管理方案，由 SuperTokens 团队于 2020 年创建，文中记录的稳定版为 **v11.4.5**（2026 年 6 月发布），部署前以官方发布页为准，GitHub 15k+ star。核心用 Java 编写，提供 Node.js、Go、Python、React、React Native、Vanilla JS 等前端/后端 SDK，定位是 **Auth0 / Firebase Auth / AWS Cognito 的开源替代品**。
+SuperTokens 是一个面向开发者的用户认证与会话管理方案，由 SuperTokens 团队于 2020 年创建。Core 仓库里 `ee/` 以外的代码以 [Apache 2.0](https://github.com/supertokens/supertokens-core/blob/master/LICENSE.md) 发布，`ee/` 目录另有企业许可。当前稳定版以 [GitHub Releases](https://github.com/supertokens/supertokens-core/releases) 为准。核心用 Java 编写，提供 Node.js、Go、Python、React、React Native、Vanilla JS 等前端/后端 SDK。官方把它写成开源认证提供者，用来给应用加登录和会话，而不是完整 IAM。
 
 SuperTokens 的核心理念：**把认证做得像你自己写的一样可控，但省掉从头搭建的时间和安全风险。** 和 Keycloak 这类完整 IAM 平台不同，SuperTokens 选择做减法——只关注用户认证和会话管理，不涉及用户联邦、复杂协议代理或企业级身份编排。
 
@@ -121,7 +121,7 @@ services:
       retries: 5
 
   supertokens:
-    image: registry.supertokens.io/supertokens/supertokens-postgresql:v11.4.5
+    image: registry.supertokens.io/supertokens/supertokens-postgresql:v11.4.5   # 示例版本；部署前以官方发布页为准
     depends_on:
       db:
         condition: service_healthy
@@ -143,7 +143,7 @@ volumes:
 |------|-----------|----------|
 | **定位** | 用户认证 + 会话管理 | 完整 IAM / IDaaS 平台 |
 | **核心语言** | Java（Core） | Java（Quarkus） |
-| **许可证** | 核心开源（有限制商业许可） | Apache 2.0 |
+| **许可证** | Core 主体 Apache 2.0，`ee/` 为企业许可 | Apache 2.0 |
 | **部署复杂度** | 低，Docker 单容器即可 | 中高，需 PostgreSQL + 可选的 Infinispan |
 | **协议支持** | OAuth 2.0 / OIDC（通过第三方 IDP） | OIDC / SAML / OAuth 2.0 原生 |
 | **用户联邦** | 不支持 | LDAP / AD / Kerberos |
@@ -172,6 +172,6 @@ SuperTokens Core 本身不充当 OIDC Provider 或 SAML IdP，但它可以对接
 
 ### Q4：SuperTokens 的许可证有什么限制？
 
-SuperTokens Core 使用了一种自定义开源许可，允许免费自托管使用。存在商业版功能（如企业 SSO、高级 MFA）需要付费。在正式用于商业项目前，建议仔细阅读 [SuperTokens 官网许可页](https://supertokens.com/pricing)。
+SuperTokens Core 的 [LICENSE.md](https://github.com/supertokens/supertokens-core/blob/master/LICENSE.md) 写明：`ee/` 以外按 Apache 2.0 发布；`ee/` 目录按 [企业许可](https://github.com/supertokens/supertokens-core/blob/master/ee/LICENSE.md) 使用。自托管前先核对你要启用的功能落在哪一侧，不要把整仓都当成无限制 Apache 2.0，也不要把 Core 主体写成自定义开源许可。
 
 更多源码和文档参见 [SuperTokens GitHub](https://github.com/supertokens/supertokens-core)，部署指南参考 [官方文档](https://supertokens.com/docs)。如需对比其他方案，参见本书 [IDaaS 方案对比](/docs/implementation/other-idaas-solutions/)。
