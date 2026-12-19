@@ -244,4 +244,4 @@ audit:
 
 ## 本页停在哪
 
-本页停在审计事件、日志设计和合规框架。下一页读 [实现与实践](/docs/implementation/)。
+本页停在审计事件、日志设计和合规框架。下一页读 [IGA 审查账号与权限是否仍该保留](/docs/core-capabilities/identity-governance/)。
