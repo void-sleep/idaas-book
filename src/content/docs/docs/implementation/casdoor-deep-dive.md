@@ -183,7 +183,7 @@ helm install casdoor casdoor/casdoor \
 | **身份联合** | 第三方 IDP 接入 | 内置 Identity Brokering + User Federation |
 | **多租户** | Organization 模型 | Realm 隔离 |
 | **集群/高可用** | 无状态 + 共享数据库，水平扩展 | 支持 Infinispan 集群缓存、多站点 |
-| **社区规模** | ~14k Star，中文社区活跃 | ~25k Star，Red Hat 背书，国际社区 |
+| **维护方** | Casbin 社区 | Red Hat |
 | **SPI/扩展** | 有限 — 主要通过配置和 Casbin 模型扩展 | 丰富 — 17 个 SPI 接口 |
 | **AI 集成** | MCP Gateway + A2A 支持 | 无原生 AI 功能 |
 | **适合团队** | 小型-中型，Go 技术栈，国内场景 | 中大型企业，Java 生态，合规要求高 |

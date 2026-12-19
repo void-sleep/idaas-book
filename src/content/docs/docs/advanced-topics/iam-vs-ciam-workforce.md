@@ -186,7 +186,7 @@ Keycloak 确实可以，但默认设计偏向 Workforce IAM。CIAM 场景需要�
 
 ### 误区 2：「Auth0 比 Keycloak 更好做 CIAM」
 
-Auth0 的 CIAM 能力确实强，但按 MAU（月活用户）计费——100 万 MAU 的价格足够雇一个团队维护 Keycloak。关键不是谁更好，而是你的用户规模和预算决定选谁。
+Auth0 按 MAU（月活用户）计费，Keycloak 的成本主要在运维人力和基础设施。选谁取决于用户规模、预算和谁来值班，而不是产品名。
 
 ### 误区 3：「CIAM 就是加个注册页面」
 

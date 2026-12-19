@@ -174,7 +174,7 @@ volumes:
 | **部署复杂度** | Docker Compose 起步，K8s 可用 Helm | Operator/Helm，K8s 原生 |
 | **多租户** | 原生支持 | 通过 Realm 实现 |
 | **资源占用** | 中等（Django + 多个 Outpost） | 较低（Quarkus 单体） |
-| **社区生态** | 增长中，22k+ GitHub star | 成熟，Red Hat 背书 |
+| **维护方** | 社区项目 | Red Hat |
 | **中文体验** | 界面支持中文，文档以英文为主 | 界面支持中文（翻译生硬），中文社区资源更多 |
 
 ### 选择建议
