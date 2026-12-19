@@ -176,7 +176,7 @@ SSO 的"另一面"：如何处理登出？
 - 设备是否符合安全策略？
 - 用户行为是否正常？
 
-任何一个条件不满足，立即吊销 Access Token，中断访问。这是零信任 IAM 架构的核心机制，详见 [零信任 IAM 架构](/docs/advanced-topics/zero-trust-identity/)。
+任何一个条件不满足，立即吊销 Access Token，中断访问。这是零信任 IAM 架构的核心机制，详见 [零信任 IAM 架构](/docs/advanced-topics/zero-trust-identity/)。这里的 CAE 指登录后继续评估访问条件。OpenID 的 CAEP 是 SSF 上的事件配置，和会话吊销、RFC 7009 令牌吊销不是同一件事，见 [SSF 与 CAEP](/docs/protocols/shared-signals-caep/)。
 
 ### 设备信任
 
