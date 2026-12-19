@@ -8,7 +8,7 @@ sidebar:
 
 身份治理与管理（Identity Governance and Administration，IGA）审查已经存在的账号和权限还该不该留着，并把这次审查绑到真实账号上。它回答的是：这个人现在还需要这些权限吗？谁批准过？有没有不该同时落在同一人身上的职责？有没有已经找不到合法所有者的账号？
 
-IAM 是更大的身份与访问能力集，见 [IAM 是什么：身份与访问管理入门](/docs/fundamentals/what-is-iam/)。账号从创建走到注销，见 [身份生命周期从创建管到注销](/docs/fundamentals/identity-lifecycle/)。跨域同步账号状态，见 [SCIM 2.0 是跨域身份同步标准](/docs/protocols/scim-protocol/)。审计记录谁在何时做了什么，见 [IDaaS 审计与合规 — 等保、ISO 27001 与异常检测实践](/docs/core-capabilities/audit-and-compliance/)。本页不写产品部署，也不写特权访问。
+IAM 是更大的身份与访问能力集，见 [IAM 是什么：身份与访问管理入门](/docs/fundamentals/what-is-iam/)。账号从创建走到注销，见 [身份生命周期从创建管到注销](/docs/fundamentals/identity-lifecycle/)。跨域同步账号状态，见 [SCIM 2.0 是跨域身份同步标准](/docs/protocols/scim-protocol/)。审计记录谁在何时做了什么，见 [IDaaS 审计与合规 — 等保、ISO 27001 与异常检测实践](/docs/core-capabilities/audit-and-compliance/)。本页不写产品部署。特权路径上的账号和会话见 [PAM 管特权账号和特权会话，不是最小权限本身](/docs/core-capabilities/privileged-access/)。
 
 ## IGA 审查什么
 
@@ -80,4 +80,4 @@ AC-2 要求为每个账号指定授权用户、组和角色成员关系，以及
 
 ## 本页停在哪
 
-本页写 IGA 作为治理层审查什么，以及它和 IAM、生命周期、SSO、SCIM、审计的边界。下一页读 [实现与实践](/docs/implementation/)。
+本页写 IGA 作为治理层审查什么，以及它和 IAM、生命周期、SSO、SCIM、审计的边界。下一页读 [PAM 管特权账号和特权会话，不是最小权限本身](/docs/core-capabilities/privileged-access/)。
