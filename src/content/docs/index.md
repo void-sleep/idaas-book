@@ -60,7 +60,7 @@ Keycloak 架构剖析、Apereo CAS、Dex 身份代理、方案全景对比与选
 
 | 目标 | 推荐路径 |
 |------|----------|
-| 🔰 快速建立体系 | [简介与阅读指南](/docs/guides/introduction/) → 第 1–4 章 → 第 5–9 章 |
+| 🔰 快速建立体系 | [阅读指南](/docs/) → 第 1–4 章 → 第 5–9 章 |
 | 🔗 做 SSO / 协议接入 | OAuth 2.0 → OpenID Connect → SAML 2.0 → SSO → 集成模式 |
 | 🏗️ 做身份平台选型 | Keycloak 架构 → CAS / Dex → 方案对比 → Kubernetes 部署 |
 | 🛡️ 做权限治理 | AuthN vs AuthZ → RBAC/ABAC/ReBAC → 审计与合规 |
@@ -70,8 +70,7 @@ Keycloak 架构剖析、Apereo CAS、Dex 身份代理、方案全景对比与选
 
 ## 开始阅读
 
-- 📖 **系统阅读**：[完整文档目录](/docs/)
-- 🎯 **按角色选读**：[简介与阅读指南](/docs/guides/introduction/)
+- 📖 **系统阅读**：[阅读指南](/docs/)
 - ⚙️ **动手实践**：[Keycloak 实战指南](/docs/keycloak/)
 
 ---

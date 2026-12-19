@@ -1,20 +1,39 @@
 ---
-title: "IAM 与 IDaaS 技术书"
-description: "IAM 与 IDaaS 中文技术书，覆盖身份认证、授权、OAuth、OIDC、SAML、SCIM、Keycloak 与企业身份工程实践。"
-date: 2024-04-01T00:00:00+08:00
-lastmod: 2024-04-01T00:00:00+08:00
+title: "阅读指南"
+description: "IDaaS Book 的阅读入口：适合谁读、各部分写什么，以及按角色从哪一页开始。"
 sidebar:
-  order: 999
+  order: 1
 ---
 
+左侧导航按「基础 → 协议 → 能力 → 实践 → 高级」排列。术语见[术语表](/docs/glossary/)，落地笔记见[解决方案](/docs/solution-blogs/)。
 
-本书共 5 个部分、24 章，外加 Keycloak 实战指南与术语表。左侧导航按章节顺序排列，也可先看[简介与阅读指南](/docs/guides/introduction/)选择适合自己的阅读路径。
+## 适合谁读
 
-| 部分 | 章节 | 关键词 |
-|------|------|--------|
-| 📘 第一部分：IDaaS 基础 | 第 1–4 章 | 定义与演进、IAM 核心理念、AuthN vs AuthZ、身份生命周期 |
-| 📗 第二部分：协议与标准 | 第 5–9 章 | OAuth 2.0、OpenID Connect、SAML 2.0、LDAP、SCIM |
-| 📙 第三部分：核心能力 | 第 10–13 章 | SSO、MFA、身份联邦与代理、审计与合规 |
-| 📕 第四部分：实现与实践 | 第 14–19 章 | Keycloak、Apereo CAS、Dex、方案对比、集成模式、K8s 部署 |
-| 📓 第五部分：高级主题 | 第 20–24 章 | 授权模型、安全实践、性能扩展、去中心化身份、零信任 |
-| 📎 附录 | — | [术语速查表](/docs/glossary/)、[解决方案博客](/docs/solution-blogs/) |
+- IDaaS / IAM 初学者：建立身份领域的知识体系。
+- 后端与平台工程师：接入 SSO、OAuth、OIDC，需要协议细节。
+- 架构师与技术负责人：做身份平台选型、生产部署与合规决策。
+- 安全工程师：关注零信任、MFA、授权模型与审计。
+- 运维 / SRE：部署、扩展和排障。
+
+## 各部分
+
+| 部分 | 内容 |
+|------|------|
+| [基础](/docs/fundamentals/) | IDaaS / IAM、认证与授权、身份生命周期 |
+| [协议与标准](/docs/protocols/) | OAuth 2.0 / 2.1、OIDC、SAML、LDAP、SCIM、JWT |
+| [核心能力](/docs/core-capabilities/) | 单点登录、多因素认证、联邦、审计 |
+| [实现与实践](/docs/implementation/) | 开源方案、集成模式、生产部署 |
+| [Keycloak 实战](/docs/keycloak/) | 部署、主题、安全、排障 |
+| [高级主题](/docs/advanced-topics/) | 授权模型、安全、多租户、零信任 |
+
+## 按角色阅读
+
+| 角色 | 从这里开始 |
+|------|------------|
+| 初学者 | [基础](/docs/fundamentals/) → [协议与标准](/docs/protocols/) → [核心能力](/docs/core-capabilities/) |
+| 后端 / 平台工程师 | [OAuth 2.0](/docs/protocols/oauth2-deep-dive/) → [OIDC](/docs/protocols/openid-connect/) → [SSO](/docs/core-capabilities/sso-single-sign-on/) → [集成模式](/docs/implementation/integration-patterns/) |
+| 架构师 / 选型 | [方案对比](/docs/advanced-topics/opensource-iam-comparison/) → [授权模型](/docs/advanced-topics/authorization-models/) → [Kubernetes](/docs/implementation/kubernetes-production/) |
+| 安全工程师 | [MFA](/docs/core-capabilities/multi-factor-authentication/) → [审计](/docs/core-capabilities/audit-and-compliance/) → [安全实践](/docs/advanced-topics/security-best-practices/) → [零信任](/docs/advanced-topics/zero-trust-identity/) |
+| 运维 / SRE | [Kubernetes](/docs/implementation/kubernetes-production/) → [性能与扩展](/docs/advanced-topics/performance-and-scaling/) → [Keycloak 排障](/docs/keycloak/troubleshooting/) |
+
+要直接动手，先看 [Keycloak 架构](/docs/implementation/keycloak-architecture/)，再按 [Keycloak 实战](/docs/keycloak/) 配置。

@@ -17,7 +17,7 @@
 
 ## 这本书写什么
 
-- [阅读指南](https://idaas.xlabs.club/docs/guides/introduction/)：全书结构、约定和阅读顺序。
+- [阅读指南](https://idaas.xlabs.club/docs/)：各部分内容和阅读入口。
 - [基础](https://idaas.xlabs.club/docs/fundamentals/)：IDaaS / IAM、认证与授权的区别、身份生命周期。
 - [协议与标准](https://idaas.xlabs.club/docs/protocols/)：OAuth 2.0 / 2.1、OIDC、SAML、LDAP、SCIM、JWT，以及各自的安全边界。
 - [核心能力](https://idaas.xlabs.club/docs/core-capabilities/)：单点登录、多因素认证与 Passkey、身份联邦、审计与合规。

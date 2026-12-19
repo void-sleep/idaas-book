@@ -17,7 +17,7 @@ The text starts with identity and access management fundamentals, then why OAuth
 
 ## What it covers
 
-- [Guide](https://idaas.xlabs.club/docs/guides/introduction/): structure, conventions, and reading order.
+- [Guide](https://idaas.xlabs.club/docs/): sections and where to start.
 - [Foundations](https://idaas.xlabs.club/docs/fundamentals/): IDaaS / IAM, authentication versus authorization, identity lifecycle.
 - [Protocols](https://idaas.xlabs.club/docs/protocols/): OAuth 2.0 / 2.1, OIDC, SAML, LDAP, SCIM, JWT, and their security boundaries.
 - [Capabilities](https://idaas.xlabs.club/docs/core-capabilities/): SSO, MFA and Passkey, federation, audit and compliance.

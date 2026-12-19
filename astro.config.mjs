@@ -40,8 +40,7 @@ export default defineConfig({
       locales: { root: { label: '简体中文', lang: 'zh-CN' } },
       // Hugo's menu tree became `weight`-ordered sections; keep the reading order.
       sidebar: [
-        { label: '概览', collapsed: true, items: [{ slug: 'docs' }] },
-        { label: '阅读指南', collapsed: true, items: [{ autogenerate: { directory: 'docs/guides', collapsed: true } }] },
+        { label: '阅读指南', collapsed: true, items: [{ slug: 'docs' }] },
         { label: '基础', collapsed: true, items: [{ autogenerate: { directory: 'docs/fundamentals', collapsed: true } }] },
         { label: '协议与标准', collapsed: true, items: [{ autogenerate: { directory: 'docs/protocols', collapsed: true } }] },
         { label: '核心能力', collapsed: true, items: [{ autogenerate: { directory: 'docs/core-capabilities', collapsed: true } }] },
