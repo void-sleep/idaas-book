@@ -56,8 +56,11 @@ lastmod: 2026-12-19T00:00:00+08:00
 | 建立体系 | [阅读指南](/docs/) → [基础](/docs/fundamentals/) → [协议与标准](/docs/protocols/) |
 | SSO / 协议接入 | [OAuth 2.0](/docs/protocols/oauth2-deep-dive/) → [OIDC](/docs/protocols/openid-connect/) → [SAML](/docs/protocols/saml2/) → [SSO](/docs/core-capabilities/sso-single-sign-on/) → [集成模式](/docs/implementation/integration-patterns/) |
 | 身份平台选型 | [IDaaS 市场先分成托管服务与开源自建](/docs/implementation/other-idaas-solutions/) → [开源身份软件按职责选型，不按功能多少排名](/docs/advanced-topics/opensource-iam-comparison/) → [实现与实践](/docs/implementation/) → [Kubernetes](/docs/implementation/kubernetes-production/) |
-| 权限治理 | [认证与授权](/docs/fundamentals/authentication-vs-authorization/) → [授权模型](/docs/advanced-topics/authorization-models/) → [审计与合规](/docs/core-capabilities/audit-and-compliance/) |
+| 权限治理 | [认证与授权](/docs/fundamentals/authentication-vs-authorization/) → [授权模型](/docs/advanced-topics/authorization-models/) → [最小权限](/docs/solution-blogs/iam-least-privilege-guide/) → [Keycloak 细粒度权限](/docs/solution-blogs/keycloak-fine-grained-authz/) → [审计与合规](/docs/core-capabilities/audit-and-compliance/) |
+| 机器身份 | [OAuth 2.0](/docs/protocols/oauth2-deep-dive/) → [协议选型](/docs/advanced-topics/iam-protocol-selection-guide/) → [Keycloak Admin API](/docs/keycloak/admin-api/) → [OpenBao](/docs/implementation/openbao-deep-dive/) |
 | 安全增强 | [MFA](/docs/core-capabilities/multi-factor-authentication/) → [安全实践](/docs/advanced-topics/security-best-practices/) → [零信任](/docs/advanced-topics/zero-trust-identity/) |
+
+机器身份目前没有能力专页。上面这条路径停在客户端凭证、Keycloak 服务账号和 OpenBao 的密钥定位。
 
 动手实践可从 [实现与实践](/docs/implementation/) 或 [Keycloak 实战](/docs/keycloak/) 进入。
 

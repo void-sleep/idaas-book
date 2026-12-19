@@ -11,6 +11,8 @@ sidebar:
 
 - IDaaS / IAM 初学者：建立身份领域的知识体系。
 - 后端与平台工程师：接入 SSO、OAuth、OIDC，需要协议细节。
+- 权限治理：划清认证与授权，选定授权模型，落地最小权限并留下审计。
+- 机器身份：服务间调用、服务账号和密钥。本书目前没有能力专页，路径停在已有页。
 - 架构师与技术负责人：做身份平台选型、生产部署与合规决策。
 - 安全工程师：关注零信任、MFA、授权模型与审计。
 - 运维 / SRE：部署、扩展和排障。
@@ -33,9 +35,13 @@ sidebar:
 |------|------------|
 | 初学者 | [基础](/docs/fundamentals/) → [协议与标准](/docs/protocols/) → [核心能力](/docs/core-capabilities/) |
 | 后端 / 平台工程师 | [OAuth 2.0](/docs/protocols/oauth2-deep-dive/) → [OIDC](/docs/protocols/openid-connect/) → [SSO](/docs/core-capabilities/sso-single-sign-on/) → [集成模式](/docs/implementation/integration-patterns/) |
+| 权限治理 | [认证与授权](/docs/fundamentals/authentication-vs-authorization/) → [授权模型](/docs/advanced-topics/authorization-models/) → [最小权限](/docs/solution-blogs/iam-least-privilege-guide/) → [Keycloak 细粒度权限](/docs/solution-blogs/keycloak-fine-grained-authz/) → [审计](/docs/core-capabilities/audit-and-compliance/) |
+| 机器身份 | [OAuth 2.0](/docs/protocols/oauth2-deep-dive/) → [协议选型](/docs/advanced-topics/iam-protocol-selection-guide/) → [Keycloak Admin API](/docs/keycloak/admin-api/) → [OpenBao](/docs/implementation/openbao-deep-dive/) |
 | 架构师 / 选型 | [IDaaS 市场先分成托管服务与开源自建](/docs/implementation/other-idaas-solutions/) → [开源身份软件按职责选型，不按功能多少排名](/docs/advanced-topics/opensource-iam-comparison/) → [授权模型](/docs/advanced-topics/authorization-models/) → [Kubernetes](/docs/implementation/kubernetes-production/) |
 | 安全工程师 | [MFA](/docs/core-capabilities/multi-factor-authentication/) → [审计](/docs/core-capabilities/audit-and-compliance/) → [安全实践](/docs/advanced-topics/security-best-practices/) → [零信任](/docs/advanced-topics/zero-trust-identity/) |
 | 运维 / SRE | [Kubernetes](/docs/implementation/kubernetes-production/) → [性能与扩展](/docs/advanced-topics/performance-and-scaling/) → [Keycloak 排障](/docs/keycloak/troubleshooting/) |
+
+机器身份目前没有能力专页。这条路径停在客户端凭证、Keycloak 服务账号和 OpenBao 的密钥定位。
 
 要直接动手，先看 [Keycloak 的身份配置按 Realm 隔离，扩展走 SPI](/docs/implementation/keycloak-architecture/)，再按 [Keycloak 实战](/docs/keycloak/) 配置。
 
