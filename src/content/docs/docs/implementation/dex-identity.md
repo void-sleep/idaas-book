@@ -1,294 +1,52 @@
 ---
-title: "Dex 身份代理 — Kubernetes 原生 OIDC 联邦方案"
-description: "Dex 身份代理架构与配置解析：作为 OIDC 身份代理而非完整 IAM 系统，与 Keycloak 的定位区别及 Kubernetes 集成最佳实践"
+title: "Dex 把上游身份转成 OIDC，不接管用户库"
+description: "Dex 是开源 OIDC 身份代理：把 LDAP、SAML 或其他上游身份转成下游可用的令牌。本页只写它干什么、不干什么，以及和 Keycloak、oauth2-proxy 的边界。"
 date: 2024-04-03T00:00:00+08:00
+lastmod: 2026-12-19T00:00:00+08:00
 sidebar:
   order: 43
 ---
 
+Dex 是一台 OpenID Connect（OIDC）身份服务。应用只跟 Dex 谈 OIDC；用户实际在哪登录，由 Dex 的 connector 转到 LDAP、SAML，或 GitHub、Google 这类上游。官方把它写成：用 OIDC 给其他应用做认证，并通过 connector 把认证委托出去。见 [Dex 文档](https://dexidp.io/docs/) 和 [dexidp/dex](https://github.com/dexidp/dex)。
 
-## Dex 的设计定位
+它以 [Apache License 2.0](https://github.com/dexidp/dex/blob/master/LICENSE) 发布。CNCF 景观里当前成熟度是 Sandbox，2020-06-25 接受。截至 2026-12-19，GitHub 最新发行版是 [v2.46.1](https://github.com/dexidp/dex/releases/tag/v2.46.1)。
 
-Dex 最初由 CoreOS 开发，现由 dexidp 社区维护（CNCF 生态相关），专门为 Kubernetes 生态设计。它的定位非常精准：
+## 它干什么
 
-> **Dex 不是一个完整的 IAM 系统，它是一个 OIDC 身份代理。**
+客户端把浏览器送到 Dex。Dex 按配置选一个 connector，让用户在上游完成认证，再签发自己的 ID Token。下游只验证 Dex 的 issuer、签名和 audience，不必各自实现 LDAP bind 或 GitHub OAuth。
 
-Dex 不做的事：
-- 不存储用户（用户数据在外部 IdP）
-- 不提供用户管理 UI
-- 不提供授权管理（RBAC 由 Kubernetes 的 RBAC 处理）
+Kubernetes API Server 能消费这种 ID Token：它用 Dex 的公钥验签，再把某个 claim 当成用户名，把 `groups` 交给 RBAC。见 [Kubernetes OpenID Connect Tokens](https://kubernetes.io/docs/reference/access-authn-authz/authentication/#openid-connect-tokens) 和 [Dex 的 Kubernetes 指南](https://dexidp.io/docs/guides/kubernetes/)。Grafana、Argo CD 这类已经会讲 OIDC 的软件，也可以把 Dex 当 issuer。
 
-Dex 做的事：
-- 连接各种上游 IdP（LDAP、AD、GitHub、Google、SAML 等）
-- 统一输出为 OIDC
-- 为 Kubernetes 提供 OIDC 认证
+Dex 自己要持久化签名密钥、授权码和 refresh token。存储后端可以是内存、SQLite、PostgreSQL、MySQL、etcd 或 Kubernetes CRD，见 [Storage](https://dexidp.io/docs/storage/)。这些是 Dex 的运行状态，不是企业用户目录。
 
-### 什么时候用 Dex？
+开发配置里可以打开一小份本地口令表（`enablePasswordDB`）。那是演示和应急入口，替代不了 LDAP / AD。
 
-- 你的 Kubernetes 集群需要对接企业 AD/LDAP 进行认证
-- 你只需要一个轻量级的 OIDC 桥接
-- 你不想部署完整的 Keycloak
+## 它不干什么
 
-### 什么时候不用 Dex？
+Dex 不提供用户生命周期管理，也没有 Keycloak 那种管理控制台。入职、离职、改组、重置密码，仍在上游目录或身份源完成。
 
-- 你需要用户管理界面
-- 你需要丰富的授权策略
-- 你需要支持多种下游协议（如 SAML）
-- 你需要自定义认证流程
+它不做授权引擎。令牌里可以带组，Kubernetes 里谁能看 Pod、谁能改 Deployment，仍由集群 RBAC 决定。
 
-## Dex 架构
+下游协议只有 OIDC。应用如果只接受 SAML，Dex 帮不上忙。上游可以是 SAML，但官方文档写明 SAML connector 目前无人维护，并在考虑弃用，见 [SAML 2.0 connector](https://dexidp.io/docs/connectors/saml/)。SAML 登录也拿不到 refresh token；`kubectl` 这类要离线刷新的客户端会卡住。
 
-```
-          ┌─────────────────────────┐
-          │       Dex Server        │
-          │                         │
-          │  ┌───────────────────┐  │
-          │  │  Connectors       │  │
-          │  │  ┌──────┐┌──────┐ │  │
-          │  │  │ LDAP ││ OIDC │ │  │
-          │  │  └──────┘└──────┘ │  │
-          │  │  ┌──────┐┌──────┐ │  │
-          │  │  │ SAML ││GitHub│ │  │
-          │  │  └──────┘└──────┘ │  │
-          │  │  ┌──────┐┌──────┐ │  │
-          │  │  │Google││ AD   │ │  │
-          │  │  └──────┘└──────┘ │  │
-          │  └───────────────────┘  │
-          │                         │
-          │  统一输出：OIDC Provider │
-          └───────────┬─────────────┘
-                      │
-      ┌───────────────┼───────────────┐
-      ▼               ▼               ▼
- [Kubernetes]    [Grafana]      [Istio]
-```
+它也不是入口网关。浏览器访问一个没有登录页的内部站点时，拦请求、种会话 Cookie 的是 oauth2-proxy 或 Pomerium，不是 Dex。
 
-## Dex 配置
+## 和相邻方案差在哪
 
-### 基本配置结构
+和 [Keycloak](/docs/fundamentals/what-is-keycloak/) 比，Keycloak 是完整 IAM 服务器：自有用户库、管理面、OIDC 与 SAML 下游。Dex 把已有身份源转成 OIDC。已经用 Keycloak 管用户时，多数集群直接把 API Server 指向 Keycloak 即可，见 [Keycloak 直连 Kubernetes OIDC](/docs/solution-blogs/keycloak-kubernetes-rbac/)。只有还要把多种上游收成一个 issuer，或每个集群单独放一个很薄的代理时，才值得在 Keycloak 前面再加 Dex。
 
-```yaml
-# config.yaml
-issuer: https://dex.example.com
+和 [Apereo CAS](/docs/implementation/cas-apereo/) 比，CAS 的历史定位是 Web SSO 认证服务器，协议面更宽。Dex 的协议面窄，换来的是 connector 模型。
 
-storage:
-  type: kubernetes
-  config:
-    inCluster: true
+和 [oauth2-proxy](/docs/implementation/oauth2-proxy-deep-dive/)、[Pomerium](/docs/implementation/pomerium-deep-dive/) 比，后两者站在应用前面做入口认证。Dex 签发令牌；网关验证令牌或会话。两者经常串在一起，职责不重叠。
 
-web:
-  http: 0.0.0.0:5556
-  # TLS 配置在生产环境必须
+开源身份软件怎么按职责选，看[开源 IAM 对比与选型](/docs/advanced-topics/opensource-iam-comparison/)。
 
-# OIDC 客户端配置
-staticClients:
-  - id: kubernetes
-    redirectURIs:
-      - 'http://localhost:8000'
-    name: 'Kubernetes'
-    secret: 'generated-client-secret'
+## 何时用
 
-# 上游连接器
-connectors:
-  - type: ldap
-    id: ldap
-    name: LDAP
-    config:
-      host: ldap.example.com:636
-      insecureNoSSL: false
-      bindDN: cn=admin,dc=example,dc=com
-      bindPW: admin-password
-      userSearch:
-        baseDN: ou=users,dc=example,dc=com
-        filter: "(objectClass=inetOrgPerson)"
-        username: uid
-        idAttr: uid
-        emailAttr: mail
-        nameAttr: displayName
-      groupSearch:
-        baseDN: ou=groups,dc=example,dc=com
-        filter: "(objectClass=groupOfNames)"
-        userMatchers:
-          - userAttr: DN
-            groupAttr: member
-        nameAttr: cn
+目录或现有 IdP 已经在管账号，下游只会讲 OIDC，尤其是 Kubernetes API Server 或同类控制面时，再评估 Dex。需要自建用户、管理界面、MFA 策略或 SAML 下游时，看 Keycloak。需要保护没有内置登录的 HTTP 应用时，看网关，不要把 Dex 当成反向代理。
 
-  - type: github
-    id: github
-    name: GitHub
-    config:
-      clientID: $GITHUB_CLIENT_ID
-      clientSecret: $GITHUB_CLIENT_SECRET
-      redirectURI: https://dex.example.com/callback
-      orgs:
-        - name: my-org
-          teams:
-            - platform-team
-```
+SAML 上游先核对官方对 connector 的维护状态，不要默认走这条路。
 
-### 连接器类型
+## 本页停在哪
 
-Dex 支持的连接器：
-
-| 连接器 | 说明 |
-|--------|------|
-| LDAP | 标准的 LDAP/AD 目录 |
-| OIDC | 任何 OpenID Connect 提供方 |
-| SAML | SAML 2.0 身份提供方 |
-| GitHub | GitHub 组织和团队 |
-| Google | Google Workspace / Cloud Identity |
-| Microsoft | Azure AD / Microsoft 365 |
-| GitLab | GitLab 实例 |
-| OpenShift | Red Hat OpenShift |
-| Bitbucket | Bitbucket Cloud |
-| LinkedIn | LinkedIn 社交登录 |
-
-## Kubernetes 集成
-
-### Kubernetes API Server 配置
-
-```
-# kube-apiserver 启动参数
---oidc-issuer-url=https://dex.example.com
---oidc-client-id=kubernetes
---oidc-username-claim=email
---oidc-groups-claim=groups
-```
-
-### kubectl 配置
-
-> 注意：Kubernetes client-go 的 `auth-provider` 字段已自 v1.26 起被移除，旧式 `auth-provider: oidc` 在新版 kubectl 中不再可用，应改用 `exec` 插件调用 `kubelogin`。
-
-```yaml
-# ~/.kube/config（基于 exec 插件 + kubelogin）
-users:
-  - name: zhangsan
-    user:
-      exec:
-        apiVersion: client.authentication.k8s.io/v1
-        command: kubelogin
-        args:
-          - get-token
-          - --oidc-issuer-url=https://dex.example.com
-          - --oidc-client-id=kubernetes
-```
-
-### 使用 kubelogin
-
-[kubelogin](https://github.com/int128/kubelogin) 是更友好的方式：
-
-```bash
-kubectl oidc-login setup \
-  --oidc-issuer-url=https://dex.example.com \
-  --oidc-client-id=kubernetes \
-  --oidc-client-secret=generated-client-secret
-```
-
-## Dex 的高可用部署
-
-### Kubernetes 部署
-
-```yaml
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: dex
-spec:
-  replicas: 2
-  selector:
-    matchLabels:
-      app: dex
-  template:
-    metadata:
-      labels:
-        app: dex
-    spec:
-      containers:
-      - name: dex
-        image: ghcr.io/dexidp/dex:v2.38.0   # 示例版本，部署时请改用最新稳定 tag
-        args: ["dex", "serve", "/etc/dex/config.yaml"]
-        ports:
-        - containerPort: 5556
-        - containerPort: 5558  # metrics
-        env:
-        - name: GITHUB_CLIENT_ID
-          valueFrom:
-            secretKeyRef:
-              name: dex-credentials
-              key: github-client-id
-        - name: GITHUB_CLIENT_SECRET
-          valueFrom:
-            secretKeyRef:
-              name: dex-credentials
-              key: github-client-secret
-        volumeMounts:
-        - name: config
-          mountPath: /etc/dex
-      volumes:
-      - name: config
-        configMap:
-          name: dex-config
-```
-
-### 存储选项
-
-Dex 支持多种存储后端：
-
-| 存储 | 适合场景 |
-|-----|---------|
-| Kubernetes CRD | Kubernetes 原生部署 |
-| PostgreSQL | 企业级可靠性 |
-| MySQL | 常见企业数据库 |
-| SQLite3 | 单节点，测试环境 |
-| Memory | 仅测试 |
-
-> 注：Dex 早期版本曾提供 etcd 存储，新版（v2.31+）已移除，当前版本不再支持 etcd 作为 storage 后端。
-
-## Dex vs Keycloak 选择决策
-
-```
-需要以下功能？
-├─ 用户管理界面？
-│   └─ 是 → Keycloak
-│
-├─ 用户自助服务（注册、改密码）？
-│   └─ 是 → Keycloak
-│
-├─ 多种下游协议（SAML + OIDC + LDAP）？
-│   └─ 是 → Keycloak
-│
-├─ 复杂的认证流程定制？
-│   └─ 是 → Keycloak
-│
-├─ 授权策略管理（RBAC/ABAC）？
-│   └─ 是 → Keycloak
-│
-└─ 只需要 OIDC 代理？只给 K8s 用？
-    └─ 是 → Dex
-```
-
-## 小结
-
-Dex 是 Kubernetes 世界中"做一件事并把它做好"的典型代表。它不试图成为完整的 IAM 平台，而是专注于将各种身份源桥接到 OIDC。对于以 Kubernetes 为中心的基础设施，Dex + Kubernetes RBAC 是一个轻量而强大的组合。如果需要更完整的 IDaaS 能力，Keycloak 是更合适的选择。
-
-## 常见问题（FAQ）
-
-### Dex 和 Keycloak 可以一起用吗？
-
-可以，而且有两种常见模式：
-
-1. **Keycloak 作为上游，Dex 作为 OIDC 代理**（最常用于 Kubernetes 认证）：Keycloak 管理用户，Dex 的 OIDC connector 对接 Keycloak，Dex 再向 Kubernetes API Server 提供 OIDC。详见 [Dex + Keycloak 联合身份实战](/docs/solution-blogs/dex-keycloak-federation/)。
-
-2. **Dex 作为上游，Keycloak 作为下游**：Dex 对接多个上游 IdP（LDAP、GitHub、Google Workspace 等），Keycloak 消费 Dex 的统一 OIDC，再由 Keycloak 向应用输出 SAML/OIDC。适合已有 Keycloak 但需要 Keycloak 不原生支持的上游身份源的场景。
-
-### Dex 支持 SAML 吗？
-
-Dex 作为 OIDC 输出方，不直接向下游提供 SAML。但 Dex 可以作为 SAML Service Provider 对接上游 SAML IdP（如 ADFS、Okta）。如果下游应用需要 SAML，用 Keycloak 接在 Dex 后面。
-
-### Dex 的用户存在哪里？
-
-Dex 不存储用户数据。用户数据全在外部 IdP（LDAP、AD、GitHub、OIDC 提供商等），Dex 只做代理。这意味着用户生命周期管理（入职、离职、密码重置）在原 IdP 完成。
-
-### Kubernetes 之外的场景适合用 Dex 吗？
-
-Dex 设计上紧密耦合 Kubernetes OIDC 认证。虽然它也能对接其他 OIDC Relying Party（例如 oauth2-proxy），但如果你的场景不是以 Kubernetes 为中心，Keycloak 或 CAS 通常是更合适的选择。
+本页只回答 Dex 干什么、不干什么，以及和相邻软件的边界。把 OpenLDAP 接到 Dex、核对 ID Token 里的 `email` 和 `groups`，见 [用 Dex 把 OpenLDAP 接到 Kubernetes OIDC](/docs/solution-blogs/dex-identity-federation/)。上游已经是 Keycloak 时，见 [Dex + Keycloak 联合身份](/docs/solution-blogs/dex-keycloak-federation/)。
