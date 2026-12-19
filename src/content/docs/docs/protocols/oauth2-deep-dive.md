@@ -1,13 +1,13 @@
 ---
 title: "OAuth 2.0 用授权模式签发和约束令牌"
-description: "企业 IAM OAuth 2.0 授权框架完整剖析：授权码流程与 PKCE、四种 Grant Type 对比、Token 管理与刷新、OAuth 2.1 迁移及 IAM 安全最佳实践"
+description: "OAuth 2.0 用授权模式签发令牌。公开客户端与机密客户端按能否保管凭证来选。Client Credentials 只给机密客户端；PKCE 不改变客户端类型。"
 date: 2024-02-01T00:00:00+08:00
 sidebar:
   order: 21
 ---
 
 
-本页讲 OAuth 2.0 的授权模式、令牌和安全边界。授权码与 PKCE 见[授权码与 PKCE](/docs/protocols/oauth2-authorization-code-pkce/)，版本差异见 [OAuth 2.1](/docs/protocols/oauth2.1-changes/)，持有证明见 [DPoP](/docs/protocols/oauth2-dpop/)，攻击路径见[攻击面](/docs/protocols/oauth2-attack-surface/)。
+本页讲 OAuth 2.0 的授权模式、令牌和安全边界，并判断公开客户端与机密客户端怎么选。授权码与 PKCE 见[授权码与 PKCE](/docs/protocols/oauth2-authorization-code-pkce/)，版本差异见 [OAuth 2.1](/docs/protocols/oauth2.1-changes/)，持有证明见 [DPoP](/docs/protocols/oauth2-dpop/)，攻击路径见[攻击面](/docs/protocols/oauth2-attack-surface/)。
 
 ## 设计哲学
 
@@ -45,6 +45,28 @@ OAuth 2.0 定义了四个核心角色（[RFC 6749 §1.1](https://www.rfc-editor.
 客户端（Client） --(E) 访问令牌--> 资源服务器（Resource Server）
 客户端（Client） <--(F) 受保护资源-- 资源服务器（Resource Server）
 ```
+
+## 公开客户端与机密客户端
+
+客户端类型看它能不能保管凭证，和有没有人坐在屏幕前无关（[RFC 6749 §2.1](https://www.rfc-editor.org/rfc/rfc6749#section-2.1)）。RFC 6749 把划分写成 “based on their ability to authenticate securely with the authorization server (i.e., ability to maintain the confidentiality of their client credentials)”。
+
+- **机密客户端（confidential client）**：能保管凭证。RFC 6749 的例子是跑在受控服务器上的应用，凭证访问受限；也可以用其他安全的客户端认证方式。Web 应用作为机密客户端时，凭证和访问令牌留在服务器上，资源所有者拿不到。
+- **公开客户端（public client）**：保管不了凭证。RFC 6749 的例子是跑在资源所有者设备上的客户端，例如已安装的原生应用，或在浏览器里执行的应用。原生应用里若写入客户端认证凭证，规范假定这些凭证可以被提取。
+
+SPA、移动安装包或桌面应用里写进 `client_secret`，这串字符串存在，客户端仍按公开客户端处理。浏览器应用的协议数据和凭证对资源所有者容易拿到；原生应用同理。授权服务器 SHOULD NOT 对客户端类型做假设。
+
+怎么选：
+
+| 客户端跑在哪 | 类型 | 授权上怎么走 |
+|---|---|---|
+| 后端 Web 应用、能保管 secret 或私钥的服务 | 机密 | 授权码 + PKCE；无用户的服务间调用用 Client Credentials |
+| SPA 需要 Refresh Token | 浏览器代码仍是公开客户端 | 本书路径是让 BFF 以机密客户端身份持有令牌，见 [IAM BFF 模式与 SPA Token 安全](/docs/solution-blogs/iam-bff-spa-token-architecture/) |
+| 原生 App、桌面应用、CLI | 公开 | 授权码 + PKCE；不要把 secret 打进安装包 |
+| 电视、打印机等输入受限设备 | 通常是公开客户端 | 授权模式另选 Device Flow；Device Flow 不是客户端类型 |
+
+Client Credentials 只能由机密客户端使用（[RFC 6749 §4.4](https://www.rfc-editor.org/rfc/rfc6749#section-4.4)）：“The client credentials grant type MUST only be used by confidential clients.”
+
+PKCE 证明兑换授权码的一方持有当初的 `code_verifier`，用来防授权码拦截（[RFC 7636](https://www.rfc-editor.org/rfc/rfc7636)）。它不把公开客户端变成机密客户端。[RFC 9700](https://www.rfc-editor.org/rfc/rfc9700) 规定公开客户端 MUST 使用 PKCE，机密客户端 RECOMMENDED。OAuth 2.1 仍是 [Internet-Draft](https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/)。
 
 ## 授权模式（Grant Types）
 
@@ -116,7 +138,7 @@ code=yyy&code_verifier=zzz&...
 
 ### 客户端凭证模式（Client Credentials）
 
-用于**机器对机器（M2M）**通信的场景（[RFC 6749 §4.4](https://www.rfc-editor.org/rfc/rfc6749#section-4.4)）。客户端用自己的凭证（client_id + client_secret 或 private key）直接换取 token。
+用于**机器对机器（M2M）**通信的场景（[RFC 6749 §4.4](https://www.rfc-editor.org/rfc/rfc6749#section-4.4)）。该授权类型 MUST only be used by confidential clients。客户端用自己的凭证（client_id + client_secret 或 private key）直接换取 token。公开客户端即使带了 secret 字符串，也不能走这一模式。
 
 ```
 客户端         授权服务器
@@ -193,7 +215,7 @@ graph TD
 | 隐式模式 | （历史）纯前端 SPA | ✅ 用户授权 | token 直接在 URL 返回 | ❌ 已移除 |
 | ROPC 密码模式 | （历史）遗留系统 | ✅ 用户给密码 | 用用户密码换 token | ❌ 已移除 |
 
-> **决策原则**：新项目一律使用**授权码 + PKCE**。如果有特殊设备场景，用**设备授权模式**。服务间调用用**客户端凭证**；服务间调用需要**保持用户身份**并换受众时用**令牌交换**（协议设计见 [Token Exchange 用已有令牌换受众与 scope](/docs/protocols/oauth2-token-exchange/)；Keycloak 的 Standard Token Exchange V2 配置与 Legacy V1 差异见 [Keycloak Token Exchange 实战](/docs/solution-blogs/keycloak-token-exchange/)）。如果在维护使用隐式/ROPC 的旧系统，尽快迁移。
+> **决策原则**：先判断公开客户端还是机密客户端，再选授权模式。新项目一律使用**授权码 + PKCE**。如果有特殊设备场景，用**设备授权模式**。服务间调用用**客户端凭证**，且只给机密客户端；服务间调用需要**保持用户身份**并换受众时用**令牌交换**（协议设计见 [Token Exchange 用已有令牌换受众与 scope](/docs/protocols/oauth2-token-exchange/)；Keycloak 的 Standard Token Exchange V2 配置与 Legacy V1 差异见 [Keycloak Token Exchange 实战](/docs/solution-blogs/keycloak-token-exchange/)）。如果在维护使用隐式/ROPC 的旧系统，尽快迁移。
 
 ## Token 详解
 
@@ -219,7 +241,7 @@ Refresh Token 的特点：
 - 有效期较长（数小时到数天）
 - 启用 Refresh Token Rotation（[RFC 9700 §2.2.2](https://www.rfc-editor.org/rfc/rfc9700#section-2.2.2)）：每次使用后发放新 RT、旧 RT 失效；若检测到旧 RT 被重用，应立即吊销该令牌链
 - 泄露后可以吊销该令牌链
-- 仅在后端（机密客户端）使用，SPA 应使用 BFF 模式
+- 机密客户端可在后端持有。SPA 作为公开客户端保管不了 `client_secret`；需要 Refresh Token 时，本书路径是 BFF 以机密客户端身份刷新，见 [IAM BFF 模式与 SPA Token 安全](/docs/solution-blogs/iam-bff-spa-token-architecture/)
 
 ### Token 端点
 

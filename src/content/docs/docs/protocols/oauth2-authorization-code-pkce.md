@@ -7,7 +7,7 @@ sidebar:
 ---
 
 
-本页只讲授权码流程和 PKCE。授权模式总览见 [OAuth 2.0](/docs/protocols/oauth2-deep-dive/)。
+本页只讲授权码流程和 PKCE。授权模式总览见 [OAuth 2.0](/docs/protocols/oauth2-deep-dive/)。公开客户端与机密客户端怎么选，见该页「公开客户端与机密客户端」。
 
 ## 为什么需要这份图解
 
