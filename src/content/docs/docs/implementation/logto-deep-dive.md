@@ -161,7 +161,6 @@ Logto 官方目前没有提供 Helm Chart，但社区有 [logto-helm](https://gi
 | **SDK 生态** | 30+ 框架官方 SDK，三行代码接入 | 依赖标准 OIDC 客户端（keycloak-js 不推荐新项目） |
 | **用户管理 UI** | 开箱即用的 Admin Console + 可定制登录页 | Admin Console 功能强大但 UI 偏重；登录页需模板定制 |
 | **AI Agent 集成** | MCP 原生支持 | 无原生支持，需自建 API 层 |
-| **社区 & 生态** | 14k star，快速增长中 | 27k star，社区成熟，企业部署案例丰富 |
 | **适用团队** | 全栈/前端团队，SaaS 创业公司 | 企业 IT / DevOps 团队，大型组织 |
 | **开源协议** | MPL-2.0 | Apache 2.0 |
 

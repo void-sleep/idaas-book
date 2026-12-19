@@ -96,7 +96,7 @@ Password: <邮箱密码或客户端专用密码>
 
 ### AWS SES
 
-适用 AWS 生态，成本低（6.2 万封/月免费层）：
+适用 AWS 生态。免费额度和单价以当前 SES 价目为准：
 
 ```
 Host: email-smtp.<region>.amazonaws.com
