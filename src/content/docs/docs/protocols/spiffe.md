@@ -10,7 +10,7 @@ SPIFFE（Secure Production Identity Framework for Everyone）给工作负载签�
 
 微服务、容器编排和云环境里，IP 地址和网络位置变化很快。SPIFFE 总览写明：只允许特定 IP 之间通信的网络策略，在这种复杂度下难以扩展；组织需要一套面向工作负载的一等身份框架。零信任把身份当成访问决策的输入，见 [零信任 IAM 架构](/docs/advanced-topics/zero-trust-identity/)。SPIFFE 覆盖其中的工作负载身份。零信任架构本身仍由那一章展开。
 
-常见实现是 [SPIRE](https://spiffe.io/docs/latest/spire-about/)。本页写到协议边界，不写 SPIRE 部署。
+常见实现是 [SPIRE](https://spiffe.io/docs/latest/spire-about/)。本页写到协议边界，不写 SPIRE 部署。可复现的 SPIRE 签发与 mTLS 验证、回滚见 [SPIRE 签发 SVID 后，mTLS 仍要核对 SPIFFE ID](/docs/solution-blogs/spire-mtls-svid/)。
 
 ## SPIFFE 解决什么
 
