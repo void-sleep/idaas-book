@@ -1,6 +1,7 @@
 # 站点内容
 
 - 正文：`src/content/docs/`。frontmatter 保留 `title`、`description`、`sidebar.order`。侧栏由 `astro.config.mjs` 的 `sidebar` 按目录生成。
+- 故障排查和碎片说明写到 `src/content/docs/blog/`。其余按规划放到 `src/content/docs/docs/`。
 - 博客 frontmatter：`title`、`description`、`date`、`lastmod`、`tags`。不写 `categories`。
 - 静态源文件：`public/`（favicon 等原样拷贝到站点根）。Logo 等需处理的资源：`src/assets/`。
 - 站内链接：普通 Markdown 路径，如 `[标题](/docs/fundamentals/xxx/)`。
