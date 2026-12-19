@@ -156,20 +156,7 @@ Keycloak 的 Authentication Flow 框架原生支持条件子流，可以映射�
 
 Keycloak 条件认证的完整配置步骤和排错指南见 [Keycloak 条件认证与 Step-Up 实战](/docs/solution-blogs/keycloak-conditional-step-up-auth/)。
 
-## 与 Microsoft Entra ID 条件访问的对比
-
-如果你是 Microsoft 365 生态的用户，可能熟悉 Entra ID（原 Azure AD）的条件访问。它与开源方案的设计差异值得了解：
-
-| 维度 | Entra ID Conditional Access | Keycloak + 自建策略 |
-|------|---------------------------|---------------------|
-| 策略定义方式 | GUI 向导，下拉菜单选条件 | Authentication Flow XML/JSON 编排，或用 Admin Console 拖拽 |
-| 信号丰富度 | 内置集成 Intune 设备合规、Defender 威胁情报、MCAS 应用风险 | 需自行集成外部风险信号源（通过 SPI 扩展） |
-| 设备合规判断 | 原生 Intune MDM 集成 | 需自行实现 SPI 对接 MDM（或通过反向代理层检测） |
-| 持续访问评估 (CAE) | 支持（Exchange/Teams 等 M365 应用原生支持） | 需通过 Token 短有效期 + 频繁 Introspection 近似实现 |
-| 成本 | Entra ID P1/P2 许可 | 开源免费，但工程投入较高 |
-| 锁定风险 | 强（与 M365 深度绑定） | 低（标准协议，可替换） |
-
-一句话：**Entra ID 的条件访问开箱即用但把你锁在微软生态，Keycloak 的条件访问灵活可控但要自己搭信号层。**
+完全闭源的商业 IdP 也可能提供条件访问，本书不展开介绍。
 
 ## 常见问题（FAQ）
 
@@ -196,7 +183,7 @@ Keycloak 条件认证的完整配置步骤和排错指南见 [Keycloak 条件认
 
 ## 小结
 
-条件访问把 IAM 的认证决策从"登录时刻的一次性检查"升级为"每次请求的持续评估"。核心方法论是统一的——信号 → 条件 → 动作——但落地方式取决于你的 IAM 基础设施：Keycloak 的 Authentication Flow 是实现条件访问的开源基石，而 Entra ID 提供了开箱即用的商业化方案。
+条件访问把 IAM 的认证决策从"登录时刻的一次性检查"升级为"每次请求的持续评估"。核心方法论是统一的——信号 → 条件 → 动作。Keycloak 的 Authentication Flow 是本页用来落地这套模型的开源实现。
 
 关键的思维转变：不要问"这个用户认证了没有"，而要问"这个用户在**当前上下文**中应该被授予**什么级别的访问权限**"。
 
