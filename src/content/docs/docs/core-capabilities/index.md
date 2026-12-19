@@ -7,7 +7,7 @@ sidebar:
 
 本部分现有四页：[IAM 单点登录（SSO）架构模式、会话管理与跨域方案](/docs/core-capabilities/sso-single-sign-on/)、[多因素认证（MFA）— IAM 安全核心：TOTP、FIDO2、WebAuthn 与自适应认证](/docs/core-capabilities/multi-factor-authentication/)、[身份联邦与代理 — 跨域身份互信、联邦拓扑与协议桥接](/docs/core-capabilities/identity-federation-brokering/)、[IDaaS 审计与合规 — 等保、ISO 27001 与异常检测实践](/docs/core-capabilities/audit-and-compliance/)。
 
-用户供应没有本部分专页。账号从创建到注销的阶段见 [身份生命周期管理 — 从创建到注销的全流程治理](/docs/fundamentals/identity-lifecycle/)。跨域同步的协议见 [SCIM 2.0 是跨域身份同步标准](/docs/protocols/scim-protocol/)。Keycloak 与 Azure AD 的配置和失败路径见 [IAM SCIM 用户自动配置实战 — 从 HR 到应用的全链路身份同步](/docs/solution-blogs/iam-scim-provisioning-guide/)。
+用户供应没有本部分专页。先判断要读哪一层：从创建到注销的阶段见 [身份生命周期从创建管到注销](/docs/fundamentals/identity-lifecycle/)；跨域同步协议见 [SCIM 2.0 是跨域身份同步标准](/docs/protocols/scim-protocol/)；Keycloak 与应用的配置和失败路径见 [SCIM 实战写供应配置与失败路径](/docs/solution-blogs/iam-scim-provisioning-guide/)。
 
 密码策略也没有本部分专页。NIST SP 800-63B 与等保 2.0 在 Keycloak 中的落地见 [IAM 密码策略实战 - NIST SP 800-63B 与等保 2.0 在 Keycloak 中的落地](/docs/solution-blogs/iam-password-policy-guide/)。内置策略项见 [Keycloak 密码策略只在改密时生效](/docs/keycloak/security-features/password-policies/)。
 

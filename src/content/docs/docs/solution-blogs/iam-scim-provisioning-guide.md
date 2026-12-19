@@ -1,11 +1,12 @@
 ---
-title: "IAM SCIM 用户自动配置实战 — 从 HR 到应用的全链路身份同步"
-description: "企业 IAM SCIM 自动化身份供应实战指南：Joiner-Mover-Leaver 流程、HR→IdP→应用全链路同步、Keycloak SCIM 配置、Azure AD SCIM 集成与常见排错"
+title: "SCIM 实战写供应配置与失败路径"
+description: "本页写 SCIM 从 HR 到应用的配置、验证、排错与回滚。协议见 SCIM；阶段见身份生命周期。Keycloak 是否提供 SCIM 端点取决于扩展或网关。"
 date: 2026-07-12T00:00:00+08:00
 sidebar:
   order: 56
 ---
 
+本页写 SCIM 从 HR 到 IdP、再到应用的配置、验证、排错和回滚。协议字段和 PATCH 语义见 [SCIM 2.0 是跨域身份同步标准](/docs/protocols/scim-protocol/)。创建到注销的阶段见 [身份生命周期从创建管到注销](/docs/fundamentals/identity-lifecycle/)。本页不重复协议设计。
 
 ## 场景描述
 
@@ -23,7 +24,7 @@ sidebar:
 - 下游应用不支持 SCIM 且无法通过中间层适配
 - 身份源（HR 系统）本身不稳定，无法保证数据质量
 
-关于 SCIM 协议的完整技术细节，参阅 [SCIM 2.0 是跨域身份同步标准](/docs/protocols/scim-protocol/)。IAM 中身份生命周期管理的概念基础见 [身份生命周期管理](/docs/fundamentals/identity-lifecycle/)。
+关于 SCIM 协议的完整技术细节，参阅 [SCIM 2.0 是跨域身份同步标准](/docs/protocols/scim-protocol/)。身份从创建到注销的阶段见 [身份生命周期从创建管到注销](/docs/fundamentals/identity-lifecycle/)。
 
 ## IAM 自动身份供应的全链路架构
 
@@ -275,4 +276,4 @@ Azure AD（Entra ID）的 SCIM Provisioning 功能可作为 SCIM Client 向支�
 
 ## 本页停在哪
 
-本页停在 SCIM 从 HR 到应用的供应、排错和回滚。下一页读 [身份生命周期管理](/docs/fundamentals/identity-lifecycle/)。
+本页停在 SCIM 从 HR 到应用的供应、排错和回滚。下一页读 [身份生命周期从创建管到注销](/docs/fundamentals/identity-lifecycle/)。

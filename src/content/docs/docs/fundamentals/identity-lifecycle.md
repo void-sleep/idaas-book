@@ -1,11 +1,14 @@
 ---
-title: "身份生命周期管理 — 从创建到注销的全流程治理"
-description: "从创建到注销的完整身份生命周期管理指南：涵盖身份供应、权限流转、自动化审批、定期审查与合规治理"
+title: "身份生命周期从创建管到注销"
+description: "本页写身份从创建、使用、变更、暂停到注销的阶段与治理动作。跨域同步协议见 SCIM；Keycloak 与应用配置见 SCIM 实战。"
 date: 2024-01-04T00:00:00+08:00
 sidebar:
   order: 15
 ---
 
+本页写身份从创建、使用、变更、暂停到注销的阶段，以及治理和自动化做到哪一层。它不写 SCIM 的资源模型和 HTTP 操作，也不写 Keycloak 或应用里怎么配置。
+
+跨域同步的协议见 [SCIM 2.0 是跨域身份同步标准](/docs/protocols/scim-protocol/)。Keycloak 与应用的配置、验证和失败路径见 [SCIM 实战写供应配置与失败路径](/docs/solution-blogs/iam-scim-provisioning-guide/)。
 
 ## 身份生命周期的阶段
 
@@ -196,7 +199,7 @@ SCIM（System for Cross-domain Identity Management）是专门用于跨域身份
 
 ## 小结
 
-身份生命周期管理是 IDaaS 的骨架，它将离散的身份操作串联成完整的业务流程。好的生命周期管理让"员工入职能在半小时内访问所有需要的系统，离职后一小时内失去所有企业资源的访问权限"。这不仅关乎效率，更关乎安全。关于如何通过 SCIM 自动化实现这一目标，参阅 [IAM SCIM 用户自动配置实战](/docs/solution-blogs/iam-scim-provisioning-guide/)。
+身份生命周期管理是 IDaaS 的骨架，它将离散的身份操作串联成完整的业务流程。好的生命周期管理让"员工入职能在半小时内访问所有需要的系统，离职后一小时内失去所有企业资源的访问权限"。这不仅关乎效率，更关乎安全。关于如何通过 SCIM 自动化实现这一目标，参阅 [SCIM 实战写供应配置与失败路径](/docs/solution-blogs/iam-scim-provisioning-guide/)。
 
 ## 本页停在哪
 
