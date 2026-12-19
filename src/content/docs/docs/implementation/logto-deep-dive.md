@@ -1,197 +1,68 @@
 ---
-title: "Logto — 面向 SaaS 和 AI 应用的现代开源身份基础设施"
-description: "Logto 开源 CIAM 解析：TypeScript 技术栈、OIDC/OAuth2.1/SAML、多租户 Organization、RBAC、30+ SDK、MCP AI Agent 集成及 Keycloak 对比选型"
+title: "Logto 面向 SaaS 客户身份，不是企业目录 IAM"
+description: "Logto 是面向 SaaS 和 AI 应用的开源认证基础设施，应用把登录交给它，租户按 Organization 隔离。本页只写它干什么、不干什么，以及和 Keycloak、SuperTokens、Hanko 的边界。"
 date: 2026-07-10T00:00:00+08:00
+lastmod: 2026-12-19T00:00:00+08:00
 sidebar:
   order: 53
 ---
 
+Logto 是一台可以自己部署、也可以走官方云的身份与访问管理（IAM）服务。官方 README 把它写成面向 SaaS 和 AI 应用的开源认证基础设施：用 OIDC 和 OAuth 2.1 把登录交给它，并提供多租户、企业 SSO 和 RBAC。见 [logto-io/logto](https://github.com/logto-io/logto)。官方文档把它写成给现代应用和 SaaS 产品用的 IAM。见 [Introduction](https://docs.logto.io/introduction)。本书把它放在客户身份（CIAM）一侧。官方 OSS 起步页也把它写成用来搭 CIAM 系统。见 [Get started with OSS](https://docs.logto.io/logto-oss/get-started-with-oss)。
 
-Logto 是一个用 TypeScript 编写的现代开源身份基础设施，2022 年由 Silverhand 团队创建，以 [MPL-2.0](https://github.com/logto-io/logto/blob/master/LICENSE) 发布。当前稳定版以 [GitHub Releases](https://github.com/logto-io/logto/releases) 为准。官方把它写成面向 SaaS 和 AI 应用的认证基础设施。本书把它放在 CIAM（客户身份与访问管理）一侧，而不是通用的企业目录 IAM。
+仓库以 [MPL-2.0](https://github.com/logto-io/logto/blob/master/LICENSE) 发布。见仓库 LICENSE 和 README 的 Licensing。许可证允许自建和改源码，不等于免运维。当前稳定版以 [GitHub Releases](https://github.com/logto-io/logto/releases) 为准。
 
-Logto 的核心差异点在于：把 OIDC / OAuth 2.1 的复杂性封装成开发者只需三步就能接入的 SDK，同时提供多租户（Organization）、企业 SSO、RBAC 和管理控制台，让你不必从头拼 Ory Hydra + Kratos + Keto 的组合。
+## 它干什么
 
-## 核心设计思路
+应用把浏览器送到 Logto。用户在它那里登录。认证成功后，应用收到令牌或断言，再自己决定这个人能看哪些业务数据。核心服务是一个单体：OIDC Provider 挂在 `/oidc`，Management API、Experience API、Account API 挂在 `/api`。见 [Core Service](https://docs.logto.io/concepts/core-service)。
 
-1. **协议封装而非暴露**：开发者不需要理解 OAuth 2.0 的 grant type、PKCE 或 ID Token 结构就能接入。SDK 提供 `signIn()` 一个 API，由 Logto 处理背后的协议细节。
-2. **多租户一等公民**：Organization 模板不是后期补丁，而是从第一天就设计的数据隔离层，每个租户可以有独立的 SSO 连接器、用户池和 RBAC 策略。
-3. **AI Agent 原生支持**：Logto 通过 MCP（Model Context Protocol）将身份能力暴露给 AI Agent，让 agent 能够代替用户登录、管理资源和执行授权操作——这是目前主流开源 IdP 中独有的能力。
-4. **Cloud + OSS 统一代码库**：Logto Cloud 和开源版共用同一代码库，不会出现「开源版功能阉割」的问题。Cloud 版额外提供托管、自动扩缩容和 SLA 保障。
+应用怎么跟 Logto 说话，由协议决定。新应用走 OpenID Connect / OAuth 2.1。只支持 SAML 的系统，可以把 Logto 配成身份提供方（Identity Provider，IdP），应用当依赖方（RP）。见 [SAML app](https://docs.logto.io/integrate-logto/saml-app)。这些是它作为 IdP 的边界，不是功能清单。
 
-## 架构全景
+用户可以是 Logto 本地账号，也可以从连接器进来。官方把连接器分成四类：邮件、短信、社交登录、企业 SSO。企业 SSO 接 OIDC 或 SAML 身份提供方，并可以按邮箱域名把用户送到对应客户的 IdP。见 [Connectors](https://docs.logto.io/connectors) 和 [Enterprise SSO](https://docs.logto.io/end-user-flows/enterprise-sso)。登录页可以走密码、验证码、社交登录，也可以走 Passkey。见 [Passkey sign-in](https://docs.logto.io/end-user-flows/sign-up-and-sign-in/passkey-sign-in)。
 
-```mermaid
-flowchart TB
-    subgraph "客户端"
-        WEB[Web App\nSPA/SSR]
-        MOBILE[Mobile\nFlutter/React Native]
-        API[Backend API\nM2M]
-        AGENT[AI Agent\nMCP Client]
-    end
+多租户在 Logto 里叫 Organization。官方写明：Organization 适合多租户 SaaS 和 B2B；产品里的 workspace、team、company，在 Logto 里都用 organization 表示。成员可以邀请加入，也可以在首次企业 SSO 或邮箱域名匹配时即时加入。组织内的访问控制按成员角色来。见 [Organizations](https://docs.logto.io/organizations)。
 
-    subgraph "Logto 核心"
-        direction TB
-        ADMIN[Admin Console\nReact SPA]
-        MGMT[Management API\nREST / OIDC]
-        AUTH[Auth Service\nOIDC / OAuth 2.1 / SAML]
-        DB[(PostgreSQL)]
-        subgraph "Tenant Layer"
-            T1[Organization A\nUsers · SSO · RBAC]
-            T2[Organization B\nUsers · SSO · RBAC]
-            T3[Organization C\nUsers · SSO · RBAC]
-        end
-    end
+授权用 RBAC：角色是一组权限，权限挂在 API resource 上，用户或机器应用被授予角色。见 [Role-based access control](https://docs.logto.io/authorization/role-based-access-control)。令牌里可以带这些权限，最终放行仍由应用执行。
 
-    subgraph "外部身份源"
-        SOCIAL[Social Login\nGoogle/GitHub/微信...]
-        ENT[Enterprise SSO\nOIDC / SAML]
-    end
+交付分成两条：Logto Cloud 由官方托管；OSS 自建。见 Introduction 和 [Logto OSS](https://docs.logto.io/logto-oss)。自建需要 PostgreSQL，`DB_URL` 是必配项。见 [Deployment and configuration](https://docs.logto.io/logto-oss/deployment-and-configuration)。本页不写安装步骤。
 
-    WEB -->|OIDC/Redirect| AUTH
-    MOBILE -->|Native OIDC| AUTH
-    API -->|M2M / Client Credentials| AUTH
-    AGENT -->|MCP| MGMT
-    AUTH --> SOCIAL
-    AUTH --> ENT
-    AUTH --> T1
-    AUTH --> T2
-    AUTH --> T3
-    ADMIN --> MGMT
-    MGMT --> DB
-    AUTH --> DB
-```
+官方 README 还写了 Model Context Protocol（MCP）和基于 agent 的架构。文档里的 Logto MCP Server 是给 Logto Cloud 用的远程 MCP 服务：AI 工具登录 Cloud 账号后，可以查文档、给项目加认证。见 [Logto MCP Server](https://docs.logto.io/logto-cloud/logto-mcp-server)。这是 Cloud 上的接入面，不改变 Logto 作为用户库和令牌签发方的定位。
 
-Logto 的核心服务拆分为两块：**Auth Service**（处理 OIDC/OAuth 2.1/SAML 协议流）和 **Management API**（管理用户、角色、组织、连接器等资源）。两者共用 PostgreSQL 数据库。管理控制台本身是一个 React SPA，通过 Management API 与后端通信。
+## 它不干什么
 
-与传统 IdP 的一个关键架构差异：Logto 没有像 Keycloak 的 Infinispan 那样引入分布式缓存层，而是将状态完全托管给 PostgreSQL，适合中小规模部署（单实例可支撑 100 万+ 用户），大流量场景可通过读写分离和连接池扩展。
+Logto 不是业务系统的授权引擎。RBAC 可以回答角色带哪些权限，最终「这个人能不能改这张订单」仍由应用或网关执行。它也不是零信任里的策略执行点（PEP）：网关放行、应用鉴权，和 Logto 签发身份是三件事。
 
-## 核心功能模块
+它不替代企业目录。官方连接器类型里没有 LDAP。已有 AD / LDAP 时，常见做法是让目录或另一台 IdP 对外提供 OIDC 或 SAML，再接到 Logto 的企业 SSO。Keycloak 把 LDAP 用户联邦做成身份服务器上的能力，见 [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)。
 
-### 1. 登录体验（Sign-in Experience）
+它不是嵌进应用的认证库。SuperTokens 和 Hanko 把登录和会话做进你的应用；Logto 是独立的 IdP，应用把登录委托出去。
 
-Logto 最打动开发者的一点是它的登录 UI 完全可定制：
+它不是独立的反代网关。应用自己不会走 OIDC / SAML、只能在 HTTP 入口拦请求时，要另外放登录门。Logto 仍是那台 IdP。应用已经会讲 OIDC 或 SAML 时，不必为了登录再套一层代理。
 
-- **可视化配置**：在 Admin Console 中拖拽调整登录页的颜色、Logo、字段顺序，无需改一行代码
-- **多种登录方式**：用户名密码、手机验证码、邮箱验证码、Social Login（Google、GitHub、微信等 20+ 连接器）、Enterprise SSO（OIDC/SAML）
-- **MFA**：支持 TOTP、WebAuthn（Passkey）、备用恢复码
-- **自定义品牌**：按租户（Organization）配置不同的登录页外观——SaaS 场景下，A 客户的用户看到 A 品牌的登录页，B 客户看到 B 品牌
+它也不只有自建这一条路。Cloud 和 OSS 不是同一份能力清单。官方 OSS 页列出若干 Cloud 才有、或要用自托管许可证才能打开的能力，例如控制台多租户、控制台成员邀请、SAML 应用数量上限。见 Logto OSS。选型时先核对你要的是 Cloud、OSS 核心，还是带自托管许可证的 OSS，不要把三套当成同一件事。
 
-### 2. 多租户与组织管理
+自建时，PostgreSQL、反向代理、证书、升级和备份都在你这边。官方起步页写明：演示用的 docker compose 命令不要用于生产，因为内置 Postgres 会随命令重建而丢数据。见 Get started with OSS。没有人值班这些事，自建带来的是运维负担。
 
-Logto 的 Organization 是真正的一等公民，而非 RBAC 的简单变体：
+## 和相邻软件差在哪
 
-- **用户隔离**：同一用户可以属于多个 Organization，每个 Organization 内的角色、权限完全独立
-- **自动配置（JIT Provisioning）**：用户通过 Enterprise SSO 首次登录时自动创建账号并加入对应 Organization
-- **成员邀请**：管理员可以发送邀请链接，被邀请者加入后自动获得预设角色
-- **品牌定制**：每个 Organization 可以使用独立的登录页外观、域名（custom domain）和邮件模板
+和 [Keycloak](/docs/fundamentals/what-is-keycloak/) 比，两者都是可自建的完整身份服务器：自有用户库、管理面、OIDC 与 SAML 下游。差别在定位和目录怎么接。Keycloak 的配置按 Realm 隔离，扩展走 SPI，见 [Keycloak 的身份配置按 Realm 隔离，扩展走 SPI](/docs/implementation/keycloak-architecture/)。它把 LDAP / Active Directory 用户联邦做成身份服务器上的能力。Logto 把租户装进 Organization，把客户企业的 IdP 接成企业 SSO，官方连接器类型里没有 LDAP。Keycloak 以 [Apache License 2.0](https://github.com/keycloak/keycloak/blob/main/LICENSE.txt) 发布；Logto 是 MPL-2.0。已经有 Keycloak 运维经验、应用全部能走标准 OIDC / SAML、并且还要把目录当用户联邦时，不必为了换一套控制台再引入 Logto。
 
-多租户场景下的典型用法：
+和 [SuperTokens](/docs/implementation/supertokens-deep-dive/) 比，官方把 SuperTokens 写成开源认证提供者：给应用加登录和会话，前端 SDK 走你自己的后端，Core 是只给后端访问的受信组件。见 [SuperTokens Docs](https://supertokens.com/docs/)。它是应用认证库。Logto 是独立 IdP，应用把浏览器送过去登录。你在写一个应用、只需要注册登录和会话、不打算对外当 IdP 时，先看 SuperTokens。
 
-| 场景 | Logto 的组织模式 |
-|------|-----------------|
-| B2B SaaS 平台 | 每个企业客户 = 一个 Organization，有独立的 SSO 配置和用户池 |
-| 多产品线 | 每个产品 = 一个 Organization，共享底层用户身份 |
-| 渠道/经销商体系 | 每个渠道 = 一个 Organization，通过 RBAC 限制数据可见范围 |
+和 [Hanko](/docs/implementation/hanko-deep-dive/) 比，官方把 Hanko 写成开源认证与用户管理系统，用 API 和 Web Components 接进应用，并把 Passkey 放在防钓鱼登录里。见 [Hanko documentation](https://docs.hanko.io/)。本书把它放在应用认证一侧，不是完整企业 IAM。Logto 也支持 Passkey 登录，但它的职责是给 SaaS 当 IdP，并用 Organization 装租户。登录要以 Passkey 为先、认证面收在应用里时，先看 Hanko。
 
-### 3. RBAC 权限模型
+和 [Zitadel](/docs/implementation/zitadel-deep-dive/) 比，两者都用组织装租户，也都可以自建或走官方云。Zitadel 把变更写进事件存储，仓库主体是 AGPL-3.0。Logto 的官方定位是 SaaS 和 AI 应用的认证基础设施，许可证是 MPL-2.0。变更必须能按事件追溯时，先看 Zitadel。
 
-Logto 的 RBAC 采用经典的「角色 ← 权限」两层模型：
+和 [oauth2-proxy](/docs/implementation/oauth2-proxy-deep-dive/)、[Pomerium](/docs/implementation/pomerium-deep-dive/) 比，后两者站在应用前面做入口认证。Logto 是那台 IdP。已经有 IdP、只想给没有登录页的 HTTP 应用加一道门时，先看网关，不要把 Logto 本身当成反代。
 
-- **API Resource**：定义一组可管理的权限点（如 `article:read`、`article:write`）
-- **Role**：绑定一组权限（如 `editor` = `article:read` + `article:write` + `comment:create`）
-- **User ↔ Role**：通过 Organization 作用域绑定——用户的角色只在特定 Organization 内生效
+开源身份软件怎么按职责选，看[开源身份软件按职责选型，不按功能多少排名](/docs/advanced-topics/opensource-iam-comparison/)。本页不排名。完全闭源的商业产品本书不展开介绍。
 
-```mermaid
-flowchart LR
-    U[User] -->|belongs to| O(Organization)
-    U -->|assigned| R[Role: editor]
-    R -->|contains| P1[article:read]
-    R -->|contains| P2[article:write]
-    O -->|scopes| R
-```
+## 何时用
 
-特点：Role 始终在 Organization 上下文内生效。一个用户的 `editor` 角色只在 Organization A 内有效，不会泄露到 Organization B。反过来讲，如果角色不按组织隔离，同一个 `editor` 在 A 企业有效、到了 B 企业也照样生效，B 租户的数据就等于对 A 企业的成员敞开。
+需要身份服务器、应用能走 OIDC / SAML，并且产品是多租户 SaaS、租户要按 Organization 隔离、客户企业要用自己的 IdP 做企业 SSO 时，再评估 Logto。交付可以是自建，也可以是官方云；选哪一条，看你能不能值班 PostgreSQL 和反向代理。
 
-与 Keycloak 的对比——Keycloak 的 RBAC 通过 Realm Role / Client Role / Group / Composite Role 实现，功能更强但概念更多。Logto 的 RBAC 更靠近 SaaS 场景：角色依附于组织、权限依附于 API 资源，避免过度设计。
+应用全部能走标准 OIDC / SAML、团队已经在运维 Keycloak，并且还要把 LDAP 目录当用户联邦时，先看 Keycloak。你在写一个应用、只需要注册登录和会话、不打算对外当 IdP 时，先看 SuperTokens。登录要以 Passkey 为先、认证面收在应用里时，先看 Hanko。租户要按组织隔离、变更必须能按事件追溯时，先看 Zitadel。只需要把上游身份转成 OIDC 时，先看 Dex。已经有 IdP、只缺入口登录门时，看 oauth2-proxy 或 Pomerium。团队不接受自建值班、也不走官方云时，自建不是默认答案。
 
-### 4. MCP（Model Context Protocol）集成
-
-这是 Logto 在 2026 年的差异化能力。通过 MCP Server，AI Agent 可以直接调用 Logto 的身份能力：
-
-- Agent 代替用户登录 API，获取 access token 后调用下游服务
-- Agent 查询用户列表、角色、权限，辅助运维和审计
-- Agent 在组织内自动创建/管理用户，实现 JIT 式用户生命周期
-
-对于正在构建 AI Agent 平台或 AI 驱动的 SaaS 产品的团队，Logto 的 MCP 原生化省去了大量中间层开发。
-
-## 部署方式
-
-### Docker Compose（推荐）
-
-```bash
-# 下载官方 docker-compose.yml
-curl -fsSL https://raw.githubusercontent.com/logto-io/logto/HEAD/docker-compose.yml | \
-  docker compose -p logto -f - up
-```
-
-这会启动三个容器：
-- **Logto**：核心服务，监听 `3001`（Admin Console）和 `3002`（Auth API）
-- **PostgreSQL**：数据存储，默认端口 5432
-- **Logto Connector Kit**：可选，用于自定义连接器开发
-
-生产部署时建议将 PostgreSQL 替换为外部高可用实例（如 AWS RDS / 阿里云 RDS），并配置反向代理（Nginx / Caddy）处理 TLS。
-
-### Kubernetes
-
-Logto 官方目前没有提供 Helm Chart，但社区有 [logto-helm](https://github.com/logto-io/logto/issues?q=helm) 的讨论。Kubernetes 部署需要自行编写 Deployment + Service + Ingress 配置，核心注意点：
-
-- Logto 无状态，可水平扩缩容
-- PostgreSQL 作为唯一有状态依赖，需要 PVC 或外部数据库
-- Admin Console 和 Auth API 需要两个独立的 Ingress 路由
-
-## 与 Keycloak 的关键对比
-
-| 维度 | Logto | Keycloak |
-|------|-------|----------|
-| **定位** | CIAM（客户身份），面向 SaaS/AI 应用 | 企业 IAM，面向内部员工 |
-| **技术栈** | TypeScript (Node.js) | Java (Quarkus/WildFly) |
-| **协议** | OIDC、OAuth 2.1、SAML | OIDC、OAuth 2.0、SAML、LDAP |
-| **多租户** | Organization（一等公民） | Realm（物理级隔离）、Group 变通 |
-| **部署复杂度** | Docker Compose 三容器，零配置启动 | 需要了解 Realm/Client/User Federation 模型 |
-| **SDK 生态** | 30+ 框架官方 SDK，三行代码接入 | 依赖标准 OIDC 客户端（keycloak-js 不推荐新项目） |
-| **用户管理 UI** | 开箱即用的 Admin Console + 可定制登录页 | Admin Console 功能强大但 UI 偏重；登录页需模板定制 |
-| **AI Agent 集成** | MCP 原生支持 | 无原生支持，需自建 API 层 |
-| **适用团队** | 全栈/前端团队，SaaS 创业公司 | 企业 IT / DevOps 团队，大型组织 |
-| **开源协议** | MPL-2.0 | Apache 2.0 |
-
-**选型建议**：
-- 如果团队以前端/全栈为主、在做 SaaS 产品、需要多租户隔离和开箱即用的登录 UI → **选 Logto**
-- 如果团队以 Java/DevOps 为主、做内部企业 IAM、需要 LDAP/AD 用户联邦和复杂的身份代理 → **选 Keycloak**
-- 如果需要同时服务客户和员工，可考虑 Logto（客户侧 CIAM）+ Keycloak（员工侧 IAM）的组合，两者通过 OIDC Federation 联合
-
-## 常见问题（FAQ）
-
-### Logto 和 Auth0 有什么区别？
-两者都面向 CIAM 场景，但 Logto 是开源的（MPL-2.0），可以自部署，没有按 MAU 收费的账单焦虑。Auth0 的规则（Rules）和 Hooks 更灵活，但相应也更复杂。Logto 适合想快速上线、不想为身份层付费的团队；Auth0 适合预算充裕、不想运维身份服务的团队。
-
-### Logto 支持 LDAP 吗？
-Logto 是否原生支持 LDAP 用户联邦，以当前版本的官方文档为准，不要沿用旧版本笔记。如果企业有 AD/LDAP 目录服务，常见做法是用 Dex 这类桥把 LDAP 转成 OIDC，再接入 Logto 的 Enterprise SSO 连接器。Keycloak 在用户联邦上更成熟。
-
-### Logto 的 PostgreSQL 需要多大规格？
-对于中小规模（10 万用户以下），2 vCPU + 4 GB RAM 的 PostgreSQL 实例足够。Logto 的表结构相对精简，没有复杂的缓存写入压力，IOPS 是主要瓶颈。建议开启 `pg_stat_statements` 监控慢查询。
-
-### Logto 能处理多少并发登录？
-单实例 Logto 在 2 vCPU / 4 GB RAM 配置下，可稳定处理约 200-500 QPS 的 OIDC 认证请求。峰值场景可通过水平扩展 Logto 实例 + 外部 PostgreSQL 连接池（如 PgBouncer）线性提升。
-
-## 进一步阅读
-
-- [Logto 官方文档](https://docs.logto.io) —— 包含快速开始、SDK 指南和 API 参考
-- [Logto Auth Wiki](https://auth-wiki.logto.io) —— Logto 团队维护的身份认证知识库
-- [IAM 架构设计指南](/docs/advanced-topics/iam-architecture-design/) —— 了解 IAM 架构的整体决策框架
-- [IAM 协议选型指南](/docs/advanced-topics/iam-protocol-selection-guide/) —— OAuth 2.0、OIDC、SAML 的对比与决策树
-- [Keycloak 架构深度解析](/docs/implementation/keycloak-architecture/) —— Keycloak 的内部机制与 Realm 模型
-- [Ory 深度介绍](/docs/implementation/ory-deep-dive/) —— Ory Hydra/Kratos/Keto 云原生身份栈
+MPL-2.0 是文件级许可，和 Apache 2.0、MIT、AGPL-3.0 不是同一类。具体义务以 LICENSE 为准。选型时把这条单独看。Cloud 与 OSS 的能力差异也单独看，不要把官方云的能力清单直接当成自建默认能力。
 
 ## 本页停在哪
 
-本页停在 Logto 的 CIAM 定位、部署和与 Keycloak 的对比。下一页读 [Hanko 以 Passkey 为先做开源认证](/docs/implementation/hanko-deep-dive/)。
+本页只回答 Logto 干什么、不干什么，以及和 Keycloak、SuperTokens、Hanko、Zitadel、oauth2-proxy、Pomerium 的边界。安装、接应用和组织配置以官方文档为准，见 [Introduction](https://docs.logto.io/introduction) 和 [Get started with OSS](https://docs.logto.io/logto-oss/get-started-with-oss)。本书还没有 Logto 的可复现方案页。Keycloak 的产品定位见 [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)。SuperTokens 的定位见 [SuperTokens — 开发者友好的开源用户认证与会话管理](/docs/implementation/supertokens-deep-dive/)。Hanko 的定位见 [Hanko 以 Passkey 为先做开源认证](/docs/implementation/hanko-deep-dive/)。入口网关见 [IAM 网关 oauth2-proxy 深度介绍](/docs/implementation/oauth2-proxy-deep-dive/) 和 [Pomerium 深度介绍 — 开源版身份感知代理与代理认证实践](/docs/implementation/pomerium-deep-dive/)。下一页读 [Hanko 以 Passkey 为先做开源认证](/docs/implementation/hanko-deep-dive/)。
