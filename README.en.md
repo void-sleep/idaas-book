@@ -1,64 +1,60 @@
 # IDaaS Book
 
-A login page is easy. An identity system is not. Accounts, permissions, SSO, sessions, and audit each fail on their own in production.
+A professional Chinese IDaaS / IAM book, from identity fundamentals and OAuth, OIDC, and SAML to SSO, authorization, security, and Zero Trust in production.
 
-This is a Chinese technical book on IDaaS / IAM. It explains why OAuth 2.0, OIDC, and SAML work the way they do, then lands on configurations that run on Keycloak, CAS, Dex, and Kubernetes.
-
-Products are compared with one set of criteria: Keycloak, CAS, Dex, Casdoor. Passkey, ReBAC, and Zero Trust are their own chapters.
-
-Read online: [idaas.xlabs.club](https://idaas.xlabs.club)
+[Read online](https://idaas.xlabs.club) · [简体中文](./README.md)
 
 [![Deploy](https://img.shields.io/github/actions/workflow/status/void-sleep/idaas-book/.github%2Fworkflows%2Fgh-pages.yml?label=deploy)](https://github.com/void-sleep/idaas-book/actions/workflows/gh-pages.yml)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC%204.0-blue)](https://creativecommons.org/licenses/by-nc/4.0/)
 
-- [Reading](#reading)
-- [Build](#build)
-- [Contributing](#contributing)
-- [License](#license)
+---
 
-## Reading
+## What is this?
 
-| Section | Covers |
-|---------|--------|
-| [Guide](https://idaas.xlabs.club/docs/guides/introduction/) | Paths and conventions |
-| [Foundations](https://idaas.xlabs.club/docs/fundamentals/) | IDaaS / IAM, AuthN vs AuthZ, lifecycle |
-| [Protocols](https://idaas.xlabs.club/docs/protocols/) | OAuth 2.0 / 2.1, OIDC, SAML, LDAP, SCIM, JWT |
-| [Capabilities](https://idaas.xlabs.club/docs/core-capabilities/) | SSO, MFA, federation, audit |
-| [Implementation](https://idaas.xlabs.club/docs/implementation/) | Keycloak, CAS, Dex, others, K8s |
-| [Keycloak](https://idaas.xlabs.club/docs/keycloak/) | Deploy, themes, security, troubleshooting |
-| [Advanced](https://idaas.xlabs.club/docs/advanced-topics/) | Authorization models, Zero Trust, multi-tenant, compliance |
-| [Solutions](https://idaas.xlabs.club/docs/solution-blogs/) | Reproducible notes |
-| [Blog](https://idaas.xlabs.club/blog/) | Short posts |
+An identity system is more than a login page. Where accounts come from, how authentication differs from authorization, how systems share a session, where permission boundaries sit, and how audit and security hold up in production are separate problems.
 
-Start from the job in front of you:
+The text starts with identity and access management fundamentals, then why OAuth, OIDC, SAML, and related protocols work the way they do, then SSO, multi-factor authentication, federation, audit, authorization models, security practice, and Zero Trust. Implementation is its own part and will keep expanding with the field. The book is not tied to a single product.
 
-| Job | Start here |
-|-----|------------|
-| Build a map | [Guide](https://idaas.xlabs.club/docs/guides/introduction/) → [Foundations](https://idaas.xlabs.club/docs/fundamentals/) → [Protocols](https://idaas.xlabs.club/docs/protocols/) |
-| SSO / protocol integration | [OAuth 2.0](https://idaas.xlabs.club/docs/protocols/oauth2-deep-dive/) → [OIDC](https://idaas.xlabs.club/docs/protocols/openid-connect/) → [SAML](https://idaas.xlabs.club/docs/protocols/saml2/) → [SSO](https://idaas.xlabs.club/docs/core-capabilities/sso-single-sign-on/) → [Integration](https://idaas.xlabs.club/docs/implementation/integration-patterns/) |
-| Pick a platform | [Keycloak architecture](https://idaas.xlabs.club/docs/implementation/keycloak-architecture/) → [CAS](https://idaas.xlabs.club/docs/implementation/cas-apereo/) / [Dex](https://idaas.xlabs.club/docs/implementation/dex-identity/) → [Comparison](https://idaas.xlabs.club/docs/advanced-topics/opensource-iam-comparison/) → [K8s](https://idaas.xlabs.club/docs/implementation/kubernetes-production/) |
-| Authorization | [AuthN vs AuthZ](https://idaas.xlabs.club/docs/fundamentals/authentication-vs-authorization/) → [Models](https://idaas.xlabs.club/docs/advanced-topics/authorization-models/) → [Audit](https://idaas.xlabs.club/docs/core-capabilities/audit-and-compliance/) |
-| Hardening | [MFA](https://idaas.xlabs.club/docs/core-capabilities/multi-factor-authentication/) → [Practices](https://idaas.xlabs.club/docs/advanced-topics/security-best-practices/) → [Zero Trust](https://idaas.xlabs.club/docs/advanced-topics/zero-trust-identity/) |
+## What it covers
 
-## Build
+- [Guide](https://idaas.xlabs.club/docs/guides/introduction/): structure, conventions, and reading order.
+- [Foundations](https://idaas.xlabs.club/docs/fundamentals/): IDaaS / IAM, authentication versus authorization, identity lifecycle.
+- [Protocols](https://idaas.xlabs.club/docs/protocols/): OAuth 2.0 / 2.1, OIDC, SAML, LDAP, SCIM, JWT, and their security boundaries.
+- [Capabilities](https://idaas.xlabs.club/docs/core-capabilities/): SSO, MFA and Passkey, federation, audit and compliance.
+- [Implementation](https://idaas.xlabs.club/docs/implementation/): open-source options, selection, gateway and application integration, production deployment.
+- [Keycloak](https://idaas.xlabs.club/docs/keycloak/): deployment, themes, Admin API, hardening, and troubleshooting.
+- [Advanced](https://idaas.xlabs.club/docs/advanced-topics/): RBAC / ABAC / ReBAC, sessions, multi-tenancy, security practice, Zero Trust.
+- [Solutions](https://idaas.xlabs.club/docs/solution-blogs/): reproducible configuration, verification, and rollback notes.
+- [Glossary](https://idaas.xlabs.club/docs/glossary/): term lookup.
+- [Blog](https://idaas.xlabs.club/blog/): short posts on troubleshooting and production issues.
 
-Deploys from `main`. Node.js 26 and pnpm. [Astro](https://astro.build/) + [Starlight](https://starlight.astro.build/).
+## Contributing
+
+Technical errors, outdated content, and reproducible notes are welcome.
+
+[Issues](https://github.com/void-sleep/idaas-book/issues) · [Pull requests](https://github.com/void-sleep/idaas-book/pulls)
+
+### Repository layout
 
 ```text
 .
 ├── astro.config.mjs          # site and sidebar
-├── public/                   # static files (favicon)
+├── public/                   # static files
 ├── src/
-│   ├── assets/               # processed assets (logo)
+│   ├── assets/               # processed assets
 │   ├── content/docs/         # source
-│   │   ├── index.md          # home → /
-│   │   ├── blog/             # → /blog/
-│   │   └── docs/             # → /docs/… chapters
+│   │   ├── index.md          # home
+│   │   ├── blog/             # blog
+│   │   └── docs/             # chapters
 │   ├── overrides/            # component overrides
 │   ├── plugins/
 │   └── styles/
-└── dist/                     # build output, not committed
+└── README.md
 ```
+
+### Build
+
+The site deploys from `main`. Node.js 26 and pnpm.
 
 ```bash
 pnpm install
@@ -66,12 +62,6 @@ pnpm run dev      # http://localhost:4321
 pnpm run build    # dist/
 ```
 
-In-site links are Markdown paths, e.g. `[title](/docs/fundamentals/xxx/)`.
-
-## Contributing
-
-[Issues](https://github.com/void-sleep/idaas-book/issues) · [Pull requests](https://github.com/void-sleep/idaas-book/pulls)
-
 ## License
 
-Content: [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Site scaffolding follows [Astro](https://github.com/withastro/astro) / [Starlight](https://github.com/withastro/starlight). [简体中文](README.md)
+Content: [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The site is built with [Astro](https://github.com/withastro/astro).
