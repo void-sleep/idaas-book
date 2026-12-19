@@ -139,6 +139,11 @@ sidebar:
 | 术语 | 说明 |
 |-----|------|
 | **[零信任](/docs/advanced-topics/zero-trust-identity/)** | "永远不信任，始终验证"的安全架构 |
+| **[策略引擎 / PE](/docs/advanced-topics/zero-trust-identity/)** | Policy Engine。NIST SP 800-207 的组件：用企业策略和 CDM、威胁情报等输入跑信任算法，决定授予、拒绝或撤销访问，并记录决定。执行交给 PA。不要写成 XACML 的 PDP |
+| **[策略管理器 / PA](/docs/advanced-topics/zero-trust-identity/)** | Policy Administrator。NIST SP 800-207 的组件：按 PE 的决定，指挥 PEP 建立或拆除主体到资源的通信路径，并可签发会话凭证。有的实现把 PE 和 PA 做成同一个服务 |
+| **[策略执行点 / PEP](/docs/advanced-topics/zero-trust-identity/)** | Policy Enforcement Point。NIST SP 800-207 的组件：启用、监视并终止主体与企业资源之间的连接。可以是客户端代理、资源前网关，或单一门户。AuthZEN 也把询问 PDP 的调用方叫做 PEP |
+| **ZTNA** | Zero Trust Network Access。NIST SP 800-215 把零信任架构下的网络通信范式叫做 ZTNA：经客户端或浏览器、策略控制器和网关到达具体资源。微隔离和 SDP 是常见实现手段。它不是零信任架构本身 |
+| **[设备信任](/docs/core-capabilities/sso-single-sign-on/)** | 把设备是否受管、系统版本、补丁和越狱等状态当作访问条件。主体登录成功，所用设备仍要单独核对 |
 | **[纵深防御](/docs/fundamentals/iam-fundamentals/)** | 多层安全防御策略 |
 | **威胁建模** | 系统性地识别和评估安全威胁 |
 | **[CSRF](/docs/protocols/oauth2-attack-surface/)** | Cross-Site Request Forgery，跨站请求伪造 |
