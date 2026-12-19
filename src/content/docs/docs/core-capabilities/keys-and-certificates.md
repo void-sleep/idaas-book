@@ -30,7 +30,7 @@ TLS 1.3 的握手允许对等方“optionally authenticate each other”，并�
 
 同一份 RFC 8705 把 mutual TLS 写成：“in addition to the normal TLS server authentication with a certificate, a client presents its X.509 certificate and proves possession of the corresponding private key to a server when negotiating a TLS session.” 见 [RFC 8705](https://www.rfc-editor.org/rfc/rfc8705)。客户端证书认证的是这个 TLS 客户端。OAuth 里，授权服务器还可以把访问令牌绑到客户端证书；证书绑定令牌和 mTLS 客户端认证是两套机制，RFC 8705 写明它们“don't necessarily need to be deployed or used together”。
 
-一张还在有效期内的证书，只说明这把公钥被绑到某个主体上，并且对端能证明自己持有对应私钥。它不记录用户何时登录、会话何时过期、登出后还能不能用。会话与 Token 的创建、刷新、吊销，见 [IAM 会话管理与 Token 生命周期](/docs/advanced-topics/iam-session-management/)。服务间 mTLS 怎么落地，本书还没有专页；工作负载用 X.509-SVID 建 TLS，见 SPIFFE 页。
+一张还在有效期内的证书，只说明这把公钥被绑到某个主体上，并且对端能证明自己持有对应私钥。它不记录用户何时登录、会话何时过期、登出后还能不能用。会话与 Token 的创建、刷新、吊销，见 [IAM 会话管理与 Token 生命周期](/docs/advanced-topics/iam-session-management/)。服务间 mTLS 认证持钥对端，以及它和工作负载身份的边界，见 [服务间 mTLS 核对持钥对端，工作负载身份另核](/docs/core-capabilities/mtls-workload-identity/)。工作负载用 X.509-SVID 建 TLS，见 SPIFFE 页。
 
 ## 加密保护内容，不证明你是谁
 
