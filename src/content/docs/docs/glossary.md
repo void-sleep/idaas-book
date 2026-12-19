@@ -83,7 +83,7 @@ sidebar:
 | **[RP](/docs/protocols/openid-connect/)** | Relying Party | OIDC 中的依赖方（同 SP） |
 | **[OP](/docs/protocols/openid-connect/)** | OpenID Provider | OIDC 的身份提供方 |
 | **[CIAM](/docs/advanced-topics/iam-vs-ciam-workforce/)** | Customer Identity and Access Management | 客户身份管理 |
-| **IGA** | Identity Governance and Administration | 身份治理与管理 |
+| **[IGA](/docs/core-capabilities/identity-governance/)** | Identity Governance and Administration | 身份治理与管理。审查现有账号和权限是否仍该保留，并留下谁批准过；不是 IAM、SSO 或 SCIM 的别名，生命周期阶段也不是这次审查本身 |
 | **PAM** | Privileged Access Management | 特权访问管理 |
 | **AM** | Access Management | 访问管理 |
 | **DAG** | Directed Acyclic Graph | 有向无环图（认证流结构） |
