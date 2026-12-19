@@ -34,7 +34,10 @@ sidebar:
 | **[机密客户端](/docs/protocols/oauth2-deep-dive/)** | Confidential Client | 能保管客户端凭证的 OAuth 客户端（RFC 6749 §2.1），典型是服务端应用；Client Credentials 只给这类客户端 |
 | **[DPoP](/docs/protocols/oauth2-dpop/)** | Demonstrating Proof of Possession | Token 持有证明（RFC 9449） |
 | **[Token Exchange](/docs/protocols/oauth2-token-exchange/)** | OAuth 2.0 Token Exchange | 用已有安全令牌换新令牌（RFC 8693），通常改 audience 或 scope；delegation 保留 actor，impersonation 让接收方把调用方当成 subject |
-| **[SLO](/docs/core-capabilities/sso-single-sign-on/)** | Single Logout | 单点登出 |
+| **[SLO](/docs/core-capabilities/sso-single-sign-on/)** | Single Logout | 单点登出。OIDC 里 RP-Initiated 把登出送到 OP；Front-Channel 和 Back-Channel 是 OP 通知其他 RP 的两条路 |
+| **[RP-Initiated Logout](/docs/core-capabilities/sso-single-sign-on/)** | OpenID Connect RP-Initiated Logout 1.0 | RP 请求 OP 登出 End-User。停在 OP 侧登出请求，不单独清掉其他 RP 会话 |
+| **[Front-Channel Logout](/docs/core-capabilities/sso-single-sign-on/)** | OpenID Connect Front-Channel Logout 1.0 | OP 经 User Agent 通知 RP。停在正在登出的那个浏览器 |
+| **[Back-Channel Logout](/docs/core-capabilities/sso-single-sign-on/)** | OpenID Connect Back-Channel Logout 1.0 | OP 向 RP POST Logout Token。停在已登记且 OP 可达的 logout URI |
 | **[FIDO2](/docs/core-capabilities/multi-factor-authentication/)** | Fast IDentity Online 2 | 无密码认证标准，= WebAuthn（W3C）+ CTAP2（FIDO Alliance） |
 | **[WebAuthn](/docs/core-capabilities/multi-factor-authentication/)** | Web Authentication | W3C 的 Web 认证 API（Recommendation） |
 | **[DID](/docs/advanced-topics/future-of-idaas/)** | Decentralized Identifier | 去中心化标识符（W3C Recommendation，2021） |
