@@ -7,7 +7,7 @@ sidebar:
 ---
 
 
-Authentik 是一个用 Python/Django 编写的开源身份验证与授权平台，2020 年由 Jens Langhammer 创建，文中记录的稳定版为 **2026.5.3**（2026 年 6 月发布），部署前以官方发布页为准，GitHub 22k+ star。它的核心差异点在于：用**可视化流程构建器（Flow Builder）**替代硬编码的认证逻辑，用 **Outpost 代理** 将认证能力延伸到任意网络边界，同时保持 Python 生态的灵活性和可编程性。
+Authentik 是一个用 Python/Django 编写的开源身份提供方与 SSO 平台，2020 年由 Jens Langhammer 创建。开源核心以 MIT 发布，企业目录另有许可，见 [LICENSE](https://github.com/goauthentik/authentik/blob/main/LICENSE)。当前稳定版以 [GitHub Releases](https://github.com/goauthentik/authentik/releases) 为准。它的核心差异点在于：用**可视化流程构建器（Flow Builder）**替代硬编码的认证逻辑，用 **Outpost 代理** 将认证能力延伸到任意网络边界，同时保持 Python 生态的灵活性和可编程性。
 
 ## 核心设计思路
 
@@ -123,7 +123,7 @@ services:
     image: docker.io/library/redis:alpine
 
   server:
-    image: ghcr.io/goauthentik/server:2026.5.3
+    image: ghcr.io/goauthentik/server:2026.5.3   # 示例版本；部署前以官方发布页为准
     command: server
     environment:
       AUTHENTIK_REDIS__HOST: redis
@@ -139,7 +139,7 @@ services:
       - redis
 
   worker:
-    image: ghcr.io/goauthentik/server:2026.5.3
+    image: ghcr.io/goauthentik/server:2026.5.3   # 示例版本；部署前以官方发布页为准
     command: worker
     environment:
       AUTHENTIK_REDIS__HOST: redis
@@ -165,7 +165,7 @@ volumes:
 | 维度 | Authentik | Keycloak |
 |---|---|---|
 | **技术栈** | Python/Django + Go Outpost | Java/Quarkus |
-| **最新版本** | 2026.5.3（月度发布） | 26.x（社区）/ 28.x（RH SSO） |
+| **版本** | 以 [Authentik Releases](https://github.com/goauthentik/authentik/releases) 为准 | 以 [Keycloak Downloads](https://www.keycloak.org/downloads) 为准 |
 | **许可证** | MIT（核心），企业功能需商业许可 | Apache 2.0 |
 | **认证流程** | 可视化 Flow Builder，拖拽编排 | 认证流程通过 SPI + Authentication Flow 配置 |
 | **协议支持** | OIDC、SAML、LDAP、Proxy、RADIUS | OIDC、SAML、LDAP、Kerberos |

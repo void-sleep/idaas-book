@@ -7,9 +7,9 @@ sidebar:
 ---
 
 
-Hanko 是一个 Passkey-first 的开源身份认证平台，由德国团队 Hanko.io 开发，Go 语言编写。它的设计哲学很明确：**密码是过时的，Passkey（FIDO2/WebAuthn）应该成为用户认证的首选方式**。文中记录的稳定版为 `backend/v2.7.0`（2026 年 6 月），部署前以官方发布页为准，GitHub 约 9k star。
+Hanko 是一个开源认证与用户管理方案，由德国团队 Hanko.io 开发，Go 语言编写，以 [AGPL-3.0](https://github.com/teamhanko/hanko/blob/main/LICENSE) 发布。当前稳定版以 [GitHub Releases](https://github.com/teamhanko/hanko/releases) 为准。它把 Passkey（FIDO2/WebAuthn）放在认证方式的前面，同时仍支持密码、MFA 和社交登录。
 
-与其他 IAM 平台不同，Hanko 不试图覆盖整个身份生命周期——它聚焦于**认证（Authentication）**这一层，做得专而精，定位为 Auth0、Clerk、WorkOS 的开源替代。
+官方把它写成认证与用户管理方案，不是完整企业 IAM。它不承担 Keycloak 那种目录联邦和管理面。
 
 ## 核心差异点
 
@@ -17,7 +17,7 @@ Hanko 与 Keycloak、Authentik 等全栈 IAM 平台的关键区别：
 
 | 维度 | Hanko | Keycloak / Authentik |
 |------|-------|---------------------|
-| **定位** | 认证层（Authentication-only） | 全栈 IAM（认证+授权+联邦+用户管理） |
+| **定位** | 应用侧认证与用户管理 | 全栈 IAM（认证+授权+联邦+用户管理） |
 | **认证优先** | Passkey/WebAuthn 第一，密码可选甚至可禁用 | 密码+TOTP 为主，Passkey 作为 MFA 选项 |
 | **集成方式** | `<hanko-auth>` Web Component 一行标签嵌入 | OIDC/SAML 协议对接，需自行开发登录页 |
 | **前端 SDK** | React/Vue/Angular 等框架的一等公民支持 | 无官方前端 SDK，依赖社区适配器 |
@@ -207,7 +207,7 @@ Hanko 和 Keycloak 不是竞争关系，而是互补关系：
 
 ### Hanko 能替代 Keycloak 做企业 IAM 吗？
 
-不适合。Hanko 的定位是 Authentication-only——它不提供 LDAP/AD 联邦、SCIM 自动配置、细粒度 RBAC 授权、OIDC Provider 等功能。如果你的企业 IAM 需求包括这些，Keycloak 或 Authentik 是更合适的选择。Hanko 更适合作为面向终端用户的 SaaS 认证层。
+不适合。Hanko 做的是应用侧认证与用户管理，不是完整企业 IAM。它不承担 LDAP/AD 联邦、SCIM 供应和细粒度 RBAC。官方 README 写了 SAML SSO；是否把它当企业 IdP，仍要按你的协议和目录需求核对，不要默认它能替换 Keycloak。
 
 ### Passkey 是不是只支持最新设备？
 
@@ -227,7 +227,7 @@ Hanko 使用服务器端 Session（不是 JWT 自包含 Token），Session ID �
 
 ## 小结
 
-Hanko 在开源 IAM 生态里定位很窄：它不是全栈方案，只专注「让用户抛开密码」这一件事。Passkey-first 的设计、Web Component 一行集成的接入方式、Go 后端的轻量部署，让它在面向消费者的 SaaS 认证场景中很有竞争力。
+Hanko 不是全栈企业 IAM。它做应用侧认证与用户管理，Passkey 优先，但仍支持密码、MFA 和社交登录。Web Component 接入和 Go 后端，适合面向终端用户的 SaaS 认证层。
 
 如果你的项目需要快速搭建用户认证、不想维护密码逻辑、也暂时不需要企业级 IAM 能力（LDAP、SCIM、细粒度 RBAC），Hanko 值得评估。如果你的需求更重——企业 SSO、身份联邦、多协议授权——Keycloak 或 Authentik 是更稳妥的选择。
 

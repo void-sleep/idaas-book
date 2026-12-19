@@ -133,11 +133,11 @@ sidebar:
 | 方案 | 语言 | 协议支持 | 适用场景 |
 |------|------|---------|---------|
 | [Keycloak](/docs/fundamentals/what-is-keycloak/) | Java | OIDC/SAML/LDAP | 企业全功能 IAM |
-| Authentik | Python | OIDC/SAML/LDAP | 自建 SSO 网关 |
-| Casdoor | Go | OIDC/SAML/OAuth | 轻量 IAM，中文社区活跃 |
-| Zitadel | Go | OIDC/SAML | 事件驱动多租户 IAM |
-| Ory (Hydra+Kratos) | Go | OIDC/OAuth | 云原生微服务 IAM |
-| Dex | Go | OIDC | Kubernetes SSO 桥梁 |
+| Authentik | Python | OIDC/SAML/LDAP | 完整开源 IAM |
+| Casdoor | Go | OIDC/SAML/OAuth | 完整开源 IAM |
+| Zitadel | Go | OIDC/SAML | 完整开源 IAM，多租户是一等公民 |
+| Ory (Hydra+Kratos) | Go | OIDC/OAuth | 按组件拼的身份与授权栈 |
+| Dex | Go | OIDC | OIDC 身份代理 |
 
 详见 [IDaaS 方案全景对比](/docs/implementation/other-idaas-solutions/)。
 

@@ -126,7 +126,7 @@ Cookie 用 `__Host-bff=...; Secure; HttpOnly; SameSite=Strict; Path=/`（注意 
 - Realm 开启 **Revoke Refresh Token** 后，签发 Refresh Token 时会在 Token 中写入一个 `reuse_id` claim（`TokenManager`）；刷新时 `reuse_id` 原样复制到新 Token。也就是说，**一次授权码流程产生的整条刷新链共享同一个 `reuse_id`**，多标签页各自走授权码流程则分属不同链，互不干扰。
 - 刷新时 Keycloak 会为该 `(userSessionId, reuse_id)` 申请一把临时排他锁：`session.singleUseObjects().putIfAbsent("refreshLock:" + sessionId + ":" + reuseIdKey, 60)`，并在 12 秒窗口内退避重试。所以**同一条刷新链的并发刷新是被串行化的**，不会有两个请求同时消耗同一个 Token。
 - 被串行化就意味着有一个请求会「输」：`TokenManager#validateTokenReuse` 发现该链上已经登记了更新的 Refresh Token，就抛出 `invalid_grant` / `Stale token`；如果同一 Token 的使用次数超过 `refreshTokenMaxReuse`（默认 `0`，即严格单次），则抛出 `invalid_grant` / `Maximum allowed refresh token reuse exceeded`。
-- 注意一个容易误判的细节：`Refresh Token Max Reuse` 是 **Realm 级**配置，客户端属性覆盖（`revoke.refresh.token`、`refresh.token.max.reuse`）来自 PR #51798，已合入 `main` 并带 26.8 的 release note，**截至当前稳定版 26.7.3 尚未可用**。也就是说，在 26.7.3 上你无法只对某个客户端放宽轮换策略。
+- 注意一个容易误判的细节：`Refresh Token Max Reuse` 是 **Realm 级**配置。客户端属性覆盖（`revoke.refresh.token`、`refresh.token.max.reuse`）来自 PR #51798，并带 26.8 的 release note。你部署的版本是否已经包含这项覆盖，以该版本的 release notes 为准；不要把 `26.7.3` 写成当前稳定版。在尚未包含该覆盖的版本上，你无法只对某个客户端放宽轮换策略。
 
 ```mermaid
 flowchart TD

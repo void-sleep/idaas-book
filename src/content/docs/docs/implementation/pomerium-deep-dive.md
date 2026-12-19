@@ -2,7 +2,7 @@
 title: "Pomerium 深度介绍 — 开源版身份感知代理与代理认证实践"
 description: "以 Pomerium Core 开源版为主：代理认证（proxy auth）请求链路、PPL 判据的版本边界、X-Pomerium-Jwt-Assertion 上游验签、四服务拆分部署、forward auth 移除后的迁移与排错"
 date: 2026-09-11T00:00:00+08:00
-lastmod: 2026-09-11T00:00:00+08:00
+lastmod: 2026-12-19T00:00:00+08:00
 sidebar:
   order: 51
 ---
@@ -20,7 +20,7 @@ sidebar:
 - 部署形态（all-in-one / split、Docker、K8s Ingress Controller）与生产加固；
 - 以及最重要的一点：**老教程里的 forward auth 配置在今天的 Pomerium 上已经不成立**。
 
-**版本基线**：截至 2026-09，Pomerium 最新发布为 `v0.33.3`。下文所有配置键名与行为均以 v0.30+ 的配置格式为准（`routes:` 数组 + `idp_provider` 系列键）。
+**版本基线**：当前稳定版以 [GitHub Releases](https://github.com/pomerium/pomerium/releases) 为准。下文配置键名与行为按 v0.30+ 的配置格式书写（`routes:` 数组 + `idp_provider` 系列键）；示例镜像标签不是当前最新版承诺。
 
 ## proxy auth 的三种形态，先分清楚
 
@@ -370,7 +370,7 @@ services:
           - keycloak.localhost.pomerium.io
 
   pomerium:
-    image: pomerium/pomerium:v0.33.3
+    image: pomerium/pomerium:v0.33.3   # 示例版本；部署前以官方发布页为准
     volumes:
       - ./config.yaml:/pomerium/config.yaml:ro
       - ./ec_private.pem:/pomerium/ec_private.pem:ro

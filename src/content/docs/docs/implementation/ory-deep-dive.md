@@ -9,11 +9,11 @@ sidebar:
 
 Ory 是一套用 Go 编写的云原生、API-first 身份基础设施组件，由 [Ory Corp](https://www.ory.sh) 维护。与 Keycloak 这样的「一体化」IAM 平台不同，Ory 将身份功能拆成多个独立微服务，各自聚焦一个领域：认证（OAuth2/OIDC）、用户管理、权限控制、访问网关。这种架构在云原生团队中很受欢迎——你可以只部署需要的部分，也可以全部组合起来替代自研或商业方案。
 
-截止 2026 年 7 月，各组件 GitHub star 与版本：
-- [Hydra](https://github.com/ory/hydra)：17k+ star，OIDC Certified OAuth 2.1 服务器，v26.2.0
-- [Kratos](https://github.com/ory/kratos)：13k+ star，用户认证与身份管理，v26.2.0
-- [Keto](https://github.com/ory/keto)：5k+ star，Zanzibar 风格权限服务器，v26.2.0
-- [Oathkeeper](https://github.com/ory/oathkeeper)：3.5k+ star，身份感知反向代理，v26.2.0
+各组件以 Apache 2.0 发布。当前稳定版以各自的 GitHub Releases 为准：
+- [Hydra](https://github.com/ory/hydra)：OAuth 2.1 / OIDC 服务器，见 [Hydra Releases](https://github.com/ory/hydra/releases)
+- [Kratos](https://github.com/ory/kratos)：用户认证与身份管理，见 [Kratos Releases](https://github.com/ory/kratos/releases)
+- [Keto](https://github.com/ory/keto)：Zanzibar 风格权限服务器，见 [Keto Releases](https://github.com/ory/keto/releases)
+- [Oathkeeper](https://github.com/ory/oathkeeper)：身份感知反向代理，见 [Oathkeeper Releases](https://github.com/ory/oathkeeper/releases)
 
 Ory Network 是官方托管服务，也可以全部自托管。OpenAI、SAP、ASICS 等公司都在生产环境使用。
 
