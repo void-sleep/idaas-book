@@ -102,7 +102,7 @@ sidebar:
 | **Azure AD** | 微软的云身份服务，2023 年起更名为 Microsoft Entra ID |
 | **OPA** | Open Policy Agent，CNCF 毕业项目，通用策略引擎 |
 | **OpenFGA** | 开源 ReBAC 实现，CNCF Sandbox（截至本稿） |
-| **Zitadel** | Go 语言事件驱动开源 IAM（AGPL-3.0），事件溯源 + CQRS 架构，原生多租户，支持 OIDC/OAuth2/SAML/Passkeys。详见 [Zitadel 深度解读](/docs/implementation/zitadel-deep-dive/) |
+| **Zitadel** | Go 语言事件驱动开源 IAM（AGPL-3.0），事件溯源 + CQRS 架构，原生多租户，支持 OIDC/OAuth2/SAML/Passkeys。详见 [Zitadel 是事件驱动、多租户原生的开源 IAM](/docs/implementation/zitadel-deep-dive/) |
 | **Logto** | TypeScript 编写的现代开源 CIAM（MPL-2.0），面向 SaaS 和 AI 应用，原生多租户 Organization，支持 OIDC/OAuth 2.1/SAML，30+ SDK，MCP AI Agent 集成。详见 [Logto 深度介绍](/docs/implementation/logto-deep-dive/) |
 | **SuperTokens** | Java 开源用户认证方案，15k+ star，定位 Auth0/Firebase Auth/AWS Cognito 替代品。三层架构（Frontend SDK + Backend SDK + Core），内置会话管理与自动 Token 刷新。详见 [SuperTokens 深度解读](/docs/implementation/supertokens-deep-dive/) |
 

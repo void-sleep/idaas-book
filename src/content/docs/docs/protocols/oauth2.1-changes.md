@@ -219,7 +219,7 @@ IAM 升级到 OAuth 2.1 的风险不在授权服务器自身（Keycloak 24+ / CA
 
 ## 相关章节
 
-- [OAuth 2.0 深度解读](/docs/protocols/oauth2-deep-dive/)：OAuth 2.0 授权框架的基础概念和四种角色
+- [OAuth 2.0 用授权模式签发和约束令牌](/docs/protocols/oauth2-deep-dive/)：OAuth 2.0 授权框架的基础概念和四种角色
 - [OAuth 2.0 授权码流程与 PKCE 完整图解](/docs/protocols/oauth2-authorization-code-pkce/)：授权码流程和 PKCE 的 Mermaid 时序图
 - [OAuth 2.0 攻击面与防护深度图解](/docs/protocols/oauth2-attack-surface/)：OAuth 2.1 解决了哪些攻击面
 - [OpenID Connect 深度解读](/docs/protocols/openid-connect/)：OAuth 2.1 是 OIDC 的授权层基础

@@ -1,5 +1,5 @@
 ---
-title: "IAM OAuth 2.0 深度解读 — 授权模式、令牌管理与安全最佳实践"
+title: "OAuth 2.0 用授权模式签发和约束令牌"
 description: "企业 IAM OAuth 2.0 授权框架完整剖析：授权码流程与 PKCE、四种 Grant Type 对比、Token 管理与刷新、OAuth 2.1 迁移及 IAM 安全最佳实践"
 date: 2024-02-01T00:00:00+08:00
 sidebar:

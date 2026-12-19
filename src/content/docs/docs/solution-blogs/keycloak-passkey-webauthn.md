@@ -303,7 +303,7 @@ Passkey 是基于 WebAuthn/FIDO2 的**产品化品牌名称**（由 Apple/Google
 ## 进一步阅读
 
 - [多因素认证](/docs/core-capabilities/multi-factor-authentication/)：MFA 的整体理论框架与协议对比
-- [Keycloak 26.7 新特性深度解读](/docs/solution-blogs/keycloak-26-7-whats-new/)：当前稳定版的核心能力
+- [Keycloak 26.7 带来 SCIM 自动配置与安全增强](/docs/solution-blogs/keycloak-26-7-whats-new/)：当前稳定版的核心能力
 - [IAM 等保合规指南](/docs/advanced-topics/iam-compliance-dengbao/)：等保 2.0 对 IAM 认证的要求
 - [IAM 安全最佳实践](/docs/advanced-topics/security-best-practices/)：包括 Token 安全、会话安全、审计日志等
 - [W3C WebAuthn Level 3](https://www.w3.org/TR/webauthn-3/)：WebAuthn 规范最新版

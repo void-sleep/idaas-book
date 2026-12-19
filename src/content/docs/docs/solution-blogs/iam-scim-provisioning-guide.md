@@ -23,7 +23,7 @@ sidebar:
 - 下游应用不支持 SCIM 且无法通过中间层适配
 - 身份源（HR 系统）本身不稳定，无法保证数据质量
 
-关于 SCIM 协议的完整技术细节，参阅 [SCIM 2.0 协议深度解读](/docs/protocols/scim-protocol/)。IAM 中身份生命周期管理的概念基础见 [身份生命周期管理](/docs/fundamentals/identity-lifecycle/)。
+关于 SCIM 协议的完整技术细节，参阅 [SCIM 2.0 是跨域身份同步标准](/docs/protocols/scim-protocol/)。IAM 中身份生命周期管理的概念基础见 [身份生命周期管理](/docs/fundamentals/identity-lifecycle/)。
 
 ## IAM 自动身份供应的全链路架构
 

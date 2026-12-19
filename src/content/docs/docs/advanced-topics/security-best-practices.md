@@ -254,7 +254,7 @@ Keycloak 中可以通过 Authentication Flows 按角色或组配置不同的认�
 - [OAuth 2.0 攻击面与防护深度图解](/docs/protocols/oauth2-attack-surface/)：五大攻击面的完整 Mermaid 图解——redirect_uri 劫持、CSRF、授权码拦截、Mix-Up Attack、Token 泄露与 DPoP 防护
 - [OAuth 2.0 DPoP 深度解析](/docs/protocols/oauth2-dpop/)：Sender-Constrained Token 的完整原理、DPoP Proof JWT 结构与 Keycloak 26 DPoP 配置
 - [Passkey / WebAuthn / FIDO2 IAM 企业落地指南](/docs/solution-blogs/keycloak-passkey-webauthn/)：FIDO2 协议 Mermaid 流程图解、Keycloak Passkey 配置与 IAM 企业恢复策略
-- [OAuth 2.0 深度解读](/docs/protocols/oauth2-deep-dive/)：授权框架的完整剖析
+- [OAuth 2.0 用授权模式签发和约束令牌](/docs/protocols/oauth2-deep-dive/)：授权框架的完整剖析
 - [零信任身份架构](/docs/advanced-topics/zero-trust-identity/)：零信任模型下 IAM 如何成为持续验证中枢
 - [IAM 安全合规与等保 2.0 要求](/docs/advanced-topics/iam-compliance-dengbao/)：身份鉴别、访问控制与审计的等保逐条落地 Checklist
 

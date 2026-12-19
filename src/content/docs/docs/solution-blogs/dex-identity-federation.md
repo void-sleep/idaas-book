@@ -1,5 +1,5 @@
 ---
-title: "Dex 是什么——Kubernetes 身份代理完全指南"
+title: "Dex 在 Kubernetes 里把上游身份转成 OIDC"
 description: "Dex 是什么？Kubernetes 生态的 OIDC 身份代理。连接 LDAP/SAML/OIDC 上游到 OIDC 下游。对比 Keycloak/OAuth2 Proxy/Pomerium，附完整集成配置。"
 date: 2026-07-09T00:00:00+08:00
 ---

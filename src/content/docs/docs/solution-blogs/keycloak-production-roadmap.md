@@ -228,7 +228,7 @@ Keycloak 的分布式缓存由 Infinispan 驱动，三种缓存类型：
 2. 配置 Prometheus ServiceMonitor 抓取 `/metrics`
 3. 导入 Grafana Dashboard（[21997](https://grafana.com/grafana/dashboards/21997-keycloak-metrics/)）
 
-> 📖 完整监控配置：[Keycloak Prometheus 监控指标详解](/docs/solution-blogs/keycloak-prometheus-metrics/)
+> 📖 完整监控配置：[Keycloak 用 Prometheus 指标做启用、采集与告警](/docs/solution-blogs/keycloak-prometheus-metrics/)
 
 ---
 

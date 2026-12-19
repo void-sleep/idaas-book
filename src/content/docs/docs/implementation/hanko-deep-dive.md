@@ -1,5 +1,5 @@
 ---
-title: "Hanko — Passkey-first 开源 IAM 认证方案详解"
+title: "Hanko 以 Passkey 为先做开源认证"
 description: "Hanko 开源 IAM 认证平台深度解析：Passkey/WebAuthn 优先的 Go 后端架构、前端组件及与 Keycloak/Auth0 的选型对比"
 date: 2026-07-10T00:00:00+08:00
 sidebar:

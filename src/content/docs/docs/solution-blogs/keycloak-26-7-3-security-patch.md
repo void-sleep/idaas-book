@@ -142,7 +142,7 @@ kubectl -n keycloak rollout status statefulset/production-keycloak
 
 **Q1：26.7.3 有新特性吗？**
 
-没有。它是补丁版本，只有修复。想了解 26.7 的功能变化（SCIM API、多集群免外部缓存 HA、AuthZEN、OpenID SSF、SAML Step-up），看 [Keycloak 26.7 新特性深度解读](/docs/solution-blogs/keycloak-26-7-whats-new/)。
+没有。它是补丁版本，只有修复。想了解 26.7 的功能变化（SCIM API、多集群免外部缓存 HA、AuthZEN、OpenID SSF、SAML Step-up），看 [Keycloak 26.7 带来 SCIM 自动配置与安全增强](/docs/solution-blogs/keycloak-26-7-whats-new/)。
 
 **Q2：我已经在 26.7.2 上了，还需要升吗？**
 

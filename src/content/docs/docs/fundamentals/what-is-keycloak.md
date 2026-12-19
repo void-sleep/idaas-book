@@ -1,5 +1,5 @@
 ---
-title: "Keycloak 是什么——开源 IAM 完全指南"
+title: "Keycloak 是开源 IAM 平台"
 description: "Keycloak 是什么？开源身份与访问管理平台。覆盖 SSO、OIDC、SAML、LDAP Federation、用户联邦、多租户等全部核心能力。从入门到生产环境部署。"
 date: 2026-07-09T00:00:00+08:00
 sidebar:

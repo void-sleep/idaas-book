@@ -412,7 +412,7 @@ Redirect URI 校验不严格。很多实现用了「前缀匹配」或「子串�
 
 ## 延伸阅读
 
-- [OAuth 2.0 深度解读](/docs/protocols/oauth2-deep-dive/)：OAuth 2.0 授权框架的完整剖析
+- [OAuth 2.0 用授权模式签发和约束令牌](/docs/protocols/oauth2-deep-dive/)：OAuth 2.0 授权框架的完整剖析
 - [OAuth 2.0 授权码流程与 PKCE](/docs/protocols/oauth2-authorization-code-pkce/)：授权码流程详解和 PKCE 密码学原理
 - [Keycloak 重定向循环与 401 排错指南](/blog/keycloak-redirect-loop-troubleshooting/)：Redirect URI 配置错误是 OAuth 重定向循环最常见的根因
 - [OAuth 2.0 for Browser-Based Applications（RFC 10017 / BCP 212，2026-08 发布）](https://www.rfc-editor.org/rfc/rfc10017)：浏览器端应用的三种架构模式与 MUST 级 Cookie/CSRF 要求，落地配置见 [IAM BFF 模式与 SPA Token 安全](/docs/solution-blogs/iam-bff-spa-token-architecture/)。

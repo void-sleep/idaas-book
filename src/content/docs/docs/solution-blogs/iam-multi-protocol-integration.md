@@ -353,7 +353,7 @@ Keycloak 的 SAML 签名证书在 Realm Settings > Keys > SAML 2.0 Identity Prov
 ## 延伸阅读
 
 - [IAM 认证协议选型指南](/docs/advanced-topics/iam-protocol-selection-guide/) — 如果还没决定用哪些协议
-- [OAuth 2.0 深度解读](/docs/protocols/oauth2-deep-dive/) — OAuth 2.0 协议细节
+- [OAuth 2.0 用授权模式签发和约束令牌](/docs/protocols/oauth2-deep-dive/) — OAuth 2.0 协议细节
 - [OpenID Connect](/docs/protocols/openid-connect/) — OIDC 完整解读
 - [SAML 2.0 协议详解](/docs/protocols/saml2/) — SAML 协议细节
 - [身份联邦与中介](/docs/core-capabilities/identity-federation-brokering/) — 跨域身份联合

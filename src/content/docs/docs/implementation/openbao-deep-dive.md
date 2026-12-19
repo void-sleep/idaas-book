@@ -1,5 +1,5 @@
 ---
-title: "OpenBao — 身份驱动的密钥管理与加密引擎深度解读"
+title: "OpenBao 是身份驱动的密钥管理与加密引擎"
 description: "OpenBao 开源密钥管理平台详解：Vault BSL 许可变更后的社区分支、Secrets Engine/Auth Method 架构、IAM 机器身份管理、PKI 证书自动化及与 Keycloak 集成实践"
 date: 2026-07-11T00:00:00+08:00
 sidebar:
