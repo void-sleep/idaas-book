@@ -570,7 +570,7 @@
 &lt;div&gt;&lt;h2 id=&quot;相关章节&quot;&gt;相关章节&lt;/h2&gt;&lt;/div&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;a href=&quot;https://idaas.xlabs.club/docs/solution-blogs/keycloak-postgresql-config/&quot;&gt;Keycloak 生产数据库配置指南&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href=&quot;https://idaas.xlabs.club/docs/keycloak/troubleshooting/&quot;&gt;Keycloak 常见问题排查&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://idaas.xlabs.club/docs/keycloak/troubleshooting/&quot;&gt;Keycloak 排障先分清症状再进对应博客&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href=&quot;https://idaas.xlabs.club/docs/implementation/kubernetes-production/&quot;&gt;Keycloak Kubernetes 生产部署&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;div&gt;&lt;h2 id=&quot;参考资料&quot;&gt;参考资料&lt;/h2&gt;&lt;/div&gt;
@@ -1648,7 +1648,7 @@
 &lt;div&gt;&lt;h2 id=&quot;相关章节&quot;&gt;相关章节&lt;/h2&gt;&lt;/div&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;a href=&quot;https://idaas.xlabs.club/docs/keycloak/integrations/&quot;&gt;Keycloak 与第三方开源软件集成&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href=&quot;https://idaas.xlabs.club/docs/keycloak/troubleshooting/&quot;&gt;Keycloak 常见问题排查&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://idaas.xlabs.club/docs/keycloak/troubleshooting/&quot;&gt;Keycloak 排障先分清症状再进对应博客&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href=&quot;https://idaas.xlabs.club/docs/implementation/kubernetes-production/&quot;&gt;Keycloak Kubernetes 生产部署&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;div&gt;&lt;h2 id=&quot;参考资料&quot;&gt;参考资料&lt;/h2&gt;&lt;/div&gt;
@@ -1726,7 +1726,7 @@
 &lt;li&gt;Realm、用户、Client 也可通过 &lt;code dir=&quot;auto&quot;&gt;kcadm.sh&lt;/code&gt; 分别操作，特殊定制可拆分后独立导入。&lt;/li&gt;
 &lt;li&gt;生产备份请结合数据库快照 + Realm JSON 双重保障，二者互为校验。&lt;/li&gt;
 &lt;/ol&gt;
-&lt;p&gt;这篇停在 Kubernetes 上 Realm 导入导出的命令、挂载和注意事项。其他启动与登录故障，回 &lt;a href=&quot;https://idaas.xlabs.club/docs/keycloak/troubleshooting/&quot;&gt;Keycloak 常见问题排查&lt;/a&gt;。&lt;/p&gt;
+&lt;p&gt;这篇停在 Kubernetes 上 Realm 导入导出的命令、挂载和注意事项。其他启动与登录故障，回 &lt;a href=&quot;https://idaas.xlabs.club/docs/keycloak/troubleshooting/&quot;&gt;Keycloak 排障先分清症状再进对应博客&lt;/a&gt;。&lt;/p&gt;
 </content:encoded><category>keycloak</category><category>kubernetes</category></item><item><title>Keycloak Liquibase 与 MySQL 组复制冲突排查与解决</title><link>https://idaas.xlabs.club/blog/keycloak-liquibase-mysql-group-replication/</link><guid isPermaLink="true">https://idaas.xlabs.club/blog/keycloak-liquibase-mysql-group-replication/</guid><description>Keycloak 在 MySQL Group Replication 下 Liquibase 数据库迁移失败的排查与解决方案：锁表与迁移串行化</description><pubDate>Sun, 31 Mar 2024 16:00:00 GMT</pubDate><content:encoded>&lt;div&gt;&lt;h2 id=&quot;问题描述&quot;&gt;问题描述&lt;/h2&gt;&lt;/div&gt;
 &lt;p&gt;Keycloak 对接的是一个 MGR(mysql group replication)的集群，安装时出错，数据初始化失败。&lt;/p&gt;
 &lt;p&gt;查看 Keycloak 启动日志，错误信息大致如下（Quarkus 版日志形如）。&lt;/p&gt;
@@ -1766,78 +1766,59 @@
 &lt;li&gt;生产环境建议使用 PostgreSQL，避免 MySQL GR 的只读状态问题&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;这篇停在 MySQL Group Replication 下 Liquibase 迁移失败的原因和串行化。生产库选 PostgreSQL 时，看 &lt;a href=&quot;https://idaas.xlabs.club/docs/solution-blogs/keycloak-postgresql-config/&quot;&gt;Keycloak 生产数据库配置指南&lt;/a&gt;。&lt;/p&gt;
-</content:encoded><category>keycloak</category><category>database</category></item><item><title>Windows Server AD 域服务安装与 LDAPS 启用完整指南</title><link>https://idaas.xlabs.club/blog/windows-ad/</link><guid isPermaLink="true">https://idaas.xlabs.club/blog/windows-ad/</guid><description>Windows Server AD 域服务从零安装：添加域服务角色、配置新林域控、用户与组管理、LDAPS 证书配置，适用于 Keycloak 对接前的测试环境搭建</description><pubDate>Mon, 14 Dec 2020 15:54:37 GMT</pubDate><content:encoded>&lt;p&gt;说明：此步骤仅仅是为了如何快速搭建起一个测试版 Windows AD 服务，不可用于生产。&lt;/p&gt;
-&lt;div&gt;&lt;h2 id=&quot;前置条件&quot;&gt;前置条件&lt;/h2&gt;&lt;/div&gt;
-&lt;p&gt;安装 Windows AD 域控服务器，需要提前准备：&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;Windows Server 2008 及更新版本操作系统，如 4 核 8G 内存，60G 硬盘的主机一台。&lt;/li&gt;
-&lt;li&gt;提前规划好域名，比如本示例为 iam.nxest.local.&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;Windows Server 不同版本略有差异，但是基本要做的就是下面几项：&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;启用功能：角色和功能里添加 Windows AD 域服务。&lt;/li&gt;
-&lt;li&gt;配置：配置 AD 域名、管理员密码等基本信息。&lt;/li&gt;
-&lt;/ol&gt;
-&lt;div&gt;&lt;h2 id=&quot;windows-server-2012-步骤如下&quot;&gt;Windows Server 2012 步骤如下&lt;/h2&gt;&lt;/div&gt;
-&lt;ol&gt;
-&lt;li&gt;
-&lt;p&gt;点击开始菜单，找到“服务器管理器”，打开，显示如下界面。
-&lt;a href=&quot;./ad-001.png&quot;&gt;&lt;img alt=&quot;AD&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; width=&quot;764&quot; height=&quot;499&quot; src=&quot;https://idaas.xlabs.club/_astro/ad-001.qO09sOIY_Z1AtaMH.webp&quot;&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;点击右上角 管理&gt;“添加角色和功能”按钮，弹出如下界面。
-&lt;a href=&quot;./ad-002.png&quot;&gt;&lt;img alt=&quot;AD&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; width=&quot;1466&quot; height=&quot;729&quot; src=&quot;https://idaas.xlabs.club/_astro/ad-002.CwdyR_Q__DRLJD.webp&quot;&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;选择“基于角色或基于功能的安装”，然后点“下一步”。
-&lt;a href=&quot;./ad-003.png&quot;&gt;&lt;img alt=&quot;AD&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; width=&quot;1192&quot; height=&quot;834&quot; src=&quot;https://idaas.xlabs.club/_astro/ad-003.YVhGQBwy_1Qtryk.webp&quot;&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;服务器选择这里选择默认的，假如你需要针对其它主机安装 AD 角色，这里可以选择你需要的主机，点击“下一步”。
-&lt;a href=&quot;./ad-004.png&quot;&gt;&lt;img alt=&quot;AD&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; width=&quot;1194&quot; height=&quot;838&quot; src=&quot;https://idaas.xlabs.club/_astro/ad-004.ekliiGNw_qnQUE.webp&quot;&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;这里勾选“Active Directory 域服务”。
-&lt;a href=&quot;./ad-005.png&quot;&gt;&lt;img alt=&quot;AD&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; width=&quot;1185&quot; height=&quot;835&quot; src=&quot;https://idaas.xlabs.club/_astro/ad-005.SH2zhGi4_XH47K.webp&quot;&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;当勾选这个选项时，会弹出对话框，点“添加功能”，在功能这个选项卡直接点下一步，一直下一步直到最后一步点击安装。
-&lt;a href=&quot;./ad-006.png&quot;&gt;&lt;img alt=&quot;AD&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; width=&quot;1197&quot; height=&quot;828&quot; src=&quot;https://idaas.xlabs.club/_astro/ad-006.DKMo_1Fm_2aTm9b.webp&quot;&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;安装成功后我们点击“关闭”，但这还没有完全安装成功，还需要继续配置。点击服务器右上角的“功能按钮”, 弹出继续配置 AD 的对话框。
-&lt;a href=&quot;./ad-007.png&quot;&gt;&lt;img alt=&quot;AD&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; width=&quot;1459&quot; height=&quot;741&quot; src=&quot;https://idaas.xlabs.club/_astro/ad-007.Cd4spnda_ZP0Cph.webp&quot;&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;根据提示，添加新林，输入准备好的域名。
-&lt;a href=&quot;./ad-008.png&quot;&gt;&lt;img alt=&quot;AD&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; width=&quot;1157&quot; height=&quot;829&quot; src=&quot;https://idaas.xlabs.club/_astro/ad-008.jtmA5FOS_Z20yiAC.webp&quot;&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;林功能级别选择最高的版本。
-&lt;a href=&quot;./ad-009.png&quot;&gt;&lt;img alt=&quot;AD&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; width=&quot;1167&quot; height=&quot;825&quot; src=&quot;https://idaas.xlabs.club/_astro/ad-009.WC7KFYWR_14vMOo.webp&quot;&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;输入 NetBIOS 域名，都是简称，一般是你准备的域名的第一位。
-&lt;a href=&quot;./ad-010.png&quot;&gt;&lt;img alt=&quot;AD&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; width=&quot;1143&quot; height=&quot;826&quot; src=&quot;https://idaas.xlabs.club/_astro/ad-010.Wl6Hez3Y_24OIEm.webp&quot;&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;下一步，默认即可。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;下一步，先决条件检查，可能花费 10 分钟左右，请耐心等待。
-&lt;a href=&quot;./ad-012.png&quot;&gt;&lt;img alt=&quot;AD&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; width=&quot;1173&quot; height=&quot;834&quot; src=&quot;https://idaas.xlabs.club/_astro/ad-012.z5w3oAm7_Z1W5uAN.webp&quot;&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;检查通过后才能点击安装。
-&lt;a href=&quot;./ad-013.png&quot;&gt;&lt;img alt=&quot;AD&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; width=&quot;1164&quot; height=&quot;826&quot; src=&quot;https://idaas.xlabs.club/_astro/ad-013.B8AliJQl_17Bk8h.webp&quot;&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;安装完成后，会提示注销重启，如果未提示重启，请手动重启下服务器。
-&lt;a href=&quot;./ad-014.png&quot;&gt;&lt;img alt=&quot;AD&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; width=&quot;865&quot; height=&quot;412&quot; src=&quot;https://idaas.xlabs.club/_astro/ad-014.ChvHNQJT_1XaOX5.webp&quot;&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;/li&gt;
-&lt;/ol&gt;
-&lt;div&gt;&lt;h2 id=&quot;用户管理&quot;&gt;用户管理&lt;/h2&gt;&lt;/div&gt;
-&lt;p&gt;安装完成后，可通过“Active Directory 用户和计算机”管理用户。此功能可通过控制面板或菜单搜索到。&lt;/p&gt;
-&lt;p&gt;打开后即可在 Users 下右键创建组和用户，请根据需要提前划分分组，增加用户。&lt;/p&gt;
-&lt;p&gt;这篇停在测试用 Windows AD 的安装、用户管理和 LDAPS，不可用于生产。Keycloak 怎么接这个目录，看 &lt;a href=&quot;https://idaas.xlabs.club/docs/solution-blogs/keycloak-ldap-ad-federation/&quot;&gt;Keycloak LDAP / Active Directory 用户联邦&lt;/a&gt;。&lt;/p&gt;
-</content:encoded><category>active-directory</category></item></channel></rss>
+</content:encoded><category>keycloak</category><category>database</category></item><item><title>测试 Windows AD 装完要核对 LDAP 与 LDAPS</title><link>https://idaas.xlabs.club/blog/windows-ad/</link><guid isPermaLink="true">https://idaas.xlabs.club/blog/windows-ad/</guid><description>在实验用 Windows Server 上安装 AD DS 并提升为新林域控后，用 389 和 636 端口确认 LDAP 与 LDAPS 真的在听。本页只服务测试环境，不写生产林设计。</description><pubDate>Mon, 14 Dec 2020 15:54:37 GMT</pubDate><content:encoded>&lt;p&gt;角色装上不等于目录已经能给 Keycloak 用。提升完成并重启之后，先确认 389 能搜到测试用户，再确认 636 上有证书。636 连不上时，不要把 Keycloak 的 Connection URL 改成 &lt;code dir=&quot;auto&quot;&gt;ldaps://&lt;/code&gt; 碰运气。&lt;/p&gt;
+&lt;p&gt;本页只搭测试林。截图来自 Windows Server 2012 R2，域名是 &lt;code dir=&quot;auto&quot;&gt;iam.local&lt;/code&gt;。更新的 Server Manager 菜单文字会不一样，要做的仍是：加角色、提升为新林、重启、建用户、核对 LDAP / LDAPS。下面的 PowerShell 和端口检查没有在本机跑过，因为当前环境没有 Windows Server。&lt;/p&gt;
+&lt;p&gt;协议本身见 &lt;a href=&quot;https://idaas.xlabs.club/docs/protocols/ldap-directory-services/&quot;&gt;LDAP 与目录服务 — IAM 身份源集成、Active Directory 对接与目录同步&lt;/a&gt;。Keycloak 怎么接这个目录，见 &lt;a href=&quot;https://idaas.xlabs.club/docs/solution-blogs/keycloak-ldap-ad-federation/&quot;&gt;Keycloak LDAP / Active Directory 用户联邦 — 配置、同步与排错&lt;/a&gt;。&lt;/p&gt;
+&lt;div&gt;&lt;h2 id=&quot;前置&quot;&gt;前置&lt;/h2&gt;&lt;/div&gt;
+&lt;p&gt;准备一台独立的 Windows Server 实验机，本地 Administrator 能登录。先定好 DNS 域名，例如 &lt;code dir=&quot;auto&quot;&gt;iam.local&lt;/code&gt;，NetBIOS 名用第一段 &lt;code dir=&quot;auto&quot;&gt;IAM&lt;/code&gt;。不要用这台机器当生产域控，也不要把实验林加入现有生产林。&lt;/p&gt;
+&lt;p&gt;静态 IP 和本机 DNS 指向自己。先决条件检查里如果提示找不到权威 DNS，后面提升会失败。&lt;/p&gt;
+&lt;div&gt;&lt;h2 id=&quot;安装角色并提升为新林&quot;&gt;安装角色并提升为新林&lt;/h2&gt;&lt;/div&gt;
+&lt;p&gt;图形界面：服务器管理器 → 添加角色和功能 → 基于角色或基于功能的安装 → 勾选 &lt;strong&gt;Active Directory 域服务&lt;/strong&gt; → 添加功能 → 安装。角色装完还没结束，右上角通知里要继续把这台机器提升为域控制器。&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&quot;服务器管理器仪表板，下一步是添加角色和功能&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; width=&quot;764&quot; height=&quot;499&quot; src=&quot;https://idaas.xlabs.club/_astro/ad-001.qO09sOIY_Z1AtaMH.webp&quot;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&quot;勾选 Active Directory 域服务&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; width=&quot;1185&quot; height=&quot;835&quot; src=&quot;https://idaas.xlabs.club/_astro/ad-005.SH2zhGi4_XH47K.webp&quot;&gt;&lt;/p&gt;
+&lt;p&gt;提升时选 &lt;strong&gt;添加新林&lt;/strong&gt;，根域名填你规划的名字。截图里是 &lt;code dir=&quot;auto&quot;&gt;iam.local&lt;/code&gt;。&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&quot;部署配置选择添加新林，根域名为 iam.local&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; width=&quot;1157&quot; height=&quot;829&quot; src=&quot;https://idaas.xlabs.club/_astro/ad-008.jtmA5FOS_Z20yiAC.webp&quot;&gt;&lt;/p&gt;
+&lt;p&gt;林功能级别选这台实验机支持的最高级别。NetBIOS 名确认是 &lt;code dir=&quot;auto&quot;&gt;IAM&lt;/code&gt;。路径保持默认即可。先决条件检查通过后再安装。检查结果里出现警告不一定失败，但 DNS 和静态 IP 的警告要先处理。&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&quot;先决条件检查通过后才能点安装&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; width=&quot;1164&quot; height=&quot;826&quot; src=&quot;https://idaas.xlabs.club/_astro/ad-013.B8AliJQl_17Bk8h.webp&quot;&gt;&lt;/p&gt;
+&lt;p&gt;安装结束会要求重启。没提示也手动重启。重启后用域账号登录，例如 &lt;code dir=&quot;auto&quot;&gt;IAM\Administrator&lt;/code&gt;。&lt;/p&gt;
+&lt;p&gt;也可以用 PowerShell。下面命令未在本页环境执行：&lt;/p&gt;
+&lt;div&gt;&lt;figure&gt;&lt;figcaption&gt;&lt;span&gt;&lt;/span&gt;&lt;/figcaption&gt;&lt;pre&gt;&lt;code&gt;&lt;div&gt;&lt;div&gt;&lt;span&gt;Install-WindowsFeature&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;-&lt;/span&gt;&lt;span&gt;Name AD&lt;/span&gt;&lt;span&gt;-&lt;/span&gt;&lt;span&gt;Domain&lt;/span&gt;&lt;span&gt;-&lt;/span&gt;&lt;span&gt;Services &lt;/span&gt;&lt;span&gt;-&lt;/span&gt;&lt;span&gt;IncludeManagementTools&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;span&gt;Install-ADDSForest&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;-&lt;/span&gt;&lt;span&gt;DomainName &lt;/span&gt;&lt;span&gt;&quot;iam.local&quot;&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;-&lt;/span&gt;&lt;span&gt;DomainNetbiosName &lt;/span&gt;&lt;span&gt;&quot;IAM&quot;&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;-&lt;/span&gt;&lt;span&gt;InstallDns&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;&lt;/div&gt;
+&lt;p&gt;&lt;code dir=&quot;auto&quot;&gt;Install-ADDSForest&lt;/code&gt; 会要求设置目录服务还原模式（DSRM）密码。这个密码只留在实验机，不要写进仓库。官方步骤见 &lt;a href=&quot;https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/install-active-directory-domain-services--level-100-&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;Install Active Directory Domain Services&lt;/a&gt;。&lt;/p&gt;
+&lt;p&gt;角色装上但还没提升时，389 不会按域控的方式回答。服务器管理器里能看到 AD DS，并不等于 &lt;code dir=&quot;auto&quot;&gt;Get-ADDomain&lt;/code&gt; 能返回 &lt;code dir=&quot;auto&quot;&gt;iam.local&lt;/code&gt;。&lt;/p&gt;
+&lt;div&gt;&lt;h2 id=&quot;建一个测试用户&quot;&gt;建一个测试用户&lt;/h2&gt;&lt;/div&gt;
+&lt;p&gt;打开 &lt;strong&gt;Active Directory 用户和计算机&lt;/strong&gt;，在 &lt;code dir=&quot;auto&quot;&gt;Users&lt;/code&gt; 下建用户，例如 &lt;code dir=&quot;auto&quot;&gt;testuser&lt;/code&gt;。给它设一个只用于实验的密码，并取消“用户下次登录时须更改密码”，否则后面的绑定测试会失败。&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&quot;管理工具里的 Active Directory 用户和计算机&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; width=&quot;865&quot; height=&quot;412&quot; src=&quot;https://idaas.xlabs.club/_astro/ad-014.ChvHNQJT_1XaOX5.webp&quot;&gt;&lt;/p&gt;
+&lt;p&gt;同时建一个只读服务账号，例如 &lt;code dir=&quot;auto&quot;&gt;svc_keycloak&lt;/code&gt;，给后面的 Keycloak 联邦用。不要拿域管理员去做日常 Bind。&lt;/p&gt;
+&lt;div&gt;&lt;h2 id=&quot;核对-ldap-389&quot;&gt;核对 LDAP 389&lt;/h2&gt;&lt;/div&gt;
+&lt;p&gt;在域控或一台能解析 &lt;code dir=&quot;auto&quot;&gt;iam.local&lt;/code&gt; 的实验机上执行。命令未跑：&lt;/p&gt;
+&lt;div&gt;&lt;figure&gt;&lt;figcaption&gt;&lt;span&gt;&lt;/span&gt;&lt;/figcaption&gt;&lt;pre&gt;&lt;code&gt;&lt;div&gt;&lt;div&gt;&lt;span&gt;Get-ADDomain&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;|&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;Select-Object&lt;/span&gt;&lt;span&gt; DNSRoot&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span&gt; NetBIOSName&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span&gt; DomainMode&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;span&gt;Resolve-DnsName&lt;/span&gt;&lt;span&gt; iam.local&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;span&gt;Test-NetConnection&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;-&lt;/span&gt;&lt;span&gt;ComputerName localhost &lt;/span&gt;&lt;span&gt;-&lt;/span&gt;&lt;span&gt;Port &lt;/span&gt;&lt;span&gt;389&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;&lt;/div&gt;
+&lt;p&gt;成功时，&lt;code dir=&quot;auto&quot;&gt;DNSRoot&lt;/code&gt; 是 &lt;code dir=&quot;auto&quot;&gt;iam.local&lt;/code&gt;，389 端口连通。然后搜测试用户：&lt;/p&gt;
+&lt;div&gt;&lt;figure&gt;&lt;figcaption&gt;&lt;span&gt;&lt;/span&gt;&lt;/figcaption&gt;&lt;pre&gt;&lt;code&gt;&lt;div&gt;&lt;div&gt;&lt;span&gt;Get-ADUser&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;-&lt;/span&gt;&lt;span&gt;Identity testuser &lt;/span&gt;&lt;span&gt;-&lt;/span&gt;&lt;span&gt;Properties mail&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span&gt;Enabled&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;&lt;/div&gt;
+&lt;p&gt;从 Linux 或 Keycloak 所在机器，用服务账号搜。密码换成实验机上的值：&lt;/p&gt;
+&lt;div&gt;&lt;figure&gt;&lt;figcaption&gt;&lt;span&gt;&lt;/span&gt;&lt;/figcaption&gt;&lt;pre&gt;&lt;code&gt;&lt;div&gt;&lt;div&gt;&lt;span&gt;ldapsearch&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;-x&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;-H&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;ldap://dc.iam.local:389&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;\&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;span&gt;  &lt;/span&gt;&lt;span&gt;-D&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;&quot;CN=svc_keycloak,CN=Users,DC=iam,DC=local&quot;&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;\&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;span&gt;  &lt;/span&gt;&lt;span&gt;-w&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;&quot;local-demo-pass&quot;&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;\&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;span&gt;  &lt;/span&gt;&lt;span&gt;-b&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;&quot;CN=Users,DC=iam,DC=local&quot;&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;\&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;span&gt;  &lt;/span&gt;&lt;span&gt;&quot;(sAMAccountName=testuser)&quot;&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;sAMAccountName&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;&lt;/div&gt;
+&lt;p&gt;搜得到 &lt;code dir=&quot;auto&quot;&gt;sAMAccountName: testuser&lt;/code&gt;，说明这个测试林已经能被 LDAP 客户端读取。&lt;code dir=&quot;auto&quot;&gt;ldap_bind: Invalid credentials (49)&lt;/code&gt; 是 Bind DN 或密码错了。&lt;code dir=&quot;auto&quot;&gt;Can&apos;t contact LDAP server (-1)&lt;/code&gt; 是 389 没在听，或主机名解析不到域控。&lt;/p&gt;
+&lt;div&gt;&lt;h2 id=&quot;启用并核对-ldaps-636&quot;&gt;启用并核对 LDAPS 636&lt;/h2&gt;&lt;/div&gt;
+&lt;p&gt;AD DS 没有单独的“打开 LDAPS”开关。域控本地计算机的个人证书存储里有一张合格证书后，LDAP 服务才会在 636 接受 SSL。证书要求见 Microsoft 的 &lt;a href=&quot;https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/enable-ldap-over-ssl-3rd-certification-authority&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;Enable LDAP over SSL&lt;/a&gt;：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;在本地计算机的 Personal 存储，或 NTDS 存储&lt;/li&gt;
+&lt;li&gt;带匹配的私钥&lt;/li&gt;
+&lt;li&gt;Enhanced Key Usage 含 Server Authentication &lt;code dir=&quot;auto&quot;&gt;1.3.6.1.5.5.7.3.1&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;主题 CN 或 SAN 含域控 FQDN，例如 &lt;code dir=&quot;auto&quot;&gt;dc.iam.local&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;实验林可以装 Active Directory Certificate Services，给域控发一张计算机证书。生产不要用实验 CA。装好后在域控上检查 636。命令未跑：&lt;/p&gt;
+&lt;div&gt;&lt;figure&gt;&lt;figcaption&gt;&lt;span&gt;&lt;/span&gt;&lt;/figcaption&gt;&lt;pre&gt;&lt;code&gt;&lt;div&gt;&lt;div&gt;&lt;span&gt;Test-NetConnection&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;-&lt;/span&gt;&lt;span&gt;ComputerName localhost &lt;/span&gt;&lt;span&gt;-&lt;/span&gt;&lt;span&gt;Port &lt;/span&gt;&lt;span&gt;636&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;&lt;/div&gt;
+&lt;p&gt;从客户端看证书主机名：&lt;/p&gt;
+&lt;div&gt;&lt;figure&gt;&lt;figcaption&gt;&lt;span&gt;&lt;/span&gt;&lt;/figcaption&gt;&lt;pre&gt;&lt;code&gt;&lt;div&gt;&lt;div&gt;&lt;span&gt;openssl&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;s_client&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;-connect&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;dc.iam.local:636&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;-verify_hostname&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;dc.iam.local&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;&amp;#x3C;&lt;/span&gt;&lt;span&gt;/dev/null&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;&lt;/div&gt;
+&lt;p&gt;636 不通时，先看域控有没有合格证书，不要先改 Keycloak。证书主机名和你连接用的名字不一致，后面会出现 &lt;code dir=&quot;auto&quot;&gt;SSLHandshakeException&lt;/code&gt;。排错步骤见 &lt;a href=&quot;https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/ldap-over-ssl-connection-issues&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;Troubleshoot LDAP over SSL&lt;/a&gt;。&lt;/p&gt;
+&lt;p&gt;测试环境可以暂时用 &lt;code dir=&quot;auto&quot;&gt;ldap://&lt;/code&gt; 验证用户搜得到，但 Keycloak 联邦页写明生产要用 &lt;code dir=&quot;auto&quot;&gt;ldaps://&lt;/code&gt;。本页停在测试林能被 389 / 636 核对，不写生产证书链。&lt;/p&gt;
+&lt;div&gt;&lt;h2 id=&quot;失败时怎么判断&quot;&gt;失败时怎么判断&lt;/h2&gt;&lt;/div&gt;
+&lt;ul&gt;
+&lt;li&gt;添加角色成功，但 &lt;code dir=&quot;auto&quot;&gt;Get-ADDomain&lt;/code&gt; 失败：还没提升，或提升后没重启。&lt;/li&gt;
+&lt;li&gt;提升向导的先决条件检查失败：先修静态 IP 和 DNS，不要反复点安装。&lt;/li&gt;
+&lt;li&gt;389 通、用户搜不到：用户不在 &lt;code dir=&quot;auto&quot;&gt;CN=Users,DC=iam,DC=local&lt;/code&gt;，或 &lt;code dir=&quot;auto&quot;&gt;sAMAccountName&lt;/code&gt; 不是你搜的那个。&lt;/li&gt;
+&lt;li&gt;389 通、636 不通：还没有合格的 LDAPS 证书。&lt;/li&gt;
+&lt;li&gt;截图里的域名是 &lt;code dir=&quot;auto&quot;&gt;iam.local&lt;/code&gt;。你如果改成别的域名，后面所有 DN 都要跟着改，不要混用两套名字。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div&gt;&lt;h2 id=&quot;本页停在哪&quot;&gt;本页停在哪&lt;/h2&gt;&lt;/div&gt;
+&lt;p&gt;本页停在测试用 Windows AD 的安装、一个测试用户，以及 LDAP 389 / LDAPS 636 的核对。不写生产林、站点复制和组策略。下一页读 &lt;a href=&quot;https://idaas.xlabs.club/docs/solution-blogs/keycloak-ldap-ad-federation/&quot;&gt;Keycloak LDAP / Active Directory 用户联邦 — 配置、同步与排错&lt;/a&gt;。&lt;/p&gt;
+</content:encoded><category>active-directory</category><category>auth</category></item></channel></rss>
