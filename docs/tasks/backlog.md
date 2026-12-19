@@ -52,7 +52,7 @@
 
 先核对现页是否已覆盖。已覆盖的只补边界，不默认新开页。
 
-- [ ] 34. 核对 MFA 章的 WebAuthn / FIDO2 / Passkey。验收：协议边界清楚；不够再补，不默认新开协议章。
+- [x] 34. 核对 MFA 章的 WebAuthn / FIDO2 / Passkey。验收：协议边界清楚；不够再补，不默认新开协议章。
 - [ ] 35. 核对 LDAP 章的 Kerberos。验收：写明 LDAP 章停在哪；企业 AD 登录仍讲不清再补页。
 - [ ] 36. 写 SPIFFE 与工作负载身份协议页。验收：讲清它解决什么、不解决什么，并链到零信任。
 - [ ] 37. 写 AuthZEN 授权 API 页。验收：讲清它和 RBAC / ABAC / ReBAC、OPA 的边界。
