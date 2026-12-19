@@ -45,6 +45,7 @@ lastmod: 2026-12-19T00:00:00+08:00
 | [高级主题](/docs/advanced-topics/) | RBAC / ABAC / ReBAC、安全实践、性能扩展、DID / VC、零信任 |
 | [解决方案](/docs/solution-blogs/) | 可复现的配置、验证与回滚笔记 |
 | [术语表](/docs/glossary/) | 术语速查 |
+| [勘误](/docs/errata/) | 技术错误和过时内容的提交入口 |
 
 协议覆盖 OAuth 2.0 / OIDC / SAML / SCIM 的用法、安全边界和常见误区。工程部分包含 Helm / Operator 部署、网关与 BFF 集成、高可用与监控，以及可运行的配置示例。选型部分对比主流开源方案。零信任、DID / VC、ReBAC、Passkey / WebAuthn 单独成章。
 
@@ -60,9 +61,9 @@ lastmod: 2026-12-19T00:00:00+08:00
 
 动手实践可从 [实现与实践](/docs/implementation/) 或 [Keycloak 实战](/docs/keycloak/) 进入。
 
-## 贡献
+## 勘误
 
-技术错误、过时内容和可复现的落地笔记，可以提到 [Issue](https://github.com/void-sleep/idaas-book/issues) 或 [Pull Request](https://github.com/void-sleep/idaas-book/pulls)。想看的主题，在 Issue 中标记 `discussion`。
+技术错误和过时内容，按 [勘误](/docs/errata/) 提交到 GitHub Issue。不要提交密码、token、私钥或内网地址。
 
 ## 许可
 

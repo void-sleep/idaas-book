@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-左侧导航按「基础 → 协议 → 能力 → 实践 → 高级」排列。术语见[术语表](/docs/glossary/)，落地笔记见[解决方案](/docs/solution-blogs/)。
+左侧导航按「基础 → 协议 → 能力 → 实践 → 高级」排列。术语见[术语表](/docs/glossary/)，落地笔记见[解决方案](/docs/solution-blogs/)。技术错误和过时内容见[勘误](/docs/errata/)。
 
 ## 适合谁读
 
