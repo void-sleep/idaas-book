@@ -31,6 +31,7 @@ sidebar:
 | **[JARM](/docs/protocols/par-jar-jarm/)** | JWT Secured Authorization Response Mode for OAuth 2.0 | 把授权响应参数装进 JWT 返回（OpenID Foundation Final）；不是请求保护机制 |
 | **[PKCE](/docs/protocols/oauth2-authorization-code-pkce/)** | Proof Key for Code Exchange | OAuth 2.0 授权码增强（RFC 7636） |
 | **[DPoP](/docs/protocols/oauth2-dpop/)** | Demonstrating Proof of Possession | Token 持有证明（RFC 9449） |
+| **[Token Exchange](/docs/protocols/oauth2-token-exchange/)** | OAuth 2.0 Token Exchange | 用已有安全令牌换新令牌（RFC 8693），通常改 audience 或 scope；delegation 保留 actor，impersonation 让接收方把调用方当成 subject |
 | **[SLO](/docs/core-capabilities/sso-single-sign-on/)** | Single Logout | 单点登出 |
 | **[FIDO2](/docs/core-capabilities/multi-factor-authentication/)** | Fast IDentity Online 2 | 无密码认证标准，= WebAuthn（W3C）+ CTAP2（FIDO Alliance） |
 | **[WebAuthn](/docs/core-capabilities/multi-factor-authentication/)** | Web Authentication | W3C 的 Web 认证 API（Recommendation） |

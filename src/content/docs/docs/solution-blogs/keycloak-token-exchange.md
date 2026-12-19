@@ -1,8 +1,8 @@
 ---
-title: "Keycloak Token Exchange 实战：Standard V2 配置与 V1 迁移"
-description: "Keycloak 26.2+ Standard Token Exchange V2 落地：客户端开关、audience 只能收窄、subject_token 受众校验、400/403 报错原文对照、DPoP/mTLS 令牌换手限制、refresh token 开关与 Legacy V1 权限模型迁移"
+title: "Keycloak Token Exchange 实战：V2 配置与 V1 迁移"
+description: "Keycloak Standard Token Exchange V2 的客户端开关、audience 收窄、400/403 报错、DPoP/mTLS 限制和 Legacy V1 迁移回滚。"
 date: 2026-09-12T00:00:00+08:00
-lastmod: 2026-09-14T00:00:00+08:00
+lastmod: 2026-12-19T00:00:00+08:00
 sidebar:
   order: 77
 ---
@@ -12,7 +12,7 @@ sidebar:
 
 ## 场景
 
-网关或 BFF 拿到用户 access token 后要调用下游服务，但 token 的 `aud` 只包含网关自己，下游按 audience 校验直接拒绝；或者下游只需要读权限，而手上的 token 权限过大。重新走一次授权码流程不合理——用户已经登录了。这时用 RFC 8693 定义的 token exchange：拿**已有 token** 换一个**换手后重新限定受众和 scope** 的 token。
+网关或 BFF 拿到用户 access token 后要调用下游服务，但 token 的 `aud` 只包含网关自己，下游按 audience 校验直接拒绝；或者下游只需要读权限，而手上的 token 权限过大。重新走一次授权码流程不合理——用户已经登录了。Token Exchange 用已有令牌换新令牌，协议设计见 [Token Exchange 用已有令牌换受众与 scope](/docs/protocols/oauth2-token-exchange/)。本页只写 Keycloak 上怎么开、怎么验、失败时看到什么。
 
 Keycloak 的 token endpoint 同时实现两套机制，请求都是同一个端点：
 
@@ -91,9 +91,9 @@ curl -sS -X POST \
 }
 ```
 
-几个字段的语义要看清：
+响应字段的规范含义见 [Token Exchange 协议页](/docs/protocols/oauth2-token-exchange/)。在 Keycloak 上核对部署时，还要看这几处：
 
-- `issued_token_type` 与请求的 `requested_token_type` 一致；请求 ID token 时，**ID token 会放在 `access_token` 字段里**（RFC 8693 定义的返回形式），同时 `token_type` 变成 `N_A`。解析代码不能假设 `access_token` 一定是 access token。
+- 请求 ID token 时，ID token 会放在 `access_token` 字段里，同时 `token_type` 变成 `N_A`。解析代码不能假设 `access_token` 一定是 access token。
 - `refresh_expires_in: 0` 表示这次没有下发 refresh token。要拿到 refresh token 需要额外开关（见安全边界第 6 条），而且 V2 官方建议能换 access token 就别换 refresh token。
 - token exchange **不会创建新的 user session**。换手不产生新会话，只在请求 refresh token 时可能为 requester client 补一个 client session。
 
@@ -248,7 +248,7 @@ curl -sS -X POST ... | jq -r '.access_token' \
 access token 不会（没有撤销链），refresh token 会（撤销会连带整条换手链和对应 client session）。所以换手得到的 access token 必须短 TTL。
 
 **Q：token exchange 和客户端凭证（client credentials）怎么选？**
-client credentials 是"没有用户、以客户端自己身份"调用；token exchange 是"保持用户身份、换一个受众/权限范围"。前者用于后台任务和 M2M，后者用于代表用户访问下游服务。相关定位可参考 [OAuth 2.0 深度解析](/docs/protocols/oauth2-deep-dive/) 中 grant type 的适用场景对比。
+协议边界见 [Token Exchange 用已有令牌换受众与 scope](/docs/protocols/oauth2-token-exchange/)。Keycloak 上，没有用户的后台任务走 client credentials；要保持用户身份并换受众，才开 Standard token exchange。
 
 ## 参考来源
 
@@ -262,4 +262,4 @@ client credentials 是"没有用户、以客户端自己身份"调用；token ex
 
 ## 本页停在哪
 
-本页停在 Standard V2 的配置、audience 收窄和 V1 迁移。下一页读 [IAM：Keycloak Adapter 弃用迁移指南](/docs/solution-blogs/keycloak-adapter-migration/)。
+本页停在 Standard V2 的配置、audience 收窄、失败路径和 V1 迁移。协议设计见 [Token Exchange 用已有令牌换受众与 scope](/docs/protocols/oauth2-token-exchange/)。下一页读 [IAM：Keycloak Adapter 弃用迁移指南](/docs/solution-blogs/keycloak-adapter-migration/)。
