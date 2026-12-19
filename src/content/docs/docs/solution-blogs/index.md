@@ -17,6 +17,7 @@ sidebar:
 - 报错定位（已移入 Blog）：[IAM 网关 oauth2-proxy 常见错误排错](/blog/oauth2-proxy-common-errors/)、[IAM 网关 Keycloak 重定向循环与 401 排错](/blog/keycloak-redirect-loop-troubleshooting/)、[IAM 单点登出排错：Keycloak 登出不彻底的原因与修复](/blog/keycloak-single-logout/)、[IAM 会话超时排错：Keycloak SSO/Client Session 约束](/blog/keycloak-session-timeouts/)
 - 安全与合规加固：[Keycloak PAR 实战：IAM 授权请求参数不该出现在浏览器 URL 里](/docs/solution-blogs/keycloak-par-pushed-authorization-requests/)、[Keycloak 审计日志配置与 IAM 合规实践](/docs/solution-blogs/keycloak-audit-logging-compliance/)、[IAM 最小权限原则落地指南 — 从理论到 Keycloak 实战](/docs/solution-blogs/iam-least-privilege-guide/)
 - 生产运维：[Keycloak 高可用集群部署与灾难恢复实战](/docs/solution-blogs/keycloak-ha-dr/)、[Keycloak 用 Prometheus 指标做启用、采集与告警](/docs/solution-blogs/keycloak-prometheus-metrics/)、[Keycloak 生产巡检与运维清单 — IAM 运维日常健康检查与应急处理](/docs/solution-blogs/keycloak-operations-checklist/)
+- 工作负载身份：[SPIRE 签发 SVID 后，mTLS 仍要核对 SPIFFE ID](/docs/solution-blogs/spire-mtls-svid/)
 
 **已覆盖主题：**
 
@@ -62,6 +63,7 @@ sidebar:
 | [IAM BFF 模式与 SPA Token 安全：架构选择与并发刷新排错](/docs/solution-blogs/iam-bff-spa-token-architecture/) | RFC 10017 三种浏览器端架构（BFF / Token-Mediating Backend / 浏览器 OAuth 客户端）、Session Cookie 与 CSRF 硬性要求、Keycloak 刷新轮换的 `reuse_id` 语义、并发刷新 `invalid_grant` 排错、单飞刷新实现与回滚 |
 | [IAM：Keycloak Hostname v2 配置与 v1 选项迁移](/docs/solution-blogs/keycloak-hostname-v2-config/) | hostname v1 移除清单、v1→v2 选项映射、backchannel 行为反转、四种拓扑最小配置、Operator CR 字段、启动校验错误文本、issuer/邮件链接排错与回滚 |
 | [Keycloak PAR 实战：IAM 授权请求参数不该出现在浏览器 URL 里](/docs/solution-blogs/keycloak-par-pushed-authorization-requests/) | RFC 9126、`require.pushed.authorization.requests` vs fapi-2 `secure-par-content`、`request_uri` 60 秒有效期与消费时机、`Pushed Authorization Request is only allowed.` 排错、oauth2-proxy / Dex / kube-apiserver 支持现状、回滚 |
+| [SPIRE 签发 SVID 后，mTLS 仍要核对 SPIFFE ID](/docs/solution-blogs/spire-mtls-svid/) | SPIRE 1.16.1、X.509-SVID、SPIFFE ID、服务间 mTLS、未证明工作负载、信任域不一致、SVID 过期、回滚 |
 
 ## 本页停在哪
 

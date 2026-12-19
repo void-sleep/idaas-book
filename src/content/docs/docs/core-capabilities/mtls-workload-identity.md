@@ -44,7 +44,7 @@ SPIFFE 解决工作负载怎么命名、怎么出示、怎么取回身份。它�
 
 SPIRE 官方页把自己写成：“SPIRE is a production-ready implementation of the SPIFFE APIs that performs node and workload attestation in order to securely issue SVIDs to workloads, and verify the SVIDs of other workloads, based on a predefined set of conditions.” 见 [About SPIRE](https://spiffe.io/docs/latest/spire-about/)。SPIRE 可以给工作负载签发 SVID。它是运行时，不是 SPIFFE 协议本身。
 
-没有上 SPIRE，也可以有其他 SPIFFE 实现，也可以用别的证书做服务间 mTLS。上了 SPIRE，也不等于服务间调用已经按工作负载身份做完授权。本页不写安装、attestation 配置或回滚。
+没有上 SPIRE，也可以有其他 SPIFFE 实现，也可以用别的证书做服务间 mTLS。上了 SPIRE，也不等于服务间调用已经按工作负载身份做完授权。本页不写安装、attestation 配置或回滚。可复现的 SPIRE 签发与 mTLS 验证、回滚见 [SPIRE 签发 SVID 后，mTLS 仍要核对 SPIFFE ID](/docs/solution-blogs/spire-mtls-svid/)。
 
 ## Istio 可以终止 mTLS，并另行做授权
 
