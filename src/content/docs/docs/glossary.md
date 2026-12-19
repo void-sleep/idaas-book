@@ -24,6 +24,7 @@ sidebar:
 | **TLS** | Transport Layer Security | 传输层安全协议 |
 | **mTLS** | Mutual TLS | 双向 TLS 认证 |
 | **[SPIFFE](/docs/protocols/spiffe/)** | Secure Production Identity Framework for Everyone | 为工作负载签发 SPIFFE ID 与 SVID 的身份标准 |
+| **[AuthZEN](/docs/protocols/authzen/)** | OpenID AuthZEN Authorization API | PEP 向 PDP 询问授权决策的标准 API，不定义授权模型，也不是策略引擎 |
 | **[PKCE](/docs/protocols/oauth2-authorization-code-pkce/)** | Proof Key for Code Exchange | OAuth 2.0 授权码增强（RFC 7636） |
 | **[DPoP](/docs/protocols/oauth2-dpop/)** | Demonstrating Proof of Possession | Token 持有证明（RFC 9449） |
 | **[SLO](/docs/core-capabilities/sso-single-sign-on/)** | Single Logout | 单点登出 |
