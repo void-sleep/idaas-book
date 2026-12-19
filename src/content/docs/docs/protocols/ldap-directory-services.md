@@ -1,6 +1,6 @@
 ---
 title: "LDAP 与目录服务 — IAM 身份源集成、Active Directory 对接与目录同步"
-description: "IAM LDAP 协议原理与目录服务：Active Directory 集成、LDAPS/TLS 安全传输、搜索过滤器、AD 用户同步与 IAM 身份联邦最佳实践"
+description: "本页讲 LDAP 如何访问目录、IAM 如何把 AD 当身份源，并划清 LDAP 与 Kerberos。LDAP 用 Bind 和 Search 访问目录；Windows 域登录走 Kerberos 票据，不是同一份协议。"
 date: 2024-02-04T00:00:00+08:00
 sidebar:
   order: 28
@@ -10,6 +10,8 @@ sidebar:
 ## IAM 目录服务概述 — LDAP 与 Active Directory 基础
 
 目录服务是一种专门为读操作优化的分布式数据库，用于存储组织化的、层次化的信息。在 IAM 体系中，目录服务是最重要的身份数据源——大多数企业的员工身份仍然以 LDAP/AD 为权威来源，IAM 平台通过 LDAP 协议消费这些身份数据，再向现代应用暴露 OIDC/SAML 等标准协议。
+
+本页写 LDAP 如何访问目录，以及 IAM 如何把 AD / LDAP 当身份源。LDAP 的现行协议文本是 [RFC 4511](https://www.rfc-editor.org/rfc/rfc4511)：客户端用 Bind、Search 等操作访问目录服务。Kerberos V5 是另一份协议（[RFC 4120](https://www.rfc-editor.org/rfc/rfc4120)）：它在开放网络上用票据核对主体身份。Windows 域登录走 Kerberos，不是 LDAP Search。本页不规定 Kerberos 的票据交换。
 
 ### 为什么不是关系数据库？
 
@@ -132,23 +134,19 @@ Microsoft Active Directory 是最广泛部署的目录服务。多数企业仍�
 - **Forest（林）**：多个共享 Schema 的域树的集合
 - **Trust（信任关系）**：域/林之间的信任关系
 
-### AD 用户认证
+### AD 域登录与 LDAP 不是同一件事
 
-AD 域登录默认使用 Kerberos 进行认证（[RFC 4120](https://www.rfc-editor.org/rfc/rfc4120)），但也支持 NTLM（向后兼容）：
+AD DS 是目录服务：存储用户账户等信息，并让授权用户访问这些信息（[Active Directory Domain Services overview](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview)）。员工登录 Windows 域时，核对的是 Kerberos 主体，不是一次 LDAP Search。
 
-```
-Kerberos 认证流程（简化版）：
-1. 客户端 → KDC：AS_REQ（请求 TGT）
-2. KDC → 客户端：AS_REP（返回 TGT）
-3. 客户端 → KDC：TGS_REQ（用 TGT 请求服务票据）
-4. KDC → 客户端：TGS_REP（返回服务票据）
-5. 客户端 → 服务：AP_REQ（呈现服务票据）
-6. 服务验证票据，建立认证上下文
-```
+Windows Server 实现 Kerberos V5。用户登录时，Kerberos 客户端联系密钥分发中心（KDC），证明身份并取得票据授予票据（TGT）。Windows 上的 KDC 跑在域控制器上，并把该域的 AD DS 数据库当作安全账户库（[Kerberos authentication overview in Windows Server](https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview)）。[RFC 4120](https://www.rfc-editor.org/rfc/rfc4120) 规定 Kerberos 用认证服务器、票据授予服务和票据来核对主体身份。本页不写 AS / TGS / AP 交换，也不把那段流程画成 LDAP 操作。
+
+Negotiate 在 Kerberos 不可用时可以改走 NTLM（[Microsoft Kerberos](https://learn.microsoft.com/en-us/windows/win32/secauthn/microsoft-kerberos)）。那是 Windows 认证包的选择，不是 LDAP Bind。
 
 ### AD + LDAP
 
-AD 通过 LDAP 暴露目录查询接口。LDAP 协议本身通过 **bind 操作**完成认证，可以是简单 bind（DN + 密码）或 SASL bind（如 GSS-SPNEGO/Kerberos）（[RFC 4513](https://www.rfc-editor.org/rfc/rfc4513)）；AD 域登录默认走 Kerberos，而 LDAP 认证两者皆可。IDaaS 系统通常通过 LDAP（而不是 Kerberos）与 AD 交互进行用户同步。
+AD 通过 LDAP 暴露目录查询。[RFC 4511](https://www.rfc-editor.org/rfc/rfc4511) 第 4.2 节写明：Bind 让客户端和服务器交换认证信息，应把它看成 authenticate 操作。简单 Bind 的名称/密码机制用 DN 和密码建立已认证授权状态（[RFC 4513](https://www.rfc-editor.org/rfc/rfc4513) 第 5.1.3 节）。SASL Bind 可以使用任何 SASL 机制（RFC 4513 第 5.2 节）。若该机制是 GSSAPI，它可以携带 Kerberos V5（[RFC 4752](https://www.rfc-editor.org/rfc/rfc4752)），但那仍是一次 LDAP Bind，用来建立这条 LDAP 会话的授权状态，不是 Windows 域登录本身。
+
+IDaaS 同步用户时，通常用服务账号做 LDAP Bind，再 Search。这不替代域登录的 Kerberos。
 
 ```
 # 在 AD 中搜索用户（memberOf 反向查询为 AD 特有，标准 LDAP 需配置 memberOf overlay）
@@ -250,16 +248,16 @@ LDAP 在 IAM 中的角色是**身份源（Identity Source）**——IAM 通过 L
 
 ### Q2：IAM 对接 AD 时，应该用 LDAP 还是 Kerberos？
 
-取决于目标：
+先看你要做的事。两份协议可以同时出现在同一个 AD 环境里，但不是同一份协议。
 
 | 场景 | 协议 | 说明 |
 |------|------|------|
-| **用户同步** | LDAP | 批量读取用户属性、组成员关系、组织架构 |
-| **用户认证** | LDAP (Bind) 或 Kerberos | 简单 Bind 验证 DN+密码；Kerberos 支持 SSO 和更强的安全策略 |
-| **实时查询** | LDAP | 每次登录时查询 AD 验证密码 |
-| **密码策略同步** | 无直接协议 | AD 密码策略通过域策略控制，IAM 端通常只验证结果 |
+| **用户同步、属性与组查询** | LDAP | Bind 之后 Search。读的是目录条目，不是 Kerberos 票据 |
+| **IAM 用密码核对目录账号** | LDAP Bind | 简单 Bind 用 DN 和密码建立该 LDAP 会话的授权状态（RFC 4513） |
+| **Windows 域登录、已登录用户访问域内服务** | Kerberos | 客户端向 KDC 取 TGT，再取服务票据（RFC 4120） |
+| **密码策略** | 无直接协议 | AD 密码策略由域策略控制，IAM 端通常只看到 Bind 或登录是否成功 |
 
-在 IAM 实践中，大多数场景用 LDAP/LDAPS 就够了——Keycloak、Dex、CAS 等主流 IAM 平台都通过 LDAP User Federation 对接 AD，配置简单且运维可控。Kerberos 仅在有 SPNEGO/Windows 集成认证（WIA）需求的场景才需要。
+Keycloak 把这两件事分成两个功能：User Federation 从 LDAP 和 Active Directory 同步用户；Kerberos bridge 自动认证已经登录到 Kerberos 服务器的用户（[Keycloak Server Administration Guide](https://www.keycloak.org/docs/latest/server_admin/)）。对接 AD 做用户联邦，走的是 LDAP。只有要接住已经完成的 Kerberos 登录时，才进入 Kerberos。本页写前者。
 
 ### Q3：IAM 场景下，LDAP 搜索性能怎么优化？
 
@@ -300,8 +298,11 @@ LDAP 和目录服务是 IAM 基础设施的「身份水源」——对于大多�
 - [RFC 2696 — Simple Paged Results](https://www.rfc-editor.org/rfc/rfc2696)
 - [RFC 2798 — inetOrgPerson](https://www.rfc-editor.org/rfc/rfc2798)
 - [RFC 4120 — Kerberos V5](https://www.rfc-editor.org/rfc/rfc4120)
+- [RFC 4752 — The Kerberos V5 (GSSAPI) SASL Mechanism](https://www.rfc-editor.org/rfc/rfc4752)
 - [RFC 9325 — TLS/DTLS Recommendations](https://www.rfc-editor.org/rfc/rfc9325)
+- [Kerberos authentication overview in Windows Server](https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview)
+- [Active Directory Domain Services overview](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview)
 
 ## 本页停在哪
 
-本页停在 LDAP / AD 作为身份源的协议、集成和传输安全。下一页读 [OAuth 2.0 DPoP](/docs/protocols/oauth2-dpop/)。
+本页停在 LDAP 作为目录访问协议、AD 作为身份源的查询与同步、传输安全，以及 LDAP 与 Kerberos 的边界。本页不规定 Kerberos 票据交换。下一页读 [OAuth 2.0 DPoP](/docs/protocols/oauth2-dpop/)。
