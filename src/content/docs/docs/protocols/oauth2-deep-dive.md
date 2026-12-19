@@ -193,7 +193,7 @@ graph TD
 | 隐式模式 | （历史）纯前端 SPA | ✅ 用户授权 | token 直接在 URL 返回 | ❌ 已移除 |
 | ROPC 密码模式 | （历史）遗留系统 | ✅ 用户给密码 | 用用户密码换 token | ❌ 已移除 |
 
-> **决策原则**：新项目一律使用**授权码 + PKCE**。如果有特殊设备场景，用**设备授权模式**。服务间调用用**客户端凭证**；服务间调用需要**保持用户身份**并换受众时用**令牌交换**（Keycloak 的 Standard Token Exchange V2 配置与 Legacy V1 差异见 [Keycloak Token Exchange 实战](/docs/solution-blogs/keycloak-token-exchange/)）。如果在维护使用隐式/ROPC 的旧系统，尽快迁移。
+> **决策原则**：新项目一律使用**授权码 + PKCE**。如果有特殊设备场景，用**设备授权模式**。服务间调用用**客户端凭证**；服务间调用需要**保持用户身份**并换受众时用**令牌交换**（协议设计见 [Token Exchange 用已有令牌换受众与 scope](/docs/protocols/oauth2-token-exchange/)；Keycloak 的 Standard Token Exchange V2 配置与 Legacy V1 差异见 [Keycloak Token Exchange 实战](/docs/solution-blogs/keycloak-token-exchange/)）。如果在维护使用隐式/ROPC 的旧系统，尽快迁移。
 
 ## Token 详解
 
