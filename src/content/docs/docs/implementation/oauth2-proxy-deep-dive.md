@@ -385,4 +385,4 @@ oauth2-proxy --config=/etc/oauth2-proxy.cfg --config-test && echo "config OK"
 
 ## 本页停在哪
 
-本页停在 oauth2-proxy 的入口认证、Cookie / Session 和安全边界。下一页读 [Pomerium 深度介绍](/docs/implementation/pomerium-deep-dive/)。
+本页停在 oauth2-proxy 的入口认证、Cookie / Session 和安全边界。下一页读 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。

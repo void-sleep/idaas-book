@@ -69,4 +69,4 @@ Oathkeeper 是入口代理，不是 IdP。它不存用户、不签发登录令�
 
 ## 本页停在哪
 
-本页先回答 Ory 这套栈干什么、不干什么，再写 Hydra、Kratos、Keto、Oathkeeper 各自的职责，以及和 Keycloak、完整 IdP、Dex、入口网关的边界。安装和接口以官方文档为准，见 [Introduction to Ory Open Source](https://www.ory.com/docs/oss/getting-started)。本书还没有 Ory 的可复现方案页，也没有把各组件拆成专页。Keycloak 的产品定位见 [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)。入口网关见 [IAM 网关 oauth2-proxy 深度介绍](/docs/implementation/oauth2-proxy-deep-dive/) 和 [Pomerium 深度介绍 — 开源版身份感知代理与代理认证实践](/docs/implementation/pomerium-deep-dive/)。下一页读 [Logto 面向 SaaS 客户身份，不是企业目录 IAM](/docs/implementation/logto-deep-dive/)。
+本页先回答 Ory 这套栈干什么、不干什么，再写 Hydra、Kratos、Keto、Oathkeeper 各自的职责，以及和 Keycloak、完整 IdP、Dex、入口网关的边界。安装和接口以官方文档为准，见 [Introduction to Ory Open Source](https://www.ory.com/docs/oss/getting-started)。本书还没有 Ory 的可复现方案页，也没有把各组件拆成专页。Keycloak 的产品定位见 [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)。入口网关见 [IAM 网关 oauth2-proxy 深度介绍](/docs/implementation/oauth2-proxy-deep-dive/) 和 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。下一页读 [Logto 面向 SaaS 客户身份，不是企业目录 IAM](/docs/implementation/logto-deep-dive/)。
