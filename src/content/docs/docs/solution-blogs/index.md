@@ -27,7 +27,7 @@ sidebar:
 | [Keycloak 26.7 带来 SCIM 自动配置与安全增强](/docs/solution-blogs/keycloak-26-7-whats-new/) | SCIM API, 多集群 HA, AuthZEN, OpenID SSF, SAML Step-up, Identity Brokering API V2 |
 | [Keycloak 审计日志配置与 IAM 合规实践](/docs/solution-blogs/keycloak-audit-logging-compliance/) | 登录审计、管理员事件、Syslog/ELK 导出、等保 2.0 对齐、事件数据库维护 |
 | [IAM 网关：Keycloak + oauth2-proxy 集成指南](/docs/solution-blogs/keycloak-oauth2-proxy/) | OIDC, audience, CSRF, redirect loop, Nginx Ingress, ForwardAuth |
-| [IAM 网关 oauth2-proxy 深度介绍](/docs/implementation/oauth2-proxy-deep-dive/) | 架构原理、Provider 选型、Cookie/Session、安全加固、与 Pomerium/Traefik/Nginx 对比 |
+| [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/) | 入口登录门，不是 IdP；部署步骤见方案笔记 |
 | [Keycloak LDAP / Active Directory 用户联邦 — 配置、同步与排错](/docs/solution-blogs/keycloak-ldap-ad-federation/) | LDAPS 连接、用户搜索与同步策略、属性映射、组导入、AD 与 OpenLDAP 差异、常见错误排错 |
 | [IAM：Keycloak Adapter 弃用迁移指南](/docs/solution-blogs/keycloak-adapter-migration/) | 从 Keycloak Adapter 迁移到标准 OIDC 库（Spring Security、openid-client、authlib），逐语言迁移路径、角色映射、Token Refresh、常见踩坑与回滚 |
 | [Keycloak 用 Prometheus 指标做启用、采集与告警](/docs/solution-blogs/keycloak-prometheus-metrics/) | metrics 端点启用、ServiceMonitor 采集、Grafana Dashboard 21997、关键告警规则与常见排错 |

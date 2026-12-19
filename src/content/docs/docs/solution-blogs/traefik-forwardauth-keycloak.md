@@ -509,7 +509,7 @@ kcadm.sh get clients/<client-id> -r myrealm > client-backup.json
 | 多应用共享 | 引用同一个 Middleware 名称即可 | 每个 Ingress 重复注解 |
 | 适用场景 | Traefik 用户、需要链式中间件 | Nginx Ingress 用户、简单场景 |
 
-**选型建议**：如果你已经在用 Traefik 做 Ingress Controller，用 ForwardAuth 方案更简洁，中间件可复用且维护成本更低。详见 [oauth2-proxy 深度介绍 — 选型对比](/docs/implementation/oauth2-proxy-deep-dive/#选型对比)。
+**选型建议**：如果你已经在用 Traefik 做 Ingress Controller，用 ForwardAuth 方案更简洁，中间件可复用且维护成本更低。详见 [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/)。
 
 如果集群入口走的是 Gateway API（Envoy Gateway），则不必再引入 oauth2-proxy：`SecurityPolicy` 的 `oidc` 由 Envoy 的 OAuth2 filter 直接完成授权码流程，会话 cookie 与 token 刷新都由网关维护。代价是它要求 confidential client，且授权判定只到 claims/CEL 级别。两种方案的边界、字段默认值与升级陷阱见 [Envoy Gateway 原生 OIDC + Keycloak 落地与排错](/docs/solution-blogs/envoy-gateway-oidc-keycloak/)。
 
@@ -517,7 +517,7 @@ kcadm.sh get clients/<client-id> -r myrealm > client-backup.json
 
 - [Keycloak + oauth2-proxy 集成实战指南](/docs/solution-blogs/keycloak-oauth2-proxy/)：Nginx Ingress auth-url 模式的完整方案
 - [Keycloak 重定向循环与 401 排错指南](/blog/keycloak-redirect-loop-troubleshooting/)：Cookie、TLS 终结、SameSite 问题的系统化排查
-- [oauth2-proxy 深度介绍](/docs/implementation/oauth2-proxy-deep-dive/)：架构原理、Provider 选型、安全加固
+- [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/)：定位与相邻软件边界
 - [IDaaS 集成模式与实践](/docs/implementation/integration-patterns/)：网关模式与其他集成模式的对比
 - [Traefik ForwardAuth 官方文档](https://doc.traefik.io/traefik/middlewares/http/forwardauth/)
 - [oauth2-proxy Keycloak OIDC Provider 文档](https://oauth2-proxy.github.io/oauth2-proxy/configuration/providers/keycloak_oidc)

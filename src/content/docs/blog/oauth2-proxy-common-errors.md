@@ -13,7 +13,7 @@ sidebar:
 
 你按照文档配好了 oauth2-proxy + Keycloak，部署到 Kubernetes，打开浏览器——白屏、401、无限跳转、或者 "csrf cookie not found"。这些错误 oauth2-proxy 的日志里写得很直白，但**为什么发生、怎么修**才是真正的卡点。
 
-这篇文章把 oauth2-proxy 的公开 Issue 与可复现的配置逻辑整理成速查表：每条有诊断命令、根因分析和修复步骤。Issue 只能说明问题曾被报告，不能替代当前版本的验证。需要先理解 auth-url、Header 复制和后端信任边界的整体链路，可先看 [oauth2-proxy 深度介绍](/docs/implementation/oauth2-proxy-deep-dive/) 的架构说明。
+这篇文章把 oauth2-proxy 的公开 Issue 与可复现的配置逻辑整理成速查表：每条有诊断命令、根因分析和修复步骤。Issue 只能说明问题曾被报告，不能替代当前版本的验证。需要先判断 oauth2-proxy 干什么、不干什么，可先看 [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/)。auth-url、Header 复制和后端信任边界的可复现配置见 [IAM 网关：Keycloak + oauth2-proxy 集成指南](/docs/solution-blogs/keycloak-oauth2-proxy/)。
 
 适用：oauth2-proxy 7.15.x 文档所述配置 + Keycloak，auth-url 或 ForwardAuth 模式。参数行为仍以实际部署版本为准；不要把本文的版本范围当成兼容性承诺。
 
@@ -761,7 +761,7 @@ curl -v http://oauth2-proxy.auth.svc.cluster.local:4180/oauth2/auth
 - [Keycloak + oauth2-proxy 集成实战指南](/docs/solution-blogs/keycloak-oauth2-proxy/)——完整部署配置，从 Keycloak 到 Nginx Ingress 到 Traefik ForwardAuth
 - [Keycloak 重定向循环与 401 排错指南](/blog/keycloak-redirect-loop-troubleshooting/)——重定向循环的完整排查路线图
 - [Traefik ForwardAuth + Keycloak + oauth2-proxy](/docs/solution-blogs/traefik-forwardauth-keycloak/)——Traefik 网关下的配置与排错
-- [oauth2-proxy 深度介绍](/docs/implementation/oauth2-proxy-deep-dive/)——架构原理、Provider 选型、Cookie/Session 机制
+- [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/)——定位与相邻软件边界
 - [oauth2-proxy 官方文档 — Keycloak OIDC Provider](https://oauth2-proxy.github.io/oauth2-proxy/configuration/providers/keycloak_oidc)
 - [oauth2-proxy 配置总览（Session Store、Cookie 与 Header 参数）](https://oauth2-proxy.github.io/oauth2-proxy/configuration/overview/)
 - [oauth2-proxy Header Options](https://oauth2-proxy.github.io/oauth2-proxy/configuration/overview/#header-options)——区分 `--pass-access-token`、`--pass-authorization-header` 与 `--set-xauthrequest`

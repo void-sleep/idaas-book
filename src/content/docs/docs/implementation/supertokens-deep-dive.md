@@ -178,4 +178,4 @@ SuperTokens Core 的 [LICENSE.md](https://github.com/supertokens/supertokens-cor
 
 ## 本页停在哪
 
-本页停在 SuperTokens 的认证与会话定位、部署和与 Keycloak 的对比。下一页读 [IAM 网关 oauth2-proxy 深度介绍](/docs/implementation/oauth2-proxy-deep-dive/)。
+本页停在 SuperTokens 的认证与会话定位、部署和与 Keycloak 的对比。下一页读 [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/)。
