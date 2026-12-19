@@ -1,119 +1,76 @@
 ---
-title: "Keycloak IAM 安全增强与加固清单"
-description: "Keycloak IAM 安全加固：密码策略、暴力破解检测、MFA/OTP、Token 会话与反向代理配置，适合生产上线检查。"
+title: "Keycloak 安全先核对策略是否真的拦住登录"
+description: "在业务 Realm 里先核对密码策略、暴力破解锁定和 OTP 是否真的拦住登录。三项都有成功与失败信号，细节分别进子页。"
 date: 2024-04-01T00:00:00+08:00
+lastmod: 2026-12-19T00:00:00+08:00
 sidebar:
   order: 13
 ---
 
+新建 Realm 默认没有密码策略，暴力破解检测关着，浏览器登录也不会强制 OTP。控制台里看到开关，不等于登录已经被拦住。本页只做三项核对：弱密码改不上去、连续失败后正确密码也进不去、未注册 OTP 的用户仍能只用密码登录。
 
-安全是 Keycloak 的核心战场。本节聚焦生产环境最常用的三类开箱即用安全能力——**密码策略**、**暴力破解检测**、**多因子认证（MFA/OTP）**，并给出一份覆盖传输、令牌、会话、审计的生产加固清单。三者配合即可满足等保 2.0 中「身份鉴别」与「访问控制」的基本要求。
+下面的行为以 Keycloak 26.8.3、`start-dev` 本地 Realm 为准，命令在 2026-12-19 跑过。控制台路径以官方 [Server Administration Guide](https://www.keycloak.org/docs/latest/server_admin/) 为准。本地密码只用于这台实验机。
 
-## 密码策略
+先有一个业务 Realm、一个用户和一个开了 Direct Access Grants 的客户端。入门步骤见 [Keycloak 入门先跑通 start-dev 和管理控制台](/docs/keycloak/getting-started/)。不要在 `master` 里做这些检查。
 
-在 Realm → **Authentication → Password Policy** 中配置，支持多策略叠加，策略间以 ` and ` 连接。NIST SP 800-63B 与等保 2.0 的完整对照和落地步骤见 [IAM 密码策略实战指南](/docs/solution-blogs/iam-password-policy-guide/)。
+## 先看默认值
 
-| 策略 | 作用 | 推荐值 |
-|------|------|--------|
-| `length` | 最小长度 | 12+ |
-| `upperCase` | 至少 N 个大写 | 1 |
-| `lowerCase` | 至少 N 个小写 | 1 |
-| `digits` | 至少 N 位数字 | 1 |
-| `specialChars` | 至少 N 个特殊字符 | 1 |
-| `notUsername` | 不与用户名相同 | 开启 |
-| `notEmail` | 不与邮箱相同 | 开启 |
-| `passwordHistory` | 不重复最近 N 次密码 | 5 |
-| `forceExpiredPassword` | N 天强制过期 | 90 |
-| `regexPattern` | 正则校验 | 按需 |
+用管理员令牌读业务 Realm。令牌不要写进仓库。
 
-> 策略对**已有用户下次改密**生效，新密码即时校验。配合 Required Action `Update Password` 可强制全员在下次登录时改密。
+```bash
+TOKEN=$(curl -s -X POST 'http://localhost:8080/realms/master/protocol/openid-connect/token' \
+  -H 'Content-Type: application/x-www-form-urlencoded' \
+  -d 'grant_type=password' \
+  -d 'client_id=admin-cli' \
+  -d 'username=admin' \
+  -d 'password=admin' | python3 -c 'import sys,json; print(json.load(sys.stdin)["access_token"])')
 
-详细图文见 [密码策略](/docs/keycloak/security-features/password-policies/)。
+curl -s http://localhost:8080/admin/realms/myrealm \
+  -H "Authorization: Bearer $TOKEN" \
+  | python3 -c 'import sys,json; r=json.load(sys.stdin); print(r.get("passwordPolicy"), r.get("bruteForceProtected"), r.get("failureFactor"))'
+```
 
-## 暴力破解检测与账号锁定
+在 26.8.3 新建 Realm 上，这条打印出 `None False 30`。`passwordPolicy` 为空，`bruteForceProtected` 为 `False`。看到这两个值，说明还没有加固，不要把默认 Realm 当成生产基线。
 
-Keycloak 内置 **Brute Force Detection**，按 IP / 用户名维度计数，达到阈值自动锁定账户并清理会话。
+## 密码策略：弱密码必须被拒
 
-关键参数（Realm → **Authentication → Brute Force Detection**）：
+在 **Authentication → Policies → Password Policy** 加上 `Minimum Length` 12，保存。然后给用户改一个短密码。
 
-| 参数 | 含义 | 推荐值 |
-|------|------|--------|
-| `Failure Factor` | 连续失败几次触发锁定 | 5 |
-| `Wait Increment Seconds` | 每次锁定递增秒数 | 60 |
-| `Max Wait Seconds` | 最大锁定时长上限 | 900 |
-| `Max Login Failures` | 全局失败计数上限 | 30 |
-| `Quick Login Check Milli Seconds` | 两次登录最小间隔 | 1000 |
+成功拦住时，Admin API 返回 HTTP 400，正文是 `Invalid password: minimum length 12.`。如果短密码能保存，策略没生效，或者你改的不是这个 Realm。
 
-效果：
+已有用户的旧短密码仍能登录。策略只在设密或改密时校验。要让旧账号跟上新策略，给用户加 Required Action `Update Password`。细节和失败路径见 [Keycloak 密码策略只在改密时生效](/docs/keycloak/security-features/password-policies/)。
 
-- 连续失败达阈值 → 用户被临时锁定，且锁定时长**指数退避**递增。
-- 锁定期间清理该用户所有活跃会话（防止用旧 token 继续访问）。
-- 管理员可在 **Attack Detection** 页面手动解除锁定。
+LDAP / Active Directory 用户的密码在目录侧，Keycloak 密码策略管不到。见 [Keycloak LDAP / Active Directory 用户联邦 — 配置、同步与排错](/docs/solution-blogs/keycloak-ldap-ad-federation/)。
 
-详细操作截图见 [暴力破解检测](/docs/keycloak/security-features/brute-force-detection/)。
+## 暴力破解：锁定后正确密码也失败
 
-> 注意：暴力破解检测默认依赖数据库计数，集群下计数通过 Infinispan `loginFailures` 缓存共享；若关闭该缓存或使用外部代理做限流，需评估覆盖范围。
+在 **Realm settings → Security defenses → Brute Force Detection** 打开临时锁定。实验里可以把 `Max Login Failures` 设成 3，生产不要用这个值。
 
-## 多因子认证（MFA / OTP）
+连续用错误密码登录达到阈值后，再用正确密码登录。浏览器仍提示 `Invalid username or password.`，令牌接口仍返回 `Invalid user credentials`。这是故意的：锁定不单独告诉你账号被锁。用户详情里的 **User Enabled** 仍是开着的。
 
-Keycloak 内置基于 **TOTP** 的 OTP 实现，与 Google Authenticator / FreeOTP / Microsoft Authenticator 等标准 OTP App 兼容，开箱即用。
+核对锁定状态：
 
-启用方式：
+```bash
+curl -s "http://localhost:8080/admin/realms/myrealm/attack-detection/brute-force/users/$USER_ID" \
+  -H "Authorization: Bearer $TOKEN"
+```
 
-1. 浏览器认证流（Browser Flow）中 OTP 默认为 `CONDITIONAL`——条件执行。
-2. 在用户详情页勾选 **Required Action: Configure OTP**，强制用户下次登录注册设备。
-3. 用户登录 → 扫描 QR 码注册 → 输入动态口令完成认证。
-4. 设备管理：用户在 Account Console 自助删除/重置；管理员可在控制台删除用户凭证令其重新注册。
+锁定后 `disabled` 为 `true`。管理员解锁后，正确密码应该重新能登录。细节见 [Keycloak 锁定后仍提示用户名或密码错误](/docs/keycloak/security-features/brute-force-detection/)。
 
-完整流程截图见 [MFA-OTP](/docs/keycloak/security-features/mfa/)。
+## OTP：默认流拦不住未注册用户
 
-### 进阶：自适应认证
+26.8.3 默认浏览器流里，**Browser - Conditional 2FA** 是 `CONDITIONAL`。用户没有 OTP 凭证时，只输密码就能登录，回调地址带上 `code=`。
 
-通过认证流编排可做**条件式 MFA**——按风险动态决定是否要求二因子：
+给这个用户加 Required Action `Configure OTP` 后，再登录会停在 **Mobile Authenticator Setup**，不会回到应用。只给一个用户加这个动作，不等于全 Realm 已经强制 MFA。细节见 [Keycloak 默认 OTP 拦不住未注册用户](/docs/keycloak/security-features/mfa/)。
 
-- **基于条件执行器**：`Conditional User Configured`（用户已配置 OTP 才要求）/ `Conditional User Role`（仅特定角色要求）/ `Conditional IP Address`（非内网 IP 要求 MFA）。
-- **典型策略**：内网免 OTP、外网强制 OTP；高管账号强制硬件密钥（WebAuthn/FIDO2，Keycloak 21+ 内置）。
+Passkey / WebAuthn 不在默认浏览器流里打开。26.8.3 默认 **WebAuthn Authenticator** 是 `DISABLED`。落地步骤见 [Passkey / WebAuthn / FIDO2 IAM 企业落地指南](/docs/solution-blogs/keycloak-passkey-webauthn/)。
 
-## 生产安全加固清单
+## 上线前再核一遍传输
 
-### 传输层
+本地 `start-dev` 用 HTTP 访问 `localhost` 不会报 `HTTPS required`。生产必须走 HTTPS。反代后出现 `HTTPS required` 或 `Invalid parameter: redirect_uri`，先看 [Keycloak HTTPS Required 错误与反向代理排错指南](/blog/keycloak-https-required/)，不要先改密码策略。
 
-- [ ] 全站 HTTPS，由 Nginx/Ingress 终结 TLS，Keycloak 仅监听内部。
-- [ ] Keycloak 26+ 按代理实际发送的格式设置 `KC_PROXY_HEADERS=xforwarded` 或 `forwarded`，并配置固定的 `KC_HOSTNAME`；代理覆盖写入转发头且 Keycloak Service 不允许客户端直连。旧版 `KC_PROXY`/`proxy=edge` 配置不能直接作为新版本默认值。
-- [ ] HSTS、TLS 1.2+，禁用老 cipher。
-
-### Token 与会话
-
-- [ ] Access Token `lifespan` 调短（5–15 分钟），Refresh Token 启用并设 `revoke refresh token on logout`。
-- [ ] SSO Session Idle/Max 按合规设定（如等保建议会话超时 15 分钟）。
-- [ ] Client 启用 **PKCE**（public client 必备）/ 强制 `client_secret`（confidential）/ 限制 `redirect_uri` 白名单。
-- [ ] 禁止隐式流（implicit flow），统一用授权码模式。
-
-### 控制台与 API
-
-- [ ] `master` Realm 仅保留极少数管理员；业务在独立 Realm。
-- [ ] Admin API 走服务账号 + 最小 `realm-management` 角色，禁用 `admin-cli` 直连生产。
-- [ ] 开启 **Admin Events** 与 **User Events** 持久化，对接 SIEM/日志系统。
-
-### 头与跨域
-
-- [ ] 配置 CSP / X-Frame-Options（防止登录页被 iframe 嵌套钓鱼）。
-- [ ] CORS 白名单精确到域名，避免通配 `*`。
-
-### 凭证与密钥
-
-- [ ] Realm 签名密钥定期轮换（见 [高级特性 · 密钥轮换](/docs/keycloak/advanced-features/)）。
-- [ ] 数据库连接启用 TLS；管理员密码入库加盐哈希。
-
-### 审计与监控
-
-- [ ] 关键事件（登录失败、特权操作、口令变更）接入告警。
-- [ ] 暴力破解/异常 IP 通过 `events` 或 SIEM 规则发现。
-
-## 小结
-
-密码策略把好「入口口令」关，暴力检测封堵撞库，MFA 提供第二道防线，再叠加传输/令牌/会话/审计的加固清单，Keycloak 即可达到生产级安全基线。需要更深的能力扩展——SPI、认证流编排、事件总线——见下一节高级特性。
+Access Token 寿命、SSO Session、PKCE 和 redirect URI 白名单不在本页展开。会话字段互相夹住时，看 [IAM 会话超时排错：Keycloak SSO/Client Session 约束](/blog/keycloak-session-timeouts/)。
 
 ## 本页停在哪
 
-本页停在密码策略、暴力检测、MFA 和生产加固清单。下一页读 [Keycloak 密码策略](/docs/keycloak/security-features/password-policies/)。
+本页停在三项登录核对：弱密码被拒、锁定后正确密码也失败、默认 OTP 不拦未注册用户。下一页读 [Keycloak 密码策略只在改密时生效](/docs/keycloak/security-features/password-policies/)。

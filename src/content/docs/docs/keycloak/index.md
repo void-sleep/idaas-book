@@ -26,19 +26,19 @@ sidebar:
 | [Keycloak 入门先跑通 start-dev 和管理控制台](/docs/keycloak/getting-started/) | 快速入门、功能总览、选型 | 初学者、技术选型 |
 | [Keycloak 登录主题定制 — 品牌化登录页与自定义 UI 开发](/docs/keycloak/themes/) | Themes、FTL、Keycloakify、React、message bundle、i18n、品牌化 | 前端、运维 |
 | [Keycloak Admin REST API 调用](/docs/keycloak/admin-api/) | Admin API、curl、token、CRUD、SDK | 后端、自动化 |
-| [Keycloak IAM 安全增强与加固清单](/docs/keycloak/security-features/) | 密码策略、暴力检测、MFA/OTP、加固 | 安全工程师 |
+| [Keycloak 安全先核对策略是否真的拦住登录](/docs/keycloak/security-features/) | 密码策略、暴力检测、MFA/OTP、加固 | 安全工程师 |
 | [Keycloak 高级特性 — 自定义 SPI、事件监听与扩展开发](/docs/keycloak/advanced-features/) | SPI、认证流、事件、联邦、多租户 | 架构师 |
 | [Keycloak IAM 第三方软件集成指南](/docs/keycloak/integrations/) | Grafana、GitLab、Jenkins、NGINX、Vault、Harbor | 平台工程师 |
 | [解决方案](/docs/solution-blogs/) | oauth2-proxy、Nginx Ingress、Traefik ForwardAuth 排错 | 所有读者 |
-| [Keycloak 常见问题排查](/docs/keycloak/troubleshooting/) | HTTPS、Liquibase、K8s 导入导出 | 运维 |
+| [Keycloak 排障先分清症状再进对应博客](/docs/keycloak/troubleshooting/) | HTTPS、Liquibase、K8s 导入导出 | 运维 |
 | [IAM 网关 oauth2-proxy 深度介绍](/docs/implementation/oauth2-proxy-deep-dive/) | Cookie/Session、Provider 对接、安全加固、方案对比 | 平台工程师 |
 
 嵌套页：
 
 - [Keycloak Admin API 实战：用户增删改查端到端操作指南](/docs/keycloak/admin-api/user-end2end/)
-- [Keycloak 密码策略 — 复杂度、过期与历史记录配置指南](/docs/keycloak/security-features/password-policies/)
-- [Keycloak 暴力破解检测 — 账户锁定策略与安全防护配置](/docs/keycloak/security-features/brute-force-detection/)
-- [MFA / OTP / WebAuthn 多因子认证](/docs/keycloak/security-features/mfa/)
+- [Keycloak 密码策略只在改密时生效](/docs/keycloak/security-features/password-policies/)
+- [Keycloak 锁定后仍提示用户名或密码错误](/docs/keycloak/security-features/brute-force-detection/)
+- [Keycloak 默认 OTP 拦不住未注册用户](/docs/keycloak/security-features/mfa/)
 
 ## 阅读建议
 

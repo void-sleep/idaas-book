@@ -1,114 +1,55 @@
 ---
-title: "MFA / OTP / WebAuthn 多因子认证"
-description: "Keycloak 多因子认证配置：TOTP 动态口令、WebAuthn/Passkey 无密码认证、YubiKey 安全密钥及 Google Authenticator 扫码注册"
+title: "Keycloak 默认 OTP 拦不住未注册用户"
+description: "Keycloak 默认浏览器流里 OTP 是条件执行。没有 OTP 凭证的用户只输密码就能登录；加上 Configure OTP 后，登录会停在手机验证器配置页。"
 date: 2020-12-14T23:54:37+08:00
+lastmod: 2026-12-19T00:00:00+08:00
 sidebar:
   order: 3
 ---
 
+默认浏览器流里看得到 OTP，不等于每个用户登录都要输动态口令。用户还没有 OTP 凭证时，条件子流不执行，密码正确就会回到应用。要强制某个用户先注册，给他加 Required Action `Configure OTP`，然后用一次登录确认停在配置页。
 
-**MFA** 即 Multi-Factor Authentication，多重身份认证，多因子认证，多因素认证。当然也包含等保要求中常说的双因子认证 2FA。
+下面的浏览器流和跳转来自 Keycloak 26.8.3 本地 Realm，2026-12-19 跑过。OTP 策略路径以官方 [One Time Password (OTP) policies](https://www.keycloak.org/docs/latest/server_admin/#one-time-password-otp-policies) 为准。本页不展开 Passkey 落地，那是 [Passkey / WebAuthn / FIDO2 IAM 企业落地指南](/docs/solution-blogs/keycloak-passkey-webauthn/) 的事。MFA 能力边界见 [多因素认证（MFA）— IAM 安全核心：TOTP、FIDO2、WebAuthn 与自适应认证](/docs/core-capabilities/multi-factor-authentication/)。
 
-常见的实现如 U 盾、短信、邮件、指纹识别、面部识别等，在账户+密码基础上，进行二次或多次认证，增强数据安全。
+OTP 是 One-Time Password。TOTP 按时间窗口计算，见 [RFC 6238](https://www.rfc-editor.org/rfc/rfc6238)。26.8.3 新 Realm 默认 `otpPolicyType` 是 `totp`，6 位，周期 30 秒。
 
-Keycloak 提供了基于 OTP（One-Time Password，一次性密码，动态口令）的开箱即用的解决方案。
+## 先看默认浏览器流
 
-## 使用步骤
+打开业务 Realm 的 **Authentication → Flows**，选 **browser**。在 26.8.3 默认流里：
 
-直接上图看效果。
+- **Username Password Form** 是 `REQUIRED`
+- **Browser - Conditional 2FA** 是 `CONDITIONAL`
+- **OTP Form** 在这个子流里，是 `ALTERNATIVE`
+- **WebAuthn Authenticator** 是 `DISABLED`
 
-1. 各个 Realm 默认的浏览器认证流中，OTP 是`CONDITIONAL`，是一个条件可选项。
-   [![browser](./browser-otp.png)](./browser-otp.png)
-2. 为用户配置启用 OTP 认证。
-   [![User OTP](./required-otp.png)](./required-otp.png)
-3. 用户登录，未注册设备，要求注册设备。
-   [![Register](./register-otp.png)](./register-otp.png)
-4. 手机端下载支持的 OTP 软件，如 FreeOTP，Google Authenticator。扫描注册，注册成功后就能看到已经生成一次性口令。
-   [![FreeeOTP APP](./freeotp.png)](./freeotp.png)
-5. 登录时就会要求输入一次性验证码。
-   [![Login](./login-otp.png)](./login-otp.png)
-6. 注册成功后，可以在管理控制台看到用户注册的设备，用户也可以在自己的账户页面看到注册的设备。如果手机丢了想重新注册，把已有的记录删掉就可以，删掉后下次登录会要求重新注册。  
-   管理控制台:
-   [![Admin OTP](./admin-otp.png)](./admin-otp.png)
-   自己的账户页面：  
-   [![Account OTP](./account-otp.png)](./account-otp.png)
+条件是用户已经配置了对应凭证。没有 OTP 的用户不会被这个子流拦住。
 
-## 扩展认证方式
+用一个只有密码的用户走浏览器登录。成功时，Keycloak 返回 302，`Location` 带上 `code=`。如果你以为已经开了 MFA，这一步就能看出还没有。
 
-如果想自己实现认证方式，官方也提供了详细的 SPI 开发指导，我们根据指导用一天时间实现了一个短信验证码。待开源。
+## 强制一个用户注册 OTP
 
-## WebAuthn / Passkey 无密码认证
+1. 打开该用户。
+2. **Required user actions** 选 **Configure OTP**。
+3. 保存。
+4. 用这个用户再走一次浏览器登录。
 
-Keycloak 自 15.x 版本开始原生支持 **WebAuthn**（W3C Web Authentication），并在后续版本中逐步加入 **Passkey** 支持（包括 Conditional UI / autofill 体验和 Modal UI）。截至 Keycloak 26.x，WebAuthn 已成为生产可用的成熟功能，支持两种使用模式：
+在 26.8.3 上，密码正确后不会带着 `code=` 回到应用，而是 302 到 `login-actions/required-action?execution=CONFIGURE_TOTP`。打开这个地址，页面标题是 **Mobile Authenticator Setup**。
 
-### 双因素模式（Two-Factor WebAuthn）
+![手机验证器配置页，含二维码和一次性验证码输入框](./register-otp.png)
 
-WebAuthn 作为第二因素，在用户输入密码后要求验证——与 TOTP 并列可选。适合需要增强安全但还不准备放弃密码的场景。
+用 FreeOTP 或 Google Authenticator 扫描二维码，输入当前一次性验证码。注册成功后，下次登录在密码之后还要输动态口令。手机丢了，在管理控制台或账户控制台删掉这条 OTP 凭证；如果仍要强制重新注册，再加一次 **Configure OTP**。
 
-**配置步骤：**
+只给一个用户加 **Configure OTP**，其他没有 OTP 的用户仍然只用密码登录。要让某些角色或来源地址必须走第二因素，去改认证流，不要以为默认条件子流已经做到。按角色或 IP 分级见 [Keycloak 条件认证与 Step-Up 实战 — 按角色/IP/场景分级认证](/docs/solution-blogs/keycloak-conditional-step-up-auth/)。
 
-1. 进入 **Authentication** → **Flows**，选择要修改的 **Browser** 认证流（建议先复制一份再改）
-2. 在 **Browser Flow** 的 **Forms** 子流中，找到 **OTP Form**，点击 **Actions** → **Add step**，添加 **WebAuthn Authenticator**
-3. 将 **WebAuthn Authenticator** 设置为 `ALTERNATIVE`（与 OTP Form 同级），这样用户可以选择用 OTP 还是 WebAuthn 作为第二因素
-4. 保存后，用户登录时即可选择注册安全密钥或平台认证器（Windows Hello、Touch ID 等）
+## 失败时怎么判断
 
-### 无密码模式（Passwordless WebAuthn）
+- 加了 **Configure OTP**，登录仍直接带 `code=` 回到应用：Required Action 没保存，或者登录的不是这个用户。
+- 停在 **Mobile Authenticator Setup**，但验证码总是错：先对手机和服务器时钟。TOTP 依赖时间窗口。
+- 用户已经有 OTP，登录却不问动态口令：检查绑定的是不是还是默认 **browser** 流，以及 **Browser - Conditional 2FA** 是否被改成 `DISABLED`。
+- 令牌接口用密码换令牌：走的是 Direct Grant，不是浏览器流。不要用它判断浏览器登录有没有问 OTP。
 
-允许用户完全跳过密码，直接用 WebAuthn 认证器登录。配置方式：
-
-1. 进入 **Authentication** → **Flows**，复制 **Browser** 流，命名为 **Browser - Passwordless**
-2. 删除 **Cookie** 之前的所有步骤（包括 Username/Password Form 和 OTP Form）
-3. 添加 **WebAuthn Passwordless Authenticator** 作为主要认证步骤，设置为 `REQUIRED`
-4. 进入 **Authentication** → **Bindings**，将 **Browser Flow** 绑定到刚创建的 Passwordless 流
-5. 用户在账户页面注册 Passkey（安全密钥或平台生物认证）后，即可无密码登录
-
-> **注意**：无密码模式需要 Keycloak 开启 User Registration（注册），且建议配合 **Recovery Codes** 作为备用恢复机制，避免设备丢失后无法登录。
-
-### Passkey Conditional UI（自动填充体验）
-
-从 Keycloak 25.x 开始，支持 Passkey Conditional UI——用户在用户名/密码输入框获得焦点时，浏览器自动弹出 Passkey 选择器，用户选择后一键完成认证，无需先输入用户名。启用方式：
-
-1. 在认证流中添加 **Passkey Authenticator** 步骤，放在 Username Form 之前
-2. 设置为 `ALTERNATIVE`，与密码认证并列
-3. 浏览器端不需要额外配置，只要用户设备支持（Windows Hello、Apple Touch ID、Android 生物识别），即可自动触发
-
-### 支持的认证器类型
-
-| 类型 | 示例 | 适用场景 |
-|------|------|----------|
-| **Platform Authenticator**（平台内置） | Windows Hello、Apple Touch ID / Face ID、Android 生物识别 | 日常办公、个人设备 |
-| **Cross-Platform Authenticator**（外部硬件） | YubiKey 5 系列、Feitian ePass、Google Titan Key | 管理员、高安全合规（等保/PCI DSS） |
-
-### 常见问题
-
-**Q: WebAuthn 和 Passkey 是什么关系？**  
-Passkey 是 WebAuthn 的消费者品牌名称（FIDO Alliance + Apple/Google/Microsoft 联合推广）。技术上 Passkey = FIDO2 可同步凭据（multi-device credential），支持通过平台账户（iCloud、Google 账户）端到端加密跨设备同步。WebAuthn 也包括不可同步的设备绑定凭据（如部分 YubiKey 的本地密钥）。
-
-**Q: 用户换了新手机，Passkey 还能用吗？**  
-如果使用平台同步的 Passkey（如 iCloud Keychain 中的），可以在新设备上通过同一平台账户恢复；如果使用硬件安全密钥（YubiKey 等），需要提前注册备用密钥或恢复码。
-
-**Q: Keycloak 中 WebAuthn 的 Attestation 验证需要开启吗？**  
-默认 Keycloak 不强制验证认证器的 Attestation（证明认证器型号/安全等级的签名）。如需限制只能使用特定认证器（如仅 FIDO 认证的设备），可在 **WebAuthn Policy** 中将 Attestation Conveyance 设置为 `direct` 或 `indirect`。
-
-更多 WebAuthn/Passkey 协议层面的说明，见 [第 11 章：多因素认证](/docs/core-capabilities/multi-factor-authentication/)。
-
-## 名字解释
-
-**OTP** One-Time Password，一般翻译为一次性密码、动态口令、动态验证码。
-
-**HOTP** HMAC-based One-Time Password，使用计数方式基于 HMAC 算法加密。算法协议为 [RFC 2104](https://tools.ietf.org/html/rfc2104).
-
-**TOTP** Time-based One-Time Password，基于时间戳算法，是时间同步，基于客户端的动态口令和服务器的时间比对，一般每 N 秒产生一个新口令，要求客户端和服务器能够保持正确的时钟，客户端和服务端基于时间计算的动态口令才能一致。算法协议为 [RFC 6238](https://tools.ietf.org/html/rfc6238).
-
-## 进一步阅读
-
-- [Passkey / WebAuthn / FIDO2 IAM 企业落地指南](/docs/solution-blogs/keycloak-passkey-webauthn/)：FIDO2 协议 Mermaid 流程图解、Keycloak Passkey Conditional UI 配置、企业恢复策略与常见踩坑
-
-开源实现
-
-- [FreeOTP](https://github.com/freeotp)。
-- [Google Authenticator](https://github.com/google/google-authenticator)。
+默认流里 WebAuthn 是关的。要把安全密钥或平台认证器当第二因素，或者做 Passkey 无密码登录，先复制浏览器流再改，不要直接改内置流。本页不写这些步骤。
 
 ## 本页停在哪
 
-本页停在 Keycloak 上的 OTP 与 WebAuthn / Passkey 配置。下一页读 [Keycloak 高级特性](/docs/keycloak/advanced-features/)。
+本页停在默认条件 OTP、用 **Configure OTP** 强制注册，以及用登录跳转核对。下一页读 [Keycloak 高级特性 — 自定义 SPI、事件监听与扩展开发](/docs/keycloak/advanced-features/)。

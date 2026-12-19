@@ -291,4 +291,4 @@ Keycloak 与开源生态的集成主要分三条路：**原生 OIDC**（Grafana�
 
 ## 本页停在哪
 
-本页停在 Grafana、GitLab 等软件的协议边界和最小配置。下一页读 [Keycloak 常见问题排查](/docs/keycloak/troubleshooting/)。
+本页停在 Grafana、GitLab 等软件的协议边界和最小配置。下一页读 [Keycloak 排障先分清症状再进对应博客](/docs/keycloak/troubleshooting/)。
