@@ -196,10 +196,7 @@ Back-Channel 不走浏览器。同一份规范的摘要是：“This specificati
 
 ### 设备信任
 
-将 SSO 与设备管理（MDM/UEM）集成：
-
-- 只允许公司管理的设备访问企业应用
-- 检查 OS 版本、安全补丁状态、是否越狱等
+SSO 证明人已经登录。设备是否受管、系统版本、补丁和越狱，见 [设备身份与设备信任核对设备，不是人的登录](/docs/core-capabilities/device-trust/)。
 
 ## SSO 的常见陷阱
 

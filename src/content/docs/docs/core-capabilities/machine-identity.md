@@ -8,7 +8,7 @@ sidebar:
 
 机器身份（machine identity）是服务、工作负载或非人客户端用来证明自己是谁的身份。工作负载身份（workload identity）是其中一类：对象是运行中的计算进程。人打开登录页、过 MFA、拿会话，证明的是人。服务账号不是人；人登录成功，也不等于某个进程已经出示了自己的身份。
 
-NIST 术语表把 non-person entity（NPE）写成：“An entity related to information technology with a digital identity that acts in cyberspace, but is not a human actor.” 它可以是组织、硬件、软件或信息制品。见 [non-person entity (NPE)](https://csrc.nist.gov/glossary/term/non_person_entity)。本书把机器身份收在这类非人行动者上。设备身份另有信号来源，本页不展开。
+NIST 术语表把 non-person entity（NPE）写成：“An entity related to information technology with a digital identity that acts in cyberspace, but is not a human actor.” 它可以是组织、硬件、软件或信息制品。见 [non-person entity (NPE)](https://csrc.nist.gov/glossary/term/non_person_entity)。本书把机器身份收在这类非人行动者上。设备身份另有信号来源，见 [设备身份与设备信任核对设备，不是人的登录](/docs/core-capabilities/device-trust/)。
 
 人怎么登录、怎么保持会话，见 [IAM 单点登录（SSO）架构模式、会话管理与跨域方案](/docs/core-capabilities/sso-single-sign-on/) 和 [多因素认证要求至少两类不同因素](/docs/core-capabilities/multi-factor-authentication/)。账号从创建走到注销，见 [身份生命周期从创建管到注销](/docs/fundamentals/identity-lifecycle/)。SPIFFE 协议见 [SPIFFE 给工作负载签发可验证身份](/docs/protocols/spiffe/)。密钥引擎见 [OpenBao 管机器密钥，不是给人登录的身份提供方](/docs/implementation/openbao-deep-dive/)。客户端向授权服务器换访问令牌，见 [OAuth 2.0 用授权模式签发和约束令牌](/docs/protocols/oauth2-deep-dive/)。零信任把身份当成访问决策的输入，见 [零信任 IAM 架构](/docs/advanced-topics/zero-trust-identity/)。密钥与证书各自证明什么，见 [密钥与证书证明来源和对端，不是会话本身](/docs/core-capabilities/keys-and-certificates/)。本页不写产品部署。
 
