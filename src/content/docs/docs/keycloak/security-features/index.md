@@ -63,7 +63,7 @@ curl -s "http://localhost:8080/admin/realms/myrealm/attack-detection/brute-force
 
 给这个用户加 Required Action `Configure OTP` 后，再登录会停在 **Mobile Authenticator Setup**，不会回到应用。只给一个用户加这个动作，不等于全 Realm 已经强制 MFA。细节见 [Keycloak 默认 OTP 拦不住未注册用户](/docs/keycloak/security-features/mfa/)。
 
-Passkey / WebAuthn 不在默认浏览器流里打开。26.8.3 默认 **WebAuthn Authenticator** 是 `DISABLED`。落地步骤见 [Passkey / WebAuthn / FIDO2 IAM 企业落地指南](/docs/solution-blogs/keycloak-passkey-webauthn/)。
+Passkey / WebAuthn 不在默认浏览器流里打开。26.8.3 默认 **WebAuthn Authenticator** 是 `DISABLED`。落地步骤见 [Keycloak 用 Passkey 做无密码登录与回滚](/docs/solution-blogs/keycloak-passkey-webauthn/)。
 
 ## 上线前再核一遍传输
 

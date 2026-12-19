@@ -32,7 +32,7 @@ sidebar:
 | **e) 双因素认证** | 重要操作需两种以上鉴别技术组合 | 管理员强制 TOTP/WebAuthn，高敏感操作（删除用户/改权限）要求 Step-up MFA | TOTP（RFC 6238）、WebAuthn/FIDO2 |
 | **f) 口令复杂度** | 最小长度 ≥ 8，包含大小写+数字+特殊字符中 3 种 | Keycloak Password Policy：最小长度 8，至少 1 数字+1 特殊字符+1 大写 | Keycloak Password Policies |
 
-> **密码策略深度落地**：NIST SP 800-63B 与等保 2.0 的完整对照表、Argon2id 哈希切换、泄露密码黑名单部署、管理员分层策略及排错方法，见 [IAM 密码策略实战指南](/docs/solution-blogs/iam-password-policy-guide/)。
+> **密码策略**：口令规则与 MFA、Passkey 的边界见 [密码策略只约束口令，不替代 MFA 与 Passkey](/docs/core-capabilities/password-policy/)。Keycloak 上的 Argon2 哈希、泄露黑名单和排错见 [Keycloak 密码策略配置、校验与回滚](/docs/solution-blogs/iam-password-policy-guide/)。
 
 ### 8.1.4.3 访问控制（安全计算环境）
 

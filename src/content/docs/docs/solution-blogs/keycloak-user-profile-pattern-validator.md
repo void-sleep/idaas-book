@@ -130,4 +130,4 @@ Keycloak User Profile 的 `pattern` validator 适合做企业注册入口的第�
 
 ## 本页停在哪
 
-本页停在用 User Profile 正则限制注册邮箱后缀。下一页读 [IAM 密码策略实战](/docs/solution-blogs/iam-password-policy-guide/)。
+本页停在用 User Profile 正则限制注册邮箱后缀。下一页读 [Keycloak 密码策略配置、校验与回滚](/docs/solution-blogs/iam-password-policy-guide/)。
