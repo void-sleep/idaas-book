@@ -137,4 +137,4 @@ curl http://localhost:8080/admin/realms/myrealm/users \
 
 ## 本页停在哪
 
-本页停在用 curl 走通用户增删改查。下一页读 [Keycloak IAM 安全增强与加固清单](/docs/keycloak/security-features/)。
+本页停在用 curl 走通用户增删改查。下一页读 [Keycloak 安全先核对策略是否真的拦住登录](/docs/keycloak/security-features/)。

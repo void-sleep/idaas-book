@@ -1,77 +1,78 @@
 ---
-title: "Keycloak 密码策略 — 复杂度、过期与历史记录配置指南"
-description: "Keycloak 密码策略配置指南：最小长度、复杂度要求、历史记录限制与定期过期等口令安全规则"
+title: "Keycloak 密码策略只在改密时生效"
+description: "Keycloak 新建 Realm 默认没有密码策略。保存最小长度后，用短密码被拒来确认生效；已有用户的旧密码仍能登录，直到下次改密。"
 date: 2020-12-14T23:54:37+08:00
+lastmod: 2026-12-19T00:00:00+08:00
 sidebar:
   order: 1
 ---
 
+密码策略不会回头检查已经存着的密码。你保存 `Minimum Length` 12 之后，旧账号仍可以用 5 位密码登录；只有下次设密或改密才会被拒。先用一次失败的改密确认策略真的在拦，再决定要不要强制全员改密。
 
-密码策略，常见的如密码最小长度、必须包含特殊字符、密码不能与历史密码相同等。控制用户在修改密码时，新密码必须满足一定的条件，从而增强密码安全。
+下面的拒绝信息来自 Keycloak 26.8.3 本地 Realm，2026-12-19 跑过。控制台路径以官方 [Password policies](https://www.keycloak.org/docs/latest/server_admin/#_password-policies) 为准。本地密码只用于实验机。
 
-Keycloak 内置了丰富的密码策略，满足常用的需求，不过默认都是不启用的，需要管理员主动设置。
+NIST SP 800-63B、等保 2.0、Argon2id 和泄露密码黑名单的分层方案见 [IAM 密码策略实战 - NIST SP 800-63B 与等保 2.0 在 Keycloak 中的落地](/docs/solution-blogs/iam-password-policy-guide/)。本页只写 Keycloak 内置策略怎么生效、怎么核对。
 
-启用方式，单击 `Authentication` 菜单，选择 `Password Policy` 选项卡。 在右侧下拉列表框中选择要添加的策略。根据策略提示设置不同的参数，保存。
+## 默认没有策略
 
-密码策略只对新创建用户，或者用户修改密码生效，对已有用户不生效。如果想更快生效，就强制用户必须修改密码，在用户的 `Required User Actions` 里增加 `Update Password` 。
+官方文档写明：创建 Realm 时不绑定密码策略。在 26.8.3 上读新 Realm，`passwordPolicy` 是空的。这时候用户可以设 `short` 这样的密码，并且能登录。
 
-## 密码策略类型
+不要在 `master` 里给业务用户设策略。业务用户属于业务 Realm。
 
-> **实战指南**：完整的 IAM 密码策略落地配置——NIST SP 800-63B 对照、Argon2id 哈希切换、泄露密码黑名单部署、等保 2.0 分层策略——见 [IAM 密码策略实战](/docs/solution-blogs/iam-password-policy-guide/)。
+## 加上最小长度并保存
 
-- HashAlgorithm
+1. 打开业务 Realm。
+2. 左侧 **Authentication**。
+3. **Policies** 标签。
+4. **Add policy** 选 **Minimum Length**，值填 `12`。
+5. 再加 **Not Username**、**Not Email**。
+6. **Save**。
 
-  哈希算法，密码加密算法，以此算法存储，可根据官方指导自己实现算法。
+保存后再读 Realm，`passwordPolicy` 应该是 `length(12) and notUsername and notEmail`。如果还是空的，说明没保存成功，或者你看的不是这个 Realm。
 
-- Hashing Iterations
+其他常用项在同一个下拉框里：`digits`、`upperCase`、`lowerCase`、`specialChars`、`passwordHistory`、`forceExpiredPasswordChange`、`passwordBlacklist`、`hashAlgorithm`。默认哈希在非 FIPS 部署是 `argon2`。改哈希算法后，库里的旧哈希要等用户下次登录才会更新。
 
-  哈希次数，指定密码在存储或验证之前被哈希的次数。
-  多次哈希防止数据库泄露后，密码被暴力破解。哈希次数越多安全性越高，性能越差。
+## 用一次失败的改密核对
 
-- Minimum Length
+先准备管理员令牌和用户 ID。令牌不要写进仓库。
 
-  密码最小长度。加大密码长度才是最有效的安全措施，什么大小写数字都是骗人的。
+```bash
+TOKEN=$(curl -s -X POST 'http://localhost:8080/realms/master/protocol/openid-connect/token' \
+  -H 'Content-Type: application/x-www-form-urlencoded' \
+  -d 'grant_type=password' \
+  -d 'client_id=admin-cli' \
+  -d 'username=admin' \
+  -d 'password=admin' | python3 -c 'import sys,json; print(json.load(sys.stdin)["access_token"])')
 
-- Digits
+USER_ID=$(curl -s 'http://localhost:8080/admin/realms/myrealm/users?username=myuser' \
+  -H "Authorization: Bearer $TOKEN" | python3 -c 'import sys,json; print(json.load(sys.stdin)[0]["id"])')
 
-  密码里必须包含 N 个数字。
+curl -s -o /tmp/reset-short.json -w '%{http_code}\n' \
+  -X PUT "http://localhost:8080/admin/realms/myrealm/users/$USER_ID/reset-password" \
+  -H "Authorization: Bearer $TOKEN" \
+  -H 'Content-Type: application/json' \
+  -d '{"type":"password","value":"short","temporary":false}'
+cat /tmp/reset-short.json
+```
 
-- Lowercase Characters
+策略生效时，HTTP 状态是 `400`，正文是：
 
-  密码里必须包含 N 个小写字母。
+```json
+{"error":"invalidPasswordMinLengthMessage","error_description":"Invalid password: minimum length 12."}
+```
 
-- Uppercase Characters
+再把密码改成至少 12 位的本地密码，例如 `local-demo-pass`。成功时返回 HTTP 204。然后用新密码登录账户控制台，或用密码换令牌。密码换令牌只是本地核对，不是生产接入方式。
 
-  密码里必须包含 N 个大写字母。
+策略生效后再创建用户，如果初始密码仍是 `short`，创建请求也会返回同一条 `Invalid password: minimum length 12.`。
 
-- Special Characters
+## 失败时先分清这三种
 
-  密码里必须包含 N 个特殊字符，特殊字符如 `?!#%$` 。
+- 短密码能保存：策略没保存，或者改到了另一个 Realm。再读一次 `passwordPolicy`。
+- 策略已保存，旧用户仍用短密码登录成功：这是预期行为。给这些用户加 Required Action **Update Password**，下次登录会停在改密页。
+- 用户来自 LDAP / Active Directory：Keycloak 密码策略不校验目录密码。去目录侧改策略，不要在这个 Realm 里反复加长度。
 
-- Not Username
-
-  不能是当前用户名。
-
-- Not Email
-
-  不能是当前用户的邮箱。
-
-- Regular Expression
-
-  正则表达式，用 `java.util.regex.Pattern` 解析。
-
-- Expire Password
-
-  密码有效期，过期时间， N 天。超过这个时间后，用户必须修改密码。
-
-- Not Recently Used
-
-  密码历史，不能是最近使用过的 N 个密码。
-
-- Password Blacklist
-
-  密码黑名单，比如不能是常见的 `admin,test,123456` 等等，通过文件定制黑名单列表。
+强制改密后，用户登录会看到 `You need to change your password to activate your account.`。如果仍直接进入账户控制台，说明 Required Action 没加上。
 
 ## 本页停在哪
 
-本页停在 Keycloak 内置密码策略项。下一页读 [Keycloak 暴力破解检测](/docs/keycloak/security-features/brute-force-detection/)。
+本页停在内置密码策略的生效时机、一次失败改密和三种常见误判。下一页读 [Keycloak 锁定后仍提示用户名或密码错误](/docs/keycloak/security-features/brute-force-detection/)。

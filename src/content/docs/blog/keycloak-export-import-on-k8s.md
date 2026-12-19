@@ -72,4 +72,4 @@ Keycloak 已默认禁用内嵌脚本上传（出于安全考虑）。脚本类 S
 3. Realm、用户、Client 也可通过 `kcadm.sh` 分别操作，特殊定制可拆分后独立导入。
 4. 生产备份请结合数据库快照 + Realm JSON 双重保障，二者互为校验。
 
-这篇停在 Kubernetes 上 Realm 导入导出的命令、挂载和注意事项。其他启动与登录故障，回 [Keycloak 常见问题排查](/docs/keycloak/troubleshooting/)。
+这篇停在 Kubernetes 上 Realm 导入导出的命令、挂载和注意事项。其他启动与登录故障，回 [Keycloak 排障先分清症状再进对应博客](/docs/keycloak/troubleshooting/)。

@@ -289,7 +289,7 @@ kubectl -n app annotate ingress internal-app \
 ## 相关章节
 
 - [Keycloak 与第三方开源软件集成](/docs/keycloak/integrations/)
-- [Keycloak 常见问题排查](/docs/keycloak/troubleshooting/)
+- [Keycloak 排障先分清症状再进对应博客](/docs/keycloak/troubleshooting/)
 - [Keycloak Kubernetes 生产部署](/docs/implementation/kubernetes-production/)
 
 ## 参考资料

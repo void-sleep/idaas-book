@@ -130,7 +130,7 @@ kubectl -n platform logs deploy/keycloak --tail=200 | grep -E "ARJUNA016039|XA_R
 ## 相关章节
 
 - [Keycloak 生产数据库配置指南](/docs/solution-blogs/keycloak-postgresql-config/)
-- [Keycloak 常见问题排查](/docs/keycloak/troubleshooting/)
+- [Keycloak 排障先分清症状再进对应博客](/docs/keycloak/troubleshooting/)
 - [Keycloak Kubernetes 生产部署](/docs/implementation/kubernetes-production/)
 
 ## 参考资料
