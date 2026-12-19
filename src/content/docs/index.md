@@ -23,7 +23,7 @@ lastmod: 2026-12-19T00:00:00+08:00
 |------|----------|
 | OAuth 2.0 授权码、隐式、客户端凭证，用哪个？ | [OAuth 2.0](/docs/protocols/oauth2-deep-dive/)：授权方式与安全边界 |
 | OIDC 和 OAuth 2.0 差在哪？ID Token 里有什么？ | [OpenID Connect](/docs/protocols/openid-connect/) |
-| SAML 还在用吗？和 OIDC 怎么选？ | [SAML 2.0](/docs/protocols/saml2/) · [方案对比](/docs/implementation/other-idaas-solutions/) |
+| SAML 还在用吗？和 OIDC 怎么选？ | [SAML 2.0](/docs/protocols/saml2/) · [IAM 认证协议选型：OAuth、OIDC、SAML、LDAP、SCIM](/docs/advanced-topics/iam-protocol-selection-guide/) |
 | 身份平台怎么在生产环境部署？Operator 还是 Helm？ | [Keycloak 架构](/docs/implementation/keycloak-architecture/) · [Kubernetes](/docs/implementation/kubernetes-production/) |
 | 升级后启动失败、issuer 变成内网地址、邮件链接不对？ | [Hostname 配置](/docs/solution-blogs/keycloak-hostname-v2-config/)：选项映射与校验错误 |
 | 退出后另一个应用仍是登录状态？ | [单点登出](/blog/keycloak-single-logout/)：RP-Initiated 与 Back-Channel、验证清单 |
@@ -40,9 +40,10 @@ lastmod: 2026-12-19T00:00:00+08:00
 | [基础](/docs/fundamentals/) | IDaaS / IAM、AAA、认证与授权、身份生命周期 |
 | [协议与标准](/docs/protocols/) | OAuth 2.0 / 2.1、OIDC、SAML、LDAP、SCIM。不止讲字段，也讲安全边界和常见误区 |
 | [核心能力](/docs/core-capabilities/) | SSO、MFA / FIDO2 / Passkey、身份联邦与代理、审计与合规 |
-| [实现与实践](/docs/implementation/) | Keycloak、CAS、Dex 等方案、选型、网关 / BFF / Sidecar、Kubernetes 部署 |
+| [实现与实践](/docs/implementation/) | 市场分层、开源选型，以及 Keycloak、CAS、Dex、Authentik、Casdoor、ZITADEL、Logto、Ory、Pomerium、oauth2-proxy、SuperTokens、Hanko、OpenBao 等定位页；网关 / BFF / Sidecar 与 Kubernetes 部署 |
 | [Keycloak 实战](/docs/keycloak/) | 部署、主题、管理 API、安全防护与排障 |
 | [高级主题](/docs/advanced-topics/) | RBAC / ABAC / ReBAC、安全实践、性能扩展、DID / VC、零信任 |
+| [解决方案](/docs/solution-blogs/) | 可复现的配置、验证与回滚笔记 |
 | [术语表](/docs/glossary/) | 术语速查 |
 
 协议覆盖 OAuth 2.0 / OIDC / SAML / SCIM 的用法、安全边界和常见误区。工程部分包含 Helm / Operator 部署、网关与 BFF 集成、高可用与监控，以及可运行的配置示例。选型部分对比主流开源方案。零信任、DID / VC、ReBAC、Passkey / WebAuthn 单独成章。
@@ -53,7 +54,7 @@ lastmod: 2026-12-19T00:00:00+08:00
 |------|------------|
 | 建立体系 | [阅读指南](/docs/) → [基础](/docs/fundamentals/) → [协议与标准](/docs/protocols/) |
 | SSO / 协议接入 | [OAuth 2.0](/docs/protocols/oauth2-deep-dive/) → [OIDC](/docs/protocols/openid-connect/) → [SAML](/docs/protocols/saml2/) → [SSO](/docs/core-capabilities/sso-single-sign-on/) → [集成模式](/docs/implementation/integration-patterns/) |
-| 身份平台选型 | [Keycloak 架构](/docs/implementation/keycloak-architecture/) → [CAS](/docs/implementation/cas-apereo/) / [Dex](/docs/implementation/dex-identity/) → [方案对比](/docs/advanced-topics/opensource-iam-comparison/) → [Kubernetes](/docs/implementation/kubernetes-production/) |
+| 身份平台选型 | [IDaaS 市场先分成托管服务与开源自建](/docs/implementation/other-idaas-solutions/) → [开源身份软件按职责选型，不按功能多少排名](/docs/advanced-topics/opensource-iam-comparison/) → [实现与实践](/docs/implementation/) → [Kubernetes](/docs/implementation/kubernetes-production/) |
 | 权限治理 | [认证与授权](/docs/fundamentals/authentication-vs-authorization/) → [授权模型](/docs/advanced-topics/authorization-models/) → [审计与合规](/docs/core-capabilities/audit-and-compliance/) |
 | 安全增强 | [MFA](/docs/core-capabilities/multi-factor-authentication/) → [安全实践](/docs/advanced-topics/security-best-practices/) → [零信任](/docs/advanced-topics/zero-trust-identity/) |
 

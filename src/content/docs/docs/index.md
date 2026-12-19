@@ -22,8 +22,9 @@ sidebar:
 | [基础](/docs/fundamentals/) | IDaaS / IAM、认证与授权、身份生命周期 |
 | [协议与标准](/docs/protocols/) | OAuth 2.0 / 2.1、OIDC、SAML、LDAP、SCIM、JWT |
 | [核心能力](/docs/core-capabilities/) | 单点登录、多因素认证、联邦、审计 |
-| [实现与实践](/docs/implementation/) | 开源方案、集成模式、生产部署 |
+| [实现与实践](/docs/implementation/) | 市场分层、开源身份软件定位、集成模式、生产部署 |
 | [Keycloak 实战](/docs/keycloak/) | 部署、主题、安全、排障 |
+| [解决方案](/docs/solution-blogs/) | 可复现的配置与失败路径 |
 | [高级主题](/docs/advanced-topics/) | 授权模型、安全、多租户、零信任 |
 
 ## 按角色阅读
@@ -32,8 +33,8 @@ sidebar:
 |------|------------|
 | 初学者 | [基础](/docs/fundamentals/) → [协议与标准](/docs/protocols/) → [核心能力](/docs/core-capabilities/) |
 | 后端 / 平台工程师 | [OAuth 2.0](/docs/protocols/oauth2-deep-dive/) → [OIDC](/docs/protocols/openid-connect/) → [SSO](/docs/core-capabilities/sso-single-sign-on/) → [集成模式](/docs/implementation/integration-patterns/) |
-| 架构师 / 选型 | [方案对比](/docs/advanced-topics/opensource-iam-comparison/) → [授权模型](/docs/advanced-topics/authorization-models/) → [Kubernetes](/docs/implementation/kubernetes-production/) |
+| 架构师 / 选型 | [IDaaS 市场先分成托管服务与开源自建](/docs/implementation/other-idaas-solutions/) → [开源身份软件按职责选型，不按功能多少排名](/docs/advanced-topics/opensource-iam-comparison/) → [授权模型](/docs/advanced-topics/authorization-models/) → [Kubernetes](/docs/implementation/kubernetes-production/) |
 | 安全工程师 | [MFA](/docs/core-capabilities/multi-factor-authentication/) → [审计](/docs/core-capabilities/audit-and-compliance/) → [安全实践](/docs/advanced-topics/security-best-practices/) → [零信任](/docs/advanced-topics/zero-trust-identity/) |
 | 运维 / SRE | [Kubernetes](/docs/implementation/kubernetes-production/) → [性能与扩展](/docs/advanced-topics/performance-and-scaling/) → [Keycloak 排障](/docs/keycloak/troubleshooting/) |
 
-要直接动手，先看 [Keycloak 架构](/docs/implementation/keycloak-architecture/)，再按 [Keycloak 实战](/docs/keycloak/) 配置。
+要直接动手，先看 [Keycloak 的身份配置按 Realm 隔离，扩展走 SPI](/docs/implementation/keycloak-architecture/)，再按 [Keycloak 实战](/docs/keycloak/) 配置。
