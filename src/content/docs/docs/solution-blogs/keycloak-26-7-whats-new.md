@@ -1,5 +1,5 @@
 ---
-title: "Keycloak 26.7 新特性深度解读：SCIM 自动配置与 IAM 安全增强"
+title: "Keycloak 26.7 带来 SCIM 自动配置与安全增强"
 description: "Keycloak 26.7.0 重大更新：SCIM API 自动用户配置（预览）、多集群免外部缓存高可用、AuthZEN 标准授权、OpenID SSF 实时安全信号、SAML Step-up 认证等 IAM 核心能力详解"
 date: 2026-07-11T00:00:00+08:00
 lastmod: 2026-07-11T00:00:00+08:00

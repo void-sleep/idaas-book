@@ -1,5 +1,5 @@
 ---
-title: "Keycloak Prometheus 监控指标详解 — 启用、采集与告警"
+title: "Keycloak 用 Prometheus 指标做启用、采集与告警"
 description: "Keycloak 24+ Prometheus 监控指标配置：metrics 端点启用、Kubernetes ServiceMonitor 采集、Grafana Dashboard 导入与告警规则排错"
 date: 2026-07-09T00:00:00+08:00
 lastmod: 2026-07-09T00:00:00+08:00

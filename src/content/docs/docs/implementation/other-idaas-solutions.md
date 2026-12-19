@@ -69,7 +69,7 @@ sidebar:
 - 大规模场景的验证不足
 - 企业级特性待完善
 
-> 📖 详见：[Casdoor 深度解读 — 架构、部署与 Keycloak 对比选型](/docs/implementation/casdoor-deep-dive/)
+> 📖 详见：[Casdoor 用 AI-First 架构做开源 IAM](/docs/implementation/casdoor-deep-dive/)
 
 ### Janssen（原 Gluu Server）
 
@@ -126,7 +126,7 @@ Janssen 是 Linux Foundation 旗下的开源数字身份基础设施项目，202
 - 社区成熟度和中文资源远不及 Keycloak
 - CQRS/事件溯源增加运维复杂度
 
-> 📖 详见：[Zitadel 深度解读 — 事件驱动、多租户原生的开源 IAM 平台](/docs/implementation/zitadel-deep-dive/)
+> 📖 详见：[Zitadel 是事件驱动、多租户原生的开源 IAM](/docs/implementation/zitadel-deep-dive/)
 
 ### Logto
 
@@ -167,7 +167,7 @@ Janssen 是 Linux Foundation 旗下的开源数字身份基础设施项目，202
 - 资源占用相对较高
 - 社区与文档成熟度不及 Keycloak
 
-> 关于 Authentik 的架构、Flow Builder、Outpost 代理机制以及生产部署实践，参见 [Authentik 开源 IAM 平台详解](/docs/implementation/authentik-deep-dive/)。
+> 关于 Authentik 的架构、Flow Builder、Outpost 代理机制以及生产部署实践，参见 [Authentik 是 Python 生态的开源 IAM](/docs/implementation/authentik-deep-dive/)。
 
 ### ORY 体系
 
@@ -262,7 +262,7 @@ Janssen 是 Linux Foundation 旗下的开源数字身份基础设施项目，202
 
 **适用场景**：需要集中管理数据库凭证、TLS 证书、API Key 的 IAM 基础设施；与 Keycloak 配合形成「人+机器」完整身份层。
 
-> 📖 详见：[OpenBao 深度解读 — 身份驱动的密钥管理与加密引擎](/docs/implementation/openbao-deep-dive/)
+> 📖 详见：[OpenBao 是身份驱动的密钥管理与加密引擎](/docs/implementation/openbao-deep-dive/)
 
 ## 商业方案概览
 

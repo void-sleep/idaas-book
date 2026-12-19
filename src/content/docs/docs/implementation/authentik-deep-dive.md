@@ -1,5 +1,5 @@
 ---
-title: "Authentik — Python 生态的开源 IAM 平台详解"
+title: "Authentik 是 Python 生态的开源 IAM"
 description: "Authentik 开源 IAM 平台深度解析：Django 技术栈架构、可视化流程构建器、Outpost 代理机制及与 Keycloak 的对比选型"
 date: 2026-07-08T00:00:00+08:00
 sidebar:

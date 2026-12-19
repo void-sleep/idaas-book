@@ -253,5 +253,5 @@ DPoP 将 OAuth 2.0 的安全性从"持有 Token 即有权"提升到"持有 Token
 - [RFC 9449 — OAuth 2.0 Demonstrating Proof of Possession (DPoP)](https://datatracker.ietf.org/doc/rfc9449/)：DPoP 规范原文
 - [OAuth 2.0 攻击面与防护深度图解](/docs/protocols/oauth2-attack-surface/)：Token 泄露攻击面分析与 DPoP 防护
 - [OAuth 2.1 相比 OAuth 2.0 的变化](/docs/protocols/oauth2.1-changes/)：DPoP 在 OAuth 2.1 中的定位
-- [OAuth 2.0 深度解读](/docs/protocols/oauth2-deep-dive/)：OAuth 2.0 完整流程
+- [OAuth 2.0 用授权模式签发和约束令牌](/docs/protocols/oauth2-deep-dive/)：OAuth 2.0 完整流程
 - [IAM 协议选型指南](/docs/advanced-topics/iam-protocol-selection-guide/)：协议选型决策框架

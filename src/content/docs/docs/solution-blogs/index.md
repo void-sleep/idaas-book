@@ -24,13 +24,13 @@ sidebar:
 |------|--------|
 | [Keycloak 社交登录配置：Google / GitHub / Apple / Microsoft](/docs/solution-blogs/keycloak-social-identity-providers/) | Google OAuth, GitHub OAuth, Apple Sign In, Microsoft Entra ID, JIT Provisioning, 属性映射, 回调 URI 排错 |
 | [Keycloak 26.7.3 安全补丁解读与 IAM 升级清单](/docs/solution-blogs/keycloak-26-7-3-security-patch/) | 26.7.3, CVE, FGAP v2 管理面越权, 授权码重定向, not-before 吊销, token exchange, DPoP, 升级优先级与回滚 |
-| [Keycloak 26.7 新特性深度解读](/docs/solution-blogs/keycloak-26-7-whats-new/) | SCIM API, 多集群 HA, AuthZEN, OpenID SSF, SAML Step-up, Identity Brokering API V2 |
+| [Keycloak 26.7 带来 SCIM 自动配置与安全增强](/docs/solution-blogs/keycloak-26-7-whats-new/) | SCIM API, 多集群 HA, AuthZEN, OpenID SSF, SAML Step-up, Identity Brokering API V2 |
 | [Keycloak 审计日志配置与 IAM 合规实践](/docs/solution-blogs/keycloak-audit-logging-compliance/) | 登录审计、管理员事件、Syslog/ELK 导出、等保 2.0 对齐、事件数据库维护 |
 | [Keycloak + oauth2-proxy 集成指南](/docs/solution-blogs/keycloak-oauth2-proxy/) | OIDC, audience, CSRF, redirect loop, Nginx Ingress, ForwardAuth |
 | [oauth2-proxy 深度介绍](/docs/implementation/oauth2-proxy-deep-dive/) | 架构原理、Provider 选型、Cookie/Session、安全加固、与 Pomerium/Traefik/Nginx 对比 |
 | [Keycloak LDAP / AD 用户联邦](/docs/solution-blogs/keycloak-ldap-ad-federation/) | LDAPS 连接、用户搜索与同步策略、属性映射、组导入、AD 与 OpenLDAP 差异、常见错误排错 |
 | [Keycloak Adapter 弃用迁移指南](/docs/solution-blogs/keycloak-adapter-migration/) | 从 Keycloak Adapter 迁移到标准 OIDC 库（Spring Security、openid-client、authlib），逐语言迁移路径、角色映射、Token Refresh、常见踩坑与回滚 |
-| [Keycloak Prometheus 监控指标详解](/docs/solution-blogs/keycloak-prometheus-metrics/) | metrics 端点启用、ServiceMonitor 采集、Grafana Dashboard 21997、关键告警规则与常见排错 |
+| [Keycloak 用 Prometheus 指标做启用、采集与告警](/docs/solution-blogs/keycloak-prometheus-metrics/) | metrics 端点启用、ServiceMonitor 采集、Grafana Dashboard 21997、关键告警规则与常见排错 |
 | [Keycloak 生产巡检与运维清单](/docs/solution-blogs/keycloak-operations-checklist/) | 日常健康检查、监控告警阈值、证书管理、IAM 运维应急响应、月度审计与性能基线 |
 | [Keycloak 高可用集群部署与灾难恢复](/docs/solution-blogs/keycloak-ha-dr/) | 多节点集群、JGroups 发现、InfiniSpan 缓存一致性、数据库备份恢复流程与故障演练 |
 | [Keycloak 细粒度权限与授权策略实战](/docs/solution-blogs/keycloak-fine-grained-authz/) | Groups vs Roles、Composite Roles、Authorization Services、Policy Evaluation、资源级权限控制 |

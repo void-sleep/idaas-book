@@ -70,9 +70,9 @@ graph TD
 
 > 📖 每个产品的架构细节与部署方案参见各自的深度解读页：
 > [Keycloak 架构深度解析](/docs/implementation/keycloak-architecture/) ·
-> [Casdoor 深度解读](/docs/implementation/casdoor-deep-dive/) ·
-> [Zitadel 深度解读](/docs/implementation/zitadel-deep-dive/) ·
-> [Authentik 深度解读](/docs/implementation/authentik-deep-dive/) ·
+> [Casdoor 用 AI-First 架构做开源 IAM](/docs/implementation/casdoor-deep-dive/) ·
+> [Zitadel 是事件驱动、多租户原生的开源 IAM](/docs/implementation/zitadel-deep-dive/) ·
+> [Authentik 是 Python 生态的开源 IAM](/docs/implementation/authentik-deep-dive/) ·
 > [Ory 开源身份栈](/docs/implementation/ory-deep-dive/) ·
 > [Dex 联合身份](/docs/implementation/dex-identity/) ·
 > [Apereo CAS](/docs/implementation/cas-apereo/)

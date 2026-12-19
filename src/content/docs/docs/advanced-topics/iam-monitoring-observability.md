@@ -157,7 +157,7 @@ IAM 不是独立运行的系统——它依赖 LDAP/AD、数据库、外部 IDP 
 
 **第一步：Prometheus + Grafana（1 天）**
 
-部署 Prometheus Operator（如果有 K8s）或单机 Prometheus，配置 IAM 的 `/metrics` 端点（Keycloak 需 `--metrics-enabled=true`，详见 [Keycloak Prometheus 监控指标详解](/docs/solution-blogs/keycloak-prometheus-metrics/)），导入社区 Grafana Dashboard。至少能看到：认证 QPS、认证延迟、JVM/Go 内存、数据库连接池。
+部署 Prometheus Operator（如果有 K8s）或单机 Prometheus，配置 IAM 的 `/metrics` 端点（Keycloak 需 `--metrics-enabled=true`，详见 [Keycloak 用 Prometheus 指标做启用、采集与告警](/docs/solution-blogs/keycloak-prometheus-metrics/)），导入社区 Grafana Dashboard。至少能看到：认证 QPS、认证延迟、JVM/Go 内存、数据库连接池。
 
 **第二步：结构化审计日志（半天）**
 

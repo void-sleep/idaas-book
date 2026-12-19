@@ -410,7 +410,7 @@ plugins:
 ---
 
 > **关联阅读**
-> - [OAuth 2.0 深度解读](/docs/protocols/oauth2-deep-dive/)：Token 类型与授权流程全景
+> - [OAuth 2.0 用授权模式签发和约束令牌](/docs/protocols/oauth2-deep-dive/)：Token 类型与授权流程全景
 > - [JWT 深入解读](/docs/protocols/jwt-deep-dive/)：JWT 本地验证的完整逻辑
 > - [IAM 会话管理与 Token 生命周期](/docs/advanced-topics/iam-session-management/)：Token 刷新、吊销与会话联动
 > - [Keycloak 生产巡检与运维清单](/docs/solution-blogs/keycloak-operations-checklist/)：日常监控 Introspection 端点的健康状态

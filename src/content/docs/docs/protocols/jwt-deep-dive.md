@@ -312,7 +312,7 @@ oauth2-proxy 会验证 ID Token 中的 `aud` 字段。如果 Keycloak 客户端�
 
 ## 延伸阅读
 
-- [OAuth 2.0 深度解读](/docs/protocols/oauth2-deep-dive/)——JWT 作为 OAuth Token 的整体工作流
+- [OAuth 2.0 用授权模式签发和约束令牌](/docs/protocols/oauth2-deep-dive/)——JWT 作为 OAuth Token 的整体工作流
 - [Token Introspection 实践](/docs/solution-blogs/oauth2-token-introspection-guide/)——API 网关/后端远程验证 Token（RFC 7662），vs 本地 JWT 验证的权衡
 - [OpenID Connect 完整解读](/docs/protocols/openid-connect/)——ID Token 的结构与验证
 - [DPoP：OAuth Token 的 Sender-Constrained 绑定](/docs/protocols/oauth2-dpop/)——用 DPoP 解决 Token 窃取重放

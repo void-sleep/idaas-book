@@ -293,7 +293,7 @@ kubectl -n keycloak rollout restart deploy/keycloak
 ## 延伸阅读
 
 - [Keycloak 生产部署 — Operator、Helm 与高可用](/docs/implementation/kubernetes-production/) — 完整 Operator 部署步骤
-- [Keycloak Prometheus 监控指标详解](/docs/solution-blogs/keycloak-prometheus-metrics/) — 集群节点监控和告警配置
+- [Keycloak 用 Prometheus 指标做启用、采集与告警](/docs/solution-blogs/keycloak-prometheus-metrics/) — 集群节点监控和告警配置
 - [Keycloak 内部架构 — Realms、Clients、Users、Roles](/docs/implementation/keycloak-architecture/) — 理解集群各组件关系
 - [Keycloak Redis 外部会话缓存](/docs/solution-blogs/keycloak-redis-session-cache/) — 用 Redis 替代 Infinispan 实现无状态节点
 - [IDaaS 性能与扩展性](/docs/advanced-topics/performance-and-scaling/) — 缓存策略与容量规划

@@ -261,7 +261,7 @@ curl -X POST "https://auth.example.com/admin/realms/myrealm/partial-export" \
 
 ## 监控与可观测性
 
-> 本章节提供生产监控的快速配置和告警。更详细的指标解读、ServiceMonitor 配置、Grafana Dashboard 导入和常见排错方法，见 [Keycloak Prometheus 监控指标详解](/docs/solution-blogs/keycloak-prometheus-metrics/)。
+> 本章节提供生产监控的快速配置和告警。更详细的指标解读、ServiceMonitor 配置、Grafana Dashboard 导入和常见排错方法，见 [Keycloak 用 Prometheus 指标做启用、采集与告警](/docs/solution-blogs/keycloak-prometheus-metrics/)。
 
 ### Prometheus Metrics
 
@@ -417,5 +417,5 @@ spec:
 
 - [Keycloak IAM 架构深度解析](/docs/implementation/keycloak-architecture/) — Realm/Client/Role/Group 组织模型、认证流引擎、SPI 扩展机制和集群架构全景
 - [Keycloak 高可用集群部署与灾难恢复实战](/docs/solution-blogs/keycloak-ha-dr/) — 多节点集群、JGroups 发现机制、InfiniSpan 缓存一致性、备份恢复演练流程
-- [Keycloak Prometheus 监控指标详解](/docs/solution-blogs/keycloak-prometheus-metrics/) — 监控指标采集和告警规则
+- [Keycloak 用 Prometheus 指标做启用、采集与告警](/docs/solution-blogs/keycloak-prometheus-metrics/) — 监控指标采集和告警规则
 - [IDaaS 性能与扩展性](/docs/advanced-topics/performance-and-scaling/) — 缓存策略与容量规划
