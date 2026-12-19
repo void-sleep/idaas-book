@@ -1,13 +1,13 @@
 ---
 title: "IAM / IDaaS 安全最佳实践 — 密钥管理、令牌保护与攻击面防御"
-description: "IAM 与 IDaaS 安全最佳实践全景：涵盖密钥管理、令牌保护、会话安全、攻击面防御与安全监控的系统性防护指南"
+description: "本页讲 IAM 与 IDaaS 的密钥、令牌、会话和攻击面防护。按信号加验、零信任架构和入口网关分别在其他页，本页不重讲。"
 date: 2024-05-02T00:00:00+08:00
 sidebar:
   order: 52
 ---
 
 
-本页讲密钥、令牌、会话和攻击面。按信号做动态放行见[条件访问](/docs/advanced-topics/iam-conditional-access/)；从身份到策略的架构见[零信任](/docs/advanced-topics/zero-trust-identity/)。
+本页讲密钥、令牌、会话和攻击面。按当前信号决定放行、拦截或加验见[条件访问](/docs/advanced-topics/iam-conditional-access/)。零信任架构以及 PE、PA、PEP 的位置见[零信任](/docs/advanced-topics/zero-trust-identity/)。入口网关干什么、不干什么见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。
 
 ## 安全总则
 
@@ -214,13 +214,7 @@ IAM 安全的核心矛盾在于：**身份系统是所有应用的入口，它�
 
 ### Q3：零信任架构下，IAM 的角色变了吗？
 
-变了。传统网络边界模型中 IAM 只做「入口认证」——认证通过后内部流量默认信任。零信任模型下 IAM 的角色升级为**持续验证中枢**：
-
-1. **每次访问都验证**：不是登录一次就通过，而是每个 API 调用都验证 Token 的有效性、时效性和权限范围
-2. **策略引擎（PDP）依赖 IAM 提供实时身份上下文**：用户角色、设备状态、位置、风险评分——IAM 成为策略决策的实时数据源
-3. **Session 不再是信任凭证**：长时间 Session 被短生命周期 Token + 持续风险检测取代
-
-实践中，这意味着你的 IdP 必须能支撑高频的 Token Introspection 查询、暴露风险事件（如异常登录），并支持与策略引擎（如 OPA、Pomerium）的实时集成。更多架构细节参见 [零信任身份架构](/docs/advanced-topics/zero-trust-identity/)。
+防护清单没有换成另一套。密钥、令牌、会话和攻击面仍按本页处理。零信任把 IAM 从入口认证变成访问决策的输入，架构见[零信任](/docs/advanced-topics/zero-trust-identity/)。按信号加验见[条件访问](/docs/advanced-topics/iam-conditional-access/)。入口网关见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。
 
 ### Q4：企业的 IAM 系统应该从哪些方面开始做安全加固？
 
@@ -255,7 +249,9 @@ Keycloak 中可以通过 Authentication Flows 按角色或组配置不同的认�
 - [OAuth 2.0 DPoP 深度解析](/docs/protocols/oauth2-dpop/)：Sender-Constrained Token 的完整原理、DPoP Proof JWT 结构与 Keycloak 26 DPoP 配置
 - [Keycloak 用 Passkey 做无密码登录与回滚](/docs/solution-blogs/keycloak-passkey-webauthn/)：Keycloak 上 Passkey 的认证流、注册、恢复和回滚
 - [OAuth 2.0 用授权模式签发和约束令牌](/docs/protocols/oauth2-deep-dive/)：授权框架的完整剖析
-- [零信任身份架构](/docs/advanced-topics/zero-trust-identity/)：零信任模型下 IAM 如何成为持续验证中枢
+- [零信任 IAM 架构 — 身份驱动的持续安全验证体系](/docs/advanced-topics/zero-trust-identity/)：零信任架构，以及 PE、PA、PEP 的位置
+- [IAM 条件访问与自适应认证策略设计 — 从策略模型到落地实践](/docs/advanced-topics/iam-conditional-access/)：按当前信号决定放行、拦截或加验
+- [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)：入口网关干什么、不干什么
 - [IAM 安全合规与等保 2.0 要求](/docs/advanced-topics/iam-compliance-dengbao/)：身份鉴别、访问控制与审计的等保逐条落地 Checklist
 
 ## 小结
@@ -264,4 +260,4 @@ IDaaS 安全不是配置清单，而是一种思维方式。每个环节——�
 
 ## 本页停在哪
 
-本页停在密钥、令牌、会话和攻击面。下一页读 [IAM 高可用与性能扩展](/docs/advanced-topics/performance-and-scaling/)。
+本页停在密钥、令牌、会话和攻击面。按信号加验见[条件访问](/docs/advanced-topics/iam-conditional-access/)，零信任架构见[零信任](/docs/advanced-topics/zero-trust-identity/)，入口网关见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。下一页读 [IAM 高可用与性能扩展](/docs/advanced-topics/performance-and-scaling/)。

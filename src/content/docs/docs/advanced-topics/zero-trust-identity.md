@@ -1,13 +1,13 @@
 ---
 title: "零信任 IAM 架构 — 身份驱动的持续安全验证体系"
-description: "零信任 IAM 架构完整指南：NIST SP 800-207 参考模型图解、身份驱动的 PEP/PDP 策略引擎架构、Keycloak 与 IAM 在零信任中的实践角色及实施路线图"
+description: "本页讲零信任架构：身份作为访问决策输入，以及 NIST SP 800-207 的 PE、PA、PEP。按信号加验、密钥会话防护和网关执行分别在其他页。"
 date: 2024-05-05T00:00:00+08:00
 sidebar:
   order: 55
 ---
 
 
-本页讲零信任架构，以及从身份认证走到持续策略判断的路径。基础防护见[安全实践](/docs/advanced-topics/security-best-practices/)，按信号加验见[条件访问](/docs/advanced-topics/iam-conditional-access/)。工作负载身份见 [SPIFFE 给工作负载签发可验证身份](/docs/protocols/spiffe/)，网关执行点见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。
+本页讲零信任架构：身份作为访问决策输入，以及 NIST SP 800-207 里 PE、PA、PEP 的位置。密钥、令牌、会话和攻击面见[安全实践](/docs/advanced-topics/security-best-practices/)。按当前信号决定放行、拦截或加验见[条件访问](/docs/advanced-topics/iam-conditional-access/)。入口网关干什么、不干什么见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。工作负载身份见 [SPIFFE 给工作负载签发可验证身份](/docs/protocols/spiffe/)。
 
 ## 从城堡到零信任
 
@@ -80,12 +80,7 @@ graph TD
     L --> O["PEP 执行<br/>策略执行点"]
 ```
 
-图中每个评估维度都对应 IAM 系统中的具体能力：
-- **用户身份**：IAM 用户生命周期、身份联邦
-- **设备状态**：MDM/UEM 集成、设备合规检查
-- **认证强度**：MFA、FIDO2/Passkey、自适应认证
-- **访问上下文**：时间、地理位置、网络环境
-- **行为分析**：UEBA、异常登录检测
+图里的评估维度只说明零信任决策会吃哪些输入。信号怎么组合成放行、拦截或加验，见[条件访问](/docs/advanced-topics/iam-conditional-access/)。设备信号从哪来、IAM 用什么，本页不展开。
 
 ## 零信任的核心技术支柱
 
@@ -99,16 +94,11 @@ graph TD
 | 调用 Token Introspection | 可读取当前 token 的 `active` 状态，适合高风险操作 | 增加 IAM 依赖、延迟和容量压力；必须设计超时和降级策略 |
 | 短有效期 JWT + 风险事件触发撤销 | 在性能与撤销速度之间折中 | 需要事件分发、缓存失效和可观测性，不能只改 token TTL |
 
-实践上，可以把普通读请求交给本地验签，把转账、改权限、导出数据等高风险操作交给 introspection 或独立策略引擎二次决策。若使用 introspection，资源服务器应设置明确的超时和“拒绝优先”策略，避免 IAM 故障被错误地当成允许访问。Keycloak 的 introspection 配置示例见 [OAuth 2.0 Token Introspection 实战指南](/docs/solution-blogs/oauth2-token-introspection-guide/)。
-
-还有一个不同层次的防护：**sender-constrained token**。OAuth DPoP（RFC 9449）让客户端用私钥对请求生成证明，使窃取到的 bearer token 更难被另一台设备直接重放；它不能替代 `iss`、`aud`、过期时间和权限校验，也不能单独解决被攻陷客户端的问题。需要抗重放的 API，才值得承担密钥管理和代理兼容性的额外复杂度。
+实践上，可以把普通读请求交给本地验签，把转账、改权限、导出数据等高风险操作交给 introspection 或独立策略引擎二次决策。若使用 introspection，资源服务器应设置明确的超时和“拒绝优先”策略，避免 IAM 故障被错误地当成允许访问。Keycloak 的 introspection 配置示例见 [OAuth 2.0 Token Introspection 实战指南](/docs/solution-blogs/oauth2-token-introspection-guide/)。令牌有效期、刷新轮换和 DPoP 绑定见[安全实践](/docs/advanced-topics/security-best-practices/)。
 
 ### 支柱一：强身份认证
 
-- MFA 是基线（不是可选项）
-- 优先使用 FIDO2/WebAuthn（抗钓鱼）
-- 自适应认证根据风险调整强度
-- 设备健康认证（设备指纹 + MDM 状态）
+零信任把强认证当成访问决策的输入，而不是登录页上的一次性动作。管理员和敏感操作的 MFA 基线见[安全实践](/docs/advanced-topics/security-best-practices/)；按风险调整认证强度见[条件访问](/docs/advanced-topics/iam-conditional-access/)。
 
 ### 支柱二：最小权限访问
 
@@ -123,12 +113,7 @@ graph TD
 
 ### 支柱三：持续验证
 
-- 不是"登录一次，永远信任"
-- 持续评估访问会话的安全性
-- 风险变化时主动吊销 Session/Token
-- 异常行为检测
-
-IAM 会话管理是实现持续验证的关键机制，包括 Token 刷新、吊销和会话生命周期控制，详见 [IAM 会话管理](/docs/advanced-topics/iam-session-management/)。
+零信任不把登录成功当成后续请求的通行证。会话和令牌怎么刷新、吊销，见 [IAM 会话管理](/docs/advanced-topics/iam-session-management/)；风险变化时要不要加验或吊销，见[条件访问](/docs/advanced-topics/iam-conditional-access/)。
 
 ### 支柱四：加密无处不在
 
@@ -245,7 +230,7 @@ graph LR
 | 强认证 | MFA、FIDO2、Passkey | Keycloak WebAuthn / 自定义 SPI |
 | 身份属性 | 用户属性、组、角色 | LDAP Federation / SCIM 同步 |
 | 设备信任 | 设备注册、设备属性 | Keycloak Device Representation |
-|| 自适应策略 | 风险评分、上下文感知 | Keycloak Authenticator SPI / 参见 [IAM 条件访问策略设计](/docs/advanced-topics/iam-conditional-access/) |
+| 自适应策略 | 风险评分、上下文感知 | Keycloak Authenticator SPI / 参见 [IAM 条件访问策略设计](/docs/advanced-topics/iam-conditional-access/) |
 | 持续验证 | CAE、Token 吊销 | Session 管理 / Token Introspection |
 | 审计追踪 | 认证审计、访问日志 | Event Listener SPI / SIEM 对接 |
 
@@ -288,13 +273,13 @@ graph LR
 3. **零信任 = 取消 VPN**：VPN 可以被零信任方案替代，但这是结果而非定义。
 4. **零信任会让用户体验变差**：好的实现通过 SSO + 自适应 MFA 实际上改善了体验。
 5. **小型企业不需要零信任**：小型企业也是攻击目标，MFA + 最小权限应该普遍采用。
-6. **IAM 系统部署完就等于零信任**：IAM 提供了零信任的"身份层"，但还需要策略引擎（PEP/PDP）的集成和持续验证机制的落地。
+6. **IAM 系统部署完就等于零信任**：IAM 提供了零信任的"身份层"，但还需要 PE、PA、PEP 的集成和持续验证机制的落地。
 
 ## IAM 零信任 FAQ
 
 **Q1: 零信任 IAM 架构和传统 IAM 架构的核心区别是什么？**
 
-传统 IAM 架构以"一次认证，全程信任"为默认假设——用户登录后获得 Session/Token，在过期前可以持续访问。零信任 IAM 架构要求每次访问都重新评估：即使用户已经登录，如果设备合规状态变化、地理位置异常或行为出现偏差，策略引擎可以要求重新认证或直接阻断访问。简单说：传统 IAM 管"谁能进来"，零信任 IAM 管"每次请求是否还值得信任"。详细架构设计参见 [IAM 架构设计指南](/docs/advanced-topics/iam-architecture-design/)。
+传统 IAM 把登录成功当成后续访问的默认通行证。零信任把身份当成每次访问决策的输入，PE、PA、PEP 在访问路径上持续参与。信号怎么组合成放行、拦截或加验，见[条件访问](/docs/advanced-topics/iam-conditional-access/)。详细架构设计参见 [IAM 架构设计指南](/docs/advanced-topics/iam-architecture-design/)。
 
 **Q2: 企业 IAM 系统如何落地零信任的持续验证？**
 
@@ -313,7 +298,7 @@ RFC 9470 定义了资源服务向客户端返回认证不足挑战的协议语�
 
 > **实践检查**：普通查询走本地验签；高风险写操作在认证时间过旧或 `acr` 不足时得到 401 challenge，而不是由代理直接返回 403。先测清楚，再决定哪些路由值得付出 Introspection 的网络开销。
 
-参考：[RFC 9470 OAuth 2.0 Step-Up Authentication Challenge Protocol](https://www.rfc-editor.org/rfc/rfc9470)、[Keycloak Server Administration Guide](https://www.keycloak.org/docs/latest/server_admin/)。
+参考：[RFC 9470 OAuth 2.0 Step-Up Authentication Challenge Protocol](https://www.rfc-editor.org/rfc/rfc9470)、[Keycloak Server Administration Guide](https://www.keycloak.org/docs/latest/server_admin/)。风险信号怎么组合成加验，见[条件访问](/docs/advanced-topics/iam-conditional-access/)。入口网关干什么、不干什么，见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。
 
 **Q3: 零信任 IAM 架构中 Keycloak 能扮演什么角色？**
 
@@ -330,12 +315,7 @@ Keycloak 不做 PEP（策略执行点），这一层通常由网关/代理（如
 
 **Q5: 中小企业如何以最低成本启动零信任 IAM？**
 
-不需要一次性购买全部组件。推荐最小可行路径：
-1. 部署开源 IAM（如 Keycloak）启用 MFA（TOTP 免费，FIDO2/Passkey 也免费）
-2. 将关键应用接入 OIDC SSO，消除独立密码
-3. 在应用前放置 oauth2-proxy 或 Nginx auth_request，实现统一认证网关（即简易 PEP）
-4. 配置短期 Token + 关键事件审计日志
-5. 以此为基线逐步叠加设备信任、自适应策略、SIEM 集成等能力
+不需要一次性购买全部组件。先把 IdP、MFA 和关键应用的 OIDC SSO 立住；没有登录页的 HTTP 应用，再在入口放网关。入口网关干什么、不干什么，见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。密钥、令牌和会话的防护清单见[安全实践](/docs/advanced-topics/security-best-practices/)。按信号加验见[条件访问](/docs/advanced-topics/iam-conditional-access/)。
 
 ## 小结
 
@@ -343,4 +323,4 @@ Keycloak 不做 PEP（策略执行点），这一层通常由网关/代理（如
 
 ## 本页停在哪
 
-本页停在零信任架构，以及从身份认证走到持续策略判断的路径。下一页读 [IAM 架构设计指南](/docs/advanced-topics/iam-architecture-design/)。
+本页停在零信任架构，以及 PE、PA、PEP 在访问路径上的位置。密钥和会话防护见[安全实践](/docs/advanced-topics/security-best-practices/)，按信号加验见[条件访问](/docs/advanced-topics/iam-conditional-access/)，入口网关见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。下一页读 [IAM 架构设计指南](/docs/advanced-topics/iam-architecture-design/)。
