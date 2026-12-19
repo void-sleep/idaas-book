@@ -104,7 +104,7 @@ sidebar:
 | **OpenFGA** | 开源 ReBAC 实现，CNCF Sandbox（截至本稿） |
 | **[Zitadel](/docs/implementation/zitadel-deep-dive/)** | Go 语言事件驱动开源 IAM（AGPL-3.0），事件溯源 + CQRS 架构，原生多租户，支持 OIDC/OAuth2/SAML/Passkey。详见 [Zitadel 用组织隔离租户，本身不是反代网关](/docs/implementation/zitadel-deep-dive/) |
 | **[Logto](/docs/implementation/logto-deep-dive/)** | TypeScript 编写的现代开源 CIAM（MPL-2.0），面向 SaaS 和 AI 应用，原生多租户 Organization，支持 OIDC/OAuth 2.1/SAML，30+ SDK，MCP AI Agent 集成。详见 [Logto 面向 SaaS 客户身份，不是企业目录 IAM](/docs/implementation/logto-deep-dive/) |
-| **[SuperTokens](/docs/implementation/supertokens-deep-dive/)** | Java 开源用户认证方案，定位 Auth0/Firebase Auth/AWS Cognito 替代品。三层架构（Frontend SDK + Backend SDK + Core），内置会话管理与自动 Token 刷新。详见 [SuperTokens 深度解读](/docs/implementation/supertokens-deep-dive/) |
+| **[SuperTokens](/docs/implementation/supertokens-deep-dive/)** | Java 开源用户认证方案，定位 Auth0/Firebase Auth/AWS Cognito 替代品。三层架构（Frontend SDK + Backend SDK + Core），内置会话管理与自动 Token 刷新。详见 [SuperTokens 把登录和会话做进应用，不是完整 IdP](/docs/implementation/supertokens-deep-dive/) |
 | **[Authentik](/docs/implementation/authentik-deep-dive/)** | Python/Django 开源身份提供方与 SSO 平台。开源核心以 MIT 发布，企业目录另有许可。认证行为用 Flow 编排，Outpost 把认证延伸到目标网络。 |
 | **[Casdoor](/docs/implementation/casdoor-deep-dive/)** | Casbin 社区的开源 IAM（Apache 2.0），Go 后端 + React 前端，内置 Casbin 授权，支持 OAuth、OIDC、SAML。 |
 | **[Ory](/docs/implementation/ory-deep-dive/)** | Go 编写的云原生身份组件栈。Hydra 做 OAuth 2.1 / OIDC，Kratos 做用户认证与身份管理，Keto 做权限，Oathkeeper 做身份感知反向代理。各组件以 Apache 2.0 发布。Hydra、Kratos、Keto、Oathkeeper 没有单独专页，见本栈页。 |

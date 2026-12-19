@@ -20,7 +20,7 @@ sidebar:
 - [Ory 按组件拼认证与授权，不是开箱即用 IAM](/docs/implementation/ory-deep-dive/)
 - [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)
 - [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/)
-- [SuperTokens — 开发者友好的开源用户认证与会话管理](/docs/implementation/supertokens-deep-dive/)
+- [SuperTokens 把登录和会话做进应用，不是完整 IdP](/docs/implementation/supertokens-deep-dive/)
 - [Hanko 以 Passkey 为先做开源认证](/docs/implementation/hanko-deep-dive/)
 - [OpenBao 是身份驱动的密钥管理与加密引擎](/docs/implementation/openbao-deep-dive/)
 
