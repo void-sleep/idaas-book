@@ -64,4 +64,4 @@ IAM 不因此变成 MDM。清单、配置、补丁推送、远程擦除，是设
 
 ## 本页停在哪
 
-本页写设备身份和设备信任：信号从哪来、IAM 用什么、不管什么。下一页读 [实现与实践](/docs/implementation/)。
+本页写设备身份和设备信任：信号从哪来、IAM 用什么、不管什么。下一页读 [服务间 mTLS 核对持钥对端，工作负载身份另核](/docs/core-capabilities/mtls-workload-identity/)。

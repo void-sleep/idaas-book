@@ -134,7 +134,7 @@ Workload Endpoint 不得要求客户端做直接认证。引导阶段的工作�
 
 OAuth 2.0 的 Client Credentials 解决的是客户端向授权服务器换取访问令牌。见 [OAuth 2.0](/docs/protocols/oauth2-deep-dive/)。那是授权服务器签发的访问令牌，不是工作负载之间的 SPIFFE 身份。两者可以同时存在：先用 SVID 证明进程身份，再另行决定它能调哪些 API。
 
-人的身份、机器身份能力层、密钥管理，以及服务间 mTLS 的部署边界，都不在本页。
+人的身份、机器身份能力层、密钥管理，以及服务间 mTLS 的部署边界，都不在本页。服务间 mTLS 认证持钥对端，以及它和工作负载身份、SPIRE、Istio 的边界，见 [服务间 mTLS 核对持钥对端，工作负载身份另核](/docs/core-capabilities/mtls-workload-identity/)。
 
 ## 和零信任的关系
 

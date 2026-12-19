@@ -22,7 +22,8 @@ sidebar:
 | **JWA** | JSON Web Algorithms | JSON 签名/加密算法（RFC 7518） |
 | **[LDAP](/docs/protocols/ldap-directory-services/)** | Lightweight Directory Access Protocol | 轻量级目录访问协议 |
 | **TLS** | Transport Layer Security | 传输层安全协议 |
-| **mTLS** | Mutual TLS | 双向 TLS 认证 |
+| **[mTLS](/docs/core-capabilities/mtls-workload-identity/)** | Mutual TLS | 双向 TLS。服务间 mTLS 让两端都出示证书，通道认证持有对应私钥的对端。加密不等于授权；持有任意 TLS 证书也不等于策略能点名的工作负载身份 |
+| **[双向 TLS](/docs/core-capabilities/mtls-workload-identity/)** | Mutual TLS | 即 mTLS。见上条 |
 | **[SPIFFE](/docs/protocols/spiffe/)** | Secure Production Identity Framework for Everyone | 为工作负载签发 SPIFFE ID 与 SVID 的身份标准 |
 | **[AuthZEN](/docs/protocols/authzen/)** | OpenID AuthZEN Authorization API | PEP 向 PDP 询问授权决策的标准 API，不定义授权模型，也不是策略引擎 |
 | **[SSF](/docs/protocols/shared-signals-caep/)** | OpenID Shared Signals Framework | 在 Transmitter 和 Receiver 之间传递 SET 安全事件的框架；CAEP 是其上的连续访问评估事件配置，不代替会话吊销 |
