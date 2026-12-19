@@ -2,7 +2,7 @@
 
 中文 IDaaS / IAM 专业书籍。
 
-读取并遵循项目内 `.agents/skills/tech-docs-blog-writing` 书写。
+读取并遵循项目内 `.agents/skills/tech-docs-blog-writing` 书写；沟通中踩坑或有更好写法时反馈给该 skill，并向 https://github.com/void-sleep/agent-skills 提 MR。
 
 ## 价值观
 
