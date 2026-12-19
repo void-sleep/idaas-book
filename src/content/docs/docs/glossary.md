@@ -43,8 +43,8 @@ sidebar:
 | **[DID](/docs/advanced-topics/future-of-idaas/)** | Decentralized Identifier | 去中心化标识符（W3C Recommendation，2021） |
 | **[VC](/docs/advanced-topics/future-of-idaas/)** | Verifiable Credential | 可验证凭证（W3C Recommendation；1.1: 2022，2.0: 2024） |
 | **[Device Flow](/docs/protocols/oauth2-deep-dive/)** | OAuth 2.0 Device Authorization Grant | 设备授权流（RFC 8628），适用于无浏览器或输入受限的设备 |
-| **OpenID4VCI** | OpenID for Verifiable Credential Issuance | 基于 OAuth 2.0 的可验证凭证签发协议 |
-| **OpenID4VP** | OpenID for Verifiable Presentations | 基于 OAuth 2.0 的可验证凭证出示协议，EUDI 钱包核心协议之一 |
+| **[OpenID4VCI](/docs/advanced-topics/future-of-idaas/)** | OpenID for Verifiable Credential Issuance | 钱包用 OAuth 2.0 向 Credential Issuer 取可验证凭证。停在签发，不管出示 |
+| **[OpenID4VP](/docs/advanced-topics/future-of-idaas/)** | OpenID for Verifiable Presentations | 验证方向钱包请求出示，收回 VP Token。停在出示；EUDI Wallet 远程出示用这份协议 |
 | **mDL** | mobile Driver's License | 移动驾照（ISO 18013-5），可验证凭证在物理身份上的现实落地 |
 
 ## 认证与授权
