@@ -221,7 +221,7 @@ CIAM 的核心不是注册，是**用户生命周期的自主管理**：用户�
 - [Gartner: Access Management 魔力象限](https://www.gartner.com/en/documents/4020831)
 - [Keycloak 多租户实践](/docs/advanced-topics/multi-tenant-iam/)
 - [IDaaS 方案全景对比](/docs/implementation/other-idaas-solutions/)
-- [Logto 深度介绍](/docs/implementation/logto-deep-dive/)
+- [Logto 面向 SaaS 客户身份，不是企业目录 IAM](/docs/implementation/logto-deep-dive/)
 - [IAM 架构设计指南](/docs/advanced-topics/iam-architecture-design/)
 - [IAM 基础概念](/docs/fundamentals/iam-fundamentals/)
 
