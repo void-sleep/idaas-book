@@ -1,181 +1,60 @@
 ---
-title: "SuperTokens — 开发者友好的开源用户认证与会话管理"
-description: "SuperTokens 开源认证方案深度解析：Java 核心架构、前端 SDK 驱动的开发者体验、多租户与 MFA 及与 Keycloak 的定位对比选型"
+title: "SuperTokens 把登录和会话做进应用，不是完整 IdP"
+description: "SuperTokens 是开源认证提供者，把登录和会话做进应用。前端 SDK 只访问你自己的后端，Core 不对外暴露。本页只写它干什么、不干什么，以及和 Keycloak、Logto、Hanko 的边界。"
 date: 2026-07-10T00:00:00+08:00
+lastmod: 2026-12-19T00:00:00+08:00
 sidebar:
   order: 49
 ---
 
+SuperTokens 是一套开源认证提供者。官方文档把它写成：给你控制用户数据和登录体验；可以用托管服务，也可以自建 SuperTokens Core，再通过前端和后端 SDK 把认证接进应用。见 [Introduction](https://supertokens.com/docs/)。仓库 README 把它写成 Open-Source auth provider，用来给应用加登录和会话。见 [supertokens/supertokens-core](https://github.com/supertokens/supertokens-core)。本书把它放在应用认证库一侧，不是完整身份服务器。
 
-SuperTokens 是一个面向开发者的用户认证与会话管理方案，由 SuperTokens 团队于 2020 年创建。Core 仓库里 `ee/` 以外的代码以 [Apache 2.0](https://github.com/supertokens/supertokens-core/blob/master/LICENSE.md) 发布，`ee/` 目录另有企业许可。当前稳定版以 [GitHub Releases](https://github.com/supertokens/supertokens-core/releases) 为准。核心用 Java 编写，提供 Node.js、Go、Python、React、React Native、Vanilla JS 等前端/后端 SDK。官方把它写成开源认证提供者，用来给应用加登录和会话，而不是完整 IAM。
+Core 仓库的 [LICENSE.md](https://github.com/supertokens/supertokens-core/blob/master/LICENSE.md) 写明：`ee/` 以外按 Apache 2.0 发布；`ee/` 目录按 [ee/LICENSE.md](https://github.com/supertokens/supertokens-core/blob/master/ee/LICENSE.md) 的企业许可使用，生产使用要有对应座位的订阅。许可证允许自建和改源码，不等于免运维。当前稳定版以 [GitHub Releases](https://github.com/supertokens/supertokens-core/releases) 为准。
 
-SuperTokens 的核心理念：**把认证做得像你自己写的一样可控，但省掉从头搭建的时间和安全风险。** 和 Keycloak 这类完整 IAM 平台不同，SuperTokens 选择做减法——只关注用户认证和会话管理，不涉及用户联邦、复杂协议代理或企业级身份编排。
+## 它干什么
 
-## 核心设计思路
+你在写一个应用，需要注册、登录和会话。SuperTokens 把这些事做进你的前后端，而不是先立一台独立的身份提供方（Identity Provider，IdP），再让应用把浏览器送过去。
 
-1. **三层架构抽象**：Frontend SDK（管理 session token + 渲染登录 UI）→ Backend SDK（提供 sign-up/sign-in/session refresh API）→ Core HTTP 服务（核心认证逻辑 + 数据库操作）。每一层都可以独立替换。
-2. **协议隐藏而非暴露**：开发者不需要理解 OAuth 2.0 的 grant type、PKCE 或 Token 结构。调用 `signUp()`/`signIn()` 即可，SuperTokens 在后端 SDK 中处理所有协议细节。
-3. **最小供应商锁定**：用户数据存在你自己的数据库中，切换 SuperTokens 不需要强制用户重新登录、重置密码或重新注册。
-4. **功能解耦**：你可以只使用 SuperTokens 的登录功能，或只使用会话管理，甚至可以将会话管理与 Auth0 等其他登录提供商组合使用。
+官方架构分三块。前端 SDK 管会话令牌，并可以渲染登录界面。后端 SDK 跑在你的 API 里，提供注册、登录、登出、刷新会话这类接口。Core 是做认证逻辑和数据库操作的 HTTP 服务，只给后端 SDK 用。见仓库 README。官方文档写明：前端 SDK 从不直接访问认证服务；Core 是受信后端组件，只能被你的后端访问，不能暴露给公网或前端。见 Introduction。
 
-## 架构全景
+登录成功后，SuperTokens 建会话，给前端 access token 和 refresh token。受保护的 API 核对 access token；过期后前端用 refresh token 换新令牌再重试。吊销会话会删掉 refresh token，之后刷新失败，用户要重新登录。见 [Session Management](https://supertokens.com/docs/post-authentication/session-management/introduction)。这是它作为应用会话层的边界，不是功能清单。
 
-```mermaid
-flowchart TB
-    subgraph "用户侧"
-        BROWSER[浏览器<br/>React / Vanilla JS]
-        MOBILE[移动端<br/>React Native / Flutter]
-        SPA[SPA 应用]
-    end
+登录方式由你在应用里接。官方文档列了邮箱密码、无密码、社交登录和 Passkey。社交登录走 ThirdParty recipe：用户到 Google 等第三方身份提供方登录，你的应用仍是依赖方（RP）。见 [Social Login](https://supertokens.com/docs/authentication/social/introduction)。Passkey 按 WebAuthn 做独立的无密码登录，需要安全上下文，并且 RP ID、origin 要和前端部署一致。见 [Passkey Authentication](https://supertokens.com/docs/authentication/passkeys/introduction)。
 
-    subgraph "SuperTokens 体系"
-        direction TB
-        FE_SDK[Frontend SDK<br/>管理 Token 与 UI]
-        BE_SDK[Backend SDK<br/>Node.js / Go / Python]
-        CORE[SuperTokens Core<br/>Java HTTP 服务]
-        DB[(PostgreSQL<br/>或 MySQL)]
-    end
+交付分两条：托管服务，或者自建 Core。自建时 Core 要接数据库；官方自建页目前写支持 PostgreSQL。见 [Self-host SuperTokens](https://supertokens.com/docs/deployment/self-host-supertokens)。本页不写安装步骤。
 
-    subgraph "你的应用"
-        API[业务 API]
-    end
+## 它不干什么
 
-    BROWSER -->|登录/注册| FE_SDK
-    MOBILE -->|登录/注册| FE_SDK
-    SPA -->|登录/注册| FE_SDK
-    FE_SDK -->|调用 signIn/signUp API| BE_SDK
-    BE_SDK -->|认证逻辑与 DB 操作| CORE
-    CORE --> DB
-    BE_SDK -->|session 验证中间件| API
-    API -->|验证 session| BE_SDK
+SuperTokens 不是完整 IAM。它不把 LDAP / Active Directory 用户联邦做成身份服务器上的能力，也不是给许多应用当统一登录源的那台 IdP。Keycloak 才是可自建的完整身份服务器：自有用户库、管理面，应用走 OIDC、OAuth 2.0 或 SAML。见 [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)。
 
-    style CORE fill:#4a90d9,color:#fff
-    style FE_SDK fill:#e67e22,color:#fff
-    style BE_SDK fill:#27ae60,color:#fff
-```
+它也不是业务系统的授权引擎。会话只说明这个人登录了。订单能不能改，仍由应用自己判断。官方多租户文档也写明：认证租户分开的是登录配置和用户池，不等于业务数据已经隔离；会话里的 tenant ID 不能单独当授权依据。见 [Important concepts](https://supertokens.com/docs/authentication/enterprise/important-concepts)。
 
-**三层各自职责：**
+它不是入口登录门。应用自己不会走登录、只能在 HTTP 入口拦请求时，要另外放网关。SuperTokens 仍是应用里的认证层。
 
-- **Frontend SDK**：在浏览器/客户端管理 access token 和 refresh token 的生命周期——自动刷新、防 CSRF、XSS 防护、管理登录 UI 组件。React SDK 提供 `<SignInAndUp />` 等开箱即用的组件。
-- **Backend SDK**：在你的 API 服务中运行，提供 `signUp()`、`signIn()`、`signOut()`、`verifySession()` 等函数。它通过 HTTP 与 Core 通信，同时暴露 REST 端点供前端 SDK 调用。
-- **Core**：独立 Java 服务，运行核心认证逻辑、密码哈希（bcrypt/argon2）、数据库模式迁移和 API。Core 是 SuperTokens 唯一必须持久化运行的服务，通常以 Docker 容器部署。
+自建版不要按完整 IdP 来用。官方 Unified Login 文档写明：用公共 OAuth2 Provider 给多个应用做统一登录，这项只在托管服务里，不包含在自建版。见 [Unified Login](https://supertokens.com/docs/authentication/unified-login/introduction)。机器对机器的 OAuth2 client credentials 也写明只在托管服务。见 [Machine-to-machine authentication](https://supertokens.com/docs/authentication/m2m/introduction)。SAML 文档写的是把外部 SAML IdP 的 metadata 配进来，SuperTokens 当服务提供方（SP），不是对外当 SAML IdP。这页带付费标记。见 [SAML](https://supertokens.com/docs/authentication/enterprise/saml)。企业登录与多租户页同样带付费标记。见 [Enterprise login and multitenancy](https://supertokens.com/docs/authentication/enterprise/introduction)。选型时先核对你要的是托管、自建 Apache 2.0 的 Core，还是 `ee/` 里的企业能力，不要把三套当成同一件事。
 
-## 核心功能
+Core 不能当公开登录站。官方自建页写明：Core 暴露的接口可以管理用户、会话和租户；Core 和 PostgreSQL 只应让受信后端访问。Core 默认没有 API key。见 Self-host SuperTokens。自建时，数据库、API key、网络隔离、升级和备份都在你这边。没有人值班这些事，自建带来的是运维负担。
 
-### 登录方式
+## 和相邻软件差在哪
 
-| 方式 | 说明 | 适用场景 |
-|------|------|---------|
-| Email + Password | 邮箱密码登录 | Web / 移动端常规登录 |
-| Phone + Password | 手机号密码登录 | 移动端优先应用 |
-| Passwordless | 无密码登录（Magic Link / OTP） | 追求用户体验和安全性 |
-| Social Login | Google、GitHub、Apple、Facebook 等 | B2C / SaaS 应用 |
-| Custom Provider | 自定义 OAuth 2.0 / OIDC 提供商 | 企业 SSO |
+和 [Keycloak](/docs/fundamentals/what-is-keycloak/) 比，两者都能自建，也都能给应用加登录。差别在职责。Keycloak 是完整身份服务器：应用把浏览器送到它那里登录，它签发令牌或断言；配置按 Realm 隔离，扩展走 SPI，见 [Keycloak 的身份配置按 Realm 隔离，扩展走 SPI](/docs/implementation/keycloak-architecture/)。它把 LDAP / Active Directory 用户联邦做成身份服务器上的能力。SuperTokens 把登录和会话做进你的应用，前端只跟你自己的后端说话。应用全部能走标准 OIDC / SAML、还要把目录当用户联邦时，先看 Keycloak。
 
-### 会话管理
+和 [Logto](/docs/implementation/logto-deep-dive/) 比，Logto 是独立的 IdP。应用把登录交给它，租户按 Organization 隔离。见 [Logto 面向 SaaS 客户身份，不是企业目录 IAM](/docs/implementation/logto-deep-dive/)。SuperTokens 是应用认证库。你在写一个应用、只需要注册登录和会话、不打算对外当 IdP 时，先看 SuperTokens。产品是多租户 SaaS、应用能把登录委托给独立身份服务器时，先看 Logto。
 
-SuperTokens 的会话管理是其核心竞争力之一。与简单 JWT 方案不同，它内置了：
+和 [Hanko](/docs/implementation/hanko-deep-dive/) 比，两者都在应用认证一侧。官方把 Hanko 写成开源认证与用户管理系统，用 API 和 Web Components 接进应用，并把 Passkey 放在防钓鱼登录里。见 [Hanko documentation](https://docs.hanko.io/)。SuperTokens 的接入面是前端 SDK、后端 SDK 和只给后端访问的 Core；它也支持 Passkey，但官方入口把邮箱密码、无密码、社交登录和 Passkey 并列。登录要以 Passkey 为先、认证面收在应用里时，先看 Hanko。
 
-- **Access Token + Refresh Token 双 Token 机制**：access token 短期有效（默认 1 小时），refresh token 长期有效（默认 100 天），降低泄露风险。
-- **自动 Token 刷新**：Frontend SDK 在 access token 过期时自动调用 refresh API，用户无感知。
-- **Token 撤销**：支持单设备登出、全设备登出和基于时间的会话过期。
-- **防 CSRF**：通过 `sAccessToken` cookie 的 `SameSite=Lax` 和自定义 header token 的双重防护机制。
-- **防 XSS**：access token 默认不存储在 localStorage，而是存储在 HttpOnly cookie 中（可选 `antiCsrf: "VIA_TOKEN"` 时使用 header 方式）。
+和 [oauth2-proxy](/docs/implementation/oauth2-proxy-deep-dive/)、[Pomerium](/docs/implementation/pomerium-deep-dive/) 比，后两者站在应用前面做入口认证，自己不是 IdP。SuperTokens 不替代这道门。已经有 IdP、只想给没有登录页的 HTTP 应用加一道门时，先看网关。
 
-### 多租户与组织
+开源身份软件怎么按职责选，看[开源身份软件按职责选型，不按功能多少排名](/docs/advanced-topics/opensource-iam-comparison/)。本页不排名。完全闭源的商业产品本书不展开介绍。
 
-从 v9.0 起，SuperTokens 支持多租户架构：
+## 何时用
 
-- 每个租户可以有独立的登录方式配置（如租户 A 用 Google SSO，租户 B 用 Email/Password）
-- 租户级别的用户隔离
-- 支持组织（Organization）级别的企业 SSO
+你在写一个应用，需要注册、登录和会话，并且接受前端只跟自己的后端说话、Core 留在私网时，再评估 SuperTokens。交付可以是自建，也可以是托管；选哪一条，看你能不能值班 Core、数据库和 API key。
 
-### 多因素认证（MFA）
+需要一台带用户库、管理面和多协议下游的完整 IdP 时，先看 Keycloak。产品是多租户 SaaS、应用把登录委托出去时，先看 Logto。登录要以 Passkey 为先、认证面收在应用里时，先看 Hanko。只需要把上游身份转成 OIDC 时，先看 Dex。已经有 IdP、只缺入口登录门时，看 oauth2-proxy 或 Pomerium。团队不接受自建值班、也不走托管时，自建不是默认答案。
 
-支持 TOTP（基于时间的一次性密码）和 SMS/Email OTP 作为第二因素。
-
-### 用户角色
-
-基于 RBAC 的简单角色和权限模型——用户可以被分配角色，角色对应一组权限。
-
-## Docker 快速部署
-
-```yaml
-# docker-compose.yml
-version: "3.8"
-services:
-  db:
-    image: postgres:16-alpine
-    environment:
-      POSTGRES_USER: supertokens
-      POSTGRES_PASSWORD: supertokens
-      POSTGRES_DB: supertokens
-    ports:
-      - "5432:5432"
-    volumes:
-      - pgdata:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U supertokens -d supertokens"]
-      interval: 5s
-      timeout: 5s
-      retries: 5
-
-  supertokens:
-    image: registry.supertokens.io/supertokens/supertokens-postgresql:v11.4.5   # 示例版本；部署前以官方发布页为准
-    depends_on:
-      db:
-        condition: service_healthy
-    ports:
-      - "3567:3567"
-    environment:
-      POSTGRESQL_CONNECTION_URI: "postgresql://supertokens:supertokens@db:5432/supertokens"
-      API_KEYS: "your-api-key-change-me"
-
-volumes:
-  pgdata:
-```
-
-启动后 Core 服务监听 `http://localhost:3567`，可以通过 Backend SDK 连接使用。
-
-## SuperTokens vs Keycloak 对比
-
-| 维度 | SuperTokens | Keycloak |
-|------|-----------|----------|
-| **定位** | 用户认证 + 会话管理 | 完整 IAM / IDaaS 平台 |
-| **核心语言** | Java（Core） | Java（Quarkus） |
-| **许可证** | Core 主体 Apache 2.0，`ee/` 为企业许可 | Apache 2.0 |
-| **部署复杂度** | 低，Docker 单容器即可 | 中高，需 PostgreSQL + 可选的 Infinispan |
-| **协议支持** | OAuth 2.0 / OIDC（通过第三方 IdP） | OIDC / SAML / OAuth 2.0 原生 |
-| **用户联邦** | 不支持 | LDAP / AD / Kerberos |
-| **身份代理** | 不支持 | 内置 Identity Broker |
-| **开发者体验** | 极佳，SDK 封装层次高 | 中等，需理解 OAuth/OIDC 概念 |
-| **前端 UI** | 内置 React 组件，可深度定制 | 需自行适配 Keycloak 主题 |
-| **多租户** | v9.0+ 支持 | Realm 原生支持 |
-| **生产验证** | 中小规模为主 | 大规模企业级验证 |
-| **适用场景** | 应用嵌入认证、SaaS 多租户登录 | 企业 IAM、身份联邦、复杂协议对接 |
-
-**一句话选型：** 如果你的需求是「给我的应用加上登录和会话管理，不想折腾 OAuth 协议」，选 SuperTokens；如果你需要「企业级身份联邦、LDAP 对接、SAML 或完整的 IAM 生命周期管理」，选 Keycloak。
-
-## 常见问题（FAQ）
-
-### Q1：SuperTokens 和 Auth0 有什么区别？
-
-Auth0 是 SaaS 产品，你的用户数据存在 Auth0 的服务器上，按 MAU（月活用户）收费。SuperTokens 是自托管方案，用户数据存在你自己的数据库里，免费使用核心功能。如果你的团队对数据主权敏感、或用户量大到 Auth0 的计费模型不划算，SuperTokens 是更合适的替代。
-
-### Q2：SuperTokens 能替换 Keycloak 吗？
-
-取决于场景。如果你用的是 Keycloak 的用户登录和会话管理功能，SuperTokens 可以提供更简洁的替代方案。但如果你依赖 Keycloak 的 LDAP/AD 联邦、SAML 协议代理、自定义 SPI 或 Realm 多租户隔离，SuperTokens 无法替代——它的定位就不是一个完整的 IAM 平台。
-
-### Q3：SuperTokens 支持 OIDC / SAML 吗？
-
-SuperTokens Core 本身不充当 OIDC Provider 或 SAML IdP，但它可以对接第三方 OAuth 2.0 / OIDC 提供商作为企业 SSO。如果你需要对外提供 OIDC Provider 能力，需要配合 Keycloak 或在 SuperTokens 前面自行搭建 OIDC 层。
-
-### Q4：SuperTokens 的许可证有什么限制？
-
-SuperTokens Core 的 [LICENSE.md](https://github.com/supertokens/supertokens-core/blob/master/LICENSE.md) 写明：`ee/` 以外按 Apache 2.0 发布；`ee/` 目录按 [企业许可](https://github.com/supertokens/supertokens-core/blob/master/ee/LICENSE.md) 使用。自托管前先核对你要启用的功能落在哪一侧，不要把整仓都当成无限制 Apache 2.0，也不要把 Core 主体写成自定义开源许可。
-
-更多源码和文档参见 [SuperTokens GitHub](https://github.com/supertokens/supertokens-core)，部署指南参考 [官方文档](https://supertokens.com/docs)。如需对比其他方案，参见本书 [IDaaS 方案对比](/docs/implementation/other-idaas-solutions/)。
+自建前先核对许可证：Core 主体是 Apache 2.0，`ee/` 是企业许可。托管才有的 Unified Login、以及带付费标记的企业登录，不要写进自建默认能力。
 
 ## 本页停在哪
 
-本页停在 SuperTokens 的认证与会话定位、部署和与 Keycloak 的对比。下一页读 [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/)。
+本页只回答 SuperTokens 干什么、不干什么，以及和 Keycloak、Logto、Hanko、oauth2-proxy、Pomerium 的边界。安装、接应用和会话配置以官方文档为准，见 [Introduction](https://supertokens.com/docs/) 和 [Self-host SuperTokens](https://supertokens.com/docs/deployment/self-host-supertokens)。本书还没有 SuperTokens 的可复现方案页。Keycloak 的产品定位见 [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)。Logto 的定位见 [Logto 面向 SaaS 客户身份，不是企业目录 IAM](/docs/implementation/logto-deep-dive/)。Hanko 的定位见 [Hanko 以 Passkey 为先做开源认证](/docs/implementation/hanko-deep-dive/)。入口网关见 [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/) 和 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。下一页读 [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/)。
