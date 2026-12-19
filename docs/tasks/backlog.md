@@ -57,7 +57,7 @@
 - [x] 36. 写 SPIFFE 与工作负载身份协议页。验收：讲清它解决什么、不解决什么，并链到零信任。
 - [x] 37. 写 AuthZEN 授权 API 页。验收：讲清它和 RBAC / ABAC / ReBAC、OPA 的边界。
 - [x] 38. 写 OpenID Shared Signals / CAEP 页。验收：讲清它和会话吊销、连续访问评估的边界。
-- [ ] 39. 写 PAR / JAR / JARM 协议边界页。验收：协议页讲设计；Keycloak PAR 实战只留配置与失败路径。
+- [x] 39. 写 PAR / JAR / JARM 协议边界页。验收：协议页讲设计；Keycloak PAR 实战只留配置与失败路径。
 - [ ] 40. 写 Token Exchange（RFC 8693）协议页。验收：协议页讲设计；Keycloak 实战只留配置与失败路径。
 - [ ] 41. 核对用户供应的阅读入口。验收：生命周期、SCIM、SCIM 实战之间能判断从哪读；能力层仍缺再补页。
 - [ ] 42. 核对密码与无密码的能力边界。验收：密码策略不只活在解决方案；与 MFA、Passkey 落地文不重复。

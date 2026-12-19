@@ -26,6 +26,9 @@ sidebar:
 | **[SPIFFE](/docs/protocols/spiffe/)** | Secure Production Identity Framework for Everyone | 为工作负载签发 SPIFFE ID 与 SVID 的身份标准 |
 | **[AuthZEN](/docs/protocols/authzen/)** | OpenID AuthZEN Authorization API | PEP 向 PDP 询问授权决策的标准 API，不定义授权模型，也不是策略引擎 |
 | **[SSF](/docs/protocols/shared-signals-caep/)** | OpenID Shared Signals Framework | 在 Transmitter 和 Receiver 之间传递 SET 安全事件的框架；CAEP 是其上的连续访问评估事件配置，不代替会话吊销 |
+| **[PAR](/docs/protocols/par-jar-jarm/)** | OAuth 2.0 Pushed Authorization Requests | 客户端先把授权请求 POST 到授权服务器，浏览器只带 `request_uri`（RFC 9126）；不签名请求，也不替代 PKCE |
+| **[JAR](/docs/protocols/par-jar-jarm/)** | JWT-Secured Authorization Request | 把授权请求参数放进签名、并可选加密的 Request Object（RFC 9101）；按值传递时参数仍可出现在浏览器 URL |
+| **[JARM](/docs/protocols/par-jar-jarm/)** | JWT Secured Authorization Response Mode for OAuth 2.0 | 把授权响应参数装进 JWT 返回（OpenID Foundation Final）；不是请求保护机制 |
 | **[PKCE](/docs/protocols/oauth2-authorization-code-pkce/)** | Proof Key for Code Exchange | OAuth 2.0 授权码增强（RFC 7636） |
 | **[DPoP](/docs/protocols/oauth2-dpop/)** | Demonstrating Proof of Possession | Token 持有证明（RFC 9449） |
 | **[SLO](/docs/core-capabilities/sso-single-sign-on/)** | Single Logout | 单点登出 |
