@@ -13,6 +13,24 @@
   --sl-color-accent-low: hsl(210, 28%, 92%);
 }
 
+@media (min-width: 50rem) {
+  div.header {
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  div.header > div:has(> site-search) {
+    justify-content: center;
+  }
+
+  div.header button[data-open-modal] {
+    width: 22rem;
+  }
+
+  div.header .right-group {
+    justify-self: end;
+  }
+}
+
 .sl-blog-posts {
   gap: 1.25rem !important;
 }
