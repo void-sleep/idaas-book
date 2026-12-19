@@ -16,6 +16,7 @@ sidebar:
 - [多租户 IAM 架构设计与方案对比 — 隔离模式、实现与选型](/docs/advanced-topics/multi-tenant-iam/)
 - [开源身份软件按职责选型，不按功能多少排名](/docs/advanced-topics/opensource-iam-comparison/)
 - [IAM 安全合规与等保 2.0 要求 Checklist — 身份认证、访问控制与审计落地指南](/docs/advanced-topics/iam-compliance-dengbao/)
+- [中国落地要单独核对等保、信创和工作入口](/docs/advanced-topics/china-landing-constraints/)
 - [IAM / IDaaS 安全最佳实践 — 密钥管理、令牌保护与攻击面防御](/docs/advanced-topics/security-best-practices/)
 - [IAM 高可用与 IDaaS 性能扩展 — 缓存策略、集群扩展与容量规划](/docs/advanced-topics/performance-and-scaling/)
 - [IAM 监控与可观测性最佳实践 — Metrics、日志、Trace 三位一体](/docs/advanced-topics/iam-monitoring-observability/)

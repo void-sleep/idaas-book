@@ -142,6 +142,8 @@ sidebar:
 | **[ZKP](/docs/advanced-topics/future-of-idaas/)** | Zero-Knowledge Proof，零知识证明：不泄露信息本身即可证明某事实的密码学方法 |
 | **[GDPR](/docs/core-capabilities/audit-and-compliance/)** | 欧盟通用数据保护条例 |
 | **[等保 2.0](/docs/advanced-topics/iam-compliance-dengbao/)** | 中国网络安全等级保护 2.0 |
+| **[信创](/docs/advanced-topics/china-landing-constraints/)** | 信息技术应用创新。约束运行栈，不是等保测评本身，也不是工作入口对接 |
+| **[中国落地约束](/docs/advanced-topics/china-landing-constraints/)** | 等保、信创、企业微信 / 飞书 / 钉钉要分开核对。过了其中一项，其余两项仍要单独看 |
 | **[SOC 2](/docs/core-capabilities/audit-and-compliance/)** | 服务组织控制 2 报告（安全审计标准） |
 | **[ISO 27001](/docs/core-capabilities/audit-and-compliance/)** | 信息安全管理体系国际标准 |
 
