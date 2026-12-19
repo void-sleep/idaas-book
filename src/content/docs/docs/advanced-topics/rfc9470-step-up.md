@@ -109,7 +109,7 @@ JWT 访问令牌用 `acr` 和 `auth_time` 传达这次用户认证的上下文�
 
 它不是条件访问策略设计。什么信号触发加验、策略怎么排优先级，见条件访问页。RFC 9470 第 3 节把资源服务器如何判断“不满足”划到范围外。
 
-它不是网关放行。入口网关干什么、不干什么，见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。
+它不是网关放行。入口网关干什么、不干什么，见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。网关放行也不等于 Step-Up 已完成，失败路径见 [网关放行不等于授权，也不等于 Step-Up 已完成](/docs/advanced-topics/gateway-pep-failure-paths/)。
 
 它也不是零信任架构。零信任要身份、设备信号、PE / PA / PEP 和持续评估，见零信任页。
 
