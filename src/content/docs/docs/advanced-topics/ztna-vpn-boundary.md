@@ -14,7 +14,7 @@ sidebar:
 
 NIST SP 800-215（2022 年 11 月）把 VPN 写成传统网络接入手段：“A VPN allows organizations to extend perimeter-based security across a public network.” 远程用户的 VPN 连接终止在企业网边缘的 VPN 集中器上。见 [NIST SP 800-215](https://doi.org/10.6028/NIST.SP.800-215)。
 
-同一出版物第 5 节写明：实现零信任目标的蓝图是零信任架构（zero trust architecture，ZTA），“the consequent paradigm for network communication flows is Zero Trust Network Access (ZTNA)”。摘要把 ZTNA 写成把若干网络配置整合起来的安全框架。第 5 节列出三个构件：客户端或浏览器是入口；控制器是策略决策点（policy decision point，PDP），按策略、条件和权限评估访问请求；网关是策略执行点（policy enforcement point，PEP），控制流向受保护资源的访问。微隔离和软件定义边界（software-defined perimeter，SDP）是实现 ZTNA 的两种既有网络配置。
+同一出版物第 5 节写明：实现零信任目标的蓝图是零信任架构（zero trust architecture，ZTA），“the consequent paradigm for network communication flows is Zero Trust Network Access (ZTNA)”。摘要把 ZTNA 写成把若干网络配置整合起来的安全框架。第 5 节把客户端或浏览器、控制器、网关写成 ZTA 的三个构件：客户端或浏览器是入口；控制器是策略决策点（policy decision point，PDP），按策略、条件和权限评估访问请求；网关是策略执行点（policy enforcement point，PEP），控制流向受保护资源的访问。微隔离和软件定义边界（software-defined perimeter，SDP）是实现 ZTNA 的两种既有网络配置。
 
 NIST 在这里用的是 PDP/PEP。零信任架构章按 SP 800-207 用 PE/PA/PEP。两套名字不要混用。构件怎么落到身份提供方（Identity Provider，IdP）、网关和应用，见零信任页。本页只用这段判断：ZTNA 描述的是网络通信怎么到达资源。
 
