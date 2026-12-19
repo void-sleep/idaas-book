@@ -35,7 +35,7 @@ Pomerium 不是 IdP。它不存企业用户库，不签发给应用当登录源�
 
 oauth2-proxy 通常挂在已有反向代理后面，用 `auth_request` 或 ForwardAuth 回答「有没有登录」。Pomerium 自己就是反向代理和数据面。官方升级说明写明：v0.21 起移除了 forward auth。见 Upgrading。把 Pomerium 配成 Nginx `auth_request` 后端的旧教程，对当前版本不成立。
 
-它不是 VPN 客户端那一套网络接入。官方把它写成无客户端的访问层：信任绑在身份和策略上，不绑在先进入内网。见 What is Pomerium?。已经会讲 OIDC 的应用，不必为了登录再套一层代理。
+它不是 VPN 客户端那一套网络接入。官方把它写成无客户端的访问层：信任绑在身份和策略上，不绑在先进入内网。见 What is Pomerium?。用这类入口替换 VPN，改的是接入路径，见 [ZTNA 换的是接入路径，不是零信任本身](/docs/advanced-topics/ztna-vpn-boundary/)。已经会讲 OIDC 的应用，不必为了登录再套一层代理。
 
 自建时，证书、DNS、存储、升级和备份都在你这边。没有人值班这些事，自建带来的是运维负担。
 

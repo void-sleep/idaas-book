@@ -1,6 +1,6 @@
 ---
 title: "高级主题"
-description: "IDaaS 高级主题：涵盖授权模型对比、IAM 架构设计、IAM 监控可观测性、安全最佳实践、性能扩展与去中心化身份等前沿话题"
+description: "本部分现有授权模型、IAM 架构、安全实践、零信任、ZTNA 与 VPN 接入边界、条件访问、监控扩展、等保落地和去中心化身份。本页只列入口，不展开各页正文。"
 sidebar:
   order: 50
   collapsed: true
@@ -23,6 +23,7 @@ sidebar:
 - [IAM 条件访问与自适应认证策略设计 — 从策略模型到落地实践](/docs/advanced-topics/iam-conditional-access/)
 - [DID 与 VC 改变去中心化身份的信任模型](/docs/advanced-topics/future-of-idaas/)
 - [零信任 IAM 架构 — 身份驱动的持续安全验证体系](/docs/advanced-topics/zero-trust-identity/)
+- [ZTNA 换的是接入路径，不是零信任本身](/docs/advanced-topics/ztna-vpn-boundary/)
 
 本页只列入口，不展开各页正文。
 
