@@ -207,7 +207,7 @@ claim 为 `null` 时按三步定位：client 有没有请求 scope、用户是�
 | 组织组无法用于授权策略 | 设计如此 | 组织组不能用于 Keycloak authorization policies，需要 realm group；角色映射能力另见 26.7 的角色继承 |
 | 组织管理员权限过大或过小 | 26.7 之前没有组织级细粒度权限 | 26.7 起用 `manage-organizations` / `query-organizations`；注意 `manage-realm` 仍隐式包含全部组织管理权限 |
 
-涉及细粒度权限与委派管理的整体设计，参见 [Keycloak 细粒度权限与授权策略实战](/docs/solution-blogs/keycloak-fine-grained-authz/)；组织成员的上游同步与生命周期自动化，参见 [IAM SCIM 用户自动配置实战](/docs/solution-blogs/iam-scim-provisioning-guide/) 与 [Keycloak LDAP / AD 用户联邦](/docs/solution-blogs/keycloak-ldap-ad-federation/)。
+涉及细粒度权限与委派管理的整体设计，参见 [Keycloak 细粒度权限与授权策略实战](/docs/solution-blogs/keycloak-fine-grained-authz/)；组织成员的上游同步与生命周期自动化，参见 [SCIM 实战写供应配置与失败路径](/docs/solution-blogs/iam-scim-provisioning-guide/) 与 [Keycloak LDAP / AD 用户联邦](/docs/solution-blogs/keycloak-ldap-ad-federation/)。
 
 ## 选型边界：Organizations 缓解的是重复，不是边界
 
