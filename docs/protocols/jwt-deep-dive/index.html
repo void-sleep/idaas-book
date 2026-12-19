@@ -54,7 +54,7 @@
 <p>一句话理解：JWT 是一个<strong>自包含的、可验证的 JSON 对象</strong>——你把信息编码进去，接收方可以独立验证它的真实性和完整性，不需要回查颁发服务器。</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="jwt-在-iam-中的角色">JWT 在 IAM 中的角色</h3><a class="sl-anchor-link" href="#jwt-在-iam-中的角色"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “JWT 在 IAM 中的角色”</span></a></div>
 <pre class="mermaid">graph LR
-    A[认证请求] --&gt; B[IDP 验证身份]
+    A[认证请求] --&gt; B[IdP 验证身份]
     B --&gt; C[签发 JWT]
     C --&gt; D1[Access Token&lt;br/&gt;访问 API]
     C --&gt; D2[ID Token&lt;br/&gt;身份信息]
@@ -175,12 +175,12 @@
 <div class="sl-heading-wrapper level-h2"><h2 id="jwt-的生命周期">JWT 的生命周期</h2><a class="sl-anchor-link" href="#jwt-的生命周期"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “JWT 的生命周期”</span></a></div>
 <pre class="mermaid">sequenceDiagram
     participant Client as 客户端
-    participant IDP as 身份提供者 (IDP)
+    participant IdP as 身份提供方 (IdP)
     participant RS as 资源服务器 (API)
 
     Note over Client,RS: 1. Token 签发
-    Client-&gt;&gt;IDP: 认证请求
-    IDP--&gt;&gt;Client: 签发 JWT（Access Token + ID Token）
+    Client-&gt;&gt;IdP: 认证请求
+    IdP--&gt;&gt;Client: 签发 JWT（Access Token + ID Token）
 
     Note over Client,RS: 2. Token 使用
     Client-&gt;&gt;RS: API 请求 + Authorization: Bearer &lt;JWT&gt;
@@ -192,8 +192,8 @@
     RS--&gt;&gt;Client: 200 OK（验证通过）或 401（验证失败）
 
     Note over Client,RS: 4. Token 过期后
-    Client-&gt;&gt;IDP: Refresh Token 换新 Access Token
-    IDP--&gt;&gt;Client: 新 JWT</pre>
+    Client-&gt;&gt;IdP: Refresh Token 换新 Access Token
+    IdP--&gt;&gt;Client: 新 JWT</pre>
 <p>验证流程的正确顺序：</p>
 <ol>
 <li><strong>解析</strong>：Base64URL 解码 Header 和 Payload</li>
@@ -418,7 +418,7 @@
 <p>oauth2-proxy 会验证 ID Token 中的 <code dir="auto">aud</code> 字段。如果 Keycloak 客户端没有配置 Audience Mapper，<code dir="auto">aud</code> 默认是 <code dir="auto">account</code> 而不是你的 Client ID。解决：在 Keycloak 客户端中添加 Audience Mapper，把 <code dir="auto">aud</code> 设为 <code dir="auto">oauth2-proxy</code>。</p>
 <p>详见 <a href="/docs/solution-blogs/keycloak-oauth2-proxy/">oauth2-proxy 集成指南</a> 和 <a href="/docs/protocols/oauth2-attack-surface/">OAuth 2.0 攻击面分析</a>。</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="q5hs256-和-rs256-怎么选">Q5：HS256 和 RS256 怎么选？</h3><a class="sl-anchor-link" href="#q5hs256-和-rs256-怎么选"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Q5：HS256 和 RS256 怎么选？”</span></a></div>
-<p><strong>生产环境永远选 RS256（或 ES256）</strong>。HS256 是对称算法，签发和验证用同一个 secret——这个 secret 泄露后攻击者可以伪造任意 Token。RS256 是非对称算法，私钥只存在于 IDP，所有 API 用公钥验证，私钥泄露的风险面小得多。</p>
+<p><strong>生产环境永远选 RS256（或 ES256）</strong>。HS256 是对称算法，签发和验证用同一个 secret——这个 secret 泄露后攻击者可以伪造任意 Token。RS256 是非对称算法，私钥只存在于 IdP，所有 API 用公钥验证，私钥泄露的风险面小得多。</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="延伸阅读">延伸阅读</h2><a class="sl-anchor-link" href="#延伸阅读"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “延伸阅读”</span></a></div>
 <ul>
 <li><a href="/docs/protocols/oauth2-deep-dive/">OAuth 2.0 用授权模式签发和约束令牌</a>——JWT 作为 OAuth Token 的整体工作流</li>

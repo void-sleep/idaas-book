@@ -196,7 +196,7 @@
 <div class="sl-heading-wrapper level-h3"><h3 id="去中心化身份did">去中心化身份（DID）</h3><a class="sl-anchor-link" href="#去中心化身份did"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “去中心化身份（DID）”</span></a></div>
 <p>用户自主控制身份数据，通过区块链或分布式账本建立信任。这是 IAM 的未来方向之一，我们将在<a href="/docs/advanced-topics/future-of-idaas/">去中心化身份</a>详细讨论。</p>
 <blockquote>
-<p>关于 IAM 架构的深入讨论——包括多租户架构、零信任 IAM、混合云部署和高可用设计，参见 <a href="/docs/advanced-topics/iam-architecture-design/">IAM 架构设计指南</a>，其中包含 Mermaid 架构图和选型决策树。SaaS 平台和企业级多租户 IAM 的隔离模式（共享 IDP / 独立 Realm / 联邦 IDP）和选型指南见 <a href="/docs/advanced-topics/multi-tenant-iam/">多租户 IAM 架构设计与方案对比</a>。</p>
+<p>关于 IAM 架构的深入讨论——包括多租户架构、零信任 IAM、混合云部署和高可用设计，参见 <a href="/docs/advanced-topics/iam-architecture-design/">IAM 架构设计指南</a>，其中包含 Mermaid 架构图和选型决策树。SaaS 平台和企业级多租户 IAM 的隔离模式（共享 IdP / 独立 Realm / 联邦 IdP）和选型指南见 <a href="/docs/advanced-topics/multi-tenant-iam/">多租户 IAM 架构设计与方案对比</a>。</p>
 <p>关于认证协议的选型——OAuth 2.0、OIDC、SAML、LDAP、SCIM 该在什么场景下使用，参见 <a href="/docs/advanced-topics/iam-protocol-selection-guide/">IAM 协议选型指南</a>，其中包含 10 种典型场景的选型推荐和决策树。</p>
 </blockquote>
 <blockquote>
@@ -340,7 +340,7 @@
 <ul>
 <li>要对接的系统只支持 SAML（如老旧的 Salesforce SSO 配置、某些政府系统）</li>
 <li>组织已经在用 SAML 且迁移成本过高</li>
-<li>需要 IDP-Initiated SSO（用户从 IdP 门户点击应用图标跳转，不过 OIDC 通过第三方发起登录也能实现类似效果）</li>
+<li>需要 IdP-Initiated SSO（用户从 IdP 门户点击应用图标跳转，不过 OIDC 通过第三方发起登录也能实现类似效果）</li>
 </ul>
 <p>详细对比和选型决策见 <a href="/docs/advanced-topics/iam-protocol-selection-guide/">IAM 协议选型指南</a>，其中包含 10 种典型场景的决策树和 OAuth 2.0 / OIDC / SAML / LDAP / SCIM 的对比速查表。</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="小结">小结</h2><a class="sl-anchor-link" href="#小结"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “小结”</span></a></div>

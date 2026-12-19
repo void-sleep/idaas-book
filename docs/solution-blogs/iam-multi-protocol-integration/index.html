@@ -57,7 +57,7 @@
 <li>合作伙伴的 API 需要 OAuth 2.0 客户端凭证</li>
 <li>运维团队的堡垒机还在用 LDAP 认证</li>
 </ul>
-<p>你不可能为每种协议部署一套独立的 IDP——运维成本会爆炸。你需要一个<strong>统一的身份平台</strong>：用户在一处管理，协议在背后自动适配。</p>
+<p>你不可能为每种协议部署一套独立的 IdP——运维成本会爆炸。你需要一个<strong>统一的身份平台</strong>：用户在一处管理，协议在背后自动适配。</p>
 <p>本文不重复每种协议的细节（那些在<a href="/docs/protocols/">协议与标准</a>部分已有完整阐述），而是聚焦于<strong>把这些协议放在一起时，架构怎么设计、会话怎么统一、坑在哪里</strong>。</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="适用与不适用">适用与不适用</h2><a class="sl-anchor-link" href="#适用与不适用"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “适用与不适用”</span></a></div>
 <table>
@@ -69,7 +69,7 @@
 </thead>
 <tbody>
 <tr>
-<td>已有一个 IDP，需要为不同应用提供不同协议接入</td>
+<td>已有一个 IdP，需要为不同应用提供不同协议接入</td>
 <td>只有一种协议需求的场景（直接看对应协议章节）</td>
 </tr>
 <tr>
@@ -101,7 +101,7 @@
 
     subgraph &quot;IAM 统一平台&quot;
         direction TB
-        IDP[Keycloak / 统一 IDP]
+        IdP[Keycloak / 统一 IdP]
         
         subgraph &quot;协议适配层&quot;
             OIDC_EP[OIDC Endpoint&lt;br/&gt;/.well-known/openid-configuration]
@@ -128,7 +128,7 @@
     USERS --&gt; SESSIONS
     USERS --&gt; ROLES
     
-    style IDP fill:#e3f2fd,stroke:#1565c0
+    style IdP fill:#e3f2fd,stroke:#1565c0
     style USERS fill:#c8e6c9,stroke:#2e7d32</pre>
 <p>这个架构的核心原则：<strong>用户存储只有一份，协议只是不同的“门面”</strong>。不管用户从哪个门进来，验证的都是同一个密码哈希、读到的是同一组角色。</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="用户身份统一sub-的一致性问题">用户身份统一：sub 的一致性问题</h2><a class="sl-anchor-link" href="#用户身份统一sub-的一致性问题"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “用户身份统一：sub 的一致性问题”</span></a></div>
@@ -233,7 +233,7 @@
     end
     subgraph &quot;Realm B&quot;
         KC_B[Keycloak Realm B]
-        IDP_A[Identity Provider&lt;br/&gt;→ Realm A]
+        IDP_A[IdP&lt;br/&gt;→ Realm A]
     end
     
     App[应用] --&gt; KC_B
@@ -359,7 +359,7 @@
 <div class="sl-heading-wrapper level-h3"><h3 id="q1我能不能只用-oidc不用-saml">Q1：我能不能只用 OIDC，不用 SAML？</h3><a class="sl-anchor-link" href="#q1我能不能只用-oidc不用-saml"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Q1：我能不能只用 OIDC，不用 SAML？”</span></a></div>
 <p>如果你的所有应用都支持 OIDC——可以。但现实中，SaaS 工具（Salesforce、Workday、Jira Cloud 等）对 SAML 的支持往往比 OIDC 更成熟。如果业务方已经买了这些工具，你的 IAM 就必须支持 SAML，这不是技术选择问题。</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="q2多协议共存会不会让-iam-架构变得过于复杂">Q2：多协议共存会不会让 IAM 架构变得过于复杂？</h3><a class="sl-anchor-link" href="#q2多协议共存会不会让-iam-架构变得过于复杂"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Q2：多协议共存会不会让 IAM 架构变得过于复杂？”</span></a></div>
-<p>会，但比「为每种协议部署一个独立 IDP」简单得多。复杂度在内部（协议适配层），对外部应用透明。关键在于：<strong>把用户存储和角色源统一，协议只是输出格式的差异</strong>。</p>
+<p>会，但比「为每种协议部署一个独立 IdP」简单得多。复杂度在内部（协议适配层），对外部应用透明。关键在于：<strong>把用户存储和角色源统一，协议只是输出格式的差异</strong>。</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="q3keycloak-的-realm-是不是天然的多协议支持">Q3：Keycloak 的 Realm 是不是天然的多协议支持？</h3><a class="sl-anchor-link" href="#q3keycloak-的-realm-是不是天然的多协议支持"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Q3：Keycloak 的 Realm 是不是天然的多协议支持？”</span></a></div>
 <p>是。Keycloak 的 Realm 同时内置了 OIDC、SAML 2.0、OAuth 2.0 协议端点。创建一个 Realm，所有协议就都可以用，不需要额外安装插件。Cassdoor、Zitadel 等也支持多协议，但 SAML 的支持成熟度各有差异——选型时建议用你实际需要的 SAML 场景做一次 POC。</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="q4oidc-和-saml-的会话超时不同步怎么办">Q4：OIDC 和 SAML 的会话超时不同步怎么办？</h3><a class="sl-anchor-link" href="#q4oidc-和-saml-的会话超时不同步怎么办"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Q4：OIDC 和 SAML 的会话超时不同步怎么办？”</span></a></div>

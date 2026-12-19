@@ -1093,7 +1093,7 @@
 &lt;div&gt;&lt;h3 id=&quot;oauth2-proxy-和-nginx-ingress-auth-url-是什么关系&quot;&gt;oauth2-proxy 和 Nginx Ingress auth-url 是什么关系？&lt;/h3&gt;&lt;/div&gt;
 &lt;p&gt;oauth2-proxy 是认证决策点。Nginx Ingress 用 &lt;code dir=&quot;auto&quot;&gt;auth-url&lt;/code&gt; 注解把每个外部请求发给 oauth2-proxy 做认证判定。oauth2-proxy 返回 202 → Ingress 放行；返回 401 → Ingress 把用户重定向到 Keycloak 登录。这种模式叫&lt;strong&gt;外部认证（external auth）&lt;/strong&gt;，oauth2-proxy 不代理流量，只做判定。&lt;/p&gt;
 &lt;div&gt;&lt;h3 id=&quot;oauth2-proxy-和-keycloak-的-iam-职责怎么划分&quot;&gt;oauth2-proxy 和 Keycloak 的 IAM 职责怎么划分？&lt;/h3&gt;&lt;/div&gt;
-&lt;p&gt;Keycloak 是 IAM 的身份提供者（IDP）：管理用户、组、角色、密码策略、MFA、身份联邦。oauth2-proxy 是策略执行点（PEP）：在流量入口拦住未认证请求，发起 OIDC 登录，向后端透传认证结果。两者配合形成完整的 IAM 认证链路——Keycloak 管「你是谁」，oauth2-proxy 管「你能不能进这个应用」。&lt;/p&gt;
+&lt;p&gt;Keycloak 是 IAM 的身份提供方（IdP）：管理用户、组、角色、密码策略、MFA、身份联邦。oauth2-proxy 是策略执行点（PEP）：在流量入口拦住未认证请求，发起 OIDC 登录，向后端透传认证结果。两者配合形成完整的 IAM 认证链路——Keycloak 管「你是谁」，oauth2-proxy 管「你能不能进这个应用」。&lt;/p&gt;
 &lt;div&gt;&lt;h3 id=&quot;多副本-oauth2-proxy-一定要-redis-吗&quot;&gt;多副本 oauth2-proxy 一定要 Redis 吗？&lt;/h3&gt;&lt;/div&gt;
 &lt;p&gt;不一定。默认 Cookie store 是无状态的，多副本共享同一个 &lt;code dir=&quot;auto&quot;&gt;--cookie-secret&lt;/code&gt; 即可读取会话；Redis 主要用于减小 Cookie、集中撤销会话或把状态放到服务端。启用 Redis 后，Redis 也成为 IAM 网关的运行依赖，需要配置认证、TLS、监控和备份。&lt;/p&gt;
 &lt;p&gt;这篇停在 oauth2-proxy 接 Keycloak 的高频报错和修法。入口配置本身，看 &lt;a href=&quot;https://idaas.xlabs.club/docs/solution-blogs/keycloak-oauth2-proxy/&quot;&gt;IAM 网关：Keycloak + oauth2-proxy 集成指南&lt;/a&gt;。&lt;/p&gt;
@@ -1413,7 +1413,7 @@
 &lt;div&gt;&lt;h3 id=&quot;iam-网关出现重定向循环先查-cookie-还是-keycloak&quot;&gt;IAM 网关出现重定向循环，先查 Cookie 还是 Keycloak？&lt;/h3&gt;&lt;/div&gt;
 &lt;p&gt;先沿浏览器的实际跳转链路定位：如果回调响应没有写入会话 Cookie，先看 Domain、Secure、SameSite 和代理协议；如果 Cookie 已写入但随后 401，再检查 OIDC Discovery、&lt;code dir=&quot;auto&quot;&gt;iss&lt;/code&gt;、&lt;code dir=&quot;auto&quot;&gt;aud&lt;/code&gt; 和签名。不要把所有 401 都归因于 Keycloak 密码或 Cookie。&lt;/p&gt;
 &lt;div&gt;&lt;h3 id=&quot;iam-系统可以把-samesitestrict-作为默认值吗&quot;&gt;IAM 系统可以把 &lt;code dir=&quot;auto&quot;&gt;SameSite=Strict&lt;/code&gt; 作为默认值吗？&lt;/h3&gt;&lt;/div&gt;
-&lt;p&gt;不能直接假设可以。OIDC 登录通常需要从身份提供者返回应用回调端点；&lt;code dir=&quot;auto&quot;&gt;Strict&lt;/code&gt; 会缩小跨站请求携带 Cookie 的范围，可能使回调后的会话不可用。对常见的顶级 GET 回调，&lt;code dir=&quot;auto&quot;&gt;Lax&lt;/code&gt; 通常更符合需求，但最终应在目标浏览器的 Network/Storage 面板中验证，而不是只凭配置文件判断。&lt;/p&gt;
+&lt;p&gt;不能直接假设可以。OIDC 登录通常需要从身份提供方返回应用回调端点；&lt;code dir=&quot;auto&quot;&gt;Strict&lt;/code&gt; 会缩小跨站请求携带 Cookie 的范围，可能使回调后的会话不可用。对常见的顶级 GET 回调，&lt;code dir=&quot;auto&quot;&gt;Lax&lt;/code&gt; 通常更符合需求，但最终应在目标浏览器的 Network/Storage 面板中验证，而不是只凭配置文件判断。&lt;/p&gt;
 &lt;div&gt;&lt;h3 id=&quot;iam-网关为什么不应该只靠扩大-cookie-domain-修复登录&quot;&gt;IAM 网关为什么不应该只靠扩大 Cookie Domain 修复登录？&lt;/h3&gt;&lt;/div&gt;
 &lt;p&gt;扩大 Domain 会让 Cookie 发送给更多子域；如果其中存在不可信或可被接管的子域，会扩大会话暴露面。只有多个应用确实需要共享会话、且共同父域的所有子域都在同一信任边界内时，才使用父域 Cookie；否则为每个应用使用主机专属 Domain 和独立 Cookie 名称。&lt;/p&gt;
 &lt;hr&gt;

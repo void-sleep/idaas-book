@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-y2on5323><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>身份联邦与代理 — 跨域身份互信、联邦拓扑与协议桥接 | IDaaS Book</title><link rel="canonical" href="https://idaas.xlabs.club/docs/core-capabilities/identity-federation-brokering/"/><link rel="sitemap" href="/sitemap-index.xml"/><link href="https://idaas.xlabs.club/blog/rss.xml" rel="alternate" title="博客" type="application/rss+xml"/><link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.2"/><meta name="generator" content="Starlight v0.43.3"/><meta property="og:title" content="身份联邦与代理 — 跨域身份互信、联邦拓扑与协议桥接"/><meta property="og:type" content="article"/><meta property="og:url" content="https://idaas.xlabs.club/docs/core-capabilities/identity-federation-brokering/"/><meta property="og:locale" content="zh-CN"/><meta property="og:description" content="身份联邦与代理的架构原理与实现：SP-IDP 联邦、链式联邦、Hub-and-Spoke 模式、协议桥接及 Keycloak 身份代理实战"/><meta property="og:site_name" content="IDaaS Book"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="身份联邦与代理的架构原理与实现：SP-IDP 联邦、链式联邦、Hub-and-Spoke 模式、协议桥接及 Keycloak 身份代理实战"/><script>
+<!DOCTYPE html><html lang="zh-CN" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-y2on5323><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>身份联邦与代理 — 跨域身份互信、联邦拓扑与协议桥接 | IDaaS Book</title><link rel="canonical" href="https://idaas.xlabs.club/docs/core-capabilities/identity-federation-brokering/"/><link rel="sitemap" href="/sitemap-index.xml"/><link href="https://idaas.xlabs.club/blog/rss.xml" rel="alternate" title="博客" type="application/rss+xml"/><link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.2"/><meta name="generator" content="Starlight v0.43.3"/><meta property="og:title" content="身份联邦与代理 — 跨域身份互信、联邦拓扑与协议桥接"/><meta property="og:type" content="article"/><meta property="og:url" content="https://idaas.xlabs.club/docs/core-capabilities/identity-federation-brokering/"/><meta property="og:locale" content="zh-CN"/><meta property="og:description" content="身份联邦与代理的架构原理与实现：SP-IdP 联邦、链式联邦、Hub-and-Spoke 模式、协议桥接及 Keycloak 身份代理实战"/><meta property="og:site_name" content="IDaaS Book"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="身份联邦与代理的架构原理与实现：SP-IdP 联邦、链式联邦、Hub-and-Spoke 模式、协议桥接及 Keycloak 身份代理实战"/><script>
 	(() => {
 		const storedTheme =
 			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
@@ -335,9 +335,9 @@
 <td>子公司保留 IdP 自主权，母公司在 Hub 层统一策略</td>
 </tr>
 <tr>
-<td>HR 系统同步到 IDP</td>
+<td>HR 系统同步到 IdP</td>
 <td>SCIM 用户同步（非联邦）</td>
-<td>用户生命周期由 HR 驱动，IDP 是被动接收方</td>
+<td>用户生命周期由 HR 驱动，IdP 是被动接收方</td>
 </tr>
 <tr>
 <td>并购后统一 IT 系统</td>

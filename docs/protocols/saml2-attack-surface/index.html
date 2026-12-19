@@ -102,10 +102,10 @@
 <pre class="mermaid">sequenceDiagram
     actor Attacker as 攻击者
     participant SP as Service Provider
-    participant IDP as Identity Provider
+    participant IdP as IdP
 
-    Note over Attacker,IDP: 攻击者先从合法流程中捕获一个有效 SAML Response
-    IDP-&gt;&gt;Attacker: 正常 SSO 流程：签发 SAML Response&lt;br/&gt;（含合法用户 Bob 的身份断言）
+    Note over Attacker,IdP: 攻击者先从合法流程中捕获一个有效 SAML Response
+    IdP-&gt;&gt;Attacker: 正常 SSO 流程：签发 SAML Response&lt;br/&gt;（含合法用户 Bob 的身份断言）
 
     Note over Attacker: 攻击者构造 XSW 攻击负载&lt;br/&gt;——在原始 Response 的签名外&lt;br/&gt;插入伪造断言（Admin 角色）
 
@@ -167,10 +167,10 @@
     actor User as 用户
     actor Attacker as 攻击者
     participant SP as Service Provider
-    participant IDP as Identity Provider
+    participant IdP as IdP
 
-    User-&gt;&gt;IDP: 正常登录
-    IDP-&gt;&gt;User: SAML Response（含用户 Bob 的断言）
+    User-&gt;&gt;IdP: 正常登录
+    IdP-&gt;&gt;User: SAML Response（含用户 Bob 的断言）
     Note over User: 断言通过浏览器 POST 传递给 SP
 
     Note over Attacker: ⚠️ 攻击者通过中间人/日志/浏览器扩展&lt;br/&gt;捕获了同一个 SAML Response

@@ -87,7 +87,7 @@
 <tr>
 <td>SCIM API 用户/组管理</td>
 <td>Preview</td>
-<td>用户自动配置——打通 HR → IDP → 应用的全链路</td>
+<td>用户自动配置——打通 HR → IdP → 应用的全链路</td>
 </tr>
 <tr>
 <td>多集群 HA（免外部缓存）</td>
@@ -157,7 +157,7 @@
 </ol>
 <p>可以先在目标环境导出并审计配置，再执行升级；不要把“数据库迁移成功”当成兼容性验证。至少应回归：管理员登录、OIDC/SAML 登录、Token 刷新、LDAP/SCIM 同步、授权评估和反向代理后的 issuer。</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="scim-api自动用户配置preview">SCIM API：自动用户配置（Preview）</h2><a class="sl-anchor-link" href="#scim-api自动用户配置preview"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “SCIM API：自动用户配置（Preview）”</span></a></div>
-<p>SCIM（System for Cross-domain Identity Management，RFC 7644）是 IAM 领域最关键的自动化标准之一。有了 SCIM API，Keycloak 可以作为 SCIM Service Provider，接受来自身份治理平台、HR 系统、其他 IDP 的用户/组 CRUD 操作。</p>
+<p>SCIM（System for Cross-domain Identity Management，RFC 7644）是 IAM 领域最关键的自动化标准之一。有了 SCIM API，Keycloak 可以作为 SCIM Service Provider，接受来自身份治理平台、HR 系统、其他 IdP 的用户/组 CRUD 操作。</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="scim-解决的-iam-痛点">SCIM 解决的 IAM 痛点</h3><a class="sl-anchor-link" href="#scim-解决的-iam-痛点"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “SCIM 解决的 IAM 痛点”</span></a></div>
 <p>没有 SCIM 时，用户入职/离职的典型流程是：</p>
 <ol>
@@ -299,7 +299,7 @@
 </ul>
 <p>两条改动都是 Supported 状态，不需要额外 feature flag。组织组本身是 26.6 引入的，组织能力从 26.0 起正式支持；三者叠加后，Organizations 才具备「租户内批量授权 + 租户级委派管理」的完整形态。落地细节（成员 managed/unmanaged 生命周期、<code dir="auto">organization</code> claim 映射、存量 Realm 认证流迁移）见 <a href="/docs/solution-blogs/keycloak-organizations-multitenancy/">Keycloak Organizations 多租户实践</a>。</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="identity-brokering-api-v2supported默认仍未启用">Identity Brokering API V2（Supported，默认仍未启用）</h2><a class="sl-anchor-link" href="#identity-brokering-api-v2supported默认仍未启用"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Identity Brokering API V2（Supported，默认仍未启用）”</span></a></div>
-<p>身份联邦场景中，后端服务有时需要获取用户在外部 IDP 的 Token。V1 API 通过给用户分配 broker role 来控制——这不够精细且不标准。V2 改进：</p>
+<p>身份联邦场景中，后端服务有时需要获取用户在外部 IdP 的 Token。V1 API 通过给用户分配 broker role 来控制——这不够精细且不标准。V2 改进：</p>
 <ul>
 <li><strong>按 Client 授权</strong>：不是给用户赋权，而是在 Client 设置中控制</li>
 <li><strong>仅限 Confidential Client</strong>：拒绝 Public Client</li>

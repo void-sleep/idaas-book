@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-y2on5323><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Zitadel 是事件驱动、多租户原生的开源 IAM | IDaaS Book</title><link rel="canonical" href="https://idaas.xlabs.club/docs/implementation/zitadel-deep-dive/"/><link rel="sitemap" href="/sitemap-index.xml"/><link href="https://idaas.xlabs.club/blog/rss.xml" rel="alternate" title="博客" type="application/rss+xml"/><link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.2"/><meta name="generator" content="Starlight v0.43.3"/><meta property="og:title" content="Zitadel 是事件驱动、多租户原生的开源 IAM"/><meta property="og:type" content="article"/><meta property="og:url" content="https://idaas.xlabs.club/docs/implementation/zitadel-deep-dive/"/><meta property="og:locale" content="zh-CN"/><meta property="og:description" content="Zitadel 开源 IAM 平台详解：Go 语言事件驱动架构、CQRS 模式、原生多租户设计、FIDO2/Passkeys 支持及与 Keycloak 的架构对比选型"/><meta property="og:site_name" content="IDaaS Book"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Zitadel 开源 IAM 平台详解：Go 语言事件驱动架构、CQRS 模式、原生多租户设计、FIDO2/Passkeys 支持及与 Keycloak 的架构对比选型"/><script>
+<!DOCTYPE html><html lang="zh-CN" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-y2on5323><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Zitadel 是事件驱动、多租户原生的开源 IAM | IDaaS Book</title><link rel="canonical" href="https://idaas.xlabs.club/docs/implementation/zitadel-deep-dive/"/><link rel="sitemap" href="/sitemap-index.xml"/><link href="https://idaas.xlabs.club/blog/rss.xml" rel="alternate" title="博客" type="application/rss+xml"/><link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.2"/><meta name="generator" content="Starlight v0.43.3"/><meta property="og:title" content="Zitadel 是事件驱动、多租户原生的开源 IAM"/><meta property="og:type" content="article"/><meta property="og:url" content="https://idaas.xlabs.club/docs/implementation/zitadel-deep-dive/"/><meta property="og:locale" content="zh-CN"/><meta property="og:description" content="Zitadel 开源 IAM 平台详解：Go 语言事件驱动架构、CQRS 模式、原生多租户设计、FIDO2/Passkey 支持及与 Keycloak 的架构对比选型"/><meta property="og:site_name" content="IDaaS Book"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Zitadel 开源 IAM 平台详解：Go 语言事件驱动架构、CQRS 模式、原生多租户设计、FIDO2/Passkey 支持及与 Keycloak 的架构对比选型"/><script>
 	(() => {
 		const storedTheme =
 			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
@@ -191,7 +191,7 @@
 </tr>
 </tbody>
 </table>
-<p>FIDO2/WebAuthn 支持是 Zitadel 从早期版本就内置的能力，支持平台认证器（如 Touch ID、Windows Hello）和跨平台认证器（如 YubiKey）。Passkeys 作为 FIDO2 的演进，也被完整支持。</p>
+<p>FIDO2/WebAuthn 支持是 Zitadel 从早期版本就内置的能力，支持平台认证器（如 Touch ID、Windows Hello）和跨平台认证器（如 YubiKey）。Passkey 作为 FIDO2 的演进，也被完整支持。</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="多租户模型">多租户模型</h2><a class="sl-anchor-link" href="#多租户模型"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “多租户模型”</span></a></div>
 <p>Zitadel 的多租户模型分三层，这是它区别于 Keycloak 等单 Realm 多 Client 模型的关键差异：</p>
 <div class="expressive-code"><link rel="stylesheet" href="/_astro/ec.746c4.css"><script type="module" src="/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#e1e4e8;--1:#24292e">Instance（实例）</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#e1e4e8;--1:#24292e"> </span></span><span style="--0:#e1e4e8;--1:#24292e">└── Organization（组织）</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#e1e4e8;--1:#24292e">      </span></span><span style="--0:#e1e4e8;--1:#24292e">├── Project（项目）</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#e1e4e8;--1:#24292e">      </span></span><span style="--0:#e1e4e8;--1:#24292e">│    ├── Application（OIDC/SAML/API）</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#e1e4e8;--1:#24292e">      </span></span><span style="--0:#e1e4e8;--1:#24292e">│    └── Roles（项目级角色）</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#e1e4e8;--1:#24292e">      </span></span><span style="--0:#e1e4e8;--1:#24292e">├── Users（用户，可跨组织共享）</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#e1e4e8;--1:#24292e">      </span></span><span style="--0:#e1e4e8;--1:#24292e">└── Grants（授权，跨组织资源访问）</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="复制成功！" data-code="Instance（实例） └── Organization（组织）      ├── Project（项目）      │    ├── Application（OIDC/SAML/API）      │    └── Roles（项目级角色）      ├── Users（用户，可跨组织共享）      └── Grants（授权，跨组织资源访问）"><div></div></button></div></figure></div>
@@ -265,7 +265,7 @@
 <td>OIDC、OAuth2、SAML、LDAP、Kerberos</td>
 </tr>
 <tr>
-<td><strong>Passkeys</strong></td>
+<td><strong>Passkey</strong></td>
 <td>原生支持，集成度高</td>
 <td>支持，需配置 WebAuthn</td>
 </tr>
@@ -312,7 +312,7 @@
 <li>需要完整审计追踪（金融、医疗等合规行业）</li>
 <li>多租户 SaaS 平台，需要轻量租户隔离</li>
 <li>团队以 Go 技术栈为主</li>
-<li>看重 Passkeys/FIDO2 的原生体验</li>
+<li>看重 Passkey/FIDO2 的原生体验</li>
 <li>偏好事件驱动架构，愿意承担 CQRS 的学习成本</li>
 </ul>
 <p><strong>选 Keycloak 的场景</strong>：</p>
@@ -353,7 +353,7 @@
 <tr>
 <td>v4.17.0</td>
 <td><strong>Zitadel IdP 联合</strong>（Sign in with Zitadel）</td>
-<td>一个 Zitadel 实例可以作为另一个 Zitadel 实例的身份提供者，支持多租户场景下的身份联邦</td>
+<td>一个 Zitadel 实例可以作为另一个 Zitadel 实例的身份提供方，支持多租户场景下的身份联邦</td>
 </tr>
 <tr>
 <td>v4.17.0</td>
@@ -401,7 +401,7 @@
 </tbody>
 </table>
 <div class="sl-heading-wrapper level-h2"><h2 id="小结">小结</h2><a class="sl-anchor-link" href="#小结"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “小结”</span></a></div>
-<p>Zitadel 是一个设计理念先进的开源 IAM：事件溯源提供了天然的审计能力，CQRS 带来了读写分离的弹性，原生多租户让 SaaS 场景的租户管理变得简洁。它的 Go 技术栈和单二进制部署对云原生团队友好，FIDO2/Passkeys 的原生支持也比大部分竞品更到位。</p>
+<p>Zitadel 是一个设计理念先进的开源 IAM：事件溯源提供了天然的审计能力，CQRS 带来了读写分离的弹性，原生多租户让 SaaS 场景的租户管理变得简洁。它的 Go 技术栈和单二进制部署对云原生团队友好，FIDO2/Passkey 的原生支持也比大部分竞品更到位。</p>
 <p>代价是 AGPL-3.0 许可证对商业 SaaS 有约束，社区成熟度和中文资源仍远不及 Keycloak。如果你的团队能够接受事件驱动架构的学习曲线，并且在审计合规和多租户方面有明确需求，Zitadel 值得认真评估。</p>
 <blockquote>
 <p>📖 延伸阅读：</p>

@@ -184,7 +184,7 @@
 <p>IAM 安全的核心矛盾在于：<strong>身份系统是所有应用的入口，它比任何单个应用更需要安全</strong>。相比通用安全，IAM 安全有三个独特关注点：</p>
 <ol>
 <li><strong>凭证存储不等于密码存储</strong>：IAM 存储的不仅是用户密码，还包括签名密钥、Token 签名证书、OAuth Client Secret、API Key 等——这些泄露的后果比单用户密码泄露严重得多</li>
-<li><strong>信任链传递</strong>：如果你的 IDP 被攻破，攻击者可以签发任意 Token 冒充任何用户，所有信任该 IDP 的应用都随之沦陷——这是典型的「单点风险集中」，必须比普通应用多一道防线</li>
+<li><strong>信任链传递</strong>：如果你的 IdP 被攻破，攻击者可以签发任意 Token 冒充任何用户，所有信任该 IdP 的应用都随之沦陷——这是典型的「单点风险集中」，必须比普通应用多一道防线</li>
 <li><strong>协议级别攻击面</strong>：redirect_uri 劫持、CSRF、授权码拦截、Mix-Up Attack、Token 泄露——这些是 Web 应用安全之外 OAuth/OIDC 协议特有的攻击面，常规 WAF 无法防护</li>
 </ol>
 <div class="sl-heading-wrapper level-h3"><h3 id="q2等保-20-对-iam-有什么具体要求">Q2：等保 2.0 对 IAM 有什么具体要求？</h3><a class="sl-anchor-link" href="#q2等保-20-对-iam-有什么具体要求"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Q2：等保 2.0 对 IAM 有什么具体要求？”</span></a></div>
@@ -215,7 +215,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>对 IDaaS 自建场景</strong>，三级等保要求 IDP 自身必须支持 MFA、具备完整的审计日志（不可篡改、不可删除）、管理员操作需有审批流程。Keycloak 本身提供了 MFA、审计事件、Admin Events 等能力，但在不可篡改日志方面需配合外部日志采集（如 ELK + 对象存储 WORM 锁）。</p>
+<p><strong>对 IDaaS 自建场景</strong>，三级等保要求 IdP 自身必须支持 MFA、具备完整的审计日志（不可篡改、不可删除）、管理员操作需有审批流程。Keycloak 本身提供了 MFA、审计事件、Admin Events 等能力，但在不可篡改日志方面需配合外部日志采集（如 ELK + 对象存储 WORM 锁）。</p>
 <blockquote>
 <p><strong>参考</strong>：《信息安全技术 网络安全等级保护基本要求》（GB/T 22239-2019）第八章「安全计算环境」。</p>
 </blockquote>
@@ -226,7 +226,7 @@
 <li><strong>策略引擎（PDP）依赖 IAM 提供实时身份上下文</strong>：用户角色、设备状态、位置、风险评分——IAM 成为策略决策的实时数据源</li>
 <li><strong>Session 不再是信任凭证</strong>：长时间 Session 被短生命周期 Token + 持续风险检测取代</li>
 </ol>
-<p>实践中，这意味着你的 IDP 必须能支撑高频的 Token Introspection 查询、暴露风险事件（如异常登录），并支持与策略引擎（如 OPA、Pomerium）的实时集成。更多架构细节参见 <a href="/docs/advanced-topics/zero-trust-identity/">零信任身份架构</a>。</p>
+<p>实践中，这意味着你的 IdP 必须能支撑高频的 Token Introspection 查询、暴露风险事件（如异常登录），并支持与策略引擎（如 OPA、Pomerium）的实时集成。更多架构细节参见 <a href="/docs/advanced-topics/zero-trust-identity/">零信任身份架构</a>。</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="q4企业的-iam-系统应该从哪些方面开始做安全加固">Q4：企业的 IAM 系统应该从哪些方面开始做安全加固？</h3><a class="sl-anchor-link" href="#q4企业的-iam-系统应该从哪些方面开始做安全加固"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Q4：企业的 IAM 系统应该从哪些方面开始做安全加固？”</span></a></div>
 <p>如果现在就要开始加固，按优先级排列：</p>
 <ol>
@@ -235,7 +235,7 @@
 <li><strong>管理控制台访问限制</strong>：管理控制台绝不暴露在公网，通过 VPN/内网访问</li>
 <li><strong>审计日志完整采集</strong>：所有 admin 操作、登录失败、Token 颁发事件接入集中日志平台</li>
 <li><strong>打补丁</strong>：关注 Keycloak 安全公告和 GitHub Security Advisories，安全补丁在 7 天内上线</li>
-<li><strong>渗透测试</strong>：至少每年一次针对 IDP 的专项渗透测试，重点测试 redirect_uri 验证、CSRF 防护、Token 泄露路径</li>
+<li><strong>渗透测试</strong>：至少每年一次针对 IdP 的专项渗透测试，重点测试 redirect_uri 验证、CSRF 防护、Token 泄露路径</li>
 </ol>
 <div class="sl-heading-wrapper level-h3"><h3 id="q5iam-里的-mfa-应该全员强制吗">Q5：IAM 里的 MFA 应该全员强制吗？</h3><a class="sl-anchor-link" href="#q5iam-里的-mfa-应该全员强制吗"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Q5：IAM 里的 MFA 应该全员强制吗？”</span></a></div>
 <p>分场景：</p>
