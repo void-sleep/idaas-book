@@ -23,6 +23,7 @@ sidebar:
 | **[LDAP](/docs/protocols/ldap-directory-services/)** | Lightweight Directory Access Protocol | 轻量级目录访问协议 |
 | **TLS** | Transport Layer Security | 传输层安全协议 |
 | **mTLS** | Mutual TLS | 双向 TLS 认证 |
+| **[SPIFFE](/docs/protocols/spiffe/)** | Secure Production Identity Framework for Everyone | 为工作负载签发 SPIFFE ID 与 SVID 的身份标准 |
 | **[PKCE](/docs/protocols/oauth2-authorization-code-pkce/)** | Proof Key for Code Exchange | OAuth 2.0 授权码增强（RFC 7636） |
 | **[DPoP](/docs/protocols/oauth2-dpop/)** | Demonstrating Proof of Possession | Token 持有证明（RFC 9449） |
 | **[SLO](/docs/core-capabilities/sso-single-sign-on/)** | Single Logout | 单点登出 |
