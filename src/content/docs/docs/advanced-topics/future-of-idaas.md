@@ -1,11 +1,12 @@
 ---
 title: "DID 与 VC 改变去中心化身份的信任模型"
-description: "DID、可验证凭证与区块链身份技术详解：探索去中心化身份如何从根本上改变 IDaaS 的信任模型与数据主权"
+description: "DID 与 VC 定义标识和凭证数据。OpenID4VCI 用 OAuth 2.0 签发凭证，OpenID4VP 向钱包请求出示。两份协议都不替代企业 IAM、SSO 或授权策略。"
 date: 2024-05-04T00:00:00+08:00
 sidebar:
   order: 54
 ---
 
+本页讲 DID 与 VC 的数据模型。钱包从签发方取凭证走 OpenID4VCI，验证方请求出示走 OpenID4VP。OAuth 2.0 的授权模式和令牌见 [OAuth 2.0 用授权模式签发和约束令牌](/docs/protocols/oauth2-deep-dive/)。
 
 ## 当前身份模型的根本缺陷
 
@@ -39,7 +40,7 @@ IdP 是必需的中间人              没有必需的中间人
 
 ## DID（Decentralized Identifier，去中心化标识符）
 
-DID 是 W3C 推荐标准（DID Core 1.0，2021 年成为 W3C Recommendation），是一种新型的全球唯一标识符，不由任何中心机构签发。
+DID 是 W3C 推荐标准（DID Core 1.0，2022-07-19 成为 W3C Recommendation），是一种新型的全球唯一标识符，不由任何中心机构签发。
 
 ### DID 的格式
 
@@ -158,6 +159,30 @@ VC 是物理世界凭证（护照、驾照、学位证）的数字等价物：
 }
 ```
 
+## 数据模型不管签发和出示怎么走网
+
+[DID Core 1.0](https://www.w3.org/TR/did-1.0/) 的摘要写明，这份规范规定的是 DID 语法、数据模型、核心属性、序列化表示、DID 操作，以及把 DID 解析成资源的过程。钱包怎么向签发方取回凭证，不在这份规范里。
+
+[VC Data Model 2.0](https://www.w3.org/TR/vc-data-model-2.0/) 的摘要写明，它描述可验证凭证的数据模型、防篡改方式，以及签发方、持有者、验证者三方生态。凭证长什么样、出示物长什么样，停在这份规范。验证方怎么在网上向钱包要出示，也不在这份规范里。
+
+这两步由 OpenID 基金会的两份 Final 规范补上。本页只划边界，不列端点清单。
+
+[OpenID for Verifiable Credential Issuance 1.0](https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html)（2025-09-16 Final）的摘要是：“This specification defines an API for the issuance of Verifiable Credentials.” 引言写明：“This specification defines an OAuth-protected API for the issuance of Verifiable Credentials.” 凭证格式可以是 IETF SD-JWT VC、ISO mdoc、W3C VCDM 等。格式定义本身不在这份规范范围里；规范提供 Credential Format Profiles。
+
+访问这套 API 用 OAuth 2.0 授权：“the Wallet uses OAuth 2.0 to obtain authorization to receive Verifiable Credentials.” 钱包在这里是 OAuth 2.0 Client，Credential Issuer 作为 Resource Server。流程包括 Authorization Code Flow 和 Pre-Authorized Code Flow。签发完成后，这份规范停住。出示不归它管。
+
+[OpenID for Verifiable Presentations 1.0](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html)（2025-07-09 Final）的摘要是：“This specification defines a protocol for requesting and presenting Credentials.” 引言：“This specification defines a mechanism on top of OAuth 2.0 for requesting and delivering Presentations of Credentials.”
+
+验证方（Verifier）向钱包发 Authorization Request，请求里带 DCQL 查询；钱包返回 `vp_token`。Overview 写明结果是 Presentation，不是 Access Token：“the result of an OpenID4VP interaction is one or more Verifiable Presentations and/or Presentations instead of an Access Token.” 同设备和跨设备流程都有。规范同时写明 OpenID4VP 是框架，互操作需要 profiling。它可以和 SIOPv2 组合，也有 Digital Credentials API 附录。出示完成后停住。签发不归它管。
+
+| 层 | 管什么 | 停在哪 |
+| --- | --- | --- |
+| DID Core / VC Data Model | 标识、凭证和出示的数据 | 不规定钱包如何取凭证、验证方如何要出示 |
+| OpenID4VCI 1.0 | 钱包用 OAuth 2.0 向 Credential Issuer 取凭证 | 停在签发 |
+| OpenID4VP 1.0 | 验证方向钱包请求出示，收回 VP Token | 停在出示 |
+
+两份 OpenID 规范都不替代企业 IAM、SSO 或授权策略。员工登录、会话、角色和策略仍走现有身份提供方与授权模型。
+
 ## 关键特性
 
 ### 选择性披露（Selective Disclosure）
@@ -182,14 +207,14 @@ VC 可以设置有效期，过期后需要签发者重新签发。
 
 ## 欧盟 eIDAS 2.0 与 EUDI Wallet
 
-欧盟已通过 eIDAS 2.0 法规（Regulation (EU) 2024/2980，对 910/2014 的修订）推动数字身份钱包（EUDI Wallet）的普及，并分阶段强制公私部门接受。要求：
+欧盟已通过 eIDAS 2.0 法规（[Regulation (EU) 2024/1183](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401183)，修订 Regulation (EU) No 910/2014）推动数字身份钱包（EUDI Wallet）。要求包括：
 
 - 每个成员国提供数字身份钱包
 - 钱包能存储和出示可验证凭证
 - 公私部门都必须接受 EUDI Wallet
 - 隐私和选择性披露是核心要求
 
-这对于 IDaaS 产业的影响深远——一旦政府支持的数字身份钱包普及，许多传统的认证场景将被重塑。
+EUDI Wallet 的 [Architecture and Reference Framework](https://eudi.dev/latest/main/05-data-model-and-data-exchange-protocols/) 第 5.8 节写明，PID 和 attestation 的签发走 OpenID4VCI。第 5.7.1 节写明，近场出示走 ISO/IEC 18013-5；远程出示可以走 OpenID4VP，也可以走 ISO/IEC 18013-7。OpenID4VP 本身是框架，ARF 要求用 HAIP 这类 profile 才能互操作。本页不把这两份协议写成中国落地路径。中国落地约束见 [中国落地要单独核对等保、信创和工作入口](/docs/advanced-topics/china-landing-constraints/)。
 
 ## 对 IDaaS 的影响
 
@@ -214,7 +239,7 @@ VC 可以设置有效期，过期后需要签发者重新签发。
 ## 当前挑战
 
 1. **用户体验**：管理私钥对普通用户来说仍然困难
-2. **标准化仍在演进**：DID Core 1.0（2021 Recommendation）、VC Data Model 1.1（2022）与 2.0（2024 Recommendation）核心已成正式推荐标准；而选择性披露、BBS、状态机制、可验证凭证 API 等配套规范仍在演进
+2. **配套规范并不齐步**：DID Core 1.0（2022-07-19 Recommendation）、VC Data Model 1.1（2022-03-03）与 2.0（2025-05-15 Recommendation）已是正式推荐标准。OpenID4VCI 1.0 与 OpenID4VP 1.0 已是 Final。选择性披露、BBS、状态机制等配套规范仍在演进
 3. **恢复机制**：设备丢失后如何安全地恢复身份？
 4. **法规合规**：GDPR 的被遗忘权与区块链的不可篡改性之间的矛盾
 5. **大规模采用**：从"早期采用者"到"主流"还有很长的路
@@ -235,4 +260,4 @@ VC 可以设置有效期，过期后需要签发者重新签发。
 
 ## 本页停在哪
 
-本页停在 DID、VC 和去中心化身份的信任模型。下一页读 [零信任 IAM 架构](/docs/advanced-topics/zero-trust-identity/)。
+本页停在 DID、VC 的数据模型，以及 OpenID4VCI 签发、OpenID4VP 出示各停在哪。下一页读 [零信任 IAM 架构](/docs/advanced-topics/zero-trust-identity/)。
