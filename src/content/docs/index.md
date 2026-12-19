@@ -30,6 +30,7 @@ lastmod: 2026-12-19T00:00:00+08:00
 | 授权参数不能出现在浏览器 URL 和网关日志里？ | [PAR](/docs/solution-blogs/keycloak-par-pushed-authorization-requests/)：错误码、客户端支持与回滚 |
 | RBAC 够用吗？何时需要 ABAC 或 ReBAC？ | [授权模型](/docs/advanced-topics/authorization-models/) |
 | 多租户怎么设计账号体系？ | [集成模式](/docs/implementation/integration-patterns/) · [身份生命周期](/docs/fundamentals/identity-lifecycle/) |
+| 入职要建号、离职要回收，用户供应从哪读？ | 阶段见 [身份生命周期](/docs/fundamentals/identity-lifecycle/)；协议见 [SCIM](/docs/protocols/scim-protocol/)；配置与失败路径见 [SCIM 实战](/docs/solution-blogs/iam-scim-provisioning-guide/) |
 | 零信任是什么，怎么落地？ | [零信任](/docs/advanced-topics/zero-trust-identity/) |
 | 等保和 ISO 27001 对身份系统有什么要求？ | [审计与合规](/docs/core-capabilities/audit-and-compliance/) |
 

@@ -1,16 +1,17 @@
 ---
 title: "SCIM 2.0 是跨域身份同步标准"
-description: "SCIM 2.0：企业 IAM 用户生命周期管理、身份自动同步、服务端与客户端实现，覆盖从 HR 到 IdP 的全链路同步场景"
+description: "SCIM 2.0 用 User、Group 和 REST 操作做跨域身份同步。阶段见身份生命周期；配置与失败路径见 SCIM 实战。它不代替登录，也不等于 Token 吊销。"
 date: 2024-02-05T00:00:00+08:00
-lastmod: 2026-07-14T23:05:00+08:00
+lastmod: 2026-12-19T00:00:00+08:00
 sidebar:
   order: 27
 ---
 
+本页写 SCIM 2.0 如何用 User / Group 资源和 REST 操作做跨域身份同步。身份从创建到注销有哪些阶段，见 [身份生命周期从创建管到注销](/docs/fundamentals/identity-lifecycle/)。Keycloak 与应用怎么配、失败时看什么，见 [SCIM 实战写供应配置与失败路径](/docs/solution-blogs/iam-scim-provisioning-guide/)。SCIM 同步的是目标系统里的资源状态，不代替登录协议，也不等于会话或 Token 已被吊销。
 
 ## 为什么需要 SCIM？——IAM 用户生命周期的标准化
 
-在企业 IAM（身份与访问管理）体系中，OAuth 2.0 和 OIDC 解决了认证和授权问题，SAML 解决了联邦 SSO 问题，但它们都没有回答一个 IAM 核心问题：如何标准化地创建、更新和删除用户？SCIM 正是 IAM 用户生命周期管理的标准答案——它把"入职创建账号 → 调岗修改权限 → 离职回收身份"这一整套 IAM 流程变成了标准化的 REST API。
+在企业 IAM（身份与访问管理）体系中，OAuth 2.0 和 OIDC 解决了认证和授权问题，SAML 解决了联邦 SSO 问题，但它们都没有回答一个 IAM 核心问题：如何标准化地创建、更新和删除用户？SCIM 把跨系统的用户创建、更新和停用收成一套 REST API。阶段怎么划分，见 [身份生命周期从创建管到注销](/docs/fundamentals/identity-lifecycle/)；这里只写同步协议。
 
 在 SCIM 出现之前，每个系统都有自己的用户 API：
 
@@ -358,7 +359,7 @@ SCIM 同样用于离职用户的清理：
 
 ## SCIM 用户生命周期管理实践
 
-SCIM 的价值不只在于标准化 API，更在于它能够将身份生命周期的关键动作系统化。结合[身份生命周期管理](/docs/fundamentals/identity-lifecycle/)的生命周期模型，下面把 SCIM 操作映射到每个阶段。
+SCIM 的价值不只在于标准化 API，更在于它能够将身份生命周期的关键动作系统化。结合[身份生命周期从创建管到注销](/docs/fundamentals/identity-lifecycle/)的阶段模型，下面把 SCIM 操作映射到每个阶段。
 
 ### 生命周期与 SCIM 操作对照
 
@@ -433,7 +434,7 @@ SCIM 协议本身不定义同步频率。常见实现中，上游系统在数据
 
 SCIM 规范没有规定，但生产环境应该做。理想方案是 IDaaS 在收到 SCIM `DELETE` 后，通过内部事件总线触发下游应用的用户清理。最低限度也要记录审计日志。
 
-> **实践指南**：关于 SCIM 在企业 IAM 中的落地部署、Keycloak SCIM 插件配置、Azure AD SCIM 集成和常见排错，参阅 [IAM SCIM 用户自动配置实战](/docs/solution-blogs/iam-scim-provisioning-guide/)。
+> **实践指南**：关于 SCIM 在企业 IAM 中的落地部署、Keycloak SCIM 插件配置、Azure AD SCIM 集成和常见排错，参阅 [SCIM 实战写供应配置与失败路径](/docs/solution-blogs/iam-scim-provisioning-guide/)。
 
 ## IAM 用户生命周期小结
 

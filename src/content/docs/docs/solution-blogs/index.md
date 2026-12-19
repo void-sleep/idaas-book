@@ -1,6 +1,6 @@
 ---
 title: "解决方案"
-description: "可复现的配置、验证与回滚笔记，覆盖网关、联邦、权限、Passkey 和生产运维。"
+description: "解决方案部分入口：可复现的配置、验证与回滚笔记，覆盖网关、联邦、权限、SCIM 供应、Passkey 和生产运维。"
 sidebar:
   order: 55
   collapsed: true
@@ -47,7 +47,7 @@ sidebar:
 | [IAM 最小权限原则落地指南 — 从理论到 Keycloak 实战](/docs/solution-blogs/iam-least-privilege-guide/) | Least Privilege、权限反模式、JIT 提权、角色粒度分层、Keycloak 权限审计、等保最小权限要求 |
 | [Keycloak 条件认证与 Step-Up 实战 — 按角色/IP/场景分级认证](/docs/solution-blogs/keycloak-conditional-step-up-auth/) | Authentication Flow、条件 OTP、角色分级 MFA、IP 位置条件、Step-Up 二次认证、LoA 认证级别 |
 | [Passkey / WebAuthn / FIDO2 IAM 企业落地指南 — Keycloak 无密码认证从配置到生产](/docs/solution-blogs/keycloak-passkey-webauthn/) | FIDO2 注册认证 Mermaid 流程图解、Keycloak Passkey 配置、Conditional UI 自动填充、CTAP 认证器管理、企业恢复策略与常见踩坑 |
-| [IAM SCIM 用户自动配置实战 — 从 HR 到应用的全链路身份同步](/docs/solution-blogs/iam-scim-provisioning-guide/) | IAM 自动化供应、Joiner-Mover-Leaver、HR→IdP→应用全链路同步、Keycloak SCIM 插件、Azure AD SCIM、常见排错 |
+| [SCIM 实战写供应配置与失败路径](/docs/solution-blogs/iam-scim-provisioning-guide/) | IAM 自动化供应、Joiner-Mover-Leaver、HR→IdP→应用全链路同步、Keycloak SCIM 插件、Azure AD SCIM、常见排错 |
 | [Keycloak 生产环境完整部署路线图 — 从零到高可用](/docs/solution-blogs/keycloak-production-roadmap/) | 从零到高可用全景路线：部署方式选型、数据库、反向代理、集群、监控、备份、安全加固、运维巡检八步走 |
 | [IAM 多协议身份映射：OIDC、SAML 与 OAuth](/docs/solution-blogs/iam-multi-protocol-integration/) | IAM 多协议架构、OIDC+SAML 共存、sub/NameID 统一、跨协议 SSO 会话、SAML 证书轮换、协议桥接排错 |
 | [OAuth 2.0 设备授权流程（Device Authorization Grant）IAM 实战指南](/docs/solution-blogs/oauth2-device-authorization-grant/) | RFC 8628、CLI 工具 SSO 登录、Device Code Flow 原理与 Mermaid 时序图、Keycloak Device Flow 配置、Public Client 安全考量 |

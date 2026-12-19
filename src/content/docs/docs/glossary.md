@@ -1,5 +1,5 @@
 ---
-title: "IDaaS 核心术语速查表 — IAM、OAuth、OIDC、SAML、SCIM 术语解释"
+title: "术语表：IAM、OAuth、OIDC、SAML 与 SCIM"
 description: "IDaaS 核心术语速查表：IAM、OAuth 2.0、OIDC、SAML、SCIM、JWT、PKCE 等身份与访问管理领域关键术语的中英文定义与简短解释"
 date: 2024-05-05T00:00:00+08:00
 sidebar:
@@ -73,6 +73,9 @@ sidebar:
 |-----|------|------|
 | **[IAM](/docs/fundamentals/what-is-iam/)** | Identity and Access Management | 身份与访问管理 |
 | **[IDaaS](/docs/fundamentals/what-is-idaas/)** | Identity as a Service | 身份即服务 |
+| **[身份生命周期](/docs/fundamentals/identity-lifecycle/)** | Identity Lifecycle | 身份从创建、变更、暂停到注销的阶段；不是 SCIM 报文，也不是产品配置 |
+| **[用户供应](/docs/fundamentals/identity-lifecycle/)** | Provisioning | 把账号建到目标系统并随后变更、停用。阶段见身份生命周期；协议见 [SCIM](/docs/protocols/scim-protocol/)；配置见 [SCIM 实战](/docs/solution-blogs/iam-scim-provisioning-guide/) |
+| **[JIT Provisioning](/docs/fundamentals/identity-lifecycle/)** | Just-In-Time Provisioning | 用户首次登录时才在依赖方创建本地账户；和认证与授权里的 JIT 临时提权不是同一件事 |
 | **[IdP](/docs/protocols/saml2/)** | Identity Provider | 身份提供方 |
 | **[SP](/docs/protocols/saml2/)** | Service Provider | 服务提供方（依赖 IdP 的应用） |
 | **[RP](/docs/protocols/openid-connect/)** | Relying Party | OIDC 中的依赖方（同 SP） |
