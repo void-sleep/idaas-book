@@ -22,6 +22,7 @@ sidebar:
 - [SPIFFE 给工作负载签发可验证身份](/docs/protocols/spiffe/)
 - [AuthZEN 用标准接口询问授权决策](/docs/protocols/authzen/)
 - [SSF 传递安全事件，CAEP 不代替会话吊销](/docs/protocols/shared-signals-caep/)
+- [PAR 改授权请求投递，JAR 签请求，JARM 封装响应](/docs/protocols/par-jar-jarm/)
 
 协议怎么选，见 [IAM 认证协议选型：OAuth、OIDC、SAML、LDAP、SCIM](/docs/advanced-topics/iam-protocol-selection-guide/)。本页只列入口，不展开各协议细节。
 

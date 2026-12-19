@@ -1,8 +1,8 @@
 ---
 title: "Keycloak PAR 实战：IAM 授权请求参数不该出现在浏览器 URL 里"
-description: "IAM 授权请求加固实战：RFC 9126 PAR 在 Keycloak 26.x 的两种强制方式（客户端 require.pushed.authorization.requests 与 fapi-2 profile 的 secure-par-content）、request_uri 60 秒有效期与消费时机、打开 Require PAR 后 oauth2-proxy / Dex / kube-apiserver 的报错定位与回滚。"
+description: "Keycloak 26.x 强制 PAR 的两种开关、request_uri 何时失效，以及打开 Require PAR 后 oauth2-proxy 等客户端的报错与回滚。"
 date: 2026-09-13T23:00:00+08:00
-lastmod: 2026-09-13T23:00:00+08:00
+lastmod: 2026-12-19T00:00:00+08:00
 sidebar:
   order: 81
 ---
@@ -14,45 +14,13 @@ sidebar:
 - 你在 Keycloak 客户端 Advanced settings 里打开了 **Pushed Authorization Request Required**，然后 oauth2-proxy、Dex 上游、kube-apiserver 的 OIDC 认证接连失败，用户被弹回应用并带上 `error=invalid_request&error_description=Pushed Authorization Request is only allowed.`
 - 另一个方向的误判：以为「客户端用了 PAR」就等于「参数不会被篡改」，但客户端仍然把 `state`、`kc_idp_hint` 拼在授权 URL 上发出去——参数一旦走到前置通道，谁改的都不好查。
 
-本文只回答 PAR 落地时的四个具体问题：在 Keycloak 上怎么开、开完哪些集成方会断、报错怎么区分是谁拦的、怎么退回去。OAuth 2.0 授权码流程与 PKCE 的基础机制不在这里重复，见文末相关章节。
+本文只回答 PAR 落地时的四个具体问题：在 Keycloak 上怎么开、开完哪些集成方会断、报错怎么区分是谁拦的、怎么退回去。PAR、JAR、JARM 各自改哪一段消息，见 [PAR 改授权请求投递，JAR 签请求，JARM 封装响应](/docs/protocols/par-jar-jarm/)。OAuth 2.0 授权码流程与 PKCE 的基础机制不在这里重复，见文末相关章节。
 
 适用：Keycloak 26.x（本文基线 26.7.x，源码结论取自 `keycloak/keycloak` `main` 分支，核查日期 2026-09-13）；FAPI 2.0、金融、政企等保这类要求授权请求完整性保护的项目。
 
 不适用：无法改造的第三方 SaaS 回调（绝大多数不支持 PAR，见下文「谁还不支持 PAR」）；纯 client credentials / service account 场景——没有前端授权请求，PAR 不参与；以及只想「让 URL 短一点」的诉求，那属于工程洁癖，不值得为它牺牲集成兼容性。
 
-## PAR 改变了什么
-
-RFC 9126 把一次授权请求拆成两段，前端只留一个不透明引用：
-
-```mermaid
-sequenceDiagram
-    participant C as 客户端后端
-    participant B as 浏览器
-    participant KC as Keycloak
-    participant API as 资源服务
-
-    Note over C,KC: 第一段：后通道（需要客户端认证）
-    C->>KC: 1. POST /realms/{realm}/protocol/openid-connect/ext/par/request<br/>response_type, client_id, redirect_uri, scope, state,<br/>code_challenge, kc_idp_hint...
-    Note over KC: 2. 认证客户端 + 立即校验 redirect_uri / scope / PKCE 参数
-    KC->>C: 3. 201 { request_uri: "urn:ietf:params:oauth:request_uri:...",<br/>expires_in: 60 }
-    C->>B: 4. 302 到授权端点，query 只带 client_id + request_uri
-    B->>KC: 5. GET /protocol/openid-connect/auth?client_id=...&request_uri=...
-    Note over KC: 6. 取出 PAR 条目，参数以它为准
-    KC->>B: 7. 登录页 / 已完成登录则直接 302 回 redirect_uri
-    B->>C: 8. code + state
-    C->>KC: 9. POST /token (code, code_verifier)
-    KC->>C: 10. ID Token / Access Token / Refresh Token
-    C->>API: 11. 带 Access Token 调用
-```
-
-关键点看图：
-
-- **第 1-3 步是一次「先验后放」**：`redirect_uri`、`scope`、`code_challenge` 这些参数在用户还没看到登录页之前就被校验过一次。参数非法时错误直接返回给客户端后端，浏览器连跳转都不会发生——这比「用户登录完再报错」的体验和排查成本都低得多。
-- **第 4-5 步是 PAR 唯一的目的**：前端通道只承载 `client_id` 和不透明引用，参数没有落进 URL、Referer、浏览器历史和代理日志的机会。
-- **第 6 步是语义变化最容易被忽略的地方**：授权端点上的参数以 PAR 条目为准，而不是以 query 为准。所以「改一下 URL 参数再刷一次」这类操作在 PAR 下不再有意义——这正是防篡改的实际机制。
-- **第 9-10 步的 PKCE 不受影响**：`code_verifier` 是 token 请求阶段的参数，从来不走前端通道。
-
-三个典型采用场景：多 IdP/多租户下必须钉住 `kc_idp_hint` 与 `scope` 的场景；授权参数被 RAR（`authorization_details`）、多 resource 撑长、逼近 URL 长度上限的场景；前置代理会把完整 query 写进访问日志、而参数本身属于合规敏感信息的场景。反过来，如果这三条都不成立，PAR 带来的收益有限，先别动。
+PAR 把授权请求改到后通道提交，浏览器只带 `client_id` 和 `request_uri`。它不签名请求，也不替代 PKCE。JAR 和 JARM 分别保护请求对象和授权响应。这些边界见 [PAR / JAR / JARM 协议页](/docs/protocols/par-jar-jarm/)。下面只写 Keycloak 上怎么开、怎么验、失败时看到什么。
 
 ## Keycloak 端：两种强制方式，报错完全不同
 
@@ -202,8 +170,10 @@ PAR 需要客户端库改造，而「在 Keycloak 侧打开开关」是零成本
 
 ## 与 PKCE / JAR / DPoP 的三个组合边界
 
-1. **PAR + JAR**：PAR 阶段可以携带 Request Object，且 Request Object 内的参数优先于 PAR 请求体里的同名参数。但 Keycloak 会把客户端的 *Request Object Required* 设置也应用到 PAR 端点上，`request only` 会导致 PAR 请求被拒——合法的组合值是 `request or request_uri`。RFC 9126 §2.1 只禁止 `request_uri` 出现在 PAR 里，没有禁止 `request`。
-2. **PAR + PKCE**：仍然必须。FAPI 1.0 Baseline profile 通过 `pkce-enforcer`（`auto-configure: true`）强制 S256；FAPI 2.0 的四个 profile 同样带 PKCE。PAR 让授权请求被提前校验，但攻击者仍可能读取提交到授权端点的内容，PKCE 拦的是授权码被截获后的兑换——两者攻击面不同，不能互替。PKCE 的完整生命周期见 [OAuth 2.0 授权码流程与 PKCE](/docs/protocols/oauth2-authorization-code-pkce/)。
+PAR、JAR、JARM 和 PKCE 各自改哪一段，见 [PAR / JAR / JARM 协议页](/docs/protocols/par-jar-jarm/)。Keycloak 上还要单独核对下面三条。
+
+1. **PAR + JAR**：PAR 阶段可以携带 Request Object。Keycloak 会把客户端的 *Request Object Required* 设置也应用到 PAR 端点上，`request only` 会导致 PAR 请求被拒——合法的组合值是 `request or request_uri`。RFC 9126 §2.1 只禁止 `request_uri` 出现在 PAR 里，没有禁止 `request`。
+2. **PAR + PKCE**：Keycloak 的 FAPI 1.0 Baseline profile 通过 `pkce-enforcer`（`auto-configure: true`）强制 S256；FAPI 2.0 的四个 profile 同样带 PKCE。打开 PAR 之后仍要带 `code_challenge`，换 token 时仍要交 `code_verifier`。PKCE 的完整生命周期见 [OAuth 2.0 授权码流程与 PKCE](/docs/protocols/oauth2-authorization-code-pkce/)。
 3. **PAR + DPoP**：PAR 请求带了 DPoP Proof 时，公钥指纹（`jkt`）会被写进 PAR 条目，后续授权与 token 请求必须使用同一密钥，否则报 `DPoP Proof public key thumbprint does not match dpop_jkt.`。也就是说 PAR 里的密钥绑定会成为整条链路的锚点——「入口 DPoP」这件事只有在换手环节（token exchange 等）不破坏绑定语义时才成立。
 
 三个边界之外补一条版本边界：`kc_idp_hint` 26.6.0 起支持随 PAR 传递（keycloak PR #47244），`acr_values` 到 2026-04 的 upstream 讨论为止仍未随 PAR 透传。做多 IdP 路由的团队在升级前应该把这两条分别验证，而不是笼统写「26.7 支持 PAR」。
@@ -219,7 +189,7 @@ PAR 需要客户端库改造，而「在 Keycloak 侧打开开关」是零成本
 
 ### Q1：IAM 里 PAR 和 PKCE 能互相替代吗？
 
-不能。PKCE 保护的是授权码从授权端点回到应用这段（防截获后兑换），PAR 保护的是授权请求参数从应用走到授权服务器这段（防篡改、防泄漏）。两者解决不同的前置通道问题，FAPI 2.0 与 Keycloak 的 fapi-2 profile 都是同时要求。
+不能。边界见 [PAR / JAR / JARM 协议页](/docs/protocols/par-jar-jarm/)。Keycloak 的 fapi-2 profile 同时要求 PAR 和 PKCE。
 
 ### Q2：Keycloak 启用 PAR 需要开 feature 吗？
 
@@ -239,6 +209,7 @@ PAR 需要客户端库改造，而「在 Keycloak 侧打开开关」是零成本
 
 ## 相关章节
 
+- [PAR 改授权请求投递，JAR 签请求，JARM 封装响应](/docs/protocols/par-jar-jarm/)：三者各自改哪一段消息
 - [OAuth 2.0 授权码流程与 PKCE](/docs/protocols/oauth2-authorization-code-pkce/)：PAR 的下游环节，`code_verifier` 与 PKCE 生命周期
 - [OAuth 2.0 攻击面与防护](/docs/protocols/oauth2-attack-surface/)：前置通道参数篡改、redirect_uri 劫持的完整威胁模型
 - [OAuth 2.0 DPoP 深度解析](/docs/protocols/oauth2-dpop/)：sender-constrained token 与 PAR 的密钥绑定配合
@@ -258,4 +229,4 @@ PAR 需要客户端库改造，而「在 Keycloak 侧打开开关」是零成本
 
 ## 本页停在哪
 
-本页停在 PAR 的强制方式、request_uri 消费时机和回滚。下一页读 [Keycloak Token Exchange 实战](/docs/solution-blogs/keycloak-token-exchange/)。
+本页停在 Keycloak 上 PAR 的强制方式、request_uri 消费时机和回滚。协议设计见 [PAR / JAR / JARM](/docs/protocols/par-jar-jarm/)。下一页读 [Keycloak Token Exchange 实战](/docs/solution-blogs/keycloak-token-exchange/)。
