@@ -167,28 +167,27 @@ graph TD
 
 ### Google BeyondCorp
 
-Google 的零信任实现（BeyondCorp，2014–2017 系列论文）：
+BeyondCorp 是 Google 把企业应用从特权内网搬到互联网上的做法。Rory Ward 与 Betsy Beyer 在 2014 年 12 月的 *;login:* 文章 [BeyondCorp: A New Approach to Enterprise Security](https://www.usenix.org/publications/login/dec14/ward) 里写明：边界一旦被突破，攻击者就能相对容易地进入公司的特权内网；Google 的做法是去掉对特权内网的要求，把企业应用迁到互联网。同一篇还写明：内部网络应被当成和公共互联网一样危险，并按这个假设来建企业应用。
 
-- 不再依赖内网 VPN
-- 通过访问代理（Access Proxy，PEP）在公共网络上以用户与设备身份做访问决策，全程加密
-- 基于设备和用户身份的访问控制
+访问不再按用户所在网络给隐式信任。论文写明：访问只取决于设备凭证和用户凭证，不管用户在企业办公网、家庭网络，还是酒店或咖啡店。对企业资源的访问要完成认证、授权，并基于设备状态和用户凭证加密。员工可以从任意网络工作，不必再靠传统 VPN 进入特权网络。
+
+Barclay Osborn、Justin McWilliams、Betsy Beyer 与 Max Saltonstall 在 2016 年春季的 *;login:* 文章 [BeyondCorp: Design to Deployment at Google](https://storage.googleapis.com/gweb-research2023-media/pubtools/pdf/44860.pdf) 里把同一原则写成：BeyondCorp 不按用户的物理位置或来源网络给服务开门；访问策略依据设备、设备状态及其关联用户。内部网络和外部网络都被当成完全不可信。
+
+请求先到面向互联网的 Access Proxy。2014 年论文写明：Google 的企业应用通过这个代理同时暴露给外部和内部客户端，并在客户端与应用之间强制加密。代理按应用配置，做访问控制检查，检查通过后再把请求交给后端。应用域名在公共 DNS 里用 CNAME 指向这个代理。Access Proxy 在访问路径上执行决策，对应本页前面的 PEP。
+
+代理里的 Access Control Engine 按每次请求做服务级授权。输入包括用户、用户所属组、设备证书、设备清单里的设备信息，以及推断出的用户和设备信任等级。任一检查失败就拒绝。用户身份来自用户库、组库和外部化的 SSO；SSO 校验主凭证和第二因素，签发短时令牌。设备要先出现在设备清单里，才能拿到设备证书；证书用来标识设备，本身不单独授予访问权。设备信号从哪来、IAM 用什么，本页不展开。
+
+Google 没有一次切完。2014 年论文写的迁移是分阶段的：应用先同时从特权网络和 VPN 可达，再让外部和非特权网络走 Access Proxy，最后特权网络也改走代理。能判断的是：先让应用经过执行点，再收缩 VPN。
 
 ### 云原生零信任
 
-在 Kubernetes 环境中的零信任实践：
+Kubernetes 里，零信任要回答的是三处位置，不是一张 Ingress → Mesh → Pod 的箭头图。
 
-```
-[Ingress Gateway]
-       │
-       ▼
-[Service Mesh (Istio/Linkerd)]
-  ├── mTLS 自动加密
-  ├── 基于身份的授权策略
-  └── 流量监控
-       │
-       ▼
-[工作负载（Pod）]
-```
+入口网关是面向用户请求的一个 PEP。浏览器或外部客户端的 HTTP 请求先到 Ingress 或 API 网关；网关核对调用方，再决定是否把请求转进集群。没有登录页的 HTTP 应用，可以在这一层放网关。网关干什么、不干什么，见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/) 和 [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/)。
+
+集群内部，工作负载之间的身份靠双向 TLS（mTLS）出示，不靠 Pod IP。服务网格可以在 sidecar 或节点代理上终止 mTLS。工作负载怎么命名、怎么取回可验证身份，见 [SPIFFE 给工作负载签发可验证身份](/docs/protocols/spiffe/)。非人客户端和人的登录不是同一份身份，见 [机器身份证明非人客户端是谁，不是人的登录](/docs/core-capabilities/machine-identity/)。证书证明对端持有对应私钥，加密保护内容；证书不是会话，加密也不是认证。见 [密钥与证书证明来源和对端，不是会话本身](/docs/core-capabilities/keys-and-certificates/)。
+
+mTLS 核对完对端是谁之后，还要另做授权：这个工作负载能不能调用这条路径、这个方法。授权策略是单独的决策，不因为通道已经加密就自动允许。本页只写这三处位置。
 
 ## IAM 与零信任的交汇
 
@@ -236,35 +235,19 @@ graph LR
 
 ## 实施路线图
 
-零信任是一个旅程，不是一次项目：
+先判断缺的是哪一块，再决定下一步。月份区间帮不上忙。
 
-### 阶段 1：基础（0-6 个月）
+应用已经能走 OIDC 或 SAML 时，先立住 IdP、MFA，以及这些应用的 SSO。人怎么登录、怎么保持会话，见 [IAM 单点登录（SSO）架构模式、会话管理与跨域方案](/docs/core-capabilities/sso-single-sign-on/)。MFA 要求至少两类因素，见 [多因素认证要求至少两类不同因素](/docs/core-capabilities/multi-factor-authentication/)。
 
-- 部署 MFA（所有用户，优先管理员）
-- 盘点所有身份和资产
-- 建立基础的设备清单
+应用没有登录页、又必须从浏览器访问时，才在入口放网关 PEP。网关只拦 HTTP 入口，不替代 IdP。见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/) 和 [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/)。
 
-### 阶段 2：增强（6-18 个月）
+登录和入口立住之后，再收短令牌有效期，并留下认证与访问审计。密钥、令牌、会话怎么防护，见[安全实践](/docs/advanced-topics/security-best-practices/)。
 
-- 实现 SSO，减少密码使用
-- 部署设备信任（MDM 集成）
-- 网络微隔离
-- 开始身份审计
+登录、入口、短令牌和审计都立住之后，再把设备信号接进决策。按当前信号决定放行、拦截或加验，见[条件访问](/docs/advanced-topics/iam-conditional-access/)。设备信号从哪来，本页不展开。
 
-### 阶段 3：成熟（18-36 个月）
+人的访问路径能核对之后，再给工作负载签发身份，让服务间调用不再只看源 IP。见 [SPIFFE 给工作负载签发可验证身份](/docs/protocols/spiffe/) 和 [机器身份证明非人客户端是谁，不是人的登录](/docs/core-capabilities/machine-identity/)。
 
-- 实现自适应认证
-- 持续访问评估
-- 自动化权限管理（JIT Access）
-- 全面的审计和异常检测
-- 数据分类和标签
-
-### 阶段 4：优化（36 个月+）
-
-- AI/ML 驱动的异常检测
-- 自动化的策略优化
-- 无密码认证
-- 全链路身份可视化
+判断顺序是：先有可验证的人和应用登录，再补没有登录页的入口，再缩短令牌并留下审计，然后才是设备信号、条件访问和工作负载身份。缺前一步时，后一步没有可执行的输入。
 
 ## 常见误区
 
