@@ -33,7 +33,7 @@ export default defineConfig({
     starlight({
       title: 'IDaaS Book',
       description:
-        '面向架构师与平台工程师的中文 IDaaS / IAM 系统手册，覆盖 OAuth 2.0、OIDC、SAML、Keycloak 部署与零信任治理',
+        '中文 IDaaS / IAM 专业书籍：从身份基础与 OAuth、OIDC、SAML，写到单点登录、权限治理、安全与零信任落地。',
       logo: { src: './src/assets/logo.svg', alt: 'IDaaS Book', replacesTitle: false },
       favicon: '/favicon.svg',
       defaultLocale: 'root',

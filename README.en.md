@@ -9,19 +9,13 @@ A professional Chinese IDaaS / IAM book, from identity fundamentals and OAuth, O
 
 ---
 
-## What is this?
-
-An identity system is more than a login page. Where accounts come from, how authentication differs from authorization, how systems share a session, where permission boundaries sit, and how audit and security hold up in production are separate problems.
-
-The text starts with identity and access management fundamentals, then why OAuth, OIDC, SAML, and related protocols work the way they do, then SSO, multi-factor authentication, federation, audit, authorization models, security practice, and Zero Trust. Implementation is its own part and will keep expanding with the field. The book is not tied to a single product.
-
 ## Why this book
 
-Material on identity is scattered across protocol documents, product manuals, and troubleshooting notes. This book gathers fundamentals, protocols, capabilities, and production practice into one readable line, so the field is easier to grasp.
+Material on identity is scattered across protocol documents, product manuals, and troubleshooting notes. One readable line makes the field easier to grasp.
 
-The hard part of starting is the boundaries: authentication and authorization, OAuth and OIDC, SSO and federation. The text separates those questions and says where to begin.
+The hard part of starting is the boundaries: authentication and authorization, OAuth and OIDC, SSO and federation. The protocols need to be explained as designs, not only as fields. The text separates those questions and says where to begin and how to judge.
 
-In production the same problems return: choosing a path, configuring it, and diagnosing failures. Implementation, solution notes, and the blog record common approaches and failure paths, so readers can avoid the usual detours.
+An identity system is more than a login page. Accounts, sessions, authorization, and audit fail separately in production, and the same problems of selection, configuration, and diagnosis keep returning. Implementation is its own part and will keep expanding with the field. The book is not tied to a single product. Solution notes and the blog record common approaches and failure paths, so readers can avoid the usual detours.
 
 ## What it covers
 
