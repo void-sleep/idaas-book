@@ -176,7 +176,7 @@ Dex 日志对应一行 `login successful`，`groups=[k8s-users]`。没有 `group
 下面步骤没有在本机集群执行。kube-apiserver 仍可用旧的 OIDC 参数，issuer 必须等于 Dex discovery 里的值：
 
 ```text
---oidc-issuer-url=https://dex.example.com
+--oidc-issuer-url=https://dex.example.com/dex
 --oidc-client-id=kubernetes
 --oidc-username-claim=email
 --oidc-groups-claim=groups
@@ -195,7 +195,7 @@ users:
         args:
           - oidc-login
           - get-token
-          - --oidc-issuer-url=https://dex.example.com
+          - --oidc-issuer-url=https://dex.example.com/dex
           - --oidc-client-id=kubernetes
 ```
 
