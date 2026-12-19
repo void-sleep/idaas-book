@@ -9,7 +9,7 @@ sidebar:
 
 ## JWT 是什么
 
-**JWT（JSON Web Token，RFC 7519）** 是 IAM 领域最核心的数据格式之一。它不是认证协议，而是一种**紧凑的、URL 安全的令牌格式**，用于在双方之间传递声明（Claims）。OAuth 2.0 的 Access Token、OpenID Connect 的 ID Token 都使用 JWT 作为载体。
+**JWT（JSON Web Token，[RFC 7519](https://www.rfc-editor.org/rfc/rfc7519)）** 是 IAM 领域最核心的数据格式之一。它不是认证协议，而是一种**紧凑的、URL 安全的令牌格式**，用于在双方之间传递声明（Claims）。OAuth 2.0 的 Access Token、OpenID Connect 的 ID Token 都使用 JWT 作为载体。
 
 一句话理解：JWT 是一个**自包含的、可验证的 JSON 对象**——你把信息编码进去，接收方可以独立验证它的真实性和完整性，不需要回查颁发服务器。
 
@@ -68,7 +68,7 @@ graph TB
 
 | 字段 | 含义 | 说明 |
 |------|------|------|
-| `alg` | 签名算法 | RS256/ES256/HS256/EdDSA，**不允许 none** |
+| `alg` | 签名算法 | RS256/ES256/HS256/EdDSA；生产校验应拒绝 `none`（[RFC 8725](https://www.rfc-editor.org/rfc/rfc8725)） |
 | `typ` | 令牌类型 | 固定为 `JWT` |
 | `kid` | 密钥标识 | JWK Set 中的密钥 ID，用于密钥轮换时选择正确的公钥 |
 
@@ -76,21 +76,23 @@ graph TB
 
 存放声明（Claims），分为三类：
 
-**1. 注册声明**（Registered Claims，RFC 7519 §4.1）
+**1. 注册声明**（Registered Claims，[RFC 7519 §4.1](https://www.rfc-editor.org/rfc/rfc7519#section-4.1)）
+
+RFC 7519 写明：这些声明都不是在所有情况下强制使用或实现的。下表的「使用频率」是 IAM / OIDC 实践，不是 JWT 规范把它们定为必填。OIDC ID Token 对 `iss`、`sub`、`aud`、`exp`、`iat` 另有 REQUIRED 要求（[OpenID Connect Core 1.0 §2](https://openid.net/specs/openid-connect-core-1_0.html#IDToken)）。
 
 | 声明 | 全称 | 含义 | 使用频率 |
 |------|------|------|---------|
-| `iss` | Issuer | 签发者 URL | **必填** |
-| `sub` | Subject | 主体标识（用户 ID） | **必填** |
-| `aud` | Audience | 目标接收方（Client ID 或 URL 数组） | **必填** |
-| `exp` | Expiration | 过期时间（Unix 时间戳） | **必填** |
-| `iat` | Issued At | 签发时间 | **必填** |
+| `iss` | Issuer | 签发者 URL | IAM / OIDC 实践中通常必验 |
+| `sub` | Subject | 主体标识（用户 ID） | IAM / OIDC 实践中通常必验 |
+| `aud` | Audience | 目标接收方（Client ID 或 URL 数组） | IAM / OIDC 实践中通常必验 |
+| `exp` | Expiration | 过期时间（Unix 时间戳） | IAM / OIDC 实践中通常必验 |
+| `iat` | Issued At | 签发时间 | IAM / OIDC 实践中通常必验 |
 | `nbf` | Not Before | 生效时间 | 按需 |
 | `jti` | JWT ID | 唯一标识，防重放 | 推荐 |
 
-**2. 公开声明**（Public Claims）：在 IANA JWT Claims Registry 注册的声明，如 `name`、`email`、`email_verified`。
+**2. 公开声明**（Public Claims，RFC 7519 §4.2）：在 IANA JWT Claims Registry 注册的声明，如 `name`、`email`、`email_verified`。
 
-**3. 私有声明**（Private Claims）：自定义声明，如 `groups`、`roles`、`tenant_id`。需在双方协商命名空间。
+**3. 私有声明**（Private Claims，RFC 7519 §4.3）：自定义声明，如 `groups`、`roles`、`tenant_id`。需在双方协商命名空间。
 
 ```json
 {
@@ -162,9 +164,9 @@ JWT 本身只定义了令牌格式，实际工程中常与以下规范组合使�
 
 | 规范 | RFC | 作用 | 类比 |
 |------|-----|------|------|
-| **JWS** | RFC 7515 | JSON Web Signature——给 JWT **签名**，保证完整性和来源 | 信封上的火漆印章 |
-| **JWE** | RFC 7516 | JSON Web Encryption——给 JWT **加密**，保证机密性 | 不透明的加密信封 |
-| **JWK** | RFC 7517 | JSON Web Key——描述密钥的 JSON 格式 | 公钥的标准化名片 |
+| **JWS** | [RFC 7515](https://www.rfc-editor.org/rfc/rfc7515) | JSON Web Signature——给 JWT **签名**，保证完整性和来源 | 信封上的火漆印章 |
+| **JWE** | [RFC 7516](https://www.rfc-editor.org/rfc/rfc7516) | JSON Web Encryption——给 JWT **加密**，保证机密性 | 不透明的加密信封 |
+| **JWK** | [RFC 7517](https://www.rfc-editor.org/rfc/rfc7517) | JSON Web Key——描述密钥的 JSON 格式 | 公钥的标准化名片 |
 
 ```mermaid
 graph TB
@@ -190,19 +192,19 @@ graph TB
 
 ### 1. alg=none 攻击
 
-**原理**：如果服务器接受 `"alg": "none"`，攻击者可以绕过签名验证，伪造任意 Payload。
+**原理**：如果服务器接受 `"alg": "none"`，攻击者可以绕过签名验证，伪造任意 Payload（[RFC 7519 §6](https://www.rfc-editor.org/rfc/rfc7519#section-6)、[RFC 8725](https://www.rfc-editor.org/rfc/rfc8725)）。
 
-**防护**：验证代码中硬编码允许的算法白名单，拒绝 `none` 和不在白名单中的算法。
+**防护**：验证代码中硬编码允许的算法白名单，拒绝 `none` 和不在白名单中的算法（RFC 8725）。
 
 ### 2. 算法混淆攻击（HS256 → RS256）
 
-**原理**：服务器用 RS256 验证，但攻击者篡改 Header 为 `"alg": "HS256"`，用服务器的 RSA 公钥作为 HMAC secret 伪造签名。如果服务器用 HS256 逻辑去验证（公钥当 secret 用），验证通过。
+**原理**：服务器用 RS256 验证，但攻击者篡改 Header 为 `"alg": "HS256"`，用服务器的 RSA 公钥作为 HMAC secret 伪造签名。如果服务器用 HS256 逻辑去验证（公钥当 secret 用），验证通过（[RFC 8725](https://www.rfc-editor.org/rfc/rfc8725)）。
 
 **防护**：使用支持 `alg` 白名单的 JWT 库（如 `jjwt`、`PyJWT`），明确指定期望的算法；不要从 Token Header 自动推断算法。
 
 ### 3. kid 注入
 
-**原理**：`kid` 指向 `/dev/null` 或外部 URL，诱导服务器用空文件或攻击者控制的密钥来验证。
+**原理**：`kid` 指向 `/dev/null` 或外部 URL，诱导服务器用空文件或攻击者控制的密钥来验证（[RFC 8725](https://www.rfc-editor.org/rfc/rfc8725)）。
 
 **防护**：只从 JWK Set 中读取 `kid`，不信任 Token Header 中的路径式 `kid`。
 
@@ -219,7 +221,7 @@ graph TB
 **防护**：
 - 尽量缩短 Access Token 有效期（15 分钟以内）
 - 使用 Refresh Token Rotation（每次刷新换新的 Refresh Token）
-- Token 绑定（Sender-Constrained Token）：DPoP（RFC 9449）或 mTLS
+- Token 绑定（Sender-Constrained Token）：DPoP（[RFC 9449](https://www.rfc-editor.org/rfc/rfc9449)）或 mTLS（[RFC 8705](https://www.rfc-editor.org/rfc/rfc8705)）
 
 ## Keycloak 中的 JWT 配置
 
@@ -319,7 +321,14 @@ oauth2-proxy 会验证 ID Token 中的 `aud` 字段。如果 Keycloak 客户端�
 - [OAuth 2.1 相比 OAuth 2.0 的变化](/docs/protocols/oauth2.1-changes/)——OAuth 2.1 对 JWT 使用的最新要求
 - [IAM 协议选型指南](/docs/advanced-topics/iam-protocol-selection-guide/)——在做认证协议选型决策
 - [IAM 会话管理](/docs/advanced-topics/iam-session-management/)——JWT 在 IAM 会话生命周期中的位置
-- RFC 7519 (JWT)、RFC 7515 (JWS)、RFC 7516 (JWE)、RFC 7517 (JWK)
+- [RFC 7519 — JSON Web Token](https://www.rfc-editor.org/rfc/rfc7519)
+- [RFC 7515 — JSON Web Signature](https://www.rfc-editor.org/rfc/rfc7515)
+- [RFC 7516 — JSON Web Encryption](https://www.rfc-editor.org/rfc/rfc7516)
+- [RFC 7517 — JSON Web Key](https://www.rfc-editor.org/rfc/rfc7517)
+- [RFC 7518 — JSON Web Algorithms](https://www.rfc-editor.org/rfc/rfc7518)
+- [RFC 8725 — JWT Best Current Practices](https://www.rfc-editor.org/rfc/rfc8725)
+- [RFC 6750 — Bearer Token Usage](https://www.rfc-editor.org/rfc/rfc6750)
+- [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html)
 
 ## 本页停在哪
 

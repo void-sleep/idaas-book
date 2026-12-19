@@ -20,7 +20,7 @@ App2: PUT /rest/user/create {"userName": "..."}
 App3: SOAP <CreateUser><Name>...</Name></CreateUser>
 ```
 
-**SCIM（System for Cross-domain Identity Management）** 就是为了结束这种混乱而生的标准。它由 IETF 制定，基础规范包括：**RFC 7642**（定义、概念与概述）、**RFC 7643**（Core Schema，含 User/Group 资源与 JSON 编码）、**RFC 7644**（Protocol，REST API 与 PATCH 语义）。需要注意，SCIM 规范仍在演进：**RFC 9865**（2025-10）更新 RFC 7643/7644，定义了基于游标的分页；**RFC 9967**（2026-05）更新 RFC 7643/7644，定义了基于 Security Event Token（SET）的异步安全事件交换。它们是可选的扩展能力，不代表每个现有 SCIM 服务端或连接器都已实现。
+**SCIM（System for Cross-domain Identity Management）** 就是为了结束这种混乱而生的标准。它由 IETF 制定，基础规范包括：**[RFC 7642](https://www.rfc-editor.org/rfc/rfc7642)**（定义、概念与概述）、**[RFC 7643](https://www.rfc-editor.org/rfc/rfc7643)**（Core Schema，含 User/Group 资源与 JSON 编码）、**[RFC 7644](https://www.rfc-editor.org/rfc/rfc7644)**（Protocol，REST API 与 PATCH 语义）。需要注意，SCIM 规范仍在演进：**[RFC 9865](https://www.rfc-editor.org/rfc/rfc9865)**（2025-10）更新 RFC 7643/7644，定义了基于游标的分页；**[RFC 9967](https://www.rfc-editor.org/rfc/rfc9967)**（2026-05）更新 RFC 7643/7644，定义了基于 Security Event Token（SET）的异步安全事件交换。它们是可选的扩展能力，不代表每个现有 SCIM 服务端或连接器都已实现。
 
 ### 分页不能只看 `startIndex`
 
@@ -313,7 +313,7 @@ sequenceDiagram
 
 2. **为什么不能把 `active=false` 当成 Token 吊销？** SCIM 只改变目标系统中的资源状态；RFC 7644 没有规定它必须销毁 OIDC/OAuth 会话或已经签发的 Token。连接器应明确实现“停用后拒绝新登录、撤销会话/刷新令牌、缩短 Access Token 暴露窗口”等动作，并用应用侧验证确认已生效。
 
-3. **为什么用 externalId 而非 userName 做上下游关联？** `userName` 可能随改名/婚变而变化，`externalId`（如工号 `EMP-12345`）在员工生命周期内稳定不变。SCIM 规范建议 `externalId` 作为跨系统主键。
+3. **为什么用 externalId 而非 userName 做上下游关联？** `userName` 可能随改名/婚变而变化，`externalId`（如工号 `EMP-12345`）在员工生命周期内稳定不变。[RFC 7643](https://www.rfc-editor.org/rfc/rfc7643) 把 `externalId` 定义为供应客户端给出的资源标识，便于客户端用过滤定位资源；它没有把 `externalId` 规定成跨系统主键，这是部署约定。
 
 4. **为什么图中展示了管理员介入的步骤？** SCIM 自动化了大部分重复操作，但 DELETE 这种不可逆操作需要人工确认。图中 Leaver 阶段的 `Admin→IDaaS` 步骤可以是手动审批、也可以是“停用 N 天后自动删除”的定时任务。
 
@@ -349,8 +349,8 @@ SCIM 同样用于离职用户的清理：
 
 ## 安全考量
 
-1. **认证**：SCIM 端点必须认证，通常使用 Bearer Token（OAuth 2.0）。
-2. **TLS 必须启用**：所有 SCIM 通信必须通过 HTTPS。
+1. **认证**：SCIM 端点必须认证，通常使用 Bearer Token（OAuth 2.0）（[RFC 7644](https://www.rfc-editor.org/rfc/rfc7644) 安全考虑）。
+2. **TLS 必须启用**：SCIM 客户端与服务端 MUST 要求传输层安全机制；服务端 MUST 支持 TLS 1.2（[RFC 7644 §7.2](https://www.rfc-editor.org/rfc/rfc7644#section-7.2)）。
 3. **授权**：分离读权限和写权限，不同的 SCIM 使用者应有不同的权限。
 4. **速率限制**：防止批量操作导致系统过载。
 5. **审计日志**：记录所有 SCIM 操作的审计日志。
@@ -445,6 +445,7 @@ SCIM 2.0 是企业 IAM 体系中"用户配置"的标准语言。它将 IAM 身�
 
 ### 参考规范
 
+- [RFC 7642 — SCIM Definitions, Overview, Concepts, and Requirements](https://www.rfc-editor.org/rfc/rfc7642)：定义、概念与概述。
 - [RFC 7643 — SCIM Core Schema](https://www.rfc-editor.org/rfc/rfc7643)：User、Group 和扩展属性模型。
 - [RFC 7644 — SCIM Protocol](https://www.rfc-editor.org/rfc/rfc7644)：HTTP 方法、PATCH 语义、过滤和错误处理；其中明确 `active` 是资源属性，并未定义 OAuth Token 吊销语义。
 - [RFC 9865 — Cursor-Based Pagination of SCIM Resources](https://www.rfc-editor.org/rfc/rfc9865)：更新 RFC 7643/7644，定义游标分页能力；使用前需确认服务端声明并实现该扩展。

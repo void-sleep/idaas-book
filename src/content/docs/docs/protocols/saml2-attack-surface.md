@@ -21,7 +21,7 @@ SAML 的安全挑战与 OAuth 不同：OAuth 的安全问题多集中在 HTTP �
 |---|--------|---------|---------|---------|
 | 1 | XML 签名包装（XSW） | SAML 处理器在签名校验后取错 XML 节点 | 仅信任签名引用的元素，使用 XPath 白名单 | [SAML 2.0 Security](https://docs.oasis-open.org/security/saml/v2.0/saml-sec-consider-2.0-os.pdf) §3.1 |
 | 2 | 断言重放（Replay） | SP 未校验断言的时效性/一次性/受众 | 校验 NotOnOrAfter + InResponseTo + Audience + OneTimeUse | [SAML 2.0 Core](https://docs.oasis-open.org/security/saml/v2.0/saml-core-2.0-os.pdf) §2.5 |
-| 3 | XXE 注入 | SAML 处理器解析含外部实体的 XML 断言 | 禁用 DTD 和外部实体（XXE-safe parser config） | OWASP XXE Prevention |
+| 3 | XXE 注入 | SAML 处理器解析含外部实体的 XML 断言 | 禁用 DTD 和外部实体（XXE-safe parser config） | [OWASP XXE Prevention](https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html) |
 | 4 | 元数据伪造/MITM | 攻击者替换 SP 元数据中的证书 | 证书 pinning、metadata 签名、TLS 双向校验 | [SAML 2.0 Metadata](https://docs.oasis-open.org/security/saml/v2.0/saml-metadata-2.0-os.pdf) |
 
 ---
@@ -119,7 +119,7 @@ sequenceDiagram
 
 ### 防护：多层时效校验
 
-SAML 提供了多个字段来防御重放，但关键在于 **SP 必须全部校验**——一个字段的遗漏就可能被利用：
+SAML 提供了多个字段来防御重放（[SAML 2.0 Core](https://docs.oasis-open.org/security/saml/v2.0/saml-core-2.0-os.pdf)、[Profiles](https://docs.oasis-open.org/security/saml/v2.0/saml-profiles-2.0-os.pdf)），但关键在于 **SP 必须全部校验**——一个字段的遗漏就可能被利用：
 
 | 校验字段 | 作用 | 正确配置 |
 |----------|------|----------|

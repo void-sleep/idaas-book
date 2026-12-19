@@ -9,7 +9,7 @@ sidebar:
 
 ## 历史与现状
 
-在企业 IAM（身份与访问管理）体系中，SAML（Security Assertion Markup Language）是由 OASIS 标准组织制定的基于 XML 的身份联邦协议。SAML 2.0 于 2005 年发布，是 Web 浏览器 SSO 的行业先驱，至今仍是 IAM 身份联邦场景中与 OIDC 并列的两大支柱协议之一。
+在企业 IAM（身份与访问管理）体系中，SAML（Security Assertion Markup Language）是由 OASIS 标准组织制定的基于 XML 的身份联邦协议。SAML 2.0 于 2005 年发布（[SAML 2.0 Core](https://docs.oasis-open.org/security/saml/v2.0/saml-core-2.0-os.pdf)），是 Web 浏览器 SSO 的行业先驱，至今仍是 IAM 身份联邦场景中与 OIDC 并列的两大支柱协议之一。
 
 尽管 OIDC 在新应用中的采用率已远超 SAML，但 SAML 2.0 在企业级应用中依然占有重要地位。特别是在以下场景：
 
@@ -50,7 +50,7 @@ sidebar:
 
 ### 断言（Assertion）
 
-SAML 的核心数据单元，是由 IdP 签发的关于用户的安全声明。包含三种语句：
+SAML 的核心数据单元，是由 IdP 签发的关于用户的安全声明（[SAML 2.0 Core](https://docs.oasis-open.org/security/saml/v2.0/saml-core-2.0-os.pdf)）。包含三种语句：
 
 1. **Authentication Statement**：谁在什么时间用什么方式认证了
 2. **Attribute Statement**：用户的属性信息
@@ -58,15 +58,15 @@ SAML 的核心数据单元，是由 IdP 签发的关于用户的安全声明。�
 
 ### 元数据（Metadata）
 
-描述 IdP 或 SP 配置的 XML 文档，包括实体 ID、端点地址、支持的服务、证书等。
+描述 IdP 或 SP 配置的 XML 文档，包括实体 ID、端点地址、支持的服务、证书等（[SAML 2.0 Metadata](https://docs.oasis-open.org/security/saml/v2.0/saml-metadata-2.0-os.pdf)）。
 
 ### 协议（Protocol）
 
-SAML 定义的标准化请求-响应消息。最常见的协议是 **Web Browser SSO Profile**。
+SAML 定义的标准化请求-响应消息。最常见的协议是 **Web Browser SSO Profile**（[SAML 2.0 Profiles](https://docs.oasis-open.org/security/saml/v2.0/saml-profiles-2.0-os.pdf)）。
 
 ### 绑定（Binding）
 
-协议消息如何传输。主要绑定：
+协议消息如何传输（[SAML 2.0 Bindings](https://docs.oasis-open.org/security/saml/v2.0/saml-bindings-2.0-os.pdf)）。主要绑定：
 
 - **HTTP Redirect Binding**：消息通过 URL 参数传输（适用于短消息）
 - **HTTP POST Binding**：消息通过 POST 表单传输（适用于长消息，如断言）
@@ -273,9 +273,9 @@ IdP 使用自己的私钥对断言进行数字签名，SP 用 IdP 元数据中�
 
 ### 安全特性详解
 
-- `InResponseTo`：SAMLResponse 中的值必须与 SAMLRequest 的 ID 匹配，防重放攻击。
-- `NotBefore` / `NotOnOrAfter`：断言的时间窗口限制。
-- `AudienceRestriction`：限定断言的目标受众（SP Entity ID）。
+- `InResponseTo`：SAMLResponse 中的值必须与 SAMLRequest 的 ID 匹配，防重放攻击（[SAML 2.0 Core](https://docs.oasis-open.org/security/saml/v2.0/saml-core-2.0-os.pdf)）。
+- `NotBefore` / `NotOnOrAfter`：断言的时间窗口限制（[SAML 2.0 Core](https://docs.oasis-open.org/security/saml/v2.0/saml-core-2.0-os.pdf)）。
+- `AudienceRestriction`：限定断言的目标受众（SP Entity ID）（SAML 2.0 Core）。
 - `Recipient`：指定接收断言的精确 URL。
 - `Destination`：指定消息的精确目标 URL。
 
@@ -346,7 +346,7 @@ Apereo CAS 同时支持 SAML 和 OIDC，在高校和政务场景中广泛使用�
 | AD / LDAP 集成 | AD FS 原生支持 SAML；传统企业标准 | 通过 IdP（如 Keycloak）桥接 | 已有 AD FS 可继续 SAML；新部署推荐 OIDC 桥接 |
 | 教育/研究联邦 | 主流标准（Shibboleth、eduGAIN、InCommon） | 部分支持（Shibboleth v4+），占比仍在增长 | 教育联邦以 SAML 为主，OIDC 逐渐补充 |
 | 用户身份信息传递 | SAML Attribute Statement | ID Token + UserInfo 端点 | OIDC 更灵活，JWT Claims 可直接被应用解析 |
-| 单点登出（SLO） | 协议原生支持（但实现复杂、互操作差） | OIDC 有 RP-Initiated Logout + Back-Channel Logout 草案 | SAML SLO 理论更强但落地差；OIDC 逐步完善 |
+| 单点登出（SLO） | 协议原生支持（但实现复杂、互操作差） | OIDC 有 [RP-Initiated Logout](https://openid.net/specs/openid-connect-rpinitiated-1_0.html) 与 [Back-Channel Logout](https://openid.net/specs/openid-connect-backchannel-1_0.html) Final 规范 | SAML SLO 理论更强但落地差；OIDC 逐步完善 |
 | 部署复杂度 | 高（XML 配置、证书管理、元数据交换） | 中（JSON 配置、发现文档自动获取） | OIDC 集成成本更低 |
 | Token 格式 | XML（SAML Assertion） | JSON（JWT） | 现代技术栈天然倾向 JSON |
 | 安全模型 | XML DSig + XML Enc | JWS + JWE + Token Binding（DPoP） | 两者均可安全；OIDC 安全扩展更活跃 |
@@ -445,6 +445,14 @@ LDAP 是身份数据的存储和查询协议，SAML 是身份认证的联邦协�
 ## 小结
 
 SAML 2.0 虽然承载着 XML 的"沉重遗产"，但在企业级 IAM 身份联邦中仍是常见选择。理解 SAML 的关键是掌握断言、协议、绑定和元数据这四个核心概念，以及它们在实际 SSO 流程中如何协同工作。作为 IAM 实践者，不需要手写 SAML XML，但需要理解 SAML 的工作原理以诊断集成问题、评估安全风险和进行正确的系统设计。
+
+## 参考规范
+
+- [SAML 2.0 Core](https://docs.oasis-open.org/security/saml/v2.0/saml-core-2.0-os.pdf)
+- [SAML 2.0 Profiles](https://docs.oasis-open.org/security/saml/v2.0/saml-profiles-2.0-os.pdf)
+- [SAML 2.0 Bindings](https://docs.oasis-open.org/security/saml/v2.0/saml-bindings-2.0-os.pdf)
+- [SAML 2.0 Metadata](https://docs.oasis-open.org/security/saml/v2.0/saml-metadata-2.0-os.pdf)
+- [SAML 2.0 Security and Privacy Considerations](https://docs.oasis-open.org/security/saml/v2.0/saml-sec-consider-2.0-os.pdf)
 
 ## 本页停在哪
 

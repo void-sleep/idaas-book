@@ -11,7 +11,7 @@ sidebar:
 
 ## 为什么需要这份攻击面分析
 
-OAuth 2.0 是 IDaaS 世界的授权语言，但它不是「用了就安全」的银弹。RFC 6749 在 2012 年发布时，某些安全假设（如「机密客户端不会运行在不可信环境」）在移动和 SPA 时代已经被打破。
+OAuth 2.0 是 IDaaS 世界的授权语言，但它不是「用了就安全」的银弹。[RFC 6749](https://www.rfc-editor.org/rfc/rfc6749) 在 2012 年发布时，某些安全假设（如「机密客户端不会运行在不可信环境」）在移动和 SPA 时代已经被打破。
 
 理解 OAuth 的攻击面不是为了「破解 OAuth」，而是为了**正确地实现它**。以下五个攻击面是过去十年里真实发生过的漏洞模式，每一个都配有攻击流程图和防护措施。
 
@@ -19,11 +19,11 @@ OAuth 2.0 是 IDaaS 世界的授权语言，但它不是「用了就安全」的
 
 | # | 攻击面 | 根本原因 | 关键防护 | 相关规范 |
 |---|--------|---------|---------|---------|
-| 1 | Redirect URI 劫持 | 授权服务器未严格校验 redirect_uri | 精确匹配白名单 | RFC 6749 §3.1.2 |
-| 2 | CSRF / State 参数缺失 | 客户端不验证 state | 生成并验证随机 state | RFC 6749 §10.12 |
-| 3 | 授权码拦截 | 无 PKCE 时授权码可被恶意 App 截获 | PKCE（code_challenge + code_verifier） | RFC 7636、RFC 9700 |
-| 4 | Mix-Up Attack | 客户端未校验授权响应的 issuer / 端点一致性 | 验证授权响应中的 `iss` + 端点一致性 | RFC 9207、RFC 9700 |
-| 5 | Token 泄露与重放 | Bearer Token 持有即有权 | DPoP / mTLS sender-constraining + 短有效期 | RFC 9449 |
+| 1 | Redirect URI 劫持 | 授权服务器未严格校验 redirect_uri | 精确匹配白名单 | [RFC 6749 §3.1.2](https://www.rfc-editor.org/rfc/rfc6749#section-3.1.2)、[RFC 9700](https://www.rfc-editor.org/rfc/rfc9700) |
+| 2 | CSRF / State 参数缺失 | 客户端不验证 state | 生成并验证随机 state | [RFC 6749 §10.12](https://www.rfc-editor.org/rfc/rfc6749#section-10.12) |
+| 3 | 授权码拦截 | 无 PKCE 时授权码可被恶意 App 截获 | PKCE（code_challenge + code_verifier） | [RFC 7636](https://www.rfc-editor.org/rfc/rfc7636)、[RFC 9700](https://www.rfc-editor.org/rfc/rfc9700) |
+| 4 | Mix-Up Attack | 客户端未校验授权响应的 issuer / 端点一致性 | 验证授权响应中的 `iss` + 端点一致性 | [RFC 9207](https://www.rfc-editor.org/rfc/rfc9207)、[RFC 9700](https://www.rfc-editor.org/rfc/rfc9700) |
+| 5 | Token 泄露与重放 | Bearer Token 持有即有权 | DPoP / mTLS sender-constraining + 短有效期 | [RFC 6750](https://www.rfc-editor.org/rfc/rfc6750)、[RFC 9449](https://www.rfc-editor.org/rfc/rfc9449)、[RFC 8705](https://www.rfc-editor.org/rfc/rfc8705) |
 
 ---
 
@@ -62,11 +62,11 @@ sequenceDiagram
 
 2. **客户端端：始终使用 PKCE**
    - 即使授权码被劫持到攻击者，没有 `code_verifier` 无法换取 Token
-   - OAuth 2.1 已将 PKCE 设为所有客户端的强制要求
+   - RFC 9700 要求公开客户端 MUST 使用 PKCE，机密客户端 RECOMMENDED；OAuth 2.1 仍是草案
 
-3. **安全 BCP 的强化**：RFC 9700 要求客户端不要使用 Implicit Grant，并要求严格校验重定向 URI；这不是等待 OAuth 2.1 发布才开始做的事项
+3. **安全 BCP 的强化**：[RFC 9700](https://www.rfc-editor.org/rfc/rfc9700) 规定客户端 SHOULD NOT 使用 Implicit Grant，并要求严格校验重定向 URI；这不是等待 OAuth 2.1 发布才开始做的事项
 
-4. **让参数根本不进前端通道**：精确匹配是在授权端点做的校验，攻击者仍可以在浏览器里改写本次请求的其他参数。把整份授权请求先用后通道推到授权服务器、浏览器只带一个 `request_uri` 引用（PAR，RFC 9126），可以同时对 redirect_uri 与其余参数做一次提前校验。Keycloak 上的落地方式、报错差异与不支持的客户端清单见 [Keycloak PAR 实战](/docs/solution-blogs/keycloak-par-pushed-authorization-requests/)。
+4. **让参数根本不进前端通道**：精确匹配是在授权端点做的校验，攻击者仍可以在浏览器里改写本次请求的其他参数。把整份授权请求先用后通道推到授权服务器、浏览器只带一个 `request_uri` 引用（PAR，[RFC 9126](https://www.rfc-editor.org/rfc/rfc9126)），可以同时对 redirect_uri 与其余参数做一次提前校验。Keycloak 上的落地方式、报错差异与不支持的客户端清单见 [Keycloak PAR 实战](/docs/solution-blogs/keycloak-par-pushed-authorization-requests/)。
 
 ### 实际攻击案例参考
 
@@ -168,15 +168,15 @@ PKCE 的原理已在 [OAuth 2.0 授权码流程与 PKCE 完整图解](/docs/prot
 - 授权服务器验证 `SHA256(code_verifier) == code_challenge`
 - 攻击者即使截获 code，也无法反推 code_verifier（SHA256 单向性）
 
-**OAuth 2.1 要求所有客户端使用 PKCE，不再区分 public/confidential client。**
+**RFC 9700 要求公开客户端 MUST 使用 PKCE，机密客户端 RECOMMENDED。OAuth 2.1 仍是草案，不能写成已发布强制要求。**
 
 ---
 
-## 4. Mix-Up Attack（RFC 9207）
+## 4. Mix-Up Attack（[RFC 9207](https://www.rfc-editor.org/rfc/rfc9207)）
 
 ### 攻击原理
 
-Mix-Up Attack 利用了客户端未验证 token endpoint 返回的 `iss`（issuer）参数这一漏洞。攻击者注册一个恶意客户端，当受害者通过正常客户端发起授权时，攻击者通过中间人或其他方式将授权请求路由到攻击者的授权服务器，使合法客户端最终拿到了攻击者服务器签发的 Token。
+Mix-Up Attack 利用了客户端无法确认授权响应来自哪个授权服务器这一漏洞。RFC 6749 的授权响应不含 issuer；攻击者把授权请求导向自己控制的授权服务器后，合法客户端可能把授权码或 Token 发到错误的一端。
 
 ```mermaid
 sequenceDiagram
@@ -208,9 +208,9 @@ sequenceDiagram
 
 ### 防护措施
 
-1. **客户端验证 iss 参数**（RFC 9207）：
-   - 在 `/authorize` 响应中，授权服务器返回 `iss` 参数
-   - 客户端在 `/token` 响应中验证 `iss` 与预期的授权服务器一致
+1. **客户端验证 iss 参数**（[RFC 9207](https://www.rfc-editor.org/rfc/rfc9207)）：
+   - 授权服务器在**授权响应**（含错误响应）中返回 `iss` 参数
+   - 客户端验证该 `iss` 与预期的授权服务器 issuer 一致
    - 如果不一致，必须中止流程
 
 2. **客户端在 token 请求中发送 redirect_uri**：
@@ -228,7 +228,7 @@ sequenceDiagram
    expected_issuer = "https://idp.example.com/auth/realms/internal"
 
 2. 收到授权码回调后：
-   从 /token 响应中提取 iss
+   从授权响应中提取 iss
    if iss != expected_issuer:
        abort("Mix-Up Attack detected: issuer mismatch")
 
@@ -243,7 +243,7 @@ sequenceDiagram
 
 ### 攻击原理
 
-Bearer Token 的设计哲学是「持有即有权」——任何人拿到 Token 就能使用它。这意味着 Token 一旦泄露，攻击者可以无限重放直到 Token 过期。
+Bearer Token 的设计哲学是「持有即有权」——任何人拿到 Token 就能使用它（[RFC 6750](https://www.rfc-editor.org/rfc/rfc6750)）。这意味着 Token 一旦泄露，攻击者可以无限重放直到 Token 过期。
 
 ```mermaid
 sequenceDiagram
@@ -272,7 +272,7 @@ sequenceDiagram
 |---------|---------|---------|
 | 日志泄露 | Token 被打印到应用日志、Nginx 访问日志、审计日志 | 高 |
 | 浏览器存储 | Token 存储在 localStorage/sessionStorage 中被 XSS 读取 | 高 |
-| URL 参数 | Token 通过 query string 传递，被 Referer 头泄露给第三方 | 中（OAuth 2.1 已禁止） |
+| URL 参数 | Token 通过 query string 传递，被 Referer 头泄露给第三方 | 中（[RFC 9700](https://www.rfc-editor.org/rfc/rfc9700) 规定客户端 MUST NOT 把 Access Token 放进 URI query） |
 | 中间人攻击 | 非 HTTPS 环境下的 Token 传输 | 低（现代部署基本强制 HTTPS） |
 | 恶意依赖 | 前端 npm 包窃取 Token | 中 |
 | 代理/网关日志 | 反向代理、API 网关、WAF 记录完整请求 | 中 |
@@ -292,8 +292,8 @@ sequenceDiagram
 
    | 方案 | 机制 | RFC | 复杂度 |
    |------|------|-----|--------|
-   | **DPoP** | 客户端为每个请求生成签名 JWT，证明持有与 Token 绑定的私钥 | RFC 9449 | 中——需要客户端实现 JWT 签名 |
-   | **mTLS** | 客户端证书绑定，Token 与 TLS 客户端证书绑定 | RFC 8705 | 高——需要 PKI 基础设施 |
+   | **DPoP** | 客户端为每个请求生成签名 JWT，证明持有与 Token 绑定的私钥 | [RFC 9449](https://www.rfc-editor.org/rfc/rfc9449) | 中——需要客户端实现 JWT 签名 |
+   | **mTLS** | 客户端证书绑定，Token 与 TLS 客户端证书绑定 | [RFC 8705](https://www.rfc-editor.org/rfc/rfc8705) | 高——需要 PKI 基础设施 |
 
 ##### DPoP（Demonstration of Proof of Possession）工作原理
 
@@ -319,7 +319,7 @@ DPoP 的核心价值：Token 本身不泄露私钥，攻击者即使拿到 Token
 #### 令牌传输与存储安全
 
 1. **仅通过 HTTPS 传输**：禁止 HTTP 明文传输 Token
-2. **禁止 URL 传参**：不在 `?access_token=...` 中传递 Token（OAuth 2.1 已禁止）
+2. **禁止 URL 传参**：不在 `?access_token=...` 中传递 Token（[RFC 9700](https://www.rfc-editor.org/rfc/rfc9700)：客户端 MUST NOT 把 Access Token 放进 URI query）
 3. **后端优先**：Token 存储在后端 Session 中，前端只持有 Session Cookie（HttpOnly, Secure, SameSite=Lax）
 4. **BFF 模式对 SPA**：SPA 不直接持有 Refresh Token，由 Backend-for-Frontend 以机密客户端身份代理 Token 刷新（架构选择与并发刷新排错见 [IAM BFF 模式与 SPA Token 安全](/docs/solution-blogs/iam-bff-spa-token-architecture/)）
 
@@ -378,7 +378,7 @@ graph TD
 | 误区 | 真相 |
 |------|------|
 | "用了 HTTPS 就防住了所有 OAuth 攻击" | HTTPS 只保护传输层。Redirect URI 劫持、CSRF、授权码拦截都是应用层攻击，HTTPS 无法防护 |
-| "PKCE 只是给移动 App 用的" | RFC 9700 要求授权码客户端使用 PKCE；Web 应用、SPA、移动端、CLI 都应纳入基线 |
+| "PKCE 只是给移动 App 用的" | RFC 9700 要求公开客户端 MUST 使用 PKCE，机密客户端 RECOMMENDED；Web 应用、SPA、移动端、CLI 都应纳入基线 |
 | "state 参数可有可无" | 没有 state 就没有 CSRF 防护——攻击者可以让受害者绑定攻击者自己控制的账号 |
 | "Bearer Token 不需要额外的绑定机制" | 高安全场景（金融、医疗）必须用 DPoP 或 mTLS 绑定 Token，防止泄露后重放 |
 | "OAuth 是认证协议" | OAuth 2.0 是**授权**协议。认证由 OIDC 在 OAuth 之上提供 |
@@ -390,7 +390,7 @@ graph TD
 
 **Q: 最容易被忽略的 OAuth 安全漏洞是什么？**
 
-Redirect URI 校验不严格。很多实现用了「前缀匹配」或「子串匹配」，攻击者利用 URL parser 差异就能绕过。OAuth 2.1 已要求精确匹配，但大量旧实现仍存在此漏洞。
+Redirect URI 校验不严格。很多实现用了「前缀匹配」或「子串匹配」，攻击者利用 URL parser 差异就能绕过。RFC 9700 要求对预注册 URI 做精确字符串匹配，但大量旧实现仍存在此漏洞。
 
 **Q: PKCE 和 state 参数有什么区别？不能只用一个吗？**
 
@@ -416,9 +416,14 @@ Redirect URI 校验不严格。很多实现用了「前缀匹配」或「子串�
 - [OAuth 2.0 授权码流程与 PKCE](/docs/protocols/oauth2-authorization-code-pkce/)：授权码流程详解和 PKCE 密码学原理
 - [Keycloak 重定向循环与 401 排错指南](/blog/keycloak-redirect-loop-troubleshooting/)：Redirect URI 配置错误是 OAuth 重定向循环最常见的根因
 - [OAuth 2.0 for Browser-Based Applications（RFC 10017 / BCP 212，2026-08 发布）](https://www.rfc-editor.org/rfc/rfc10017)：浏览器端应用的三种架构模式与 MUST 级 Cookie/CSRF 要求，落地配置见 [IAM BFF 模式与 SPA Token 安全](/docs/solution-blogs/iam-bff-spa-token-architecture/)。
+- [RFC 6749 — The OAuth 2.0 Authorization Framework](https://www.rfc-editor.org/rfc/rfc6749)
+- [RFC 6750 — Bearer Token Usage](https://www.rfc-editor.org/rfc/rfc6750)
+- [RFC 7636 — PKCE](https://www.rfc-editor.org/rfc/rfc7636)
+- [RFC 8705 — Mutual-TLS Client Authentication and Certificate-Bound Access Tokens](https://www.rfc-editor.org/rfc/rfc8705)
+- [RFC 9126 — Pushed Authorization Requests](https://www.rfc-editor.org/rfc/rfc9126)
 - [OAuth 2.0 Security BCP (RFC 9700)](https://www.rfc-editor.org/rfc/rfc9700)：已发布的 OAuth 2.0 安全最佳当前实践
-- [DPoP (RFC 9449)](https://datatracker.ietf.org/doc/html/rfc9449)：Token 持有证明机制
-- [OAuth 2.0 Mix-Up Mitigation (RFC 9207)](https://datatracker.ietf.org/doc/html/rfc9207)：Mix-Up Attack 防护规范
+- [DPoP (RFC 9449)](https://www.rfc-editor.org/rfc/rfc9449)：Token 持有证明机制
+- [OAuth 2.0 Mix-Up Mitigation (RFC 9207)](https://www.rfc-editor.org/rfc/rfc9207)：Mix-Up Attack 防护规范
 - [SAML 2.0 攻击面与安全防护](/docs/protocols/saml2-attack-surface/)：IAM 身份联邦的另一大支柱 SAML 的安全分析——XSW、断言重放、XXE 与元数据伪造
 
 ## 本页停在哪
