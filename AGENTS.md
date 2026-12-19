@@ -1,6 +1,12 @@
 # AGENTS.md
 
-中文 IDaaS / IAM 专业书籍。读取并遵循项目内 `.agents/skills/tech-docs-blog-writing` 书写。其他规则见下列文件。
+中文 IDaaS / IAM 专业书籍。
+
+读取并遵循项目内 `.agents/skills/tech-docs-blog-writing` 书写。
+
+## 价值观
+
+价值导向，每一篇文章都要体现他存在的意义，无意义则停止，不堆砌不废话。
 
 ## 站点内容
 
