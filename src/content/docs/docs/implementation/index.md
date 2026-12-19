@@ -13,7 +13,7 @@ sidebar:
 - [Keycloak 的身份配置按 Realm 隔离，扩展走 SPI](/docs/implementation/keycloak-architecture/)
 - [CAS 用服务票据做 Web SSO，不签发 ID Token](/docs/implementation/cas-apereo/)
 - [Dex 把上游身份转成 OIDC，不接管用户库](/docs/implementation/dex-identity/)
-- [Authentik 是 Python 生态的开源 IAM](/docs/implementation/authentik-deep-dive/)
+- [Authentik 用 Flow 编排认证，本身不是反代网关](/docs/implementation/authentik-deep-dive/)
 - [Casdoor 用 AI-First 架构做开源 IAM](/docs/implementation/casdoor-deep-dive/)
 - [Zitadel 是事件驱动、多租户原生的开源 IAM](/docs/implementation/zitadel-deep-dive/)
 - [Logto — 面向 SaaS 和 AI 应用的现代开源身份基础设施](/docs/implementation/logto-deep-dive/)

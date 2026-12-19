@@ -237,4 +237,4 @@ helm install casdoor casdoor/casdoor \
 
 ## 本页停在哪
 
-本页停在 Casdoor 的定位、架构、部署和与 Keycloak 的对比。下一页读 [Authentik 是 Python 生态的开源 IAM](/docs/implementation/authentik-deep-dive/)。
+本页停在 Casdoor 的定位、架构、部署和与 Keycloak 的对比。下一页读 [Authentik 用 Flow 编排认证，本身不是反代网关](/docs/implementation/authentik-deep-dive/)。
