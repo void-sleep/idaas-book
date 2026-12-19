@@ -545,4 +545,4 @@ spec:
 
 ## 本页停在哪
 
-本页停在 Pomerium Core 的代理认证、部署和上游验签。下一页读 [Ory 开源身份栈](/docs/implementation/ory-deep-dive/)。
+本页停在 Pomerium Core 的代理认证、部署和上游验签。下一页读 [Ory 按组件拼认证与授权，不是开箱即用 IAM](/docs/implementation/ory-deep-dive/)。
