@@ -19,7 +19,7 @@ sidebar:
 3. 上游**验签**通过后才信任身份；
 4. 出错时知道是哪一环的问题。
 
-> ⚠️ 前置认知：Pomerium 从 **v0.21 起移除了 forward auth**（`forward_auth_url` / Nginx `auth_request` 那套），Pomerium 自己就是数据面。如果你手上是「Pomerium + Nginx auth_request」的老教程，请先看 [Pomerium 深度介绍](/docs/implementation/pomerium-deep-dive/) 里的迁移章节。
+> ⚠️ 前置认知：Pomerium 从 **v0.21 起移除了 forward auth**（`forward_auth_url` / Nginx `auth_request` 那套），Pomerium 自己就是数据面。如果你手上是「Pomerium + Nginx auth_request」的老教程，请先看 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。
 
 ## 适用 / 不适用
 
@@ -219,7 +219,7 @@ kubectl -n pomerium rollout restart deploy/pomerium   # 或 systemctl restart po
 
 ## 相关阅读
 
-- [Pomerium 深度介绍 — 开源版身份感知代理与代理认证实践](/docs/implementation/pomerium-deep-dive/)
+- [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)
 - [oauth2-proxy 深度介绍](/docs/implementation/oauth2-proxy-deep-dive/) 与 [oauth2-proxy 常见错误排错](/blog/oauth2-proxy-common-errors/)
 - [Traefik ForwardAuth + Keycloak + oauth2-proxy](/docs/solution-blogs/traefik-forwardauth-keycloak/)
 - [零信任 IAM：JWT 与 Introspection 的边界](/docs/advanced-topics/zero-trust-identity/)

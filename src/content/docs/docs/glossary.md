@@ -108,7 +108,7 @@ sidebar:
 | **[Authentik](/docs/implementation/authentik-deep-dive/)** | Python/Django 开源身份提供方与 SSO 平台。开源核心以 MIT 发布，企业目录另有许可。认证行为用 Flow 编排，Outpost 把认证延伸到目标网络。 |
 | **[Casdoor](/docs/implementation/casdoor-deep-dive/)** | Casbin 社区的开源 IAM（Apache 2.0），Go 后端 + React 前端，内置 Casbin 授权，支持 OAuth、OIDC、SAML。 |
 | **[Ory](/docs/implementation/ory-deep-dive/)** | Go 编写的云原生身份组件栈。Hydra 做 OAuth 2.1 / OIDC，Kratos 做用户认证与身份管理，Keto 做权限，Oathkeeper 做身份感知反向代理。各组件以 Apache 2.0 发布。Hydra、Kratos、Keto、Oathkeeper 没有单独专页，见本栈页。 |
-| **[Pomerium](/docs/implementation/pomerium-deep-dive/)** | 身份感知代理（IAP），把认证与授权做进反向代理。开源版 Pomerium Core 以 Apache 2.0 发布。 |
+| **[Pomerium](/docs/implementation/pomerium-deep-dive/)** | 身份感知代理（IAP），把认证与授权做进反向代理。源码以 Apache 2.0 发布；官方二进制和镜像从 v0.34 起使用 Pomerium Community Edition License。 |
 | **[oauth2-proxy](/docs/implementation/oauth2-proxy-deep-dive/)** | 反向代理前的 OAuth2 / OIDC 登录门（MIT）。不存储用户、不管理密码、不签发令牌。 |
 | **[Hanko](/docs/implementation/hanko-deep-dive/)** | Go 编写的开源认证与用户管理方案（AGPL-3.0），以 Passkey 为先；不是完整企业 IAM。 |
 | **[OpenBao](/docs/implementation/openbao-deep-dive/)** | HashiCorp Vault 的开源社区分支（MPL-2.0），身份驱动的密钥管理与加密引擎，管机器身份和密钥，不做人的登录。 |
