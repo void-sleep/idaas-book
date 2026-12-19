@@ -363,3 +363,7 @@ curl -s https://kc.example.com/realms/myrealm/.well-known/openid-configuration |
 - [Keycloak 入门指南](/docs/keycloak/getting-started/) — 如果还没开始用 Keycloak，从这里起步
 - [OAuth 2.0 授权码与 PKCE 流程](/docs/protocols/oauth2-authorization-code-pkce/) — 理解迁移后的底层安全机制
 - [域名重定向循环排错](/blog/keycloak-redirect-loop-troubleshooting/) — 迁移后如果遇到重定向问题，这里找答案
+
+## 本页停在哪
+
+本页停在从 Keycloak Adapter 迁到标准 OIDC 库的路径和回滚。下一页读 [IAM 多协议身份映射](/docs/solution-blogs/iam-multi-protocol-integration/)。

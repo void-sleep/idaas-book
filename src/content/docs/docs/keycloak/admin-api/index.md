@@ -176,3 +176,7 @@ kc.realm("myrealm").users().create(user);
 Admin REST API 是把 Keycloak 纳入自动化运维和上游用户中心的关键通道。掌握「服务账号 + Client Credentials + 最小角色」的鉴权模式、核心端点与对应 SDK，即可替代绝大多数控制台手工操作。下一节进入安全防护专题。
 
 [admin-api-docs]: https://www.keycloak.org/docs-api/latest/rest-api/index.html
+
+## 本页停在哪
+
+本页停在 Admin API 的认证、端点和 CRUD 用法。下一页读 [Keycloak Admin API 实战：用户增删改查](/docs/keycloak/admin-api/user-end2end/)。

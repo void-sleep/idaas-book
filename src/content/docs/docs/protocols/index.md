@@ -21,3 +21,7 @@ sidebar:
 - [JWT 深入解读 — 结构、声明、验证与安全最佳实践](/docs/protocols/jwt-deep-dive/)
 
 协议怎么选，见 [IAM 认证协议选型：OAuth、OIDC、SAML、LDAP、SCIM](/docs/advanced-topics/iam-protocol-selection-guide/)。本页只列入口，不展开各协议细节。
+
+## 本页停在哪
+
+本页只列协议部分的入口，不展开各协议细节。下一页读 [OAuth 2.0 用授权模式签发和约束令牌](/docs/protocols/oauth2-deep-dive/)。

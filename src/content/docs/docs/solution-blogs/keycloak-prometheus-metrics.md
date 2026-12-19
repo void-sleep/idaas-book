@@ -365,3 +365,7 @@ A：Grafana 官方 Dashboard 库（grafana.com/grafana/dashboards）搜索 "Keyc
 
 **Q：旧版 Keycloak（< 22）还能用这些配置吗？**
 A：指标名和暴露方式不同。旧版在 `/auth/realms/master/metrics`，指标格式是 WildFly subsystem 风格。如果你还在用旧版，参考 Grafana Dashboard 10441——但强烈建议升级到当前稳定版（26.x）。
+
+## 本页停在哪
+
+本页停在 metrics 端点、采集、看板和告警。下一页读 [Keycloak 生产巡检与运维清单](/docs/solution-blogs/keycloak-operations-checklist/)。

@@ -66,3 +66,5 @@ Windows Server 不同版本略有差异，但是基本要做的就是下面几�
 安装完成后，可通过“Active Directory 用户和计算机”管理用户。此功能可通过控制面板或菜单搜索到。
 
 打开后即可在 Users 下右键创建组和用户，请根据需要提前划分分组，增加用户。
+
+这篇停在测试用 Windows AD 的安装、用户管理和 LDAPS，不可用于生产。Keycloak 怎么接这个目录，看 [Keycloak LDAP / Active Directory 用户联邦](/docs/solution-blogs/keycloak-ldap-ad-federation/)。

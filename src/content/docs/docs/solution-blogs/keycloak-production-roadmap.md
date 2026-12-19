@@ -367,3 +367,7 @@ Keycloak 从零到生产就绪，核心是**八个里程碑**：部署方式选�
 - [Keycloak 配置参考](https://www.keycloak.org/server/all-config)：按目标发行版核对 CLI 选项；`proxy` 已被标记为弃用，`proxy-headers` 优先级更高。
 
 本文的资源规格、RPO/RTO 和工期只能作为设计问题清单，不是 Keycloak 的通用性能或上线承诺。生产上线前至少完成目标版本的压测、数据库恢复和 OIDC/SAML 回归。
+
+## 本页停在哪
+
+本页停在从入门到高可用的部署顺序，不展开每一步的全部配置。下一页读 [Keycloak 生产数据库配置指南](/docs/solution-blogs/keycloak-postgresql-config/)。

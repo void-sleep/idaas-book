@@ -288,3 +288,7 @@ Keycloak 与开源生态的集成主要分三条路：**原生 OIDC**（Grafana�
 [oauth2-proxy]: https://oauth2-proxy.github.io/oauth2-proxy/
 [jenkins-oidc]: https://plugins.jenkins.io/oic-auth/
 [jenkins-keycloak]: https://plugins.jenkins.io/keycloak/
+
+## 本页停在哪
+
+本页停在 Grafana、GitLab 等软件的协议边界和最小配置。下一页读 [Keycloak 常见问题排查](/docs/keycloak/troubleshooting/)。

@@ -450,3 +450,7 @@ SCIM 2.0 是企业 IAM 体系中"用户配置"的标准语言。它将 IAM 身�
 - [RFC 9865 — Cursor-Based Pagination of SCIM Resources](https://www.rfc-editor.org/rfc/rfc9865)：更新 RFC 7643/7644，定义游标分页能力；使用前需确认服务端声明并实现该扩展。
 - [RFC 9967 — SCIM Profile for Security Event Tokens](https://www.rfc-editor.org/rfc/rfc9967)：更新 RFC 7643/7644，定义基于 SET 的异步安全事件交换；不等于自动吊销 OAuth/OIDC Token。
 - [OAuth 2.0 Security Best Current Practice](https://www.rfc-editor.org/rfc/rfc9700)：Token 生命周期和撤销设计的安全基线，不能由 SCIM `active` 字段替代。
+
+## 本页停在哪
+
+本页停在 SCIM 的资源、操作和用户生命周期同步。下一页读 [LDAP 与目录服务](/docs/protocols/ldap-directory-services/)。

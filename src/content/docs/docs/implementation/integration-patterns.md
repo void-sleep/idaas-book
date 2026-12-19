@@ -261,3 +261,7 @@ public class SecurityConfig {
 ## 小结
 
 集成 IDaaS 的核心不在于"对接 API"，而在于选择正确的架构模式。SPA 应用首选 BFF 模式，微服务环境首选 Sidecar/网格模式，传统 Web 应用首选网关模式或 SDK 模式。无论选择哪种模式，确保 Token 安全存储、使用 PKCE、避免业界已知的反模式。
+
+## 本页停在哪
+
+本页停在网关、BFF、Sidecar 和 SDK 四种集成模式。下一页读 [Kubernetes 生产部署：以 Keycloak 为例](/docs/implementation/kubernetes-production/)。

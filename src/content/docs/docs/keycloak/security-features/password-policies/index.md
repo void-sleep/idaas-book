@@ -71,3 +71,7 @@ Keycloak 内置了丰富的密码策略，满足常用的需求，不过默认�
 - Password Blacklist
 
   密码黑名单，比如不能是常见的 `admin,test,123456` 等等，通过文件定制黑名单列表。
+
+## 本页停在哪
+
+本页停在 Keycloak 内置密码策略项。下一页读 [Keycloak 暴力破解检测](/docs/keycloak/security-features/brute-force-detection/)。

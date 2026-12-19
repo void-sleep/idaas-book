@@ -296,3 +296,7 @@ Keycloak 的数据库配置在开发阶段用 H2 没问题，但上生产前必�
 - 每次升级前备份数据库
 
 更多 Keycloak 生产部署内容参见 [Keycloak 高可用与灾难恢复指南](/docs/solution-blogs/keycloak-ha-dr/) 和 [Keycloak Kubernetes 生产部署](/docs/implementation/kubernetes-production/)。
+
+## 本页停在哪
+
+本页停在从 H2 迁到 PostgreSQL、连接池和回滚。下一页读 [IAM：Keycloak Hostname v2 配置](/docs/solution-blogs/keycloak-hostname-v2-config/)。

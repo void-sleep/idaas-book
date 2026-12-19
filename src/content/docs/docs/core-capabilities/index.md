@@ -12,3 +12,7 @@ sidebar:
 密码策略也没有本部分专页。NIST SP 800-63B 与等保 2.0 在 Keycloak 中的落地见 [IAM 密码策略实战 - NIST SP 800-63B 与等保 2.0 在 Keycloak 中的落地](/docs/solution-blogs/iam-password-policy-guide/)。内置策略项见 [Keycloak 密码策略 — 复杂度、过期与历史记录配置指南](/docs/keycloak/security-features/password-policies/)。
 
 本页只列出已有入口，不展开供应流程或口令规则。
+
+## 本页停在哪
+
+本页只列出已有入口，不展开供应流程或口令规则。下一页读 [IAM 单点登录（SSO）](/docs/core-capabilities/sso-single-sign-on/)。

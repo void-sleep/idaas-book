@@ -249,3 +249,7 @@ Supabase 和 Keycloak 不是替代关系，是互补关系：
 - **需要对接企业客户** → 加 Keycloak 处理 SAML/LDAP
 - **需要多租户** → Keycloak Realm + Supabase RLS
 - **需要合规审计** → Keycloak 统一认证审计
+
+## 本页停在哪
+
+本页停在 Supabase Auth 与 Keycloak 的对比，以及 Keycloak 作为外部 OIDC 源。下一页读 [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)。

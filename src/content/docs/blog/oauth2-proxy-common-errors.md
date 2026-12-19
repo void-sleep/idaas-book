@@ -789,3 +789,5 @@ Keycloak 是 IAM 的身份提供者（IDP）：管理用户、组、角色、密
 ### 多副本 oauth2-proxy 一定要 Redis 吗？
 
 不一定。默认 Cookie store 是无状态的，多副本共享同一个 `--cookie-secret` 即可读取会话；Redis 主要用于减小 Cookie、集中撤销会话或把状态放到服务端。启用 Redis 后，Redis 也成为 IAM 网关的运行依赖，需要配置认证、TLS、监控和备份。
+
+这篇停在 oauth2-proxy 接 Keycloak 的高频报错和修法。入口配置本身，看 [IAM 网关：Keycloak + oauth2-proxy 集成指南](/docs/solution-blogs/keycloak-oauth2-proxy/)。

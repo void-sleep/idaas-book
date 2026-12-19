@@ -113,3 +113,7 @@ Keycloak 内置基于 **TOTP** 的 OTP 实现，与 Google Authenticator / FreeO
 ## 小结
 
 密码策略把好「入口口令」关，暴力检测封堵撞库，MFA 提供第二道防线，再叠加传输/令牌/会话/审计的加固清单，Keycloak 即可达到生产级安全基线。需要更深的能力扩展——SPI、认证流编排、事件总线——见下一节高级特性。
+
+## 本页停在哪
+
+本页停在密码策略、暴力检测、MFA 和生产加固清单。下一页读 [Keycloak 密码策略](/docs/keycloak/security-features/password-policies/)。

@@ -255,3 +255,7 @@ PAR 需要客户端库改造，而「在 Keycloak 侧打开开关」是零成本
 - [keycloak#44002 — PAR 下 `kc_idp_hint` / `acr_values` 的行为](https://github.com/keycloak/keycloak/issues/44002)：`kc_idp_hint` 支持于 26.6.0（PR #47244），`acr_values` 仍未透传
 - [keycloak#11569 — PAR 与 JAR 的同时启用](https://github.com/keycloak/keycloak/issues/11569) / [keycloak discussion #45593 — PAR 端点与 Request Object Required](https://github.com/keycloak/keycloak/discussions/45593)：`Request Object Required` 被套用到 PAR 端点的实际表现
 - 客户端支持现状核查：oauth2-proxy v7.15.4、[dex#4755](https://github.com/dexidp/dex/issues/4755)、[golang/oauth2#653](https://github.com/golang/oauth2/issues/653)、[spring-security#11301](https://github.com/spring-security/spring-security/issues/11301)、`kubernetes/kubernetes` 代码检索
+
+## 本页停在哪
+
+本页停在 PAR 的强制方式、request_uri 消费时机和回滚。下一页读 [Keycloak Token Exchange 实战](/docs/solution-blogs/keycloak-token-exchange/)。

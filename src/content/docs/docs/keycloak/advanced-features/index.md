@@ -186,3 +186,7 @@ Keycloak 17+ 已从 WildFly 迁移到 Quarkus（旧称 Keycloak X 的实验性�
 SPI 赋予深度定制能力，认证流让认证策略可编排，事件总线把 Keycloak 接入审计与风控，身份联邦与多租户支撑企业级身份中台，密钥轮换守住签名信任的底线。这些是把 Keycloak 从「工具」用成「平台」的关键。最后一节，我们看如何把这套能力以最小改动接入常见开源软件。
 
 [keycloak-migration]: https://www.keycloak.org/migration
+
+## 本页停在哪
+
+本页停在 SPI、认证流、事件、联邦、多租户和密钥轮换。下一页读 [Keycloak IAM 第三方软件集成指南](/docs/keycloak/integrations/)。

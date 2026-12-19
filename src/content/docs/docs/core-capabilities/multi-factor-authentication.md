@@ -229,3 +229,7 @@ A: 应用的 MFA 是每个应用自己实现一套（密码 + 短信），各个
 
 **Q: 企业 IAM 部署 MFA 最大的坑是什么？**
 A: 恢复机制没设计好。用户换手机、丢 YubiKey、出差没带硬件密钥——这些场景天天发生。如果 Help Desk 的 MFA 重置流程是「给 IT 打个电话就能绕过」，那攻击者会把 Help Desk 作为突破口。设计恢复流程时要把它当作和主认证同等安全等级来审计。
+
+## 本页停在哪
+
+本页比较 MFA 方法及适用条件。下一页读 [身份联邦与代理](/docs/core-capabilities/identity-federation-brokering/)。

@@ -234,3 +234,7 @@ helm install casdoor casdoor/casdoor \
 - [SAML 2.0](/docs/protocols/saml2/)：Casdoor 支持的 SAML 企业 SSO 协议详解
 - [Casdoor 官方文档](https://casdoor.ai/docs/overview)
 - [Casbin 授权模型](https://casbin.org/docs/overview)
+
+## 本页停在哪
+
+本页停在 Casdoor 的定位、架构、部署和与 Keycloak 的对比。下一页读 [Authentik 是 Python 生态的开源 IAM](/docs/implementation/authentik-deep-dive/)。

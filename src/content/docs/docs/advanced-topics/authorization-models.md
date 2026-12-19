@@ -364,3 +364,7 @@ OPA 不自己管理用户和角色，而是从 Keycloak 获取用户属性作为
 - **ReBAC 做资源层**：零信任的微隔离场景（"服务 A 能否访问服务 B 的 API"）适合用 ReBAC 的关系模型表达
 
 推荐组合：**PBAC（OPA）做策略决策层 + RBAC 做角色基线 + ReBAC 做资源关系层**。具体架构可参阅 [零信任身份架构](/docs/advanced-topics/zero-trust-identity/)。
+
+## 本页停在哪
+
+本页比较 RBAC、ABAC、ReBAC 及适用边界。下一页读 [IAM / IDaaS 安全最佳实践](/docs/advanced-topics/security-best-practices/)。

@@ -259,3 +259,7 @@ client credentials 是"没有用户、以客户端自己身份"调用；token ex
 - Keycloak Server Administration Guide：Downscoping 与 Client Policies（`downscope-assertion-grant-enforcer`）
 - keycloak/keycloak discussion #40870（`Requested audience not available` 的实际成因与 client scope 修法）、issues #35902 / #25788 / #16965（V1 impersonation 权限文档与实际行为不一致）
 - RFC 8693 OAuth 2.0 Token Exchange；RFC 7800 Proof-of-Possession Key Semantics
+
+## 本页停在哪
+
+本页停在 Standard V2 的配置、audience 收窄和 V1 迁移。下一页读 [IAM：Keycloak Adapter 弃用迁移指南](/docs/solution-blogs/keycloak-adapter-migration/)。

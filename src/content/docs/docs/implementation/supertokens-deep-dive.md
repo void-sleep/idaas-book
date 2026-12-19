@@ -175,3 +175,7 @@ SuperTokens Core 本身不充当 OIDC Provider 或 SAML IdP，但它可以对接
 SuperTokens Core 的 [LICENSE.md](https://github.com/supertokens/supertokens-core/blob/master/LICENSE.md) 写明：`ee/` 以外按 Apache 2.0 发布；`ee/` 目录按 [企业许可](https://github.com/supertokens/supertokens-core/blob/master/ee/LICENSE.md) 使用。自托管前先核对你要启用的功能落在哪一侧，不要把整仓都当成无限制 Apache 2.0，也不要把 Core 主体写成自定义开源许可。
 
 更多源码和文档参见 [SuperTokens GitHub](https://github.com/supertokens/supertokens-core)，部署指南参考 [官方文档](https://supertokens.com/docs)。如需对比其他方案，参见本书 [IDaaS 方案对比](/docs/implementation/other-idaas-solutions/)。
+
+## 本页停在哪
+
+本页停在 SuperTokens 的认证与会话定位、部署和与 Keycloak 的对比。下一页读 [IAM 网关 oauth2-proxy 深度介绍](/docs/implementation/oauth2-proxy-deep-dive/)。

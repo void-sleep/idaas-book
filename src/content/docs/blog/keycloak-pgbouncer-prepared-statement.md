@@ -139,3 +139,5 @@ kubectl -n platform logs deploy/keycloak --tail=200 | grep -E "ARJUNA016039|XA_R
 - PgBouncer 1.21 prepared statement 支持说明：<https://github.com/pgbouncer/pgbouncer/blob/master/doc/config.md#max_prepared_statements>
 - Keycloak 数据库配置环境变量：<https://www.keycloak.org/server/db>
 - PgBouncer pool mode 文档：<https://www.pgbouncer.org/config.html#pool_mode>
+
+这篇停在 PgBouncer 事务池下 prepared statement 报错的原因和 prepareThreshold=0。生产库怎么配，看 [Keycloak 生产数据库配置指南](/docs/solution-blogs/keycloak-postgresql-config/)。

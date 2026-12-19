@@ -108,3 +108,7 @@ Passkey 是 WebAuthn 的消费者品牌名称（FIDO Alliance + Apple/Google/Mic
 
 - [FreeOTP](https://github.com/freeotp)。
 - [Google Authenticator](https://github.com/google/google-authenticator)。
+
+## 本页停在哪
+
+本页停在 Keycloak 上的 OTP 与 WebAuthn / Passkey 配置。下一页读 [Keycloak 高级特性](/docs/keycloak/advanced-features/)。

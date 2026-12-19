@@ -352,3 +352,7 @@ public List<Order> listOrders(Authentication auth) {
 - [Keycloak 架构详解](/docs/implementation/keycloak-architecture/) — Keycloak 内部 Realm/Role/Group 的组织模型
 - [OAuth 2.0 协议深入](/docs/protocols/oauth2-deep-dive/) — OAuth Scopes 与 Authorization Server 的工作原理
 - [Keycloak + oauth2-proxy 集成](/docs/solution-blogs/keycloak-oauth2-proxy/) — 网关层认证后，应用层授权的配合方式
+
+## 本页停在哪
+
+本页停在 Groups、Roles 和 Authorization Services 的选择与回滚。下一页读 [IAM 最小权限原则落地指南](/docs/solution-blogs/iam-least-privilege-guide/)。

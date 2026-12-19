@@ -245,3 +245,7 @@ https://auth.example.com/realms/<realm>/login-actions/reset-credentials?token=<t
 - [Keycloak 生产数据库配置 — PostgreSQL 实战](/docs/solution-blogs/keycloak-postgresql-config/)
 - [Keycloak 高可用集群部署](/docs/solution-blogs/keycloak-ha-dr/)
 - IAM 整体概念：[IAM 基础概念](/docs/fundamentals/iam-fundamentals/)
+
+## 本页停在哪
+
+本页停在 SMTP、密码重置和邮箱验证。下一页读 [Keycloak 26.7 带来 SCIM 自动配置与安全增强](/docs/solution-blogs/keycloak-26-7-whats-new/)。

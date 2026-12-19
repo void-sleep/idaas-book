@@ -16,3 +16,7 @@ sidebar:
 - [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)
 
 Keycloak 的运行时结构见 [Keycloak 的身份配置按 Realm 隔离，扩展走 SPI](/docs/implementation/keycloak-architecture/)，入门操作见 [Keycloak 入门先跑通 start-dev 和管理控制台](/docs/keycloak/getting-started/)。本页只列入口，不展开各页正文。
+
+## 本页停在哪
+
+本页只列基础部分的入口，不展开各页正文。下一页读 [IAM 是什么：身份与访问管理入门](/docs/fundamentals/what-is-iam/)。

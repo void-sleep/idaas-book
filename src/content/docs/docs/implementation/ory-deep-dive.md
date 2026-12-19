@@ -390,3 +390,7 @@ Kratos 本身不直接连接 LDAP。Ory 的推荐做法是使用 [Ory Dockertest
 Ory 代表了一种与 Keycloak 完全不同的 IAM 哲学：不追求"一个制品解决所有问题"，而是通过专注的微服务组合出你需要的身份能力。这种架构在现代云原生团队中越来越受欢迎——它与微服务、Kubernetes、API-first 的思维天然契合。
 
 如果你的团队已经在用 Go、习惯微服务治理、愿意在登录 UI 上投入前端资源，Ory 是一个值得认真评估的方案。如果你的首要目标是"部署即用"，Keycloak 仍然是更务实的选择。
+
+## 本页停在哪
+
+本页停在 Ory 栈里 Hydra、Kratos、Keto、Oathkeeper 各自的职责。下一页读 [Logto](/docs/implementation/logto-deep-dive/)。

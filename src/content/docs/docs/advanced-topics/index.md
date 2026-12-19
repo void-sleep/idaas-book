@@ -24,3 +24,7 @@ sidebar:
 - [零信任 IAM 架构 — 身份驱动的持续安全验证体系](/docs/advanced-topics/zero-trust-identity/)
 
 本页只列入口，不展开各页正文。
+
+## 本页停在哪
+
+本页只列高级主题的入口，不展开各页正文。下一页读 [IAM RBAC、ABAC、ReBAC 授权模型](/docs/advanced-topics/authorization-models/)。

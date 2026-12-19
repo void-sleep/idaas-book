@@ -373,3 +373,5 @@ kubectl rollout undo deployment/oauth2-proxy -n auth
 - [oauth2-proxy GitHub Issue #3258](https://github.com/oauth2-proxy/oauth2-proxy/issues/3258)：并发回调与 CSRF 校验问题
 - [oauth2-proxy GitHub Issues — redirect loop](https://github.com/oauth2-proxy/oauth2-proxy/issues?q=redirect+loop)
 - [MDN：Set-Cookie 的 Domain 属性](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie#domaindomain-value)：前导点号已被浏览器忽略，以及 Domain 的匹配边界
+
+这篇停在重定向循环与 401 的代理头、Cookie、回调和 TLS 排查。oauth2-proxy 的具体报错串，看 [IAM 网关 oauth2-proxy 常见错误排错](/blog/oauth2-proxy-common-errors/)。

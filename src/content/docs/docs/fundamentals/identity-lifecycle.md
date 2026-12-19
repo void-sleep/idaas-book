@@ -197,3 +197,7 @@ SCIM（System for Cross-domain Identity Management）是专门用于跨域身份
 ## 小结
 
 身份生命周期管理是 IDaaS 的骨架，它将离散的身份操作串联成完整的业务流程。好的生命周期管理让"员工入职能在半小时内访问所有需要的系统，离职后一小时内失去所有企业资源的访问权限"。这不仅关乎效率，更关乎安全。关于如何通过 SCIM 自动化实现这一目标，参阅 [IAM SCIM 用户自动配置实战](/docs/solution-blogs/iam-scim-provisioning-guide/)。
+
+## 本页停在哪
+
+本页停在身份从创建到注销的阶段、治理和自动化。下一页读 [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)。

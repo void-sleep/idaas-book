@@ -238,3 +238,7 @@ Mapper Type: Hardcoded role
 - [Keycloak 架构深度解析](/docs/implementation/keycloak-architecture/)：Identity Provider SPI 在 Keycloak 内部如何工作
 - [Keycloak + 企业微信/飞书/钉钉 OIDC 集成](/docs/solution-blogs/keycloak-wecom-feishu-dingtalk/)：国内社交/企业 IdP 的集成方案
 - [身份联邦与代理](/docs/core-capabilities/identity-federation-brokering/)：从社交登录到企业级身份联邦的完整路径
+
+## 本页停在哪
+
+本页停在 Google / GitHub / Apple / Microsoft 作为外部 IdP 的配置与排错。下一页读 [Keycloak 集成企业微信 / 飞书 / 钉钉](/docs/solution-blogs/keycloak-wecom-feishu-dingtalk/)。

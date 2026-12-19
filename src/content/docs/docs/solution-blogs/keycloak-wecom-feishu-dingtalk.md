@@ -341,3 +341,7 @@ department → ${CLAIM.department}
 ### Keycloak 本身需要对接 AD/LDAP 吗？
 
 不冲突。Keycloak 可以同时配置多个 User Federation（如 LDAP/AD）和多个 Identity Provider（如飞书/企业微信）。用户可以先通过飞书登录，Keycloak 自动创建本地用户；如果用户也存在于 LDAP 中，可以通过属性匹配（如邮箱）自动关联。
+
+## 本页停在哪
+
+本页停在企业微信、飞书、钉钉的回调、映射和 JIT。下一页读 [Keycloak LDAP / Active Directory 用户联邦](/docs/solution-blogs/keycloak-ldap-ad-federation/)。

@@ -274,3 +274,7 @@ kc.sh start --spi-events-store=none
 - [IAM 安全最佳实践](/docs/advanced-topics/security-best-practices/)
 - [Keycloak Prometheus 监控指标](/docs/solution-blogs/keycloak-prometheus-metrics/)
 - [GB/T 22239-2019 信息安全技术 网络安全等级保护基本要求](https://openstd.samr.gov.cn/bzgk/gb/std?no=1)
+
+## 本页停在哪
+
+本页停在登录审计、管理员事件和导出。下一页读 [Keycloak SMTP 邮件配置与密码重置](/docs/solution-blogs/keycloak-smtp-email-config/)。

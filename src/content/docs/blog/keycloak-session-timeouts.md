@@ -231,3 +231,5 @@ Access Token 是无状态 JWT，撤销不会立即生效，所以它应该短（
 - Realm 级校验源码：<https://github.com/keycloak/keycloak/blob/main/model/storage-private/src/main/java/org/keycloak/storage/datastore/DefaultExportImportManager.java>
 - 官方测试用例：<https://github.com/keycloak/keycloak/blob/main/tests/base/src/test/java/org/keycloak/tests/oauth/RefreshTokenTimeoutsTest.java>
 - Admin REST API（会话相关端点）：<https://www.keycloak.org/docs-api/latest/rest-api/index.html>
+
+这篇停在 SSO Session、Client Session 和 Refresh Token 的超时取值与验证。退出后另一个应用仍是登录状态，看 [IAM 单点登出排错](/blog/keycloak-single-logout/)。

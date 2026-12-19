@@ -67,3 +67,5 @@ lastmod: 2026-12-19T00:00:00+08:00
 ## 许可
 
 内容：[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)（署名-非商业性使用）。站点使用 [Astro](https://github.com/withastro/astro) 构建。
+
+本页只说明这本书写什么、按什么问题进入。从哪一页开始、各部分怎么排，见 [阅读指南](/docs/)。

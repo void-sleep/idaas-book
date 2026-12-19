@@ -370,3 +370,7 @@ bin/kc.sh start --cache=ispn --cache-stack=jdbc-ping
 - [Infinispan Configuration Guide](https://infinispan.org/docs/stable/titles/configuring/configuring.html)
 - [Keycloak HA & DR Guide](/docs/solution-blogs/keycloak-ha-dr/)
 - [Keycloak Redis 外部会话缓存](/docs/solution-blogs/keycloak-redis-session-cache/) — Infinispan 的替代方案，适合 Kubernetes 动态环境
+
+## 本页停在哪
+
+本页停在 Infinispan 缓存、JGroups 和会话亲和性。下一页读 [Keycloak Redis 会话缓存](/docs/solution-blogs/keycloak-redis-session-cache/)。

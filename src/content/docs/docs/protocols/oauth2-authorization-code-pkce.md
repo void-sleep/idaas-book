@@ -284,3 +284,7 @@ Keycloak 默认对 public client（如 SPA、移动 App）自动启用 PKCE。�
 **Q: IAM 系统从 OAuth 2.0 迁移到 2.1（强制 PKCE）需要改代码吗？**
 
 如果你的应用用的是标准 OIDC 库（如 `oauth2-proxy`、Spring Security OAuth2、Passport.js），升级到支持 OAuth 2.1 的版本后，PKCE 通常是透明的——库自动生成 code_verifier 和 code_challenge，你不需要改业务代码。需要检查的是：确保你的授权服务器（如 Keycloak）的 PKCE 设置不是 `plain`（应设为 `S256`），且没有 old client 在使用自定义 HTTP 客户端绕过 PKCE。
+
+## 本页停在哪
+
+本页只讲授权码流程和 PKCE。下一页读 [OAuth 2.0 攻击面与防护](/docs/protocols/oauth2-attack-surface/)。

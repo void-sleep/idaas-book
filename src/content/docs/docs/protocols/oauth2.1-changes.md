@@ -234,3 +234,7 @@ IAM 升级到 OAuth 2.1 的风险不在授权服务器自身（Keycloak 24+ / CA
 - [RFC 9449 — OAuth 2.0 Demonstrating Proof of Possession (DPoP)](https://datatracker.ietf.org/doc/rfc9449/)
 - [OAuth 2.0 Security BCP (RFC 9700)](https://www.rfc-editor.org/rfc/rfc9700)
 - [OAuth 2.1 Migration Guide — Auth0](https://auth0.com/docs/authenticate/protocols/oauth-2-1-migration-guide)
+
+## 本页停在哪
+
+本页只讲 OAuth 2.1 相对 2.0 的变化和迁移。下一页读 [JWT 深入解读](/docs/protocols/jwt-deep-dive/)。
