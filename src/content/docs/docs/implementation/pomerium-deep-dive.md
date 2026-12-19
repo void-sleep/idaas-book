@@ -2,18 +2,20 @@
 title: "Pomerium 把认证授权做进反向代理，本身不是 IdP"
 description: "Pomerium 是开源身份感知代理：请求先到它，它向身份提供方确认身份并按策略放行，再把请求转给上游。本页只写它干什么、不干什么，以及和 oauth2-proxy、Keycloak 的边界。"
 date: 2026-09-11T00:00:00+08:00
-lastmod: 2026-12-19T00:00:00+08:00
+lastmod: 2026-12-20T00:00:00+08:00
 sidebar:
   order: 51
 ---
 
-Pomerium 是一台身份感知代理（Identity-Aware Proxy，IAP）。官方把它写成按 BeyondCorp 和零信任原则工作的开源身份感知代理：先核验身份、设备状态和请求上下文，再决定是否放行。见 [What is Pomerium?](https://www.pomerium.com/docs/)。仓库 README 把它写成身份与上下文感知的反向代理，用来在没有企业 VPN 的情况下访问内部 Web 应用和其他服务。见 [pomerium/pomerium](https://github.com/pomerium/pomerium)。
+Pomerium 是一台身份感知代理（Identity-Aware Proxy，IAP）。官方把它写成按 BeyondCorp 和零信任原则工作的开源身份感知代理。见 [What is Pomerium?](https://www.pomerium.com/docs/)。仓库 README 把它写成身份与上下文感知的反向代理，用来在没有企业 VPN 的情况下访问内部 Web 应用和其他服务。见 [pomerium/pomerium](https://github.com/pomerium/pomerium)。
 
 官方认证文档写明：Pomerium 自己不是身份提供方（Identity Provider，IdP）。它对接你已有的 IdP，只要对方走 OpenID Connect（OIDC）。见 [Authentication and Single Sign-On](https://www.pomerium.com/docs/capabilities/authentication)。
 
 仓库源码以 [Apache License 2.0](https://github.com/pomerium/pomerium/blob/main/LICENSE) 发布。官方发布的二进制、软件包和容器镜像从 v0.34 起改用 [Pomerium Community Edition License](https://github.com/pomerium/pomerium/blob/main/licenses/POMERIUM-COMMUNITY-LICENSE-1.0.txt)。源码许可和官方构建许可不是同一份。见仓库 README、[Upgrading](https://www.pomerium.com/docs/deploy/upgrading) 和 [许可变更说明](https://www.pomerium.com/blog/we-are-changing-how-we-license-pomerium-builds)。许可证允许看源码和自建，不等于免运维。当前稳定版以 [GitHub Releases](https://github.com/pomerium/pomerium/releases) 为准。
 
 本书以可自建的 Pomerium Core 为主。官方文档还列出 Pomerium Zero 和 Pomerium Enterprise 两条控制面。本页不展开这两条。
+
+本页讲入口网关干什么、不干什么。零信任架构以及 PE、PA、PEP 的位置见[零信任](/docs/advanced-topics/zero-trust-identity/)。按当前信号决定放行、拦截或加验见[条件访问](/docs/advanced-topics/iam-conditional-access/)。密钥、令牌、会话和攻击面见[安全实践](/docs/advanced-topics/security-best-practices/)。
 
 ## 它干什么
 
@@ -59,4 +61,4 @@ oauth2-proxy 通常挂在已有反向代理后面，用 `auth_request` 或 Forwa
 
 ## 本页停在哪
 
-本页只回答 Pomerium 干什么、不干什么，以及和 oauth2-proxy、Keycloak、完整 IdP 的边界。安装和接口以官方文档为准，见 [What is Pomerium?](https://www.pomerium.com/docs/)。可复现的 Keycloak 对接、路由策略和上游验签见 [Pomerium Core 代理认证实战：Keycloak + JWT 验签保护内部应用](/docs/solution-blogs/pomerium-core-keycloak-proxy-auth/)。本页停在部署步骤之前。Keycloak 的产品定位见 [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)。oauth2-proxy 的定位见 [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/)。零信任里策略执行点的位置见 [零信任身份架构](/docs/advanced-topics/zero-trust-identity/)。下一页读 [Ory 按组件拼认证与授权，不是开箱即用 IAM](/docs/implementation/ory-deep-dive/)。
+本页停在入口网关干什么、不干什么，以及和 oauth2-proxy、Keycloak、完整 IdP 的边界。零信任架构见[零信任](/docs/advanced-topics/zero-trust-identity/)，按信号加验见[条件访问](/docs/advanced-topics/iam-conditional-access/)，密钥和会话防护见[安全实践](/docs/advanced-topics/security-best-practices/)。安装和接口以官方文档为准，见 [What is Pomerium?](https://www.pomerium.com/docs/)。可复现的 Keycloak 对接、路由策略和上游验签见 [Pomerium Core 代理认证实战：Keycloak + JWT 验签保护内部应用](/docs/solution-blogs/pomerium-core-keycloak-proxy-auth/)。Keycloak 的产品定位见 [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)。oauth2-proxy 的定位见 [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/)。下一页读 [Ory 按组件拼认证与授权，不是开箱即用 IAM](/docs/implementation/ory-deep-dive/)。

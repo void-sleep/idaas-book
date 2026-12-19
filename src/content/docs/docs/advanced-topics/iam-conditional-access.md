@@ -1,13 +1,13 @@
 ---
 title: "IAM 条件访问与自适应认证策略设计 — 从策略模型到落地实践"
-description: "IAM 条件访问策略设计指南：自适应认证信号模型、策略引擎工作原理（含 Mermaid 流程图）、五种典型策略模式、Keycloak Authentication Flow 落地及与 Entra ID 条件访问对比"
+description: "本页讲条件访问：按当前信号决定放行、拦截或加验。零信任架构、密钥会话防护和入口网关分别在其他页，本页不重讲。"
 date: 2026-07-13T00:00:00+08:00
 sidebar:
   order: 62
 ---
 
 
-本页讲按当前信号决定放行、拦截或加验。基础防护见[安全实践](/docs/advanced-topics/security-best-practices/)；整体架构见[零信任](/docs/advanced-topics/zero-trust-identity/)。
+本页讲按当前信号决定放行、拦截或加验。密钥、令牌、会话和攻击面见[安全实践](/docs/advanced-topics/security-best-practices/)。零信任架构以及 PE、PA、PEP 的位置见[零信任](/docs/advanced-topics/zero-trust-identity/)。入口网关干什么、不干什么见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。
 
 ## 条件访问解决什么问题
 
@@ -15,7 +15,7 @@ sidebar:
 
 条件访问（Conditional Access）把这个静态决策变成动态评估：**每次访问请求都带着当前的安全信号，策略引擎根据信号组合决定放行、拦截或要求额外验证**。它不是"要不要认证"的决策——用户已经认证了——而是"这个认证在当前上下文中够不够用"的决策。
 
-本章聚焦条件访问的策略设计方法论，不绑定特定产品。Keycloak Authentication Flow 的条件子流是实现方式之一（详见 [Keycloak 条件认证与 Step-Up 实战](/docs/solution-blogs/keycloak-conditional-step-up-auth/)），但策略模型本身是通用的。关于 IAM 整体架构中的认证层设计，参阅 [IAM 架构设计指南](/docs/advanced-topics/iam-architecture-design/)；零信任体系下条件访问的定位，参阅 [零信任身份架构](/docs/advanced-topics/zero-trust-identity/)。
+本页聚焦条件访问的策略设计方法论，不绑定特定产品。Keycloak Authentication Flow 的条件子流是实现方式之一（详见 [Keycloak 条件认证与 Step-Up 实战](/docs/solution-blogs/keycloak-conditional-step-up-auth/)），但策略模型本身是通用的。关于 IAM 整体架构中的认证层设计，参阅 [IAM 架构设计指南](/docs/advanced-topics/iam-architecture-design/)。
 
 ## 核心概念：信号、条件、动作
 
@@ -175,7 +175,7 @@ Keycloak 条件认证的完整配置步骤和排错指南见 [Keycloak 条件认
 
 **Q1: 条件访问和零信任是什么关系？**
 
-条件访问是零信任架构在 IAM 层的核心落地机制。零信任的原则是"永不信任，始终验证"——条件访问提供"如何验证每次请求"的策略引擎。零信任还包括网络分段、数据分类、端点安全等 IAM 之外的维度。详见 [IAM 零信任 FAQ](/docs/advanced-topics/zero-trust-identity/#iam-零信任-faq)。
+条件访问是零信任在 IAM 层用来验证每次请求的策略设计。零信任架构本身，以及网络分段、数据分类、端点安全这些 IAM 之外的维度，见[零信任](/docs/advanced-topics/zero-trust-identity/)。
 
 **Q2: 条件访问对用户体验的影响有多大？如何平衡安全与体验？**
 
@@ -188,12 +188,7 @@ Keycloak 条件认证的完整配置步骤和排错指南见 [Keycloak 条件认
 
 **Q3: 如何开始落地条件访问？**
 
-最小启动方案（2 周可完成）：
-1. 管理员账号强制 MFA——这是安全上回报最高的第一步
-2. 外网访问强制 MFA——覆盖最大的攻击面（VPN 之外的公网入口）
-3. 一个"阻断列表"——已知恶意 IP/国家直接拒绝，成本极低
-
-这三步加起来可以阻止 80% 的身份攻击，而实施成本不高。之后再逐步引入设备合规、会话风险、Step-Up 等高级策略。
+先写三条能判定的策略：管理员强制 MFA；外网访问强制 MFA；已知恶意来源直接阻断。管理员 MFA 的防护基线见[安全实践](/docs/advanced-topics/security-best-practices/)。之后再引入设备合规、会话风险和 Step-Up。
 
 **Q4: 条件访问的审计日志应该记录什么？**
 
@@ -207,4 +202,4 @@ Keycloak 条件认证的完整配置步骤和排错指南见 [Keycloak 条件认
 
 ## 本页停在哪
 
-本页停在按当前信号决定放行、拦截或加验。下一页读 [解决方案](/docs/solution-blogs/)。
+本页停在按当前信号决定放行、拦截或加验。密钥和会话防护见[安全实践](/docs/advanced-topics/security-best-practices/)，零信任架构见[零信任](/docs/advanced-topics/zero-trust-identity/)，入口网关见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。下一页读 [解决方案](/docs/solution-blogs/)。
