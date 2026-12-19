@@ -54,7 +54,7 @@
 
 - [x] 34. 核对 MFA 章的 WebAuthn / FIDO2 / Passkey。验收：协议边界清楚；不够再补，不默认新开协议章。
 - [x] 35. 核对 LDAP 章的 Kerberos。验收：写明 LDAP 章停在哪；企业 AD 登录仍讲不清再补页。
-- [ ] 36. 写 SPIFFE 与工作负载身份协议页。验收：讲清它解决什么、不解决什么，并链到零信任。
+- [x] 36. 写 SPIFFE 与工作负载身份协议页。验收：讲清它解决什么、不解决什么，并链到零信任。
 - [ ] 37. 写 AuthZEN 授权 API 页。验收：讲清它和 RBAC / ABAC / ReBAC、OPA 的边界。
 - [ ] 38. 写 OpenID Shared Signals / CAEP 页。验收：讲清它和会话吊销、连续访问评估的边界。
 - [ ] 39. 写 PAR / JAR / JARM 协议边界页。验收：协议页讲设计；Keycloak PAR 实战只留配置与失败路径。

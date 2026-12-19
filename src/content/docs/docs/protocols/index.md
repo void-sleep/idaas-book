@@ -19,6 +19,7 @@ sidebar:
 - [LDAP 与目录服务 — IAM 身份源集成、Active Directory 对接与目录同步](/docs/protocols/ldap-directory-services/)
 - [SCIM 2.0 是跨域身份同步标准](/docs/protocols/scim-protocol/)
 - [JWT 深入解读 — 结构、声明、验证与安全最佳实践](/docs/protocols/jwt-deep-dive/)
+- [SPIFFE 给工作负载签发可验证身份](/docs/protocols/spiffe/)
 
 协议怎么选，见 [IAM 认证协议选型：OAuth、OIDC、SAML、LDAP、SCIM](/docs/advanced-topics/iam-protocol-selection-guide/)。本页只列入口，不展开各协议细节。
 
