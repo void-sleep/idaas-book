@@ -32,23 +32,18 @@ OAuth 2.0（[RFC 6749](https://www.rfc-editor.org/rfc/rfc6749)）是由 IETF 制
 
 ## 核心角色
 
-OAuth 2.0 定义了四个核心角色（[RFC 6749 §1.1](https://www.rfc-editor.org/rfc/rfc6749#section-1.1)）：
+OAuth 2.0 定义了四个核心角色（[RFC 6749 §1.1](https://www.rfc-editor.org/rfc/rfc6749#section-1.1)）：资源所有者、客户端、授权服务器、资源服务器。交互按 [RFC 6749 §1.2](https://www.rfc-editor.org/rfc/rfc6749#section-1.2)：
 
 ```
 资源所有者（Resource Owner）
-    │  通常是终端用户
-    │  拥有受保护资源的数据
-    ▼
-客户端（Client）
-    │  第三方应用，想访问资源
-    │  
-    ▼
-授权服务器（Authorization Server）
-    │  认证资源所有者，发放令牌
-    │  
-    ▼
-资源服务器（Resource Server）
-    托管受保护资源的服务
+        ^
+        | (A) 授权请求
+        | (B) 授权许可
+        v
+客户端（Client） --(C) 授权许可--> 授权服务器（Authorization Server）
+客户端（Client） <--(D) 访问令牌-- 授权服务器（Authorization Server）
+客户端（Client） --(E) 访问令牌--> 资源服务器（Resource Server）
+客户端（Client） <--(F) 受保护资源-- 资源服务器（Resource Server）
 ```
 
 ## 授权模式（Grant Types）
