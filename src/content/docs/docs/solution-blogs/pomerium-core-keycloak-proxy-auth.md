@@ -220,7 +220,7 @@ kubectl -n pomerium rollout restart deploy/pomerium   # 或 systemctl restart po
 ## 相关阅读
 
 - [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)
-- [oauth2-proxy 深度介绍](/docs/implementation/oauth2-proxy-deep-dive/) 与 [oauth2-proxy 常见错误排错](/blog/oauth2-proxy-common-errors/)
+- [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/) 与 [oauth2-proxy 常见错误排错](/blog/oauth2-proxy-common-errors/)
 - [Traefik ForwardAuth + Keycloak + oauth2-proxy](/docs/solution-blogs/traefik-forwardauth-keycloak/)
 - [零信任 IAM：JWT 与 Introspection 的边界](/docs/advanced-topics/zero-trust-identity/)
 - [Keycloak + oauth2-proxy 集成指南](/docs/solution-blogs/keycloak-oauth2-proxy/)

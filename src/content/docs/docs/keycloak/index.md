@@ -31,7 +31,7 @@ sidebar:
 | [Keycloak IAM 第三方软件集成指南](/docs/keycloak/integrations/) | Grafana、GitLab、Jenkins、NGINX、Vault、Harbor | 平台工程师 |
 | [解决方案](/docs/solution-blogs/) | oauth2-proxy、Nginx Ingress、Traefik ForwardAuth 排错 | 所有读者 |
 | [Keycloak 排障先分清症状再进对应博客](/docs/keycloak/troubleshooting/) | HTTPS、Liquibase、K8s 导入导出 | 运维 |
-| [IAM 网关 oauth2-proxy 深度介绍](/docs/implementation/oauth2-proxy-deep-dive/) | Cookie/Session、Provider 对接、安全加固、方案对比 | 平台工程师 |
+| [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/) | 入口登录门，不是 IdP | 平台工程师 |
 
 嵌套页：
 

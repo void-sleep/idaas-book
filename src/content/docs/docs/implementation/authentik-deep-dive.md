@@ -53,4 +53,4 @@ Authentik 不是业务系统的授权引擎。令牌或请求头里可以带组�
 
 ## 本页停在哪
 
-本页只回答 Authentik 干什么、不干什么，以及和 Keycloak、oauth2-proxy、Pomerium、Dex 的边界。安装、Flow 配置和 Outpost 部署以官方文档为准，见 [Installation and Configuration](https://docs.goauthentik.io/docs/install-config/)。本书还没有 Authentik 的可复现方案页。Keycloak 的产品定位见 [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)。入口网关见 [IAM 网关 oauth2-proxy 深度介绍](/docs/implementation/oauth2-proxy-deep-dive/) 和 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。下一页读 [Zitadel 用组织隔离租户，本身不是反代网关](/docs/implementation/zitadel-deep-dive/)。
+本页只回答 Authentik 干什么、不干什么，以及和 Keycloak、oauth2-proxy、Pomerium、Dex 的边界。安装、Flow 配置和 Outpost 部署以官方文档为准，见 [Installation and Configuration](https://docs.goauthentik.io/docs/install-config/)。本书还没有 Authentik 的可复现方案页。Keycloak 的产品定位见 [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)。入口网关见 [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/) 和 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。下一页读 [Zitadel 用组织隔离租户，本身不是反代网关](/docs/implementation/zitadel-deep-dive/)。

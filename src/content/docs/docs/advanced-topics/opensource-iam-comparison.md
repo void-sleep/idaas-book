@@ -38,7 +38,7 @@ sidebar:
 | Apereo CAS | 以 Web SSO 为核心的认证服务器 | 完整认证服务器，配置面大 | [Apereo CAS 提供开源企业级 SSO](/docs/implementation/cas-apereo/) |
 | Dex | OIDC 身份代理 | 把上游身份转成 OIDC | [Dex 身份代理 — Kubernetes 原生 OIDC 联邦方案](/docs/implementation/dex-identity/) |
 | Pomerium | 身份感知代理 / 网关 | 入口代理，IdP 另外部署 | [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/) |
-| oauth2-proxy | 反向代理前的 OAuth2 / OIDC 登录门 | 登录门，用户目录另算 | [IAM 网关 oauth2-proxy 深度介绍](/docs/implementation/oauth2-proxy-deep-dive/) |
+| oauth2-proxy | 反向代理前的 OAuth2 / OIDC 登录门 | 登录门，用户目录另算 | [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/) |
 | SuperTokens | 应用内的认证与会话 | 应用认证库 | [SuperTokens — 开发者友好的开源用户认证与会话管理](/docs/implementation/supertokens-deep-dive/) |
 | Hanko | 以 Passkey 为先的应用认证 | 应用认证，不是完整企业 IAM | [Hanko 以 Passkey 为先做开源认证](/docs/implementation/hanko-deep-dive/) |
 | OpenBao | 密钥与机器凭证 | 机器身份和密钥，不做人的 SSO | [OpenBao 是身份驱动的密钥管理与加密引擎](/docs/implementation/openbao-deep-dive/) |
