@@ -41,7 +41,7 @@ graph TB
     end
 
     subgraph "第三层：Traces（链路追踪）"
-        T1["Browser → IDP → LDAP"]
+        T1["Browser → IdP → LDAP"]
         T2["OAuth Token 完整链路"]
         T3["SAML Assertion 签发过程"]
     end
@@ -84,13 +84,13 @@ graph TB
 
 ### 后端依赖指标
 
-IAM 不是独立运行的系统——它依赖 LDAP/AD、数据库、外部 IDP 等后端：
+IAM 不是独立运行的系统——它依赖 LDAP/AD、数据库、外部 IdP 等后端：
 
 | 指标 | 含义 | 关注点 |
 |------|------|--------|
 | `iam_ldap_query_duration_seconds` | LDAP 查询延迟 | LDAP 慢查询会拖慢整个登录流程 |
 | `iam_db_query_duration_seconds` | 数据库查询延迟 | 用户/角色/Session 查询 |
-| `iam_external_idp_call_duration_seconds` | 外部 IDP 调用延迟 | SAML/OIDC 联邦场景 |
+| `iam_external_idp_call_duration_seconds` | 外部 IdP 调用延迟 | SAML/OIDC 联邦场景 |
 | `iam_cache_hit_ratio` | 缓存命中率 | < 90% 需要检查缓存策略 |
 
 **关键场景**：IAM 的高可用和性能扩展已经讨论了横向扩展和缓存策略（见 [IAM 高可用与性能扩展](/docs/advanced-topics/performance-and-scaling/)），但即便你做了集群部署，如果 LDAP 后端单点故障，所有认证请求都会阻塞在 LDAP 查询上。IAM 监控必须覆盖依赖链路的健康状态——不只是 IAM 自身的 CPU 和内存。
@@ -147,7 +147,7 @@ IAM 不是独立运行的系统——它依赖 LDAP/AD、数据库、外部 IDP 
 |------|---------|------------|---------|
 | Metrics 采集 | Prometheus + Grafana | Datadog, Grafana Cloud | 所有规模 |
 | 日志聚合 | Loki + Grafana, ELK Stack | Splunk, Datadog | 日志 > 10GB/天建议上云方案 |
-| 链路追踪 | Jaeger, Tempo | Datadog APM, New Relic | 多 IDP 联邦场景必备 |
+| 链路追踪 | Jaeger, Tempo | Datadog APM, New Relic | 多 IdP 联邦场景必备 |
 | 告警 | Alertmanager + Grafana | PagerDuty, Opsgenie | 根据值班体系选择 |
 | 审计专用 | Wazuh (SIEM) | Splunk Enterprise Security | 合规+等保场景 |
 
@@ -182,12 +182,12 @@ IAM 是企业认证的单点依赖——它坏了，所有应用都登不进去�
 
 ### Q2：我们的 IAM 在云上（SaaS），还需要自己监控吗？
 
-需要——但要分清楚责任边界。如果用的是 Auth0/Okta/Entra ID 等 SaaS IDP，你不需要监控 IDP 自身的 CPU/内存/数据库，但你**必须监控**：
+需要——但要分清楚责任边界。如果用的是 Auth0/Okta/Entra ID 等 SaaS IdP，你不需要监控 IdP 自身的 CPU/内存/数据库，但你**必须监控**：
 
-- IDP 的 Status Page 和 SLA 报告（这决定了你是否需要多 IDP 容灾）
-- 从你的应用到 IDP 的网络延迟（跨区域部署的常见坑）
-- 你自己的应用侧认证成功率（IDP 返回什么错误码？是网络问题还是 IDP 限流？）
-- Token 签发的延迟（从你的应用侧测量，不是 IDP 的延迟）
+- IdP 的 Status Page 和 SLA 报告（这决定了你是否需要多 IdP 容灾）
+- 从你的应用到 IdP 的网络延迟（跨区域部署的常见坑）
+- 你自己的应用侧认证成功率（IdP 返回什么错误码？是网络问题还是 IdP 限流？）
+- Token 签发的延迟（从你的应用侧测量，不是 IdP 的延迟）
 
 ### Q3：Keycloak 的日志太多了，怎么过滤真正重要的？
 

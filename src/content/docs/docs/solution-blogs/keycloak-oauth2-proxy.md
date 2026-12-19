@@ -545,7 +545,7 @@ curl -v -H "Cookie: _oauth2_proxy=<复制值>" \
 
 ### Keycloak、oauth2-proxy 和后端分别负责什么？
 
-Keycloak 是 IAM 的身份提供者，负责认证并签发 OIDC Token；oauth2-proxy 是入口认证网关，负责把浏览器会话转换成对应用的放行结果；后端仍负责资源授权和 Token 校验。`/oauth2/auth` 返回 2xx 只说明入口会话有效，不代表用户有权执行某个 API 操作。
+Keycloak 是 IAM 的身份提供方，负责认证并签发 OIDC Token；oauth2-proxy 是入口认证网关，负责把浏览器会话转换成对应用的放行结果；后端仍负责资源授权和 Token 校验。`/oauth2/auth` 返回 2xx 只说明入口会话有效，不代表用户有权执行某个 API 操作。
 
 ### 为什么登录成功后仍然出现 `expected audience`？
 

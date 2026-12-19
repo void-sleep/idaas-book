@@ -316,7 +316,7 @@ RFC 9470 定义了资源服务向客户端返回认证不足挑战的协议语�
 **Q3: 零信任 IAM 架构中 Keycloak 能扮演什么角色？**
 
 Keycloak 在零信任 IAM 架构中承担三个核心角色：
-1. **身份提供者（IDP）**：提供 OIDC/SAML 认证、MFA、身份联邦——这是零信任架构中"身份数据源"的核心
+1. **身份提供方（IdP）**：提供 OIDC/SAML 认证、MFA、身份联邦——这是零信任架构中"身份数据源"的核心
 2. **策略信息点（PIP）**：通过 Token Introspection Endpoint、UserInfo Endpoint 向 PEP/策略引擎提供用户属性、角色、组信息
 3. **会话与 Token 管控**：通过 Admin API 实现 Token 吊销、Session 失效、强制重新认证——支撑持续验证机制
 

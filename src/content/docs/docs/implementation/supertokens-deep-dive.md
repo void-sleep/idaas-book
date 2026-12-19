@@ -145,7 +145,7 @@ volumes:
 | **核心语言** | Java（Core） | Java（Quarkus） |
 | **许可证** | Core 主体 Apache 2.0，`ee/` 为企业许可 | Apache 2.0 |
 | **部署复杂度** | 低，Docker 单容器即可 | 中高，需 PostgreSQL + 可选的 Infinispan |
-| **协议支持** | OAuth 2.0 / OIDC（通过第三方 IDP） | OIDC / SAML / OAuth 2.0 原生 |
+| **协议支持** | OAuth 2.0 / OIDC（通过第三方 IdP） | OIDC / SAML / OAuth 2.0 原生 |
 | **用户联邦** | 不支持 | LDAP / AD / Kerberos |
 | **身份代理** | 不支持 | 内置 Identity Broker |
 | **开发者体验** | 极佳，SDK 封装层次高 | 中等，需理解 OAuth/OIDC 概念 |

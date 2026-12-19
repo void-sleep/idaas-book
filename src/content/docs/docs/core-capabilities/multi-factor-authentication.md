@@ -1,6 +1,6 @@
 ---
 title: "多因素认证（MFA）— IAM 安全核心：TOTP、FIDO2、WebAuthn 与自适应认证"
-description: "IAM 多因素认证实现指南：TOTP 动态口令、FIDO2/WebAuthn/Passkey 无密码认证、自适应认证策略及 Keycloak 等主流 IDP 的 MFA 配置方法"
+description: "IAM 多因素认证实现指南：TOTP 动态口令、FIDO2/WebAuthn/Passkey 无密码认证、自适应认证策略及 Keycloak 等主流 IdP 的 MFA 配置方法"
 date: 2024-03-02T00:00:00+08:00
 sidebar:
   order: 32
@@ -188,7 +188,7 @@ MFA 失效后的恢复是常被忽视的关键设计：
 
 MFA 的终点是无密码。当前主要趋势：
 
-### Passkey（通行密钥）
+### 通行密钥（Passkey）
 
 FIDO2 的消费者友好名称。Apple、Google、Microsoft 联合推动，并自 2022 年起在各自平台原生支持、规模化普及。用户用指纹或面部在注册的设备上完成认证，Passkey 通过平台账户（iCloud Keychain、Google Password Manager、Microsoft 账户）端到端加密跨设备同步；FIDO 联盟也已推出跨平台凭证导出/导入标准，逐步打通不同生态间的 Passkey 迁移。
 

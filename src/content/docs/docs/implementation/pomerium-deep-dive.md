@@ -53,8 +53,8 @@ graph TB
     Proxy -->|gRPC 决策| Authorize[Authorize Service<br/>PPL 策略评估]
     Authorize -->|读会话| Databroker[(Databroker<br/>memory / file / postgres)]
     Proxy -->|302 登录| AuthN[Authenticate Service]
-    AuthN -->|OIDC| IDP[Keycloak / 其他 IdP]
-    IDP -->|授权码回调 /oauth2/callback| AuthN
+    AuthN -->|OIDC| IdP[Keycloak / 其他 IdP]
+    IdP -->|授权码回调 /oauth2/callback| AuthN
     AuthN -->|写会话| Databroker
     Proxy -->|转发 + 身份头| App1[应用 A]
     Proxy -->|转发 + 身份头| App2[应用 B]

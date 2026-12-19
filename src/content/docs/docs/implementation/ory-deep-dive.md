@@ -379,7 +379,7 @@ curl -s http://localhost:4433/health/alive | jq .
 
 **Q: Ory 支持 LDAP 吗？**
 
-Kratos 本身不直接连接 LDAP。Ory 的推荐做法是使用 [Ory Dockertest](https://github.com/ory/dockertest) 或通过 WebHook 集成外部 LDAP。如果需要直接在 IDP 层面使用 LDAP，Keycloak 的用户联邦功能更直接（参考 [Keycloak + LDAP/AD 用户联邦](/docs/solution-blogs/keycloak-ldap-ad-federation/)）。
+Kratos 本身不直接连接 LDAP。Ory 的推荐做法是使用 [Ory Dockertest](https://github.com/ory/dockertest) 或通过 WebHook 集成外部 LDAP。如果需要直接在 IdP 层面使用 LDAP，Keycloak 的用户联邦功能更直接（参考 [Keycloak + LDAP/AD 用户联邦](/docs/solution-blogs/keycloak-ldap-ad-federation/)）。
 
 **Q: Hydra 的 OIDC Certification 是什么？**
 

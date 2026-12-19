@@ -254,7 +254,7 @@ graph TB
     PDP --> PIP[策略信息点<br/>PIP<br/>身份/设备/威胁情报]
     PDP --> Policy[(策略库)]
 
-    PIP --> IDP[IAM / IdP<br/>用户身份 + 设备状态]
+    PIP --> IdP[IAM / IdP<br/>用户身份 + 设备状态]
     PIP --> MDM[MDM / 设备合规]
     PIP --> TI[威胁情报]
 
@@ -263,7 +263,7 @@ graph TB
 
     style PEP fill:#f9f,stroke:#333,stroke-width:2px
     style PDP fill:#f96,stroke:#333,stroke-width:2px
-    style IDP fill:#9cf,stroke:#333
+    style IdP fill:#9cf,stroke:#333
 ```
 
 #### 术语边界：PDP/PEP 不是 NIST 的原词

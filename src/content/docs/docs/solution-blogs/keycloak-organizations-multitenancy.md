@@ -25,7 +25,7 @@ Keycloak Organizations 提供了第三条路：**在同一个 Realm 内用组织
 | 希望按邮箱域名自动把用户路由到对应组织，并强制成员使用本组织域名 | 无法控制组织成员邮箱域名的场景（域名不是必填，但缺省时也不做域名校验，此时不适合靠域名做租户识别） |
 | 需要把租户成员自助管理权限委派出去（26.7 起有细粒度委派） | 仍在 Keycloak 25 及更早版本——25 的 Organizations 是 technology preview，26.0 才正式支持 |
 
-多租户隔离模式（共享 IDP、独立 Realm、联邦 IDP）的完整对比与选型决策树见 [多租户 IAM 架构设计与方案对比](/docs/advanced-topics/multi-tenant-iam/)；Organizations 是其中「共享 IDP + 逻辑隔离」在 Keycloak 上的原生实现方式。
+多租户隔离模式（共享 IdP、独立 Realm、联邦 IdP）的完整对比与选型决策树见 [多租户 IAM 架构设计与方案对比](/docs/advanced-topics/multi-tenant-iam/)；Organizations 是其中「共享 IdP + 逻辑隔离」在 Keycloak 上的原生实现方式。
 
 ## 版本边界：先确认你手上的版本能做什么
 

@@ -39,7 +39,7 @@ Keycloak 26.7.0 于 2026 年 7 月 9 日发布，是 26.x 系列里功能变化�
 
 | 特性 | 状态 | IAM 影响 |
 |------|------|----------|
-| SCIM API 用户/组管理 | Preview | 用户自动配置——打通 HR → IDP → 应用的全链路 |
+| SCIM API 用户/组管理 | Preview | 用户自动配置——打通 HR → IdP → 应用的全链路 |
 | 多集群 HA（免外部缓存） | Preview | 简化架构，降低运维依赖 |
 | AuthZEN Authorization API | Experimental | 标准化授权接口，解耦 PEP/PDP |
 | OpenID SSF 实时安全信号 | Experimental | 用户状态变更实时推送给下游（不再等 Token 过期） |
@@ -66,7 +66,7 @@ Keycloak 26.7.0 于 2026 年 7 月 9 日发布，是 26.x 系列里功能变化�
 
 ## SCIM API：自动用户配置（Preview）
 
-SCIM（System for Cross-domain Identity Management，RFC 7644）是 IAM 领域最关键的自动化标准之一。有了 SCIM API，Keycloak 可以作为 SCIM Service Provider，接受来自身份治理平台、HR 系统、其他 IDP 的用户/组 CRUD 操作。
+SCIM（System for Cross-domain Identity Management，RFC 7644）是 IAM 领域最关键的自动化标准之一。有了 SCIM API，Keycloak 可以作为 SCIM Service Provider，接受来自身份治理平台、HR 系统、其他 IdP 的用户/组 CRUD 操作。
 
 ### SCIM 解决的 IAM 痛点
 
@@ -190,7 +190,7 @@ SAML SP 在 `AuthnRequest` 中指定 `RequestedAuthnContext`，Keycloak 根据�
 
 ## Identity Brokering API V2（Supported，默认仍未启用）
 
-身份联邦场景中，后端服务有时需要获取用户在外部 IDP 的 Token。V1 API 通过给用户分配 broker role 来控制——这不够精细且不标准。V2 改进：
+身份联邦场景中，后端服务有时需要获取用户在外部 IdP 的 Token。V1 API 通过给用户分配 broker role 来控制——这不够精细且不标准。V2 改进：
 
 - **按 Client 授权**：不是给用户赋权，而是在 Client 设置中控制
 - **仅限 Confidential Client**：拒绝 Public Client

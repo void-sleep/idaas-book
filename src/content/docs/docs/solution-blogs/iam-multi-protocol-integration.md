@@ -16,7 +16,7 @@ sidebar:
 - 合作伙伴的 API 需要 OAuth 2.0 客户端凭证
 - 运维团队的堡垒机还在用 LDAP 认证
 
-你不可能为每种协议部署一套独立的 IDP——运维成本会爆炸。你需要一个**统一的身份平台**：用户在一处管理，协议在背后自动适配。
+你不可能为每种协议部署一套独立的 IdP——运维成本会爆炸。你需要一个**统一的身份平台**：用户在一处管理，协议在背后自动适配。
 
 本文不重复每种协议的细节（那些在[协议与标准](/docs/protocols/)部分已有完整阐述），而是聚焦于**把这些协议放在一起时，架构怎么设计、会话怎么统一、坑在哪里**。
 
@@ -24,7 +24,7 @@ sidebar:
 
 | 适用 | 不适用 |
 |------|--------|
-| 已有一个 IDP，需要为不同应用提供不同协议接入 | 只有一种协议需求的场景（直接看对应协议章节） |
+| 已有一个 IdP，需要为不同应用提供不同协议接入 | 只有一种协议需求的场景（直接看对应协议章节） |
 | 收购/合并后需要整合多个身份系统 | 从零开始选协议（先看 [IAM 认证协议选型指南](/docs/advanced-topics/iam-protocol-selection-guide/)） |
 | 需要支持既有旧系统（SAML/LDAP）又有新应用（OIDC） | 所有应用可以统一迁移到 OIDC（直接迁移，不需要多协议共存） |
 
@@ -51,7 +51,7 @@ graph TB
 
     subgraph "IAM 统一平台"
         direction TB
-        IDP[Keycloak / 统一 IDP]
+        IdP[Keycloak / 统一 IdP]
         
         subgraph "协议适配层"
             OIDC_EP[OIDC Endpoint<br/>/.well-known/openid-configuration]
@@ -78,7 +78,7 @@ graph TB
     USERS --> SESSIONS
     USERS --> ROLES
     
-    style IDP fill:#e3f2fd,stroke:#1565c0
+    style IdP fill:#e3f2fd,stroke:#1565c0
     style USERS fill:#c8e6c9,stroke:#2e7d32
 ```
 
@@ -200,7 +200,7 @@ graph LR
     end
     subgraph "Realm B"
         KC_B[Keycloak Realm B]
-        IDP_A[Identity Provider<br/>→ Realm A]
+        IDP_A[IdP<br/>→ Realm A]
     end
     
     App[应用] --> KC_B
@@ -328,7 +328,7 @@ xmllint --xpath 'string(//*[local-name()="Attribute" and @Name="employee_id"]/*[
 
 ### Q2：多协议共存会不会让 IAM 架构变得过于复杂？
 
-会，但比「为每种协议部署一个独立 IDP」简单得多。复杂度在内部（协议适配层），对外部应用透明。关键在于：**把用户存储和角色源统一，协议只是输出格式的差异**。
+会，但比「为每种协议部署一个独立 IdP」简单得多。复杂度在内部（协议适配层），对外部应用透明。关键在于：**把用户存储和角色源统一，协议只是输出格式的差异**。
 
 ### Q3：Keycloak 的 Realm 是不是天然的多协议支持？
 

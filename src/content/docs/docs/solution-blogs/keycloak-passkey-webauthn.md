@@ -13,7 +13,7 @@ sidebar:
 
 你的企业正在推动「去密码化」，或者等保 2.0 要求关键系统启用双因素认证。你评估了一圈方案——短信验证码有 SIM swap 风险，TOTP 用户嫌扫码麻烦，App Push 需要额外安装——最后发现 Passkey（WebAuthn/FIDO2）是安全性和用户体验的平衡点。
 
-问题是：FIDO2 协议涉及浏览器、认证器、Relying Party、Attestation、CTAP 等概念，Keycloak 的 Passkey 配置文档分散在多个版本说明中。你需要一份从协议原理到生产落地的完整指南——这正是本文要解决的。
+问题是：FIDO2 协议涉及浏览器、认证器、依赖方（RP）、Attestation、CTAP 等概念，Keycloak 的 Passkey 配置文档分散在多个版本说明中。你需要一份从协议原理到生产落地的完整指南——这正是本文要解决的。
 
 ## 适用场景
 
@@ -36,7 +36,7 @@ sidebar:
 | 术语 | 全称 | 定位 | 作用 |
 |------|------|------|------|
 | **FIDO2** | Fast IDentity Online 2 | 标准家族 | CTAP + WebAuthn 的统称 |
-| **WebAuthn** | Web Authentication (W3C) | 浏览器 API | Relying Party（网站/IDP）与浏览器之间的 JS API |
+| **WebAuthn** | Web Authentication (W3C) | 浏览器 API | RP（网站/IdP）与浏览器之间的 JS API |
 | **CTAP** | Client to Authenticator Protocol | 硬件协议 | 浏览器/OS 与认证器（安全密钥、平台 TPM）之间的协议 |
 | **Passkey** | — | FIDO 联盟品牌 | 基于 FIDO2 的可同步多设备凭据（Apple/Google/Microsoft/1Password 支持） |
 
@@ -52,7 +52,7 @@ sidebar:
 sequenceDiagram
     participant User as 用户
     participant Browser as 浏览器
-    participant KC as Keycloak (Relying Party)
+    participant KC as Keycloak (RP)
     participant Auth as 认证器 (YubiKey/TPM)
 
     User->>KC: 1. 点击「注册 Passkey」
@@ -82,7 +82,7 @@ sequenceDiagram
 sequenceDiagram
     participant User as 用户
     participant Browser as 浏览器
-    participant KC as Keycloak (Relying Party)
+    participant KC as Keycloak (RP)
     participant Auth as 认证器
 
     User->>KC: 1. 输入用户名（或直接触发 Passkey UI）
