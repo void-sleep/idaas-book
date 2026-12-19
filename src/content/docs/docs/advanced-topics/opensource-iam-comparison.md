@@ -40,7 +40,7 @@ sidebar:
 | Pomerium | 身份感知代理 / 网关 | 入口代理，IdP 另外部署 | [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/) |
 | oauth2-proxy | 反向代理前的 OAuth2 / OIDC 登录门 | 登录门，用户目录另算 | [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/) |
 | SuperTokens | 应用内的认证与会话 | 应用认证库 | [SuperTokens 把登录和会话做进应用，不是完整 IdP](/docs/implementation/supertokens-deep-dive/) |
-| Hanko | 以 Passkey 为先的应用认证 | 应用认证，不是完整企业 IAM | [Hanko 以 Passkey 为先做开源认证](/docs/implementation/hanko-deep-dive/) |
+| Hanko | 以 Passkey 为先的应用认证 | 应用认证，不是完整企业 IAM | [Hanko 把 Passkey 登录做进应用，不是完整 IdP](/docs/implementation/hanko-deep-dive/) |
 | OpenBao | 密钥与机器凭证 | 机器身份和密钥，不做人的 SSO | [OpenBao 是身份驱动的密钥管理与加密引擎](/docs/implementation/openbao-deep-dive/) |
 
 Authelia 是反向代理侧的登录与 MFA 伴侣，职责靠近认证网关。Janssen 是开源企业 IAM。这两者本书还没有专页，本页不展开。
