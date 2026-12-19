@@ -3,7 +3,7 @@ title: "身份联邦与代理 — 跨域身份互信、联邦拓扑与协议桥�
 description: "身份联邦与代理的架构原理与实现：SP-IdP 联邦、链式联邦、Hub-and-Spoke 模式、协议桥接及 Keycloak 身份代理实战"
 date: 2024-03-03T00:00:00+08:00
 sidebar:
-  order: 33
+  order: 34
 ---
 
 

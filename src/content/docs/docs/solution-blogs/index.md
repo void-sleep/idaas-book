@@ -46,13 +46,13 @@ sidebar:
 | [用 Dex 把 OpenLDAP 接到 Kubernetes OIDC](/docs/solution-blogs/dex-identity-federation/) | Dex OIDC Connector、Kubernetes OIDC 认证、多上游 IdP 联邦、groups claim 映射 |
 | [IAM 最小权限原则落地指南 — 从理论到 Keycloak 实战](/docs/solution-blogs/iam-least-privilege-guide/) | Least Privilege、权限反模式、JIT 提权、角色粒度分层、Keycloak 权限审计、等保最小权限要求 |
 | [Keycloak 条件认证与 Step-Up 实战 — 按角色/IP/场景分级认证](/docs/solution-blogs/keycloak-conditional-step-up-auth/) | Authentication Flow、条件 OTP、角色分级 MFA、IP 位置条件、Step-Up 二次认证、LoA 认证级别 |
-| [Passkey / WebAuthn / FIDO2 IAM 企业落地指南 — Keycloak 无密码认证从配置到生产](/docs/solution-blogs/keycloak-passkey-webauthn/) | FIDO2 注册认证 Mermaid 流程图解、Keycloak Passkey 配置、Conditional UI 自动填充、CTAP 认证器管理、企业恢复策略与常见踩坑 |
+| [Keycloak 用 Passkey 做无密码登录与回滚](/docs/solution-blogs/keycloak-passkey-webauthn/) | FIDO2 注册认证 Mermaid 流程图解、Keycloak Passkey 配置、Conditional UI 自动填充、CTAP 认证器管理、企业恢复策略与常见踩坑 |
 | [SCIM 实战写供应配置与失败路径](/docs/solution-blogs/iam-scim-provisioning-guide/) | IAM 自动化供应、Joiner-Mover-Leaver、HR→IdP→应用全链路同步、Keycloak SCIM 插件、Azure AD SCIM、常见排错 |
 | [Keycloak 生产环境完整部署路线图 — 从零到高可用](/docs/solution-blogs/keycloak-production-roadmap/) | 从零到高可用全景路线：部署方式选型、数据库、反向代理、集群、监控、备份、安全加固、运维巡检八步走 |
 | [IAM 多协议身份映射：OIDC、SAML 与 OAuth](/docs/solution-blogs/iam-multi-protocol-integration/) | IAM 多协议架构、OIDC+SAML 共存、sub/NameID 统一、跨协议 SSO 会话、SAML 证书轮换、协议桥接排错 |
 | [OAuth 2.0 设备授权流程（Device Authorization Grant）IAM 实战指南](/docs/solution-blogs/oauth2-device-authorization-grant/) | RFC 8628、CLI 工具 SSO 登录、Device Code Flow 原理与 Mermaid 时序图、Keycloak Device Flow 配置、Public Client 安全考量 |
 | [OAuth 2.0 Token Introspection 实践 — API 网关验证 Token 的正确方式](/docs/solution-blogs/oauth2-token-introspection-guide/) | RFC 7662、API 网关验证 Token、Nginx auth_request 集成、Kong/APISIX 方案、Introspection 缓存策略、vs JWT 本地验证、Keycloak 配置 |
-| [IAM 密码策略实战 - NIST SP 800-63B 与等保 2.0 在 Keycloak 中的落地](/docs/solution-blogs/iam-password-policy-guide/) | NIST SP 800-63B、等保 2.0 密码要求、Argon2id 哈希切换、泄露密码黑名单、分层密码策略、密码策略排错 |
+| [Keycloak 密码策略配置、校验与回滚](/docs/solution-blogs/iam-password-policy-guide/) | NIST SP 800-63B、等保 2.0 密码要求、Argon2id 哈希切换、泄露密码黑名单、分层密码策略、密码策略排错 |
 | [AD FS 迁移 Microsoft Entra ID：IAM 联邦退场实战](/docs/solution-blogs/adfs-migration-entra-id/) | 域联邦转托管、staged rollout 边界、60 分钟转换窗口、NameID 受限声明集、SAML 150 组上限、回滚命令、故障对照表 |
 | [Keycloak User Profile 用正则限制企业邮箱注册](/docs/solution-blogs/keycloak-user-profile-pattern-validator/) | User Profile pattern validator、邮箱后缀白名单、正则边界、验证方法、可绕开场景 |
 | [Keycloak Organizations 多租户实践：B2B 身份隔离与成员生命周期](/docs/solution-blogs/keycloak-organizations-multitenancy/) | Organizations 启用、managed/unmanaged 成员、邀请与 Admin REST API、organization claim 映射、组织组、存量 Realm 认证流迁移、排错表 |

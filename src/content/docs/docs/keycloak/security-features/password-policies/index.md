@@ -11,7 +11,7 @@ sidebar:
 
 下面的拒绝信息来自 Keycloak 26.8.3 本地 Realm，2026-12-19 跑过。控制台路径以官方 [Password policies](https://www.keycloak.org/docs/latest/server_admin/#_password-policies) 为准。本地密码只用于实验机。
 
-NIST SP 800-63B、等保 2.0、Argon2id 和泄露密码黑名单的分层方案见 [IAM 密码策略实战 - NIST SP 800-63B 与等保 2.0 在 Keycloak 中的落地](/docs/solution-blogs/iam-password-policy-guide/)。本页只写 Keycloak 内置策略怎么生效、怎么核对。
+口令规则管什么、和 MFA、Passkey 差在哪，见 [密码策略只约束口令，不替代 MFA 与 Passkey](/docs/core-capabilities/password-policy/)。Argon2id、泄露密码黑名单和失败回滚见 [Keycloak 密码策略配置、校验与回滚](/docs/solution-blogs/iam-password-policy-guide/)。本页只写 Keycloak 内置策略怎么生效、怎么核对。
 
 ## 默认没有策略
 

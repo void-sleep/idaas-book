@@ -3,7 +3,7 @@ title: "IDaaS 审计与合规 — 等保、ISO 27001 与异常检测实践"
 description: "IDaaS 审计日志设计与合规实践：覆盖等保、ISO 27001 等主流合规框架要求，以及异常检测与安全运营策略"
 date: 2024-03-04T00:00:00+08:00
 sidebar:
-  order: 34
+  order: 35
 ---
 
 
