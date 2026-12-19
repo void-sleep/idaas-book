@@ -41,6 +41,8 @@ Technical errors, outdated content, and reproducible notes are welcome.
 ```text
 .
 ├── astro.config.mjs          # site and sidebar
+├── docs/
+│   └── guidelines/           # conventions for agents
 ├── public/                   # static files
 ├── src/
 │   ├── assets/               # processed assets
