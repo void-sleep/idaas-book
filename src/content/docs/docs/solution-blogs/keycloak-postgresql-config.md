@@ -45,7 +45,7 @@ Keycloak 的数据库连接由 Quarkus 内置的连接池（Agroal）管理。�
 
 ## Keycloak 26.x 数据库配置方式
 
-Keycloak 26.x（当前最新补丁版本 26.7.3，2026-08-31 发布）使用 Quarkus 配置体系，不再用旧的 `-Dkeycloak.connectionsJpa.*` 方式。所有数据库配置通过环境变量或 `conf/keycloak.conf` 文件设置。
+Keycloak 26.x（2026-09-11 记录的补丁版本为 26.7.3，部署前以官方发布页为准）使用 Quarkus 配置体系，不再用旧的 `-Dkeycloak.connectionsJpa.*` 方式。所有数据库配置通过环境变量或 `conf/keycloak.conf` 文件设置。
 
 ### 最小生产配置
 

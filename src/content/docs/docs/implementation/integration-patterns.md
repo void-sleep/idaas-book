@@ -1,5 +1,5 @@
 ---
-title: "第18章：IDaaS 集成模式与实践 — 网关、BFF 与 Sidecar 架构模式"
+title: "IDaaS 集成模式与实践 — 网关、BFF 与 Sidecar 架构模式"
 description: "IDaaS 集成模式全景与工程实践指南：深入分析网关模式、BFF 模式、Sidecar 代理模式及 SDK 嵌入式模式的架构设计与技术选型决策"
 date: 2024-04-05T00:00:00+08:00
 lastmod: 2026-07-06T00:00:00+08:00
@@ -8,7 +8,7 @@ sidebar:
 ---
 
 
-## 18.1 集成模式概览
+## 集成模式概览
 
 将 IDaaS 集成到应用架构中有多种模式，选择正确的模式取决于应用类型、安全要求和技术栈：
 
@@ -20,7 +20,7 @@ sidebar:
 | SDK/库模式 | 任何应用 | 低 | 取决于实现 |
 | 直接集成 | 自定义应用 | 中 | 取决于实现 |
 
-## 18.2 网关模式
+## 网关模式
 
 ### API 网关认证
 
@@ -96,7 +96,7 @@ spec:
 
 取舍与上面的网关模式一致：后端零改动、授权粒度粗。区别是少了独立组件和一跳，代价是要求 confidential client（`clientSecret` 是必填字段），且 `redirectURL` / `logoutPath` 必须落在被保护 HTTPRoute 的 host + path 前缀内。完整模板、字段默认值与升级注意事项见 [Envoy Gateway 原生 OIDC + Keycloak 落地与排错](/docs/solution-blogs/envoy-gateway-oidc-keycloak/)。
 
-## 18.3 BFF 模式（Backend For Frontend）
+## BFF 模式（Backend For Frontend）
 
 BFF 模式是 SPA 和移动应用的推荐模式：
 
@@ -150,7 +150,7 @@ app.get('/callback', async (req, res) => {
 });
 ```
 
-## 18.4 Sidecar 模式（服务网格）
+## Sidecar 模式（服务网格）
 
 在服务网格（如 Istio）中处理认证：
 
@@ -202,7 +202,7 @@ spec:
         methods: ["GET", "POST"]
 ```
 
-## 18.5 SDK 模式
+## SDK 模式
 
 直接使用各生态的 OIDC/OAuth 2.0 库集成。
 
@@ -238,7 +238,7 @@ public class SecurityConfig {
 - **Node.js**：`openid-client`
 - **Rust**：`openidconnect-rs`
 
-## 18.6 协议选择指南
+## 协议选择指南
 
 | 应用类型 | 推荐协议 | 原因 |
 |---------|---------|------|
@@ -249,7 +249,7 @@ public class SecurityConfig {
 | 遗留企业应用 | SAML 2.0 | 兼容性 |
 | 物联网设备 | OAuth 2.0 Device Flow | 输入受限 |
 
-## 18.7 常见集成陷阱
+## 常见集成陷阱
 
 1. **在 SPA 中将 Token 存在 localStorage**：易受 XSS，应使用 BFF 模式。
 2. **不验证 Token 的 audience**：一个应用的 Token 被另一个应用接受。
@@ -258,6 +258,6 @@ public class SecurityConfig {
 5. **忽略 Token 刷新**：Access Token 过期后不处理，用户突然退出。
 6. **每个应用自己实现认证**：违反了 SSO 的初衷。
 
-## 18.8 小结
+## 小结
 
 集成 IDaaS 的核心不在于"对接 API"，而在于选择正确的架构模式。SPA 应用首选 BFF 模式，微服务环境首选 Sidecar/网格模式，传统 Web 应用首选网关模式或 SDK 模式。无论选择哪种模式，确保 Token 安全存储、使用 PKCE、避免业界已知的反模式。

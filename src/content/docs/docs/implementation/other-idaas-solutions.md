@@ -1,5 +1,5 @@
 ---
-title: "第17章：IDaaS 方案全景对比 — Keycloak vs CAS vs Dex 选型决策框架"
+title: "IDaaS 方案对比与选型"
 description: "主流 IDaaS 方案全景对比：开源 vs 商业、自建 vs SaaS，Keycloak、Casdoor、Zitadel、Ory、Dex、CAS 等方案选型决策框架"
 date: 2024-04-04T00:00:00+08:00
 sidebar:
@@ -7,7 +7,7 @@ sidebar:
 ---
 
 
-## 17.1 IDaaS 市场格局
+## IDaaS 市场格局
 
 当前 IDaaS 市场可分为以下几个阵营：
 
@@ -25,7 +25,7 @@ sidebar:
 
 > 注：ForgeRock 已于 2023 年被 Ping Identity 收购，二者现同属一家；Microsoft 已将 Azure AD 更名为 Entra ID。
 
-## 17.2 开源方案对比
+## 开源方案对比
 
 ### Keycloak
 
@@ -264,7 +264,7 @@ Janssen 是 Linux Foundation 旗下的开源数字身份基础设施项目，202
 
 > 📖 详见：[OpenBao 深度解读 — 身份驱动的密钥管理与加密引擎](/docs/implementation/openbao-deep-dive/)
 
-## 17.3 商业方案概览
+## 商业方案概览
 
 ### Okta
 
@@ -327,7 +327,7 @@ IDaaS 品类的早期玩家之一。
 - 钉钉/企业微信/飞书的生态集成（详见 [Keycloak 集成企业微信/飞书/钉钉 IAM 方案](/docs/solution-blogs/keycloak-wecom-feishu-dingtalk/)）
 - 本地化服务和支持
 
-## 17.4 选型决策框架
+## 选型决策框架
 
 ### 第一步：确定部署模式
 
@@ -382,7 +382,7 @@ IDaaS 品类的早期玩家之一。
 4. 负载测试（模拟实际 TPS）
 5. 评估运维友好度
 
-## 17.5 迁移策略
+## 迁移策略
 
 从现有方案迁移到新 IDaaS 的关键步骤：
 
@@ -392,7 +392,7 @@ IDaaS 品类的早期玩家之一。
 4. **并行期**：新旧系统并行运行一段时间
 5. **下线旧系统**：确认所有用户和事务迁移完毕
 
-## 17.6 小结
+## 小结
 
 IDaaS 选型没有"最佳"方案，只有"最合适"的方案。选型的关键是理清自己的需求：需要解决的问题是什么？团队的运营能力如何？数据有什么合规要求？不要追求功能最多的方案（你可能用不到），而要选择最适合你团队技能、业务规模和合规要求的方案。
 

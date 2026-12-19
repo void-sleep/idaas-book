@@ -1,5 +1,5 @@
 ---
-title: "第4章：身份生命周期管理 — 从创建到注销的全流程治理"
+title: "身份生命周期管理 — 从创建到注销的全流程治理"
 description: "从创建到注销的完整身份生命周期管理指南：涵盖身份供应、权限流转、自动化审批、定期审查与合规治理"
 date: 2024-01-04T00:00:00+08:00
 sidebar:
@@ -7,7 +7,7 @@ sidebar:
 ---
 
 
-## 4.1 身份生命周期的阶段
+## 身份生命周期的阶段
 
 每个数字身份都会经历从诞生到终结的完整旅程：
 
@@ -105,11 +105,11 @@ sidebar:
 
 最佳实践是先禁用，等待一段冷却期（如 30-90 天），确认无问题后再删除。
 
-## 4.2 身份治理（Identity Governance）
+## 身份治理（Identity Governance）
 
 身份治理是身份生命周期管理的"管理面"，核心活动包括：
 
-### 4.2.1 权限审查（Access Certification）
+### 权限审查（Access Certification）
 
 定期（通常季度或半年度）对用户的权限进行审查：
 
@@ -117,14 +117,14 @@ sidebar:
 - 是否有不应该有的"异常权限"？
 - 高权限用户是否需要更频繁地审查？
 
-### 4.2.2 职责分离审查（SoD Review）
+### 职责分离审查（SoD Review）
 
 检测是否存在职责分离冲突：
 
 - 某人是否可以既提交支付请求又审批支付请求？
 - 开发人员是否可以访问生产数据库？
 
-### 4.2.3 孤立账户检测（Orphan Account Detection）
+### 孤立账户检测（Orphan Account Detection）
 
 发现已经不归属于任何合法所有者的账户：
 
@@ -132,7 +132,7 @@ sidebar:
 - 测试用的临时账户一直未被清理
 - 合并/收购遗留的账户
 
-## 4.3 自动化：从人工到零接触
+## 自动化：从人工到零接触
 
 ### Level 0：全人工
 
@@ -161,11 +161,11 @@ HR 系统是 Identity Source → IAM 系统实时同步 → 基于规则自动�
 - 预测身份风险
 - 自动化的 SoD 违规检测
 
-## 4.4 技术实现
+## 技术实现
 
 ### SCIM 协议
 
-SCIM（System for Cross-domain Identity Management）是专门用于跨域身份管理的标准协议。将在[第9章](/docs/protocols/scim-protocol/)详细讨论。实际落地时，SCIM 的 `active=false` 只是同步出的资源状态，不等价于所有系统立即撤销 Token；离职流程必须补充应用侧 401/403 验证，详见 [SCIM 离职验证清单](/docs/protocols/scim-protocol/)。
+SCIM（System for Cross-domain Identity Management）是专门用于跨域身份管理的标准协议。将在[SCIM](/docs/protocols/scim-protocol/)详细讨论。实际落地时，SCIM 的 `active=false` 只是同步出的资源状态，不等价于所有系统立即撤销 Token；离职流程必须补充应用侧 401/403 验证，详见 [SCIM 离职验证清单](/docs/protocols/scim-protocol/)。
 
 ### JIT Provisioning
 
@@ -184,7 +184,7 @@ SCIM（System for Cross-domain Identity Management）是专门用于跨域身份
 - 云应用连接器（Microsoft 365、Salesforce）
 - 自定义脚本连接器
 
-## 4.5 最佳实践
+## 最佳实践
 
 1. **单一身份源（Single Source of Truth）**：每个用户的权威身份数据应来自一个确定的源系统。
 2. **自动化优先**：任何手工身份操作都应是例外，不是常态。
@@ -194,6 +194,6 @@ SCIM（System for Cross-domain Identity Management）是专门用于跨域身份
 6. **处理异常**：自动化流程要有异常处理机制（重试、告警、人工介入）。
 7. **数据最小化**：只收集业务必需的身份属性，不要贪多。
 
-## 4.6 小结
+## 小结
 
 身份生命周期管理是 IDaaS 的骨架，它将离散的身份操作串联成完整的业务流程。好的生命周期管理让"员工入职能在半小时内访问所有需要的系统，离职后一小时内失去所有企业资源的访问权限"。这不仅关乎效率，更关乎安全。关于如何通过 SCIM 自动化实现这一目标，参阅 [IAM SCIM 用户自动配置实战](/docs/solution-blogs/iam-scim-provisioning-guide/)。

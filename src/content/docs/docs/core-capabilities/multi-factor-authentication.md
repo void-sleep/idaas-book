@@ -7,7 +7,9 @@ sidebar:
 ---
 
 
-## 11.1 密码已死？
+本页比较 MFA 方法及适用条件。Passkey 在 Keycloak 上的配置、恢复和踩坑见 [Passkey 落地](/docs/solution-blogs/keycloak-passkey-webauthn/)。
+
+## 密码已死？
 
 > "密码就像是蟑螂——你灭不掉它，但你可以让它不再那么讨厌。"
 
@@ -18,7 +20,7 @@ sidebar:
 
 MFA（Multi-Factor Authentication）不是可选项，**是必需品**——在 IAM 安全体系中，它是防止凭证泄露导致横向移动的最后一道防线。
 
-## 11.2 认证因素分类
+## 认证因素分类
 
 三种基础因素：
 
@@ -35,7 +37,7 @@ MFA（Multi-Factor Authentication）不是可选项，**是必需品**——在 
 
 MFA 要求使用至少两个**不同类型**的因素。密码 + 确认密码 = 单因素。密码 + TOTP = 双因素。
 
-## 11.3 常用 MFA 方案深度对比
+## 常用 MFA 方案深度对比
 
 ### TOTP（Time-based One-Time Password）
 
@@ -116,7 +118,7 @@ MFA 要求使用至少两个**不同类型**的因素。密码 + 确认密码 = 
 
 但在低风险应用或作为"备选"方案时仍有其价值。
 
-## 11.4 自适应认证（Adaptive Authentication）
+## 自适应认证（Adaptive Authentication）
 
 MFA 不是"全有或全无"。自适应认证根据风险动态调整认证强度：
 
@@ -160,7 +162,7 @@ MFA 不是"全有或全无"。自适应认证根据风险动态调整认证强�
     └──→ 认证结果
 ```
 
-## 11.5 MFA 策略设计
+## MFA 策略设计
 
 ### 推荐配置
 
@@ -182,7 +184,7 @@ MFA 失效后的恢复是常被忽视的关键设计：
 
 恢复流程的风险必须与"真正的密码重置流程"同等重视，因为攻击者经常瞄准这个"后门"。
 
-## 11.6 无密码认证（Passwordless）
+## 无密码认证（Passwordless）
 
 MFA 的终点是无密码。当前主要趋势：
 
@@ -201,7 +203,7 @@ FIDO2 的消费者友好名称。Apple、Google、Microsoft 联合推动，并�
 
 对于希望直接从第 3 阶段起步的项目，[Hanko](/docs/implementation/hanko-deep-dive/) 是一个 Passkey-first 的开源认证方案：支持直接禁用密码、用 Web Component 一行嵌入登录页。它在面向消费者的 SaaS 场景中特别实用——不需要从密码体系逐步过渡，而是直接面向 Passkey 设计。
 
-## 11.7 Keycloak 中的 MFA 实现
+## Keycloak 中的 MFA 实现
 
 参考现有文档：`/docs/keycloak/security-features/mfa/`
 
@@ -213,11 +215,11 @@ FIDO2 的消费者友好名称。Apple、Google、Microsoft 联合推动，并�
 
 > 完整的条件认证（按角色/IP/场景分级）和 Step-Up 二次认证配置步骤，见 [Keycloak 条件认证与 Step-Up 实战](/docs/solution-blogs/keycloak-conditional-step-up-auth/)——涵盖三种常用模式：基于角色的条件 OTP、基于 IP 位置的条件 MFA、敏感操作 Step-Up 认证。Passkey/WebAuthn/FIDO2 从协议到 Keycloak 配置的完整指南（含 Mermaid 流程图、企业部署策略和常见错误排错），参见 [Passkey / WebAuthn / FIDO2 IAM 企业落地指南](/docs/solution-blogs/keycloak-passkey-webauthn/)。
 
-## 11.8 小结
+## 小结
 
 MFA 是 IAM 安全的基石——在身份与访问管理体系中，它是认证安全性的最后一道防线。从 TOTP 入门到 FIDO2 高级实现，选择正确的 MFA 方案需要平衡安全性、用户体验和运维成本。自适应认证已成为 IAM 主流实践——不是对所有人都要求最强 MFA，而是根据实际风险动态调整。最终目标是无密码认证，但这条路需要每一步都走稳。
 
-## 11.9 IAM 多因素认证 FAQ
+## IAM 多因素认证 FAQ
 
 **Q: IAM 体系中 MFA 部署优先级怎么排？**
 A: 先覆盖高权限账号（管理员、运维、财务），再覆盖普通员工，最后考虑 C 端用户。攻击者要的不是普通员工账号，是有权限改配置、看数据、转钱的那个。把最强的 MFA（FIDO2/硬件密钥）留给这些账号，ROI 最高。

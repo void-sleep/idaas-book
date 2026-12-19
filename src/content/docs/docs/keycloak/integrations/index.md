@@ -166,7 +166,7 @@ spec:
         backend: { service: { name: app, port: { number: 80 } } }
 ```
 
-> 这是「网关层 SSO」模式：业务代码无需感知身份，鉴权在入口完成。详见 [第18章 · 集成模式](/docs/implementation/integration-patterns/)。
+> 这是「网关层 SSO」模式：业务代码无需感知身份，鉴权在入口完成。详见 [集成模式](/docs/implementation/integration-patterns/)。
 
 ### Keycloak + oauth2-proxy 生产排错清单
 

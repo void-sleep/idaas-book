@@ -7,7 +7,7 @@ sidebar:
 ---
 
 
-Hanko 是一个 Passkey-first 的开源身份认证平台，由德国团队 Hanko.io 开发，Go 语言编写。它的设计哲学很明确：**密码是过时的，Passkey（FIDO2/WebAuthn）应该成为用户认证的首选方式**。当前最新稳定版为 `backend/v2.7.0`（2026 年 6 月），GitHub 约 9k star。
+Hanko 是一个 Passkey-first 的开源身份认证平台，由德国团队 Hanko.io 开发，Go 语言编写。它的设计哲学很明确：**密码是过时的，Passkey（FIDO2/WebAuthn）应该成为用户认证的首选方式**。文中记录的稳定版为 `backend/v2.7.0`（2026 年 6 月），部署前以官方发布页为准，GitHub 约 9k star。
 
 与其他 IAM 平台不同，Hanko 不试图覆盖整个身份生命周期——它聚焦于**认证（Authentication）**这一层，做得专而精，定位为 Auth0、Clerk、WorkOS 的开源替代。
 

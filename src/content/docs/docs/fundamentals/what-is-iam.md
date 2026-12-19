@@ -7,6 +7,8 @@ sidebar:
 ---
 
 
+本页说明 IAM 管什么。IDaaS 是其中一种交付形态，见[什么是 IDaaS](/docs/fundamentals/what-is-idaas/)；二者差别见[IAM 和 IDaaS 区别](/docs/fundamentals/iam-vs-idaas/)。
+
 ## IAM 是什么
 
 **IAM**（Identity and Access Management，身份与访问管理）是一套管理「谁可以访问什么」的能力体系，而不是某一个具体产品。它涵盖四个核心域：

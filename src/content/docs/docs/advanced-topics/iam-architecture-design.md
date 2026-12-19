@@ -243,7 +243,7 @@ done
 
 ### 零信任 IAM 架构
 
-零信任的核心原则是"永不信任，始终验证"。IAM 在零信任中承担持续认证和动态授权的角色。关于零信任的完整论述见[第24章](/docs/advanced-topics/zero-trust-identity/)，这里聚焦 IAM 架构如何在零信任中落地。
+零信任的核心原则是"永不信任，始终验证"。IAM 在零信任中承担持续认证和动态授权的角色。关于零信任的完整论述见[零信任](/docs/advanced-topics/zero-trust-identity/)，这里聚焦 IAM 架构如何在零信任中落地。
 
 ```mermaid
 graph TB

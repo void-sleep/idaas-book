@@ -10,7 +10,7 @@ sidebar:
 
 [keycloak][] 是一个开源的、面向现代应用和服务的 IAM（身份认证和访问控制）解决方案。
 
-> 自 Keycloak 17 起，官方只发布 **Quarkus 发行版**，旧的 WildFly 发行版已被移除；各类语言专用的 **Client Adapter 也已陆续废弃**，官方推荐直接使用各生态的标准 OIDC/OAuth 2.0/SAML 库对接。如果你还在用旧 Adapter，参考 [Keycloak Adapter 弃用迁移指南](/docs/solution-blogs/keycloak-adapter-migration/) 逐语言迁移。Keycloak 版本迭代很快，截至 2026-09-11，官方发布页可见的 26.7 补丁版本为 `26.7.3`（2026-08-31 发布）；部署前请到 [keycloak.org/downloads](https://www.keycloak.org/downloads) 确认最新版本。关于 Keycloak 架构（Realm / Client / 认证流引擎 / 缓存 / 集群）的深度解析，见[第14章：Keycloak 架构深度解析](/docs/implementation/keycloak-architecture/)。
+> 自 Keycloak 17 起，官方只发布 **Quarkus 发行版**，旧的 WildFly 发行版已被移除；各类语言专用的 **Client Adapter 也已陆续废弃**，官方推荐直接使用各生态的标准 OIDC/OAuth 2.0/SAML 库对接。如果你还在用旧 Adapter，参考 [Keycloak Adapter 弃用迁移指南](/docs/solution-blogs/keycloak-adapter-migration/) 逐语言迁移。Keycloak 版本迭代很快，2026-09-11 记录的 26.7 补丁版本为 `26.7.3`（2026-08-31 发布）；部署前以 [官方发布页](https://github.com/keycloak/keycloak/releases) 为准。关于 Keycloak 架构（Realm / Client / 认证流引擎 / 缓存 / 集群）的深度解析，见[Keycloak 架构](/docs/implementation/keycloak-architecture/)。
 
 主要功能：
 

@@ -8,7 +8,7 @@ sidebar:
 ---
 
 
-## 9.1 为什么需要 SCIM？——IAM 用户生命周期的标准化
+## 为什么需要 SCIM？——IAM 用户生命周期的标准化
 
 在企业 IAM（身份与访问管理）体系中，OAuth 2.0 和 OIDC 解决了认证和授权问题，SAML 解决了联邦 SSO 问题，但它们都没有回答一个 IAM 核心问题：如何标准化地创建、更新和删除用户？SCIM 正是 IAM 用户生命周期管理的标准答案——它把"入职创建账号 → 调岗修改权限 → 离职回收身份"这一整套 IAM 流程变成了标准化的 REST API。
 
@@ -28,7 +28,7 @@ App3: SOAP <CreateUser><Name>...</Name></CreateUser>
 
 同理，RFC 9967 的 SET 事件交换适合把资源变更以异步事件通知给接收方，但它不会自动把 `active=false` 变成 OAuth/OIDC Token 吊销。部署时仍要分别验证：SCIM 资源状态、事件投递/重试，以及资源服务对会话和 Token 的处理。
 
-## 9.2 SCIM 的核心概念
+## SCIM 的核心概念
 
 ### 核心数据模型
 
@@ -146,7 +146,7 @@ SCIM 支持通过扩展 Schema 添加自定义属性：
 
 Enterprise User 扩展（`urn:ietf:params:scim:schemas:extension:enterprise:2.0:User`）是预定义的扩展，包含企业常见的属性：`employeeNumber`、`organization`、`department`、`manager` 等。
 
-## 9.3 SCIM 操作
+## SCIM 操作
 
 ### RESTful API
 
@@ -244,7 +244,7 @@ PATCH /Users/user-123
 }
 ```
 
-## 9.4 实际集成场景
+## 实际集成场景
 
 ### 场景一：HR 系统 → IDaaS
 
@@ -334,7 +334,7 @@ SCIM 同样用于离职用户的清理：
 - PATCH `/Users/{id}` `{"active": false}` — 将用户标记为非活动；是否同时撤销登录会话、刷新令牌和 API Token，取决于目标系统的实现
 - DELETE `/Users/{id}` — 删除用户
 
-## 9.5 实现 SCIM 服务端
+## 实现 SCIM 服务端
 
 如果要自己实现 SCIM 服务端，核心组件包括：
 
@@ -347,7 +347,7 @@ SCIM 同样用于离职用户的清理：
 
 **推荐做法**：使用成熟的库，而不是从头实现。Java 生态中，可以使用 Apache SCIMple 或 WSO2 Charon；Go 生态中可以使用 `github.com/elimity-com/scim`。
 
-## 9.6 安全考量
+## 安全考量
 
 1. **认证**：SCIM 端点必须认证，通常使用 Bearer Token（OAuth 2.0）。
 2. **TLS 必须启用**：所有 SCIM 通信必须通过 HTTPS。
@@ -356,7 +356,7 @@ SCIM 同样用于离职用户的清理：
 5. **审计日志**：记录所有 SCIM 操作的审计日志。
 6. **敏感属性保护**：不要在 SCIM 响应中返回密码、加密密钥等敏感信息。
 
-## 9.7 SCIM 用户生命周期管理实践
+## SCIM 用户生命周期管理实践
 
 SCIM 的价值不只在于标准化 API，更在于它能够将身份生命周期的关键动作系统化。结合[第 4 章](/docs/fundamentals/identity-lifecycle/)的生命周期模型，下面把 SCIM 操作映射到每个阶段。
 
@@ -435,7 +435,7 @@ SCIM 规范没有规定，但生产环境应该做。理想方案是 IDaaS 在�
 
 > **实践指南**：关于 SCIM 在企业 IAM 中的落地部署、Keycloak SCIM 插件配置、Azure AD SCIM 集成和常见排错，参阅 [IAM SCIM 用户自动配置实战](/docs/solution-blogs/iam-scim-provisioning-guide/)。
 
-## 9.8 IAM 用户生命周期小结
+## IAM 用户生命周期小结
 
 SCIM 2.0 是企业 IAM 体系中"用户配置"的标准语言。它将 IAM 身份管理从"手工操作"和"定制脚本"升级为标准化、自动化的 API 调用。对于 IAM/IDaaS 平台选型，SCIM 支持的质量——尤其对标标准用户 Schema、过滤语法、PATCH 操作——是评估的重要维度。把 SCIM 真正用好，关键在于理解它不是孤立的协议，而是 IAM 身份生命周期自动化流水线上的关键一环。
 

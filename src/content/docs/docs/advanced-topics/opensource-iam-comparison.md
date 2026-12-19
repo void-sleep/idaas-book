@@ -13,7 +13,7 @@ sidebar:
 
 选错 IAM 的代价比选错一个普通中间件大得多——IAM 是**所有应用的入口**，换 IAM 意味着所有应用重新对接、用户重新迁移、Token 格式重新适配。这不是换个库、改几行代码的事。
 
-本章不重复每个 IAM 产品的功能细节（这些在[第四部分：实现与实践](/docs/implementation/)的各产品深度解读中有完整阐述），而是聚焦于**决策框架**：你的团队规模、技术栈、合规要求和业务场景下，哪个开源 IAM 最合适。
+本章不重复每个 IAM 产品的功能细节（这些在[实现与实践](/docs/implementation/)的各产品深度解读中有完整阐述），而是聚焦于**决策框架**：你的团队规模、技术栈、合规要求和业务场景下，哪个开源 IAM 最合适。
 
 > **阅读建议**：如果你刚接触 IAM 选型，建议先阅读 [IAM 架构设计指南](/docs/advanced-topics/iam-architecture-design/) 了解整体架构考量，再回来看具体产品对比。如果你关注的是认证协议层面（OAuth 2.0 vs OIDC vs SAML）的选择，请参阅 [IAM 认证协议选型指南](/docs/advanced-topics/iam-protocol-selection-guide/)。
 

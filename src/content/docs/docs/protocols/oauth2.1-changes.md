@@ -9,6 +9,8 @@ sidebar:
 ---
 
 
+本页只讲 OAuth 2.1 相对 2.0 的变化和迁移。OAuth 2.0 本身见 [OAuth 2.0](/docs/protocols/oauth2-deep-dive/)。
+
 ## 为什么需要 OAuth 2.1
 
 > **状态核对（2026-08-24）**：OAuth 2.1 仍是 IETF Internet-Draft，不是已发布的 RFC；IETF Datatracker 当前列出 `draft-ietf-oauth-v2-1-15`（2026-03-02 更新）。因此，本文把“OAuth 2.1 的草案方向”和“已经可以执行的 RFC 9700 安全要求”分开描述。生产整改不应等待版本号落定，也不应把实现宣传成“已通过 OAuth 2.1 认证”。

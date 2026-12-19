@@ -7,7 +7,9 @@ sidebar:
 ---
 
 
-## 20.1 IAM 授权模型的演进
+本页比较 RBAC、ABAC、ReBAC 及适用边界。Keycloak 里的角色、组和授权服务见[细粒度权限](/docs/solution-blogs/keycloak-fine-grained-authz/)；最小权限的落地见[最小权限](/docs/solution-blogs/iam-least-privilege-guide/)。
+
+## IAM 授权模型的演进
 
 在企业 IAM（身份与访问管理）体系中，授权模型决定了"谁能访问什么"。从早期的自主访问控制（DAC）和强制访问控制（MAC），到如今主流的 RBAC、ABAC、ReBAC，每一次演进都在提升权限管理的精细度和可扩展性。理解这些模型的区别，是设计可维护 IAM 权限体系的前提。关于 IAM 整体概念和身份生命周期管理，请参阅 [IAM 基础概念](/docs/fundamentals/iam-fundamentals/)；IAM 架构层面的设计考量见 [IAM 架构设计指南](/docs/advanced-topics/iam-architecture-design/)。
 
@@ -21,7 +23,7 @@ sidebar:
 复杂度递增，精细度递增
 ```
 
-## 20.2 IAM RBAC（基于角色的访问控制）
+## IAM RBAC（基于角色的访问控制）
 
 ### RBAC 在 IAM 体系中的定位
 
@@ -71,7 +73,7 @@ Keycloak 的 RBAC 由三层组成：
 - **静态性**：角色不能根据上下文（时间、位置、设备）动态调整
 - **跨域困难**：不同系统的角色体系无法互通
 
-## 20.3 IAM ABAC（基于属性的访问控制）
+## IAM ABAC（基于属性的访问控制）
 
 ### 核心模型
 
@@ -154,7 +156,7 @@ allow if {
 
 典型实现仍是 [OPA](/docs/advanced-topics/authorization-models/#opaopen-policy-agent) / Rego、AWS Cedar 等；在合规密集型行业（金融、医疗、政务），把 RBAC 的静态角色与 PBAC 的动态策略叠加，是当前最主流的落地形态（见 20.7 选型决策树）。术语速查见[附录术语表](/docs/glossary/)。
 
-## 20.4 IAM ReBAC（基于关系的访问控制）
+## IAM ReBAC（基于关系的访问控制）
 
 ### Google Zanzibar
 
@@ -201,7 +203,7 @@ Charlie 能看 document:123 吗？
 - 文件系统权限
 - 多级组织架构
 
-## 20.5 模型对比
+## 模型对比
 
 | 维度 | RBAC | ABAC | ReBAC |
 |-----|------|------|-------|
@@ -214,7 +216,7 @@ Charlie 能看 document:123 吗？
 | 可视化 | 好（角色图） | 困难 | 好（关系图） |
 | 适合场景 | 企业内部权限 | 跨域/动态权限 | 协作/社交权限 |
 
-## 20.6 混合模型：Google 的实践
+## 混合模型：Google 的实践
 
 Google 的授权架构同时使用 RBAC 和 ReBAC：
 
@@ -225,7 +227,7 @@ Google Cloud IAM：
 - 权限是 RBAC 角色 + 资源层级继承的混合结果
 ```
 
-## 20.7 实现建议
+## 实现建议
 
 ### 选型决策树
 
@@ -253,11 +255,11 @@ flowchart TD
 - 如果选择了 ABAC，确保有策略测试和可视化
 - 无论哪种模型，都要有**默认拒绝 + 最小权限**
 
-## 20.8 IAM 授权模型小结
+## IAM 授权模型小结
 
 授权模型的选择取决于 IAM 业务的复杂度和场景需求。RBAC 仍然是大多数企业 IAM 应用的最佳起点——角色与组织架构对齐、审计友好；ABAC 在授权决策依赖运行时上下文（时间窗口、设备合规状态、地理位置、用户等级与文档密级，常见于金融、医疗、政务）时才有意义；ReBAC 在强调关系的协作型 IAM 应用中是自然之选。好的 IAM 实践是组合使用——RBAC 作为骨架，策略引擎补充动态规则，关系模型处理继承和共享。（关于 IAM 权限设计的更多决策考量，可参阅 [IAM 协议选型指南](/docs/advanced-topics/iam-protocol-selection-guide/) 和 [IAM 安全最佳实践](/docs/advanced-topics/security-best-practices/)。）
 
-## 20.9 常见问题（FAQ）
+## 常见问题（FAQ）
 
 ### Q1：RBAC 和 ABAC 到底有什么区别？我该怎么选？
 

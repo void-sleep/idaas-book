@@ -1,5 +1,5 @@
 ---
-title: "第16章：Dex 身份代理 — Kubernetes 原生 OIDC 联邦方案"
+title: "Dex 身份代理 — Kubernetes 原生 OIDC 联邦方案"
 description: "Dex 身份代理架构与配置解析：作为 OIDC 身份代理而非完整 IAM 系统，与 Keycloak 的定位区别及 Kubernetes 集成最佳实践"
 date: 2024-04-03T00:00:00+08:00
 sidebar:
@@ -7,7 +7,7 @@ sidebar:
 ---
 
 
-## 16.1 Dex 的设计定位
+## Dex 的设计定位
 
 Dex 最初由 CoreOS 开发，现由 dexidp 社区维护（CNCF 生态相关），专门为 Kubernetes 生态设计。它的定位非常精准：
 
@@ -36,7 +36,7 @@ Dex 做的事：
 - 你需要支持多种下游协议（如 SAML）
 - 你需要自定义认证流程
 
-## 16.2 Dex 架构
+## Dex 架构
 
 ```
           ┌─────────────────────────┐
@@ -63,7 +63,7 @@ Dex 做的事：
  [Kubernetes]    [Grafana]      [Istio]
 ```
 
-## 16.3 Dex 配置
+## Dex 配置
 
 ### 基本配置结构
 
@@ -143,7 +143,7 @@ Dex 支持的连接器：
 | Bitbucket | Bitbucket Cloud |
 | LinkedIn | LinkedIn 社交登录 |
 
-## 16.4 Kubernetes 集成
+## Kubernetes 集成
 
 ### Kubernetes API Server 配置
 
@@ -184,7 +184,7 @@ kubectl oidc-login setup \
   --oidc-client-secret=generated-client-secret
 ```
 
-## 16.5 Dex 的高可用部署
+## Dex 的高可用部署
 
 ### Kubernetes 部署
 
@@ -244,7 +244,7 @@ Dex 支持多种存储后端：
 
 > 注：Dex 早期版本曾提供 etcd 存储，新版（v2.31+）已移除，当前版本不再支持 etcd 作为 storage 后端。
 
-## 16.6 Dex vs Keycloak 选择决策
+## Dex vs Keycloak 选择决策
 
 ```
 需要以下功能？
@@ -267,7 +267,7 @@ Dex 支持多种存储后端：
     └─ 是 → Dex
 ```
 
-## 16.7 小结
+## 小结
 
 Dex 是 Kubernetes 世界中"做一件事并把它做好"的典型代表。它不试图成为完整的 IAM 平台，而是专注于将各种身份源桥接到 OIDC。对于以 Kubernetes 为中心的基础设施，Dex + Kubernetes RBAC 是一个轻量而强大的组合。如果需要更完整的 IDaaS 能力，Keycloak 是更合适的选择。
 

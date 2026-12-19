@@ -292,8 +292,8 @@ curl -s https://keycloak.example.com/realms/enterprise/.well-known/openid-config
 
 ## 相关阅读
 
-- [第16章：Dex 身份代理 — Kubernetes 原生 OIDC 联邦方案](/docs/implementation/dex-identity/)
-- [第14章：Keycloak 架构与集群部署](/docs/implementation/keycloak-architecture/)
+- [Dex 身份代理](/docs/implementation/dex-identity/)
+- [Keycloak 架构](/docs/implementation/keycloak-architecture/)
 - [Keycloak + oauth2-proxy 集成实战指南](/docs/solution-blogs/keycloak-oauth2-proxy/)
 - [Dex 官方文档：OIDC Connector](https://dexidp.io/docs/connectors/oidc/)
 - [Keycloak 直连 K8s OIDC — 无需 Dex 的方案](/docs/solution-blogs/keycloak-kubernetes-rbac/)：如果只有单集群且不需要多源认证，Keycloak 直连更简单

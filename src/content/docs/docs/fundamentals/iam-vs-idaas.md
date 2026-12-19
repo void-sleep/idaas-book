@@ -7,6 +7,8 @@ sidebar:
 ---
 
 
+本页只比较 IAM 与 IDaaS 的关系和选型。定义分别见[IAM 是什么](/docs/fundamentals/what-is-iam/)和[什么是 IDaaS](/docs/fundamentals/what-is-idaas/)。
+
 ## IAM 和 IDaaS 是什么关系
 
 先说结论：**IDaaS 是 IAM 的一种交付形态，不是 IAM 的替代品**。就像「云数据库」和「数据库」的关系——云数据库还是数据库，只是跑在别人机房、按量付费。

@@ -1,13 +1,13 @@
 ---
-title: "IAM 网关实战配置与排错指南"
-description: "IAM 网关实战：Keycloak、oauth2-proxy、Nginx Ingress auth-url 与 Traefik ForwardAuth 的配置、验证和回滚。"
+title: "解决方案"
+description: "可复现的配置、验证与回滚笔记，覆盖网关、联邦、权限、Passkey 和生产运维。"
 sidebar:
   order: 55
   collapsed: true
 ---
 
 
-这部分是「带着问题来，拿着方案走」的实战指南。每篇文章聚焦一个具体的集成场景：出问题怎么办、最小配置怎么写、怎么验证配对了、配错了什么症状、怎么回滚。
+这部分记录可复现的配置和失败路径。现有笔记以 Keycloak、oauth2-proxy 和入口网关为主，也包含 Dex 联邦、AD FS 迁移 Entra ID、Pomerium 代理认证。其他产品的适用场景见[实现与实践](/docs/implementation/)。
 
 与前面章节的理论和架构介绍不同，这里的文章结构统一为：场景描述 → 适用/不适用 → 最小配置 → 验证 → 常见错误表 → 回滚方式。
 

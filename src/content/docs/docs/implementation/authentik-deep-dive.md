@@ -7,7 +7,7 @@ sidebar:
 ---
 
 
-Authentik 是一个用 Python/Django 编写的开源身份验证与授权平台，2020 年由 Jens Langhammer 创建，当前最新稳定版为 **2026.5.3**（2026 年 6 月发布），GitHub 22k+ star。它的核心差异点在于：用**可视化流程构建器（Flow Builder）**替代硬编码的认证逻辑，用 **Outpost 代理** 将认证能力延伸到任意网络边界，同时保持 Python 生态的灵活性和可编程性。
+Authentik 是一个用 Python/Django 编写的开源身份验证与授权平台，2020 年由 Jens Langhammer 创建，文中记录的稳定版为 **2026.5.3**（2026 年 6 月发布），部署前以官方发布页为准，GitHub 22k+ star。它的核心差异点在于：用**可视化流程构建器（Flow Builder）**替代硬编码的认证逻辑，用 **Outpost 代理** 将认证能力延伸到任意网络边界，同时保持 Python 生态的灵活性和可编程性。
 
 ## 核心设计思路
 
@@ -219,4 +219,4 @@ LDAP/Proxy Outpost 挂了只影响通过该 Outpost 接入的应用，核心的 
 
 Authentik 用 Python 技术栈 + 可视化流程 + Outpost 代理的组合，在开源 IAM 领域提供了一个与 Keycloak 有足够差异化的选择。它的 Flow Builder 降低了认证流程的运维门槛，Outpost 架构让身份能力可以延伸到网络边界之外。如果你的团队以 Python/Go 为主，或者需要快速搭建一个灵活、可编排的中等规模 IAM 系统，Authentik 值得认真评估。
 
-更多源码和文档参见 [Authentik GitHub](https://github.com/goauthentik/authentik)，部署示例参考 [官方文档](https://docs.goauthentik.io)。如需对比其他方案，参见本书 [第17章：IDaaS 方案全景对比](/docs/implementation/other-idaas-solutions/)。
+更多源码和文档参见 [Authentik GitHub](https://github.com/goauthentik/authentik)，部署示例参考 [官方文档](https://docs.goauthentik.io)。如需对比其他方案，参见本书 [IDaaS 方案对比](/docs/implementation/other-idaas-solutions/)。

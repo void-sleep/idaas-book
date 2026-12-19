@@ -7,7 +7,7 @@ sidebar:
 ---
 
 
-Logto 是一个用 TypeScript 编写的现代开源身份基础设施，2022 年由 Silverhand 团队创建，当前最新稳定版为 **v1.41.0**（2026 年 6 月发布），GitHub 14k+ star，MPL-2.0 协议。它的定位非常明确：**为 SaaS 和 AI 应用提供开箱即用的 CIAM（客户身份与访问管理）**，而不是通用的企业 IAM。
+Logto 是一个用 TypeScript 编写的现代开源身份基础设施，2022 年由 Silverhand 团队创建，文中记录的稳定版为 **v1.41.0**（2026 年 6 月发布），部署前以官方发布页为准，GitHub 14k+ star，MPL-2.0 协议。它的定位非常明确：**为 SaaS 和 AI 应用提供开箱即用的 CIAM（客户身份与访问管理）**，而不是通用的企业 IAM。
 
 Logto 的核心差异点在于：把 OIDC / OAuth 2.1 的复杂性封装成开发者只需三步就能接入的 SDK，同时提供多租户（Organization）、企业 SSO、RBAC 和管理控制台，让你不必从头拼 Ory Hydra + Kratos + Keto 的组合。
 

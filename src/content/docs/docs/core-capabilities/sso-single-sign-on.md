@@ -8,7 +8,9 @@ sidebar:
 ---
 
 
-## 10.1 IAM SSO 的核心理念
+本页讲 SSO 的模式和登出。会话与 Token 的创建、刷新、吊销见[会话管理](/docs/advanced-topics/iam-session-management/)。Keycloak 登出失败的排障见[单点登出](/blog/keycloak-single-logout/)。
+
+## IAM SSO 的核心理念
 
 在企业 IAM（身份与访问管理）体系中，单点登录（Single Sign-On, SSO）的核心承诺：**用户只需认证一次，即可访问所有被授权的应用。** 这是 IAM 体系中最直观的用户价值——也是 IAM 项目的典型起点。
 
@@ -20,7 +22,7 @@ sidebar:
 
 关于 IAM 整体概念，可先阅读 [IAM 是什么](/docs/fundamentals/what-is-iam/)；关于 SSO 依赖的协议细节见 [OAuth 2.0 与 OIDC](/docs/protocols/openid-connect/) 和 [SAML 2.0](/docs/protocols/saml2/)。
 
-## 10.2 IAM SSO 的三种实现模式
+## IAM SSO 的三种实现模式
 
 ### 模式一：中心化 SSO
 
@@ -94,7 +96,7 @@ graph TD
 
 用户可以使用不同的身份登录（域账号、GitHub 账号、Google 账号），但应用只需要对接一个 IdP。这是降低应用侧集成复杂度的关键 IAM 策略。
 
-## 10.3 SSO 的会话管理
+## SSO 的会话管理
 
 ### Cookie-Based Session（传统 Web SSO）
 
@@ -137,7 +139,7 @@ sequenceDiagram
 - 将 Token 安全地存储在客户端（移动端的 Keychain/Keystore，Web 端的 BFF 模式）
 - 多个应用可以共享同一个 IdP 签发的 Token
 
-## 10.4 单点登出（Single Logout, SLO）
+## 单点登出（Single Logout, SLO）
 
 SSO 的"另一面"：如何处理登出？
 
@@ -159,7 +161,7 @@ SSO 的"另一面"：如何处理登出？
 - 使用 Refresh Token 的静默刷新，减少用户感知
 - 重要操作前重新评估认证状态（Step-up Auth），参考 [Keycloak 条件认证与 Step-up 实践](/docs/solution-blogs/keycloak-conditional-step-up-auth/)
 
-## 10.5 SSO 的安全性增强
+## SSO 的安全性增强
 
 ### 重新认证（Re-authentication / Step-up Auth）
 
@@ -183,7 +185,7 @@ SSO 的"另一面"：如何处理登出？
 - 只允许公司管理的设备访问企业应用
 - 检查 OS 版本、安全补丁状态、是否越狱等
 
-## 10.6 SSO 的常见陷阱
+## SSO 的常见陷阱
 
 1. **SSO 不等于免密**：SSO 只是减少密码输入的次数，认证强度不能降低。弱密码 + SSO 只会让攻击者更容易获得"万能钥匙"。
 
@@ -197,7 +199,7 @@ SSO 的"另一面"：如何处理登出？
 
 6. **过度信任 SSO**：应用只检查"用户是否从 IdP 来"，而不验证 token 的具体内容（过期时间、scope、audience）。
 
-## 10.7 SSO 高可用设计
+## SSO 高可用设计
 
 SSO 是 IAM 基础设施中的关键路径，其可用性设计尤为重要：
 
@@ -209,13 +211,13 @@ SSO 是 IAM 基础设施中的关键路径，其可用性设计尤为重要：
 
 具体落地可参考 [Keycloak 生产运维检查清单](/docs/solution-blogs/keycloak-operations-checklist/)。
 
-## 10.8 小结
+## 小结
 
 SSO 是 IAM 体系中最直观的入口功能，也是最核心的能力之一。好的 IAM SSO 设计是安全性和便利性的平衡：认证强度不能削弱，会话管理需要精细化，单点登出要重视，IdP 自身的高可用是基础前提。
 
 从 IAM 架构演进的角度看，SSO 正从"一次认证、长期有效"向"持续评估、动态信任"演进——这与零信任 IAM 的理念一脉相承。理解 SSO 的三种模式（中心化/联邦/代理）及其会话管理机制，是设计任何 IAM 方案的前提。
 
-## 10.9 常见问题（FAQ）
+## 常见问题（FAQ）
 
 ### Q1：企业 IAM SSO 和社交登录（"用 Google/GitHub 登录"）是一回事吗？
 

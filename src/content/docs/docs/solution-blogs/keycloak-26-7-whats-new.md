@@ -8,7 +8,7 @@ sidebar:
 ---
 
 
-> **补丁版本更新（2026-09-11）**：本文记录的是 26.7.0 的功能变化。**26.7.3（2026-08-31）是当前 26.7 系列最新的补丁版本**：官方列出 20 项安全修复、6 项弱点修复和 19 项缺陷修复，其中 10 项标注 `admin/fine-grained-permissions`，主战场是 FGAP v2 管理面授权与 OIDC 令牌语义。分组解读、升级优先级判断与验证清单见 [Keycloak 26.7.3 安全补丁解读](/docs/solution-blogs/keycloak-26-7-3-security-patch/)。
+> **补丁版本更新（2026-09-11）**：本文记录的是 26.7.0 的功能变化。**26.7.3（2026-08-31）是 2026-09-11 记录的 26.7 系列补丁版本，之后以官方发布页为准**：官方列出 20 项安全修复、6 项弱点修复和 19 项缺陷修复，其中 10 项标注 `admin/fine-grained-permissions`，主战场是 FGAP v2 管理面授权与 OIDC 令牌语义。分组解读、升级优先级判断与验证清单见 [Keycloak 26.7.3 安全补丁解读](/docs/solution-blogs/keycloak-26-7-3-security-patch/)。
 >
 > 26.7.1（2026-08-05）和 26.7.2（2026-08-19）同样是安全修复版本，不新增架构能力，但包含多项**必须升级**的 CVE 修复：
 >
@@ -264,7 +264,7 @@ curl -fsS https://auth.example.com/health/ready
 ## 延伸阅读
 
 - [Keycloak Downloads（当前服务器稳定版）](https://www.keycloak.org/downloads)
-- [Keycloak 26.7.3 Release Notes（当前最新补丁版本）](https://github.com/keycloak/keycloak/releases/tag/26.7.3)
+- [Keycloak 26.7.3 Release Notes](https://github.com/keycloak/keycloak/releases/tag/26.7.3)
 - [Keycloak 26.7.0 Release Notes](https://github.com/keycloak/keycloak/releases/tag/26.7.0)
 - [Keycloak 26.7.0 升级说明](https://www.keycloak.org/docs/latest/upgrading/index.html)
 - [Keycloak Server Features](https://www.keycloak.org/server/features)

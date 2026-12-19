@@ -1,5 +1,5 @@
 ---
-title: "第5章：IAM OAuth 2.0 深度解读 — 授权模式、令牌管理与安全最佳实践"
+title: "IAM OAuth 2.0 深度解读 — 授权模式、令牌管理与安全最佳实践"
 description: "企业 IAM OAuth 2.0 授权框架完整剖析：授权码流程与 PKCE、四种 Grant Type 对比、Token 管理与刷新、OAuth 2.1 迁移及 IAM 安全最佳实践"
 date: 2024-02-01T00:00:00+08:00
 sidebar:
@@ -7,7 +7,9 @@ sidebar:
 ---
 
 
-## 5.1 设计哲学
+本页讲 OAuth 2.0 的授权模式、令牌和安全边界。授权码与 PKCE 见[授权码与 PKCE](/docs/protocols/oauth2-authorization-code-pkce/)，版本差异见 [OAuth 2.1](/docs/protocols/oauth2.1-changes/)，持有证明见 [DPoP](/docs/protocols/oauth2-dpop/)，攻击路径见[攻击面](/docs/protocols/oauth2-attack-surface/)。
+
+## 设计哲学
 
 OAuth 2.0（RFC 6749）是由 IETF 制定的授权框架，它的核心使命简单而明确：**让用户可以在不向第三方应用暴露自己密码的情况下，授权该应用访问自己在服务提供商处的受保护资源。**
 
@@ -28,7 +30,7 @@ OAuth 2.0（RFC 6749）是由 IETF 制定的授权框架，它的核心使命简
 - 冲印应用用这个令牌访问你的照片
 - 你随时可以在云盘上撤销这个授权
 
-## 5.2 核心角色
+## 核心角色
 
 OAuth 2.0 定义了四个核心角色：
 
@@ -49,11 +51,11 @@ OAuth 2.0 定义了四个核心角色：
     托管受保护资源的服务
 ```
 
-## 5.3 授权模式（Grant Types）
+## 授权模式（Grant Types）
 
 OAuth 2.0 定义了四种核心授权模式，加上 PKCE 扩展和 Device Flow：
 
-### 5.3.1 授权码模式（Authorization Code）
+### 授权码模式（Authorization Code）
 
 **这是推荐默认选择的模式，也是使用最广的一种**。核心特征是用户浏览器不直接接触 Access Token——它只拿到一个一次性授权码（authorization code），由后端服务器用这个 code 去换 token，用户密码全程不经过客户端后端。
 
@@ -100,7 +102,7 @@ sequenceDiagram
 4. 客户端用 code 在服务器端交换 token（`POST /token`）
 5. 返回 access_token 和可选的 refresh_token
 
-### 5.3.2 PKCE 增强的授权码模式
+### PKCE 增强的授权码模式
 
 PKCE（Proof Key for Code Exchange，RFC 7636）是授权码模式的增强版，主要针对**公开客户端**（如移动 App、SPA 单页应用）无法安全存储 client_secret 的问题。
 
@@ -117,7 +119,7 @@ code=yyy&code_verifier=zzz&...
 
 **目前的标准推荐：所有应用都使用 PKCE 增强的授权码模式**，无论是否是公开客户端。OAuth 2.1 草案已将其设为强制要求。
 
-### 5.3.3 客户端凭证模式（Client Credentials）
+### 客户端凭证模式（Client Credentials）
 
 用于**机器对机器（M2M）**通信的场景。客户端用自己的凭证（client_id + client_secret 或 private key）直接换取 token。
 
@@ -134,19 +136,19 @@ code=yyy&code_verifier=zzz&...
 
 注意：这个模式没有用户参与，`sub` claim 一般是 client_id。
 
-### 5.3.4 隐式模式（Implicit Flow）
+### 隐式模式（Implicit Flow）
 
 **已不推荐使用**。历史上为纯前端应用设计，token 直接在 URL 片段中返回。
 
 OAuth 2.1 已明确淘汰了隐式模式。如果你在维护使用隐式模式的旧系统，建议尽快迁移到 PKCE 增强的授权码模式。
 
-### 5.3.5 密码模式（Resource Owner Password Credentials）
+### 密码模式（Resource Owner Password Credentials）
 
 **已不推荐使用**。用户直接将密码交给客户端，客户端用密码换 token。
 
 OAuth 2.1 同样淘汰了此模式。唯一的例外是遗留系统的过渡方案，且应明确标记为废弃。
 
-### 5.3.6 设备授权模式（Device Flow，RFC 8628）
+### 设备授权模式（Device Flow，RFC 8628）
 
 适用于输入受限的设备（智能电视、打印机、IoT 设备）。详细原理、Keycloak 配置、CLI 集成示例和排错指南见 [OAuth 2.0 设备授权流程实战指南](/docs/solution-blogs/oauth2-device-authorization-grant/)。
 
@@ -165,7 +167,7 @@ OAuth 2.1 同样淘汰了此模式。唯一的例外是遗留系统的过渡方�
  │←──access_token────────│                      │
 ```
 
-### 5.3.7 授权模式全景对比
+### 授权模式全景对比
 
 ```mermaid
 graph TD
@@ -198,7 +200,7 @@ graph TD
 
 > **决策原则**：新项目一律使用**授权码 + PKCE**。如果有特殊设备场景，用**设备授权模式**。服务间调用用**客户端凭证**；服务间调用需要**保持用户身份**并换受众时用**令牌交换**（Keycloak 的 Standard Token Exchange V2 配置与 Legacy V1 差异见 [Keycloak Token Exchange 实战](/docs/solution-blogs/keycloak-token-exchange/)）。如果在维护使用隐式/ROPC 的旧系统，尽快迁移。
 
-## 5.4 Token 详解
+## Token 详解
 
 ### Access Token
 
@@ -258,7 +260,7 @@ token=xxx
 }
 ```
 
-## 5.5 Scope 与 Consent
+## Scope 与 Consent
 
 ### Scope 设计
 
@@ -282,7 +284,7 @@ OAuth 2.0 的一个重要特性是用户可以对授权的 Scope 进行确认。
 4. 让用户可以取消某些非必需的权限
 5. 记录用户的同意决定
 
-## 5.6 安全最佳实践
+## 安全最佳实践
 
 ### 关键安全措施
 
@@ -307,7 +309,7 @@ OAuth 2.0 的一个重要特性是用户可以对授权的 Scope 进行确认。
 | 混用攻击 | 混合不同客户端/授权服务器的 token | audience 验证 + 校验 iss/端点绑定 |
 | Refresh Token 窃取 | 获取长期有效的 RT | RT Rotation + 自动检测重用 |
 
-## 5.7 OAuth 2.1
+## OAuth 2.1
 
 OAuth 2.1 将上述最佳实践和扩展 RFC 整合成统一规范。详细变化（PKCE 强制、Implicit 废弃、DPoP、iss 参数等）请参阅独立章节：
 
@@ -321,11 +323,11 @@ OAuth 2.1 将上述最佳实践和扩展 RFC 整合成统一规范。详细变�
 4. **Refresh Token 必须有发件人约束**——DPoP (RFC 9449) 或 mTLS
 5. **iss 参数强制**——防止 Mix-Up Attack (RFC 9207)
 
-## 5.8 小结
+## 小结
 
 OAuth 2.0 是 IDaaS 世界的"授权语言"。理解它不仅仅是记住四种授权模式，而是理解其设计哲学：将授权从密码共享中解耦，通过标准化的令牌机制实现精细化、可撤销、可审计的访问控制。在 IDaaS 选型和实现中，OAuth 2.0 的遵循程度和质量是核心评判标准。
 
-## 5.9 延伸阅读
+## 延伸阅读
 
 - [OAuth 2.1 相比 OAuth 2.0 的变化](/docs/protocols/oauth2.1-changes/)：PKCE 强制、Implicit/ROPC 废弃、DPoP、iss 参数等全部变化与迁移指南
 - [OAuth 2.0 授权码流程与 PKCE 完整图解](/docs/protocols/oauth2-authorization-code-pkce/)：完整 Mermaid 时序图、PKCE 的 code_verifier/code_challenge 生命周期、常见攻击面与防护

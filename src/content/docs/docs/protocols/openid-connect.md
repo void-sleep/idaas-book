@@ -1,5 +1,5 @@
 ---
-title: "第6章：OpenID Connect — ID Token、UserInfo 端点与认证流程"
+title: "OpenID Connect — ID Token、UserInfo 端点与认证流程"
 description: "企业 IAM OpenID Connect 身份认证协议完整解读：ID Token 结构与验证、UserInfo 端点、OAuth 2.0 与 OIDC 区别、会话管理与 SAML 2.0 对比"
 date: 2024-02-02T00:00:00+08:00
 sidebar:
@@ -7,7 +7,7 @@ sidebar:
 ---
 
 
-## 6.1 OAuth 2.0 缺了什么？
+## OAuth 2.0 缺了什么？
 
 OAuth 2.0 解决的是**授权**问题——我允许这个应用访问我的资源。但它没有解决**认证**问题——这个用户是谁？
 
@@ -27,7 +27,7 @@ OAuth 2.0 解决的是**授权**问题——我允许这个应用访问我的资
 
 **OpenID Connect（OIDC）** 就是 OAuth 2.0 之上的一个薄层，专门解决认证问题。
 
-## 6.2 OIDC 的核心概念
+## OIDC 的核心概念
 
 OIDC = OAuth 2.0 + 身份认证 + JWT
 
@@ -50,7 +50,7 @@ OIDC 在 OAuth 2.0 基础上增加了：
 | 包含用户信息 | 是 | 不一定 |
 | 应该发送给资源服务器？ | 不 | 是 |
 
-## 6.3 ID Token 深度解析
+## ID Token 深度解析
 
 ### JWT 结构
 
@@ -106,7 +106,7 @@ Header.Payload.Signature
 
 **acr（Authentication Context Class Reference）**：认证的强度级别标识。
 
-## 6.4 OIDC 认证流程
+## OIDC 认证流程
 
 ### 授权码模式（最常用）
 
@@ -256,7 +256,7 @@ OIDC 认证 + 授权（同时获取 ID Token 和 Access Token）：
 （RFC 9700）不推荐使用，不应作为新项目的授权示例。
 ```
 
-## 6.5 UserInfo 端点
+## UserInfo 端点
 
 用于获取用户更详细的属性信息。
 
@@ -277,7 +277,7 @@ Authorization: Bearer <access_token>
 }
 ```
 
-## 6.6 发现文档（Discovery）
+## 发现文档（Discovery）
 
 OIDC 通过 `/.well-known/openid-configuration` 提供自动发现机制：
 
@@ -305,7 +305,7 @@ GET https://idp.example.com/.well-known/openid-configuration
 - 知道支持哪些算法和模式
 - 获取 JWKS（JSON Web Key Set）用于验证 Token 签名
 
-## 6.7 会话管理
+## 会话管理
 
 ### RP-Initiated Logout
 
@@ -337,7 +337,7 @@ logout_token=<JWT>
 
 OIDC Session Management 1.0 已于 2022 年 9 月随 RP-Initiated / Front-Channel / Back-Channel Logout 一同成为 OpenID Foundation 的 Final 规范（不是长期草案）。它定义基于 OP iframe 的会话状态检测，由浏览器主动发现「OP 会话已结束」并触发本地登出；但由于第三方 Cookie 限制（Safari ITP、Firefox ETP），这种前端检测在生产环境中的可靠性已明显下降。新部署应把 RP-Initiated Logout 作为基础，并用 Back-Channel Logout 覆盖需要即时登出的服务端应用与网关。四种机制的边界、客户端的互斥开关与登出令牌校验清单见 [IAM 单点登出排错](/blog/keycloak-single-logout/)。
 
-## 6.8 安全考量
+## 安全考量
 
 ### ID Token 验证清单
 
@@ -359,13 +359,13 @@ OIDC Session Management 1.0 已于 2022 年 9 月随 RP-Initiated / Front-Channe
 4. **将 ID Token 发送给资源服务器**：资源服务器用 ID Token 做授权判断（应该用 Access Token）。
 5. **Access Token 泄露后不处理**：应该有令牌吊销机制。
 
-## 6.9 小结
+## 小结
 
 OpenID Connect 是 OAuth 2.0 的自然延伸——用 ID Token（JWT）、UserInfo 端点和发现文档在授权的基础之上标准化了认证的语义。理解 ID Token 的结构、验证流程和 claims 含义，是正确实现 OIDC 的前提。在实际项目中，绝大部分 OIDC 的安全漏洞都来自于对 ID Token 验证的疏忽或不全。
 
 > **延伸**：ID Token 签发后的生命周期管理（刷新、吊销、登出传播）见 [IAM 会话管理与 Token 生命周期](/docs/advanced-topics/iam-session-management/)。
 
-## 6.10 IAM 中的 OIDC 常见问题（FAQ）
+## IAM 中的 OIDC 常见问题（FAQ）
 
 **Q1: IAM 系统中 OIDC 和 OAuth 2.0 到底怎么区分？**
 

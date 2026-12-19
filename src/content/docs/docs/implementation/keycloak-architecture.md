@@ -7,7 +7,7 @@ sidebar:
 ---
 
 
-## 14.1 Keycloak 的设计哲学
+## Keycloak 的设计哲学
 
 Keycloak 是 Red Hat 主导开源的 IAM 解决方案。它的设计哲学可概括为：
 
@@ -16,7 +16,7 @@ Keycloak 是 Red Hat 主导开源的 IAM 解决方案。它的设计哲学可概
 3. **可扩展**：SPI（Service Provider Interface）机制允许深度定制
 4. **云原生**：支持容器化、Kubernetes、Operator 部署
 
-## 14.2 架构全景
+## 架构全景
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -64,7 +64,7 @@ Keycloak 是 Red Hat 主导开源的 IAM 解决方案。它的设计哲学可概
 └──────────────────────────────────────────────────────────────┘
 ```
 
-## 14.3 核心概念
+## 核心概念
 
 ### Realm（域）
 
@@ -124,7 +124,7 @@ Keycloak 不强制将用户存储在自己的数据库中。通过 User Storage 
 
 自定义实现：开发 `UserStorageProvider` 接口。
 
-## 14.4 缓存架构
+## 缓存架构
 
 Keycloak 使用 Infinispan 作为分布式缓存层：
 
@@ -158,7 +158,7 @@ cache-stack=kubernetes   # 或 tcp/jdbcPing
 cache-embedded-default-max-entries=10000
 ```
 
-## 14.5 集群与高可用
+## 集群与高可用
 
 ### 集群部署架构
 
@@ -199,7 +199,7 @@ proxy-address-forwarding=true
 
 参见 [Keycloak IAM Kubernetes 生产部署](/docs/implementation/kubernetes-production/)。
 
-## 14.6 性能调优
+## 性能调优
 
 ### 数据库
 
@@ -230,7 +230,7 @@ proxy-address-forwarding=true
 | 大型（10K-100K 用户） | 8核 | 8GB | 3+ | PostgreSQL HA + PgBouncer |
 | 超大型（> 100K 用户） | 16核+ | 16GB+ | 4+ | 定制架构 |
 
-## 14.7 监控指标
+## 监控指标
 
 关键指标：
 - 认证请求速率（authn_per_second）
@@ -243,7 +243,7 @@ proxy-address-forwarding=true
 
 Keycloak 暴露 Prometheus metrics（通过 `/metrics` 端点或 Micrometer 集成）。
 
-## 14.8 小结
+## 小结
 
 Keycloak 是 IDaaS 开源方案里被广泛选用的一个。理解其架构——Realm 隔离、认证流引擎、SPI 扩展机制、缓存架构和集群部署——是从"会用"到"精通"的关键。在生产环境中，重点投入数据库优化、缓存调优、集群高可用和监控。
 

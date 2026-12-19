@@ -7,7 +7,7 @@ sidebar:
 ---
 
 
-## 23.1 IAM 为什么需要专门的可观测性策略
+## IAM 为什么需要专门的可观测性策略
 
 在企业 IT 架构中，IAM 是一个特殊的存在——它不是业务系统，却是所有业务系统的登录入口。当 IAM 出现性能退化时，症状不会首先出现在 IAM 自身，而是表现为"应用登录慢""Token 刷新失败""新员工无法入职"等下游问题。等你从业务告警回溯到 IAM 时，往往已经过了十分钟。
 
@@ -20,7 +20,7 @@ IAM 可观测性要回答的核心问题不是"CPU 满没满"，而是：
 
 关于 IAM 整体架构设计（包括高可用和性能扩展）请参阅 [IAM 架构设计指南](/docs/advanced-topics/iam-architecture-design/)和 [IAM 高可用与性能扩展](/docs/advanced-topics/performance-and-scaling/)。本章专注于"怎么看到问题正在发生"。
 
-## 23.2 IAM 可观测性三层模型
+## IAM 可观测性三层模型
 
 IAM 可观测性可以按照数据形态分为三层——这不是凭空造的框架，而是 Google SRE 的"三大支柱"（Metrics / Logs / Traces）在身份领域的工程化映射：
 
@@ -67,9 +67,9 @@ graph TB
 
 **图释**：Metrics 层是实时监控的主力——你通过 QPS、延迟、错误率判断"系统是否健康"；Logs 层回答"刚才发生了什么"，尤其是审计日志是合规审计的硬需求；Traces 层解决"认证请求慢在哪一步"——当 P99 延迟从 50ms 漂移到 500ms 时，Trace 告诉你瓶颈是 LDAP 查询还是 Token 签名运算。三层叠加形成告警规则。
 
-## 23.3 IAM 关键监控指标
+## IAM 关键监控指标
 
-### 23.3.1 认证链路指标
+### 认证链路指标
 
 | 指标 | 含义 | 健康基线 | 告警阈值 |
 |------|------|---------|---------|
@@ -82,7 +82,7 @@ graph TB
 
 另外，`iam_auth_active_sessions` 的一次突变不一定指向攻击或故障：Realm 的 SSO Session Max / Client Session Max 被调整后，到期时刻会按新配置重新计算，对在线会话立即生效，指标会跟着台阶式变化。看到会话数断层时，先核对最近的超时配置变更（见 [IAM 会话超时排错：Keycloak SSO Session 与 Client Session 约束](/blog/keycloak-session-timeouts/)），再去查安全事件。
 
-### 23.3.2 后端依赖指标
+### 后端依赖指标
 
 IAM 不是独立运行的系统——它依赖 LDAP/AD、数据库、外部 IDP 等后端：
 
@@ -95,7 +95,7 @@ IAM 不是独立运行的系统——它依赖 LDAP/AD、数据库、外部 IDP 
 
 **关键场景**：IAM 的高可用和性能扩展已经讨论了横向扩展和缓存策略（见 [IAM 高可用与性能扩展](/docs/advanced-topics/performance-and-scaling/)），但即便你做了集群部署，如果 LDAP 后端单点故障，所有认证请求都会阻塞在 LDAP 查询上。IAM 监控必须覆盖依赖链路的健康状态——不只是 IAM 自身的 CPU 和内存。
 
-### 23.3.3 安全事件指标
+### 安全事件指标
 
 | 指标 | 含义 | 响应动作 |
 |------|------|---------|
@@ -106,9 +106,9 @@ IAM 不是独立运行的系统——它依赖 LDAP/AD、数据库、外部 IDP 
 
 关于 IAM 安全审计和合规的更多内容，参见 [IAM 安全合规与等保 2.0](/docs/advanced-topics/iam-compliance-dengbao/)和 [IAM 安全最佳实践](/docs/advanced-topics/security-best-practices/)。
 
-## 23.4 IAM 审计日志
+## IAM 审计日志
 
-### 23.4.1 什么必须记
+### 什么必须记
 
 审计日志是 IAM 合规的底线。一个最低可审的 IAM 审计日志至少包含以下事件类型：
 
@@ -117,7 +117,7 @@ IAM 不是独立运行的系统——它依赖 LDAP/AD、数据库、外部 IDP 
 - **管理事件**：谁、什么时间、创建/修改/删除了什么对象（用户、角色、Client、Realm 配置）
 - **Token 事件**：Token 签发（含 grant_type、client_id、scopes）、Token 刷新、Token 吊销
 
-### 23.4.2 审计日志格式
+### 审计日志格式
 
 推荐以结构化格式（JSON）输出 IAM 审计日志，每条日志包含：
 
@@ -139,9 +139,9 @@ IAM 不是独立运行的系统——它依赖 LDAP/AD、数据库、外部 IDP 
 
 > Keycloak 的审计事件开箱即用，格式为 `KC-SERVICES-*` 和 `KC-LOGIN-*` 前缀的事件日志。生产环境建议将 Keycloak 事件通过 Event Listener SPI 转发到外部日志平台（Elasticsearch / Loki / Splunk），具体操作请参阅 [Keycloak 审计日志与 IAM 合规实践](/docs/solution-blogs/keycloak-audit-logging-compliance/)。
 
-## 23.5 IAM 可观测性工具链
+## IAM 可观测性工具链
 
-### 23.5.1 工具选型对比
+### 工具选型对比
 
 | 层次 | 开源方案 | 商业/云方案 | 适用场景 |
 |------|---------|------------|---------|
@@ -151,7 +151,7 @@ IAM 不是独立运行的系统——它依赖 LDAP/AD、数据库、外部 IDP 
 | 告警 | Alertmanager + Grafana | PagerDuty, Opsgenie | 根据值班体系选择 |
 | 审计专用 | Wazuh (SIEM) | Splunk Enterprise Security | 合规+等保场景 |
 
-### 23.5.2 最小可运行方案
+### 最小可运行方案
 
 如果团队只有 2-3 人维护 IAM，不需要一开始就部署全链路追踪。最小可运行的可观测性方案分三步走：
 
@@ -174,7 +174,7 @@ IAM 不是独立运行的系统——它依赖 LDAP/AD、数据库、外部 IDP 
 - 5 分钟内认证错误率 > 5% → 告警
 - 15 分钟内 P95 延迟 > 2s → 告警
 
-## 23.6 IAM 监控 FAQ
+## IAM 监控 FAQ
 
 ### Q1：IAM 监控和其他后端服务的监控有什么本质区别？
 

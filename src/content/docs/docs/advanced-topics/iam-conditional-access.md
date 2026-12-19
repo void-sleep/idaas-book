@@ -7,6 +7,8 @@ sidebar:
 ---
 
 
+本页讲按当前信号决定放行、拦截或加验。基础防护见[安全实践](/docs/advanced-topics/security-best-practices/)；整体架构见[零信任](/docs/advanced-topics/zero-trust-identity/)。
+
 ## 条件访问解决什么问题
 
 传统 IAM 的认证模型是静态的：用户输入密码 → 验证通过 → 发放 Session/Token → 在过期前所有请求都放行。这个模型的问题在于，**登录时刻的安全上下文会快速过时**——用户可能从公司内网换到了星巴克 Wi-Fi、公司笔记本换成了个人手机、正常工作时间换到了凌晨 3 点，但系统浑然不觉。

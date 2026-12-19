@@ -7,6 +7,8 @@ sidebar:
 ---
 
 
+本页只讲授权码流程和 PKCE。授权模式总览见 [OAuth 2.0](/docs/protocols/oauth2-deep-dive/)。
+
 ## 为什么需要这份图解
 
 OAuth 2.0 授权码流程（Authorization Code Flow）是所有现代身份协议的基础。OIDC 基于它、单页应用靠它、移动 App 也用它——但大部分资料要么只有文字描述，要么跳过了关键的安全细节。

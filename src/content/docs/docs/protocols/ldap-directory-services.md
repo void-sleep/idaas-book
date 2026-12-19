@@ -1,5 +1,5 @@
 ---
-title: "第8章：LDAP 与目录服务 — IAM 身份源集成、Active Directory 对接与目录同步"
+title: "LDAP 与目录服务 — IAM 身份源集成、Active Directory 对接与目录同步"
 description: "IAM LDAP 协议原理与目录服务：Active Directory 集成、LDAPS/TLS 安全传输、搜索过滤器、AD 用户同步与 IAM 身份联邦最佳实践"
 date: 2024-02-04T00:00:00+08:00
 sidebar:
@@ -7,7 +7,7 @@ sidebar:
 ---
 
 
-## 8.1 IAM 目录服务概述 — LDAP 与 Active Directory 基础
+## IAM 目录服务概述 — LDAP 与 Active Directory 基础
 
 目录服务是一种专门为读操作优化的分布式数据库，用于存储组织化的、层次化的信息。在 IAM 体系中，目录服务是最重要的身份数据源——大多数企业的员工身份仍然以 LDAP/AD 为权威来源，IAM 平台通过 LDAP 协议消费这些身份数据，再向现代应用暴露 OIDC/SAML 等标准协议。
 
@@ -25,7 +25,7 @@ sidebar:
 
 目录服务是为"查找"而生的：员工查找、组查找、认证等操作要求极低的延迟和极高的读并发，这正是目录服务的设计目标。
 
-## 8.2 LDAP 协议基础
+## LDAP 协议基础
 
 ### LDAP 数据模型
 
@@ -114,7 +114,7 @@ ldapsearch -H ldaps://ldap.example.com \
 "(mail=*@example.com)"                     — example.com 邮箱用户
 ```
 
-## 8.3 Active Directory
+## Active Directory
 
 Microsoft Active Directory 是最广泛部署的目录服务。多数企业仍把 AD 作为员工身份的权威来源，因此 IAM 平台几乎都要和 AD 对接。不对接的代价很具体：员工入职得在 AD 和 IAM 里各建一次账号，离职得在两边各停用一次；任何一边漏掉，就会留下一个能继续登录的账号。
 
@@ -156,7 +156,7 @@ ldapsearch -H ldaps://dc.example.com \
   sAMAccountName mail displayName
 ```
 
-## 8.4 开源 LDAP 实现
+## 开源 LDAP 实现
 
 ### OpenLDAP
 
@@ -181,7 +181,7 @@ ldapsearch -x -H ldap://localhost -b "dc=example,dc=com"
 
 纯 Java 实现的 LDAP 服务器，适合嵌入 Java 应用。
 
-## 8.5 IAM 中的 LDAP 集成模式
+## IAM 中的 LDAP 集成模式
 
 ### 模式一：LDAP 作为 IAM 用户联合源（User Federation）
 
@@ -211,7 +211,7 @@ App → LDAP → IAM → AD/LDAP
 
 这对于兼容只支持 LDAP 的遗留应用非常有用。
 
-## 8.6 LDAPS 与 StartTLS
+## LDAPS 与 StartTLS
 
 ### LDAPS（LDAP over SSL）
 
@@ -227,7 +227,7 @@ App → LDAP → IAM → AD/LDAP
 - 证书有效期遵循 CA/B Forum 趋势（公开信任证书已普遍缩短至 90 天内，内部 CA 1 年以内）
 - 客户端验证服务端证书（不跳过验证）
 
-## 8.7 性能优化
+## 性能优化
 
 1. **合理设计索引**：对频繁搜索的属性建立索引（uid, mail, member 等）。
 2. **限制搜索范围**：搜索结果数量限制 + 搜索时间限制。
@@ -236,7 +236,7 @@ App → LDAP → IAM → AD/LDAP
 5. **连接池**：客户端使用连接池，避免频繁建立和断开连接。
 6. **缓存**：合理利用 LDAP 服务器和客户端的缓存。
 
-## 8.8 IAM LDAP 集成 FAQ
+## IAM LDAP 集成 FAQ
 
 ### Q1：IAM 平台为什么还要对接 LDAP？OIDC/SAML 不够吗？
 
@@ -282,6 +282,6 @@ IAM 的一个常见坑是：用户登录时，IAM 去 LDAP 查询组成员关系
 
 两者不是二选一，而是互补：**LDAP 负责对接存量目录服务（AD），SCIM 负责云应用间的用户生命周期自动化**。关于 SCIM 的更多细节，参见 [SCIM 协议详解](/docs/protocols/scim-protocol/)。
 
-## 8.9 小结
+## 小结
 
 LDAP 和目录服务是 IAM 基础设施的「身份水源」——对于大多数企业来说，Active Directory 仍然是员工的权威身份源。IAM 平台的核心能力之一就是与这些目录服务无缝集成：通过 LDAP/LDAPS 读取已有身份数据，再通过 OIDC/SAML 向现代应用暴露标准化的身份服务。关于 Keycloak 对接 LDAP/AD 的具体配置步骤、同步策略和排错方法，参见 [Keycloak LDAP / AD 用户联邦实战指南](/docs/solution-blogs/keycloak-ldap-ad-federation/)。

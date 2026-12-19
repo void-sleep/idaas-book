@@ -7,6 +7,8 @@ sidebar:
 ---
 
 
+本页是 Keycloak 上的 Passkey 落地。MFA 方法对比见[多因素认证](/docs/core-capabilities/multi-factor-authentication/)。
+
 ## 场景描述
 
 你的企业正在推动「去密码化」，或者等保 2.0 要求关键系统启用双因素认证。你评估了一圈方案——短信验证码有 SIM swap 风险，TOTP 用户嫌扫码麻烦，App Push 需要额外安装——最后发现 Passkey（WebAuthn/FIDO2）是安全性和用户体验的平衡点。
@@ -300,7 +302,7 @@ Passkey 是基于 WebAuthn/FIDO2 的**产品化品牌名称**（由 Apple/Google
 
 ## 进一步阅读
 
-- [第11章：多因素认证（MFA）— TOTP、FIDO2、WebAuthn 与自适应认证](/docs/core-capabilities/multi-factor-authentication/)：MFA 的整体理论框架与协议对比
+- [多因素认证](/docs/core-capabilities/multi-factor-authentication/)：MFA 的整体理论框架与协议对比
 - [Keycloak 26.7 新特性深度解读](/docs/solution-blogs/keycloak-26-7-whats-new/)：当前稳定版的核心能力
 - [IAM 等保合规指南](/docs/advanced-topics/iam-compliance-dengbao/)：等保 2.0 对 IAM 认证的要求
 - [IAM 安全最佳实践](/docs/advanced-topics/security-best-practices/)：包括 Token 安全、会话安全、审计日志等

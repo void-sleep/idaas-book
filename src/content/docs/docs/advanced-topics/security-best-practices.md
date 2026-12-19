@@ -1,5 +1,5 @@
 ---
-title: "第21章：IAM / IDaaS 安全最佳实践 — 密钥管理、令牌保护与攻击面防御"
+title: "IAM / IDaaS 安全最佳实践 — 密钥管理、令牌保护与攻击面防御"
 description: "IAM 与 IDaaS 安全最佳实践全景：涵盖密钥管理、令牌保护、会话安全、攻击面防御与安全监控的系统性防护指南"
 date: 2024-05-02T00:00:00+08:00
 sidebar:
@@ -7,13 +7,15 @@ sidebar:
 ---
 
 
-## 21.1 安全总则
+本页讲密钥、令牌、会话和攻击面。按信号做动态放行见[条件访问](/docs/advanced-topics/iam-conditional-access/)；从身份到策略的架构见[零信任](/docs/advanced-topics/zero-trust-identity/)。
+
+## 安全总则
 
 IDaaS 是安全基础设施的核心，它保护着所有应用的入口。如果 IDaaS 被攻破，攻击者就拿到了"万能钥匙"。
 
 因此，IDaaS 自身的安全必须比它所保护的应用更高一个等级。
 
-## 21.2 密码安全
+## 密码安全
 
 ### 密码哈希
 
@@ -36,7 +38,7 @@ IDaaS 是安全基础设施的核心，它保护着所有应用的入口。如�
 - 绝不在 URL 参数中传输密码
 - 使用 Content-Security-Policy 头防止 XSS
 
-## 21.3 Token 安全
+## Token 安全
 
 ### Access Token
 
@@ -57,7 +59,7 @@ IDaaS 是安全基础设施的核心，它保护着所有应用的入口。如�
 - 验证清单：签名、iss、aud、exp、iat、nonce
 - 使用 Pairwise Subject Identifier 防止跨应用用户追踪
 
-## 21.4 会话安全
+## 会话安全
 
 ### Cookie 属性
 
@@ -82,7 +84,7 @@ Set-Cookie: session_id=xxx;
 - 更改密码后吊销所有现有 Session
 - 可疑活动时立即吊销 Session
 
-## 21.5 传输安全
+## 传输安全
 
 ### TLS 配置
 
@@ -102,7 +104,7 @@ HSTS: max-age=31536000; includeSubDomains
 - 证书有效期 ≤ 90 天（自动化轮换）
 - 监控证书过期时间
 
-## 21.6 API 安全
+## API 安全
 
 ### 速率限制
 
@@ -126,7 +128,7 @@ HSTS: max-age=31536000; includeSubDomains
 - 客户端凭证（client_id + client_secret）用于 M2M
 - admin 操作要求专门的 admin role
 
-## 21.7 部署安全
+## 部署安全
 
 ### 最小暴露面
 
@@ -147,7 +149,7 @@ HSTS: max-age=31536000; includeSubDomains
 - 禁止手动修改生产配置
 - 配置变更经过代码审查
 
-## 21.8 安全运营
+## 安全运营
 
 ### 漏洞管理
 
@@ -169,7 +171,7 @@ HSTS: max-age=31536000; includeSubDomains
 - 与受影响用户/应用的沟通模板
 - 恢复服务的时间目标
 
-## 21.9 安全检查清单
+## 安全检查清单
 
 ```
 □ 密码：使用 Argon2id/bcrypt 哈希？密码策略合理？
@@ -186,7 +188,7 @@ HSTS: max-age=31536000; includeSubDomains
 □ 权限审计：定期审查管理员权限？
 ```
 
-## 21.10 IAM 安全 FAQ
+## IAM 安全 FAQ
 
 ### Q1：IAM 安全最佳实践和通用安全有什么不同？
 
@@ -247,7 +249,7 @@ Keycloak 中可以通过 Authentication Flows 按角色或组配置不同的认�
 
 > **实战参考**：Keycloak 的 MFA 配置细节见 [Keycloak MFA / 多因素认证](/docs/keycloak/security-features/mfa/)。
 
-## 21.11 延伸阅读
+## 延伸阅读
 
 - [OAuth 2.0 攻击面与防护深度图解](/docs/protocols/oauth2-attack-surface/)：五大攻击面的完整 Mermaid 图解——redirect_uri 劫持、CSRF、授权码拦截、Mix-Up Attack、Token 泄露与 DPoP 防护
 - [OAuth 2.0 DPoP 深度解析](/docs/protocols/oauth2-dpop/)：Sender-Constrained Token 的完整原理、DPoP Proof JWT 结构与 Keycloak 26 DPoP 配置
@@ -256,6 +258,6 @@ Keycloak 中可以通过 Authentication Flows 按角色或组配置不同的认�
 - [零信任身份架构](/docs/advanced-topics/zero-trust-identity/)：零信任模型下 IAM 如何成为持续验证中枢
 - [IAM 安全合规与等保 2.0 要求](/docs/advanced-topics/iam-compliance-dengbao/)：身份鉴别、访问控制与审计的等保逐条落地 Checklist
 
-## 21.12 小结
+## 小结
 
 IDaaS 安全不是配置清单，而是一种思维方式。每个环节——密码存储、Token 管理、会话控制、传输加密、API 安全、部署安全——都需要被认真对待。最简单的安全原则：如果你不确定某个配置是否安全，就用最安全的选项，然后通过监控和审计验证它确实在工作。

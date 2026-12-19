@@ -1,5 +1,5 @@
 ---
-title: "第15章：Apereo CAS — 开源企业级 SSO 与 CAS 协议详解"
+title: "Apereo CAS — 开源企业级 SSO 与 CAS 协议详解"
 description: "Apereo CAS 开源企业级单点登录架构深度解析：核心组件设计原理、生产环境部署实战、多协议支持与适用场景评估"
 date: 2024-04-02T00:00:00+08:00
 sidebar:
@@ -7,13 +7,13 @@ sidebar:
 ---
 
 
-## 15.1 CAS 简介
+## CAS 简介
 
 Apereo CAS（Central Authentication Service）是教育和技术社区里出现较早、使用广泛的开源 SSO 解决方案之一。始于耶鲁大学（2002年），现由 Apereo 基金会维护。
 
 CAS 的定位是：**专注于 Web SSO 的认证服务器**，提供了丰富的协议支持和现代的身份管理能力。
 
-## 15.2 CAS 与 Keycloak 的定位差异
+## CAS 与 Keycloak 的定位差异
 
 | 维度 | CAS | Keycloak |
 |-----|-----|----------|
@@ -31,7 +31,7 @@ CAS 的定位是：**专注于 Web SSO 的认证服务器**，提供了丰富的
 - 如果你需要快速部署，开箱即用 → Keycloak
 - 如果你在教育领域，已有 CAS 基础设施 → 继续用 CAS
 
-## 15.3 CAS 架构
+## CAS 架构
 
 ### 核心设计：Assembly Line
 
@@ -60,7 +60,7 @@ CAS 6.x 基于 Spring Boot / Spring Cloud，整个系统高度模块化。当前
 - 管理 TGT（Ticket Granting Ticket）和 ST（Service Ticket）
 - 支持内存、Hazelcast、Redis、Memcached 等
 
-## 15.4 CAS 协议
+## CAS 协议
 
 CAS 协议是 CAS 自有的 SSO 协议（不要与 CAS 软件混淆）。
 
@@ -87,7 +87,7 @@ CAS 协议是 CAS 自有的 SSO 协议（不要与 CAS 软件混淆）。
 - **CAS v2**：XML 响应，支持属性，并引入 PGT/PT 代理认证机制
 - **CAS v3**：支持 JSON 响应，属性语义增强，代理认证链（proxy chain）完善
 
-## 15.5 Docker 部署
+## Docker 部署
 
 CAS 提供 Docker 基础镜像，但通常需要基于 Overlay 自定义：
 
@@ -109,7 +109,7 @@ EXPOSE 8443
 CMD ["run"]
 ```
 
-## 15.6 CAS 最佳实践
+## CAS 最佳实践
 
 1. **使用 WAR Overlay**：不要修改 CAS 源码，通过 Overlay 定制
 2. **外部化配置**：所有配置应通过 Spring Cloud Config 或配置文件管理
@@ -117,6 +117,6 @@ CMD ["run"]
 4. **日志聚合**：CAS 日志应该集中收集
 5. **监控**：CAS 提供 Actuator 端点，可暴露 Prometheus 指标
 
-## 15.7 小结
+## 小结
 
 Apereo CAS 在教育和技术社区拥有深厚的用户基础。虽然 Keycloak 在新项目中更受欢迎，但 CAS 的高度可定制性和广泛的协议支持在部分场景中仍是难以替代的选择。如果要与现有的 CAS 生态集成，或者在需要同时支持多种"非标准"认证方式的环境中，CAS 是很好的选择。

@@ -7,6 +7,8 @@ sidebar:
 ---
 
 
+本页只讲 DPoP。OAuth 2.0 总览见 [OAuth 2.0](/docs/protocols/oauth2-deep-dive/)。
+
 > DPoP 解决的是令牌被窃取后的重放风险，不会替代零信任 IAM 的 `iss`、`aud`、`exp`、权限和会话状态检查。若需要决定普通请求与高风险请求分别采用本地验签还是 introspection，可参考[零信任 IAM 中 JWT 与 Introspection 的边界](/docs/advanced-topics/zero-trust-identity/)。
 
 ## DPoP 要解决什么问题

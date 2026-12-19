@@ -229,8 +229,8 @@ helm install casdoor casdoor/casdoor \
 
 ## 延伸阅读
 
-- [第14章：Keycloak 架构与部署](/docs/implementation/keycloak-architecture/)：与 Casdoor 的功能对比伴侣
-- [第17章：IDaaS 方案全景对比](/docs/implementation/other-idaas-solutions/)：开源与商业方案的完整选型框架
-- [第8章：SAML 2.0 协议](/docs/protocols/saml2/)：Casdoor 支持的 SAML 企业 SSO 协议详解
+- [Keycloak 架构](/docs/implementation/keycloak-architecture/)：与 Casdoor 的功能对比伴侣
+- [IDaaS 方案对比](/docs/implementation/other-idaas-solutions/)：开源与商业方案的完整选型框架
+- [SAML 2.0](/docs/protocols/saml2/)：Casdoor 支持的 SAML 企业 SSO 协议详解
 - [Casdoor 官方文档](https://casdoor.ai/docs/overview)
 - [Casbin 授权模型](https://casbin.org/docs/overview)

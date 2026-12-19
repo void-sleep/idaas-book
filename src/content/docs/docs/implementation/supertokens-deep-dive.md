@@ -7,7 +7,7 @@ sidebar:
 ---
 
 
-SuperTokens 是一个开源的、面向开发者的用户认证与会话管理方案，由 SuperTokens 团队于 2020 年创建，当前最新稳定版为 **v11.4.5**（2026 年 6 月发布），GitHub 15k+ star。核心用 Java 编写，提供 Node.js、Go、Python、React、React Native、Vanilla JS 等前端/后端 SDK，定位是 **Auth0 / Firebase Auth / AWS Cognito 的开源替代品**。
+SuperTokens 是一个开源的、面向开发者的用户认证与会话管理方案，由 SuperTokens 团队于 2020 年创建，文中记录的稳定版为 **v11.4.5**（2026 年 6 月发布），部署前以官方发布页为准，GitHub 15k+ star。核心用 Java 编写，提供 Node.js、Go、Python、React、React Native、Vanilla JS 等前端/后端 SDK，定位是 **Auth0 / Firebase Auth / AWS Cognito 的开源替代品**。
 
 SuperTokens 的核心理念：**把认证做得像你自己写的一样可控，但省掉从头搭建的时间和安全风险。** 和 Keycloak 这类完整 IAM 平台不同，SuperTokens 选择做减法——只关注用户认证和会话管理，不涉及用户联邦、复杂协议代理或企业级身份编排。
 
@@ -174,4 +174,4 @@ SuperTokens Core 本身不充当 OIDC Provider 或 SAML IdP，但它可以对接
 
 SuperTokens Core 使用了一种自定义开源许可，允许免费自托管使用。存在商业版功能（如企业 SSO、高级 MFA）需要付费。在正式用于商业项目前，建议仔细阅读 [SuperTokens 官网许可页](https://supertokens.com/pricing)。
 
-更多源码和文档参见 [SuperTokens GitHub](https://github.com/supertokens/supertokens-core)，部署指南参考 [官方文档](https://supertokens.com/docs)。如需对比其他方案，参见本书 [第17章：IDaaS 方案全景对比](/docs/implementation/other-idaas-solutions/)。
+更多源码和文档参见 [SuperTokens GitHub](https://github.com/supertokens/supertokens-core)，部署指南参考 [官方文档](https://supertokens.com/docs)。如需对比其他方案，参见本书 [IDaaS 方案对比](/docs/implementation/other-idaas-solutions/)。

@@ -1,5 +1,5 @@
 ---
-title: "第7章：IAM SAML 2.0 身份联邦 — 断言、绑定、元数据与 SSO 流程图解"
+title: "IAM SAML 2.0 身份联邦 — 断言、绑定、元数据与 SSO 流程图解"
 description: "企业 IAM SAML 2.0 深度解读：SP-Initiated 与 IdP-Initiated SSO 时序图、断言结构、元数据交换、与 OIDC 选型对比及 IAM 安全最佳实践"
 date: 2024-02-03T00:00:00+08:00
 sidebar:
@@ -7,7 +7,7 @@ sidebar:
 ---
 
 
-## 7.1 历史与现状
+## 历史与现状
 
 在企业 IAM（身份与访问管理）体系中，SAML（Security Assertion Markup Language）是由 OASIS 标准组织制定的基于 XML 的身份联邦协议。SAML 2.0 于 2005 年发布，是 Web 浏览器 SSO 的行业先驱，至今仍是 IAM 身份联邦场景中与 OIDC 并列的两大支柱协议之一。
 
@@ -34,7 +34,7 @@ sidebar:
 
 一句话总结：**遗留系统用 SAML，新系统用 OIDC，作为 IDaaS 平台两者都要支持。** 但多协议共存时，SAML `NameID` 不应随意选择可变的 email 作为跨系统主键；应先定义不可变业务标识和映射策略，参见 [IAM 多协议集成实战](/docs/solution-blogs/iam-multi-protocol-integration/)。
 
-## 7.2 SAML 的核心概念
+## SAML 的核心概念
 
 ### 主体（Subject）
 
@@ -73,7 +73,7 @@ SAML 定义的标准化请求-响应消息。最常见的协议是 **Web Browser
 - **HTTP Artifact Binding**：通过后端通道获取断言（更安全但更复杂）
 - **HTTP SOAP Binding**：后端 SOAP 调用
 
-## 7.3 Web Browser SSO Profile 详解
+## Web Browser SSO Profile 详解
 
 ### SP-Initiated SSO（SP 发起）
 
@@ -250,7 +250,7 @@ sequenceDiagram
 </samlp:Response>
 ```
 
-## 7.4 SAML 的安全机制
+## SAML 的安全机制
 
 ### 断言签名（Assertion Signing）
 
@@ -279,7 +279,7 @@ IdP 使用自己的私钥对断言进行数字签名，SP 用 IdP 元数据中�
 - `Recipient`：指定接收断言的精确 URL。
 - `Destination`：指定消息的精确目标 URL。
 
-## 7.5 元数据交换
+## 元数据交换
 
 元数据是 SAML 集成的基石，描述了 IdP 和 SP 的所有技术细节。
 
@@ -310,7 +310,7 @@ IdP 使用自己的私钥对断言进行数字签名，SP 用 IdP 元数据中�
 3. 将 IdP 元数据提供给 SP 提供方
 4. 双方测试 SSO 流程
 
-## 7.6 常见实现场景
+## 常见实现场景
 
 ### 企业 SSO（AD FS + SaaS 应用）
 
@@ -328,9 +328,9 @@ Shibboleth 是教育和研究领域的 SAML 实现标准。eduGAIN、InCommon �
 
 ### 中国场景（CAS + SAML）
 
-Apereo CAS 同时支持 SAML 和 OIDC，在高校和政务场景中广泛使用。我们将在[第15章](/docs/implementation/cas-apereo/)详细讨论 CAS。
+Apereo CAS 同时支持 SAML 和 OIDC，在高校和政务场景中广泛使用。我们将在[Apereo CAS](/docs/implementation/cas-apereo/)详细讨论 CAS。
 
-## 7.7 SAML vs OIDC 选型指南
+## SAML vs OIDC 选型指南
 
 第 7.1 节的对比表给出了协议层面的差异，但实际选型需要的不仅是格式对比。下面是一个面向工程决策的对比矩阵和常见问题。
 
@@ -403,16 +403,16 @@ Apereo CAS 同时支持 SAML 和 OIDC，在高校和政务场景中广泛使用�
 
 > 注意：Microsoft 已于 2024 年明确 AD FS 不再新增功能、仅维护安全更新，推荐客户迁移至 Microsoft Entra ID。如果已有 AD FS 基础设施，建议尽早规划迁移，但迁移周期通常以年为单位，关键是开始而不是立刻完成。
 
-## 7.8 SAML 与 OIDC 互操作
+## SAML 与 OIDC 互操作
 
 作为 IDaaS 平台，经常需要在这两个协议之间进行转换：
 
 - 对 SAML 应用暴露 OIDC 接口（IdP-Proxy 模式）
 - 对 OIDC 应用暴露 SAML 接口
 
-Keycloak 的 Identity Brokering 实现中支持这种转换，我们将在[第14章](/docs/implementation/keycloak-architecture/)详细讨论。
+Keycloak 的 Identity Brokering 实现中支持这种转换，我们将在[Keycloak 架构](/docs/implementation/keycloak-architecture/)详细讨论。
 
-## 7.9 安全最佳实践
+## 安全最佳实践
 
 > **深度分析**：SAML 的安全挑战远不止这七条。XML 签名包装（XSW）、断言重放、XXE 注入和元数据伪造是 SAML 独有的攻击面。完整分析见 [SAML 2.0 攻击面与安全防护](/docs/protocols/saml2-attack-surface/)，包含每个攻击面的 Mermaid 攻击流程图、检测代码和 NIST 800-63 合规检查清单。
 
@@ -424,7 +424,7 @@ Keycloak 的 Identity Brokering 实现中支持这种转换，我们将在[第14
 6. **禁止 IdP-Initiated SSO 的滥用**：尽量只使用 SP-Initiated SSO，减少钓鱼风险。
 7. **防御 XML 签名包装攻击（XSW）**：XML 签名验证本身需要先解析 XML，正确防御姿势是——解析后必须校验"签名所覆盖的元素恰为 SAML 断言/响应的预期根节点"，并**只信任通过签名验证的节点**，绝不能通过任意 XPath 取值后盲目使用。
 
-## 7.10 IAM 中的 SAML 常见问题（FAQ）
+## IAM 中的 SAML 常见问题（FAQ）
 
 **Q1: IAM 系统中 SAML 和 OIDC 到底怎么选？**
 
@@ -442,6 +442,6 @@ metadata 中的证书有过期时间，建议在证书到期前至少 30 天完�
 
 LDAP 是身份数据的存储和查询协议，SAML 是身份认证的联邦协议。典型 IAM 架构中，用户身份存在 AD/LDAP 中，Keycloak 通过 LDAP Federation 读取用户，然后通过 SAML（或 OIDC）向应用提供 SSO。一个是身份源的「进」，一个是应用认证的「出」。
 
-## 7.11 小结
+## 小结
 
 SAML 2.0 虽然承载着 XML 的"沉重遗产"，但在企业级 IAM 身份联邦中仍是常见选择。理解 SAML 的关键是掌握断言、协议、绑定和元数据这四个核心概念，以及它们在实际 SSO 流程中如何协同工作。作为 IAM 实践者，不需要手写 SAML XML，但需要理解 SAML 的工作原理以诊断集成问题、评估安全风险和进行正确的系统设计。

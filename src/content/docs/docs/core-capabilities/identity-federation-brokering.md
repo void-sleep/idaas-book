@@ -1,5 +1,5 @@
 ---
-title: "第12章：身份联邦与代理 — 跨域身份互信、联邦拓扑与协议桥接"
+title: "身份联邦与代理 — 跨域身份互信、联邦拓扑与协议桥接"
 description: "身份联邦与代理的架构原理与实现：SP-IDP 联邦、链式联邦、Hub-and-Spoke 模式、协议桥接及 Keycloak 身份代理实战"
 date: 2024-03-03T00:00:00+08:00
 sidebar:
@@ -7,7 +7,7 @@ sidebar:
 ---
 
 
-## 12.1 概念辨析
+## 概念辨析
 
 ### 身份联邦（Identity Federation）
 
@@ -27,7 +27,7 @@ IDaaS 系统从外部身份源（如 LDAP）导入或实时查询用户。
 
 关键特征：**IDaaS 拉取外部数据**，**用户在外部系统管理**。
 
-## 12.2 身份联邦详解
+## 身份联邦详解
 
 ### IAM 联邦拓扑模式
 
@@ -100,7 +100,7 @@ SAML 是联邦的"第一语言"：
 - **显式注册**（手动或动态客户端注册）
 - **信任框架**（Trust Framework）——如 Open Banking Brazil、eduGAIN 的 OIDC 化方案
 
-## 12.3 身份代理详解
+## 身份代理详解
 
 ### 代理架构
 
@@ -163,7 +163,7 @@ SAML 是联邦的"第一语言"：
 3. 处理属性冲突（多个 IdP 提供同一属性时用哪个？）
 4. 支持表达式/脚本进行复杂转换
 
-## 12.4 Keycloak 中的联邦实现
+## Keycloak 中的联邦实现
 
 Keycloak 使用 **Identity Provider** 的概念统一处理联邦和代理。
 
@@ -210,7 +210,7 @@ Keycloak 使用 Mappers 将 IdP 的属性映射到本地用户属性：
 - Hardcoded Attribute：设置固定值
 - Group Importer：导入组信息
 
-## 12.5 Dex 身份代理
+## Dex 身份代理
 
 Dex 是 CoreOS（现 Red Hat）开发的身份代理，专为 Kubernetes 生态设计，使用 OIDC 连接各种上游 IdP。
 
@@ -218,9 +218,9 @@ Dex 是 CoreOS（现 Red Hat）开发的身份代理，专为 Kubernetes 生态�
 
 典型场景：Kubernetes 集群通过 Dex 使用企业的 LDAP/AD 进行认证。
 
-我们在[第16章](/docs/implementation/dex-identity/)详细讨论 Dex 的配置和最佳实践。
+我们在[Dex 身份代理](/docs/implementation/dex-identity/)详细讨论 Dex 的配置和最佳实践。
 
-## 12.6 社会身份与隐私
+## 社会身份与隐私
 
 ### CIAM 场景的身份联邦
 
@@ -236,7 +236,7 @@ Dex 是 CoreOS（现 Red Hat）开发的身份代理，专为 Kubernetes 生态�
 - 用户可能不希望个人社交账户与企业账户关联
 - 遵守数据最小化原则，只请求必需的属性
 
-## 12.7 故障排查
+## 故障排查
 
 ### 常见问题
 
@@ -254,7 +254,7 @@ Dex 是 CoreOS（现 Red Hat）开发的身份代理，专为 Kubernetes 生态�
 - SAML Tracer 浏览器插件（查看 SAML 消息）
 - OIDC Debugger（查看 OIDC 流程）
 
-## 12.8 IAM 身份联邦常见问题
+## IAM 身份联邦常见问题
 
 ### Q1：IAM 身份联邦和 SSO 是什么关系？
 

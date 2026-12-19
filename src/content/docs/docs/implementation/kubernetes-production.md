@@ -1,5 +1,5 @@
 ---
-title: "第19章：Keycloak IAM Kubernetes 生产环境部署 — Helm、Operator 与高可用"
+title: "Kubernetes 生产部署：以 Keycloak 为例"
 description: "Keycloak IAM 在 Kubernetes 上的生产级部署完整指南：Operator 自动化运维、Helm Chart 配置、高可用集群、备份恢复、Prometheus 监控指标、IAM 会话 affinity 与反向代理配置"
 date: 2024-04-06T00:00:00+08:00
 sidebar:
@@ -7,7 +7,7 @@ sidebar:
 ---
 
 
-## 19.1 部署方式选择
+## 部署方式选择
 
 在 Kubernetes 上部署 IDaaS（以 Keycloak 为例），有三种主流方式：
 
@@ -28,7 +28,7 @@ sidebar:
 | TLS 在哪里终结？ | 通常在 Ingress/LB 终结 TLS，Keycloak 仅解析可信代理头 | `proxy.headers: xforwarded` 只应信任受控代理；不要把 management 端口暴露到公网 |
 | 版本如何选择？ | Keycloak 镜像、Operator 资源和 CRD 使用同一稳定版本，并先在预发环境演练升级 | 跳版本升级前先读 release notes 和迁移指南，准备数据库备份与回滚窗口 |
 
-## 19.2 使用 Keycloak Operator
+## 使用 Keycloak Operator
 
 > 版本提示：Keycloak 官方 GitHub Release 当前可见的 26.7 补丁版本为 `26.7.3`（2026-08-31 发布，官方列为 20 项安全修复、6 项弱点修复和 19 项缺陷修复，集中在 FGAP v2 管理面授权与 OIDC 令牌语义）。安装 Operator 时应把 `keycloak-k8s-resources`、CRD 和 Keycloak 镜像固定到同一版本；不要把下面的版本号当作永久答案，部署前仍需复核 [keycloak.org/downloads](https://www.keycloak.org/downloads)、[Keycloak Releases](https://github.com/keycloak/keycloak/releases) 与 [Operator 安装文档](https://www.keycloak.org/operator/installation)。补丁版本之间的修复差异见 [Keycloak 26.7.3 安全补丁解读](/docs/solution-blogs/keycloak-26-7-3-security-patch/)。
 
@@ -120,7 +120,7 @@ stringData:
   password: <strong-random-password>
 ```
 
-## 19.3 使用 Helm Chart
+## 使用 Helm Chart
 
 对于不想用 Operator 的场景：
 
@@ -138,7 +138,7 @@ helm install keycloak bitnami/keycloak \
   --set metrics.enabled=true
 ```
 
-## 19.4 高可用配置
+## 高可用配置
 
 ### 多副本 + 反亲和
 
@@ -188,7 +188,7 @@ readinessProbe:
   periodSeconds: 5
 ```
 
-## 19.5 数据库优化
+## 数据库优化
 
 ### 连接池
 
@@ -211,7 +211,7 @@ Keycloak 会自动清理过期的 Session 与离线 Token，主要通过内置�
 
 如需手动维护个别会话，通过 Admin REST API（如 `DELETE /admin/realms/{realm}/sessions/{session}`）。早期草稿中曾误用 `kcadm.sh set-password` 清理 Session——该命令实际是重置用户密码，与 Session 清理无关，请勿照搬。
 
-## 19.6 备份策略
+## 备份策略
 
 ### 数据库备份
 
@@ -259,7 +259,7 @@ curl -X POST "https://auth.example.com/admin/realms/myrealm/partial-export" \
   -d '{"exportClients": true, "exportGroupsAndRoles": true}'
 ```
 
-## 19.7 监控与可观测性
+## 监控与可观测性
 
 > 本章节提供生产监控的快速配置和告警。更详细的指标解读、ServiceMonitor 配置、Grafana Dashboard 导入和常见排错方法，见 [Keycloak Prometheus 监控指标详解](/docs/solution-blogs/keycloak-prometheus-metrics/)。
 
@@ -308,7 +308,7 @@ groups:
       summary: "Keycloak 实例不可用"
 ```
 
-## 19.8 安全加固
+## 安全加固
 
 ### NetworkPolicy
 
@@ -370,7 +370,7 @@ spec:
       property: password
 ```
 
-## 19.9 TLS 配置
+## TLS 配置
 
 ### 使用 cert-manager
 
@@ -389,7 +389,7 @@ spec:
     kind: ClusterIssuer
 ```
 
-## 19.10 生产上线检查清单
+## 生产上线检查清单
 
 上线前至少完成以下检查，避免“能登录一次”被误判为生产就绪：
 
@@ -402,7 +402,7 @@ spec:
 - [ ] 监控覆盖登录失败率、请求延迟、Pod 重启、数据库连接池、证书过期和磁盘/备份状态。
 - [ ] 回滚方案包含数据库备份点、旧版本镜像、旧 Operator 资源和变更冻结窗口。
 
-## 19.11 小结
+## 小结
 
 生产环境下 Keycloak 的 Kubernetes 部署，核心关注点：
 - 使用 Operator 简化运维
@@ -413,7 +413,7 @@ spec:
 - NetworkPolicy 和 Secrets 管理加强安全
 - cert-manager 自动化 TLS 证书管理
 
-## 19.12 延伸阅读
+## 延伸阅读
 
 - [Keycloak IAM 架构深度解析](/docs/implementation/keycloak-architecture/) — Realm/Client/Role/Group 组织模型、认证流引擎、SPI 扩展机制和集群架构全景
 - [Keycloak 高可用集群部署与灾难恢复实战](/docs/solution-blogs/keycloak-ha-dr/) — 多节点集群、JGroups 发现机制、InfiniSpan 缓存一致性、备份恢复演练流程
