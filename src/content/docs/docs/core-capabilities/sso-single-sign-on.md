@@ -301,4 +301,4 @@ SSO 的性能瓶颈主要集中在 IdP 端：
 
 ## 本页停在哪
 
-本页停在 SSO 的模式和登出。下一页读 [多因素认证（MFA）](/docs/core-capabilities/multi-factor-authentication/)。
+本页停在 SSO 的模式和登出。下一页读 [密码策略只约束口令，不替代 MFA 与 Passkey](/docs/core-capabilities/password-policy/)。

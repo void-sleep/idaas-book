@@ -1,13 +1,13 @@
 ---
-title: "Passkey / WebAuthn / FIDO2 IAM 企业落地指南 — Keycloak 无密码认证从配置到生产"
-description: "IAM Passkey 企业部署指南：FIDO2 WebAuthn 协议流程图解、Keycloak 无密码认证配置、Passkey Conditional UI 自动填充、CTAP 认证器管理、企业恢复策略与常见踩坑"
+title: "Keycloak 用 Passkey 做无密码登录与回滚"
+description: "本页写 Keycloak 上 Passkey 的认证流、注册、恢复和回滚。协议边界见 MFA 页；口令规则见密码策略页，不在本页展开。"
 date: 2026-07-12T00:00:00+08:00
 sidebar:
   order: 60
 ---
 
 
-本页是 Keycloak 上的 Passkey 落地。MFA 方法对比见[多因素认证](/docs/core-capabilities/multi-factor-authentication/)。
+本页是 Keycloak 上的 Passkey 落地。MFA 方法对比见 [多因素认证要求至少两类不同因素](/docs/core-capabilities/multi-factor-authentication/)。口令还能不能设、备用口令受什么约束，见 [密码策略只约束口令，不替代 MFA 与 Passkey](/docs/core-capabilities/password-policy/)。本页不写口令规则。
 
 ## 场景描述
 
@@ -194,7 +194,7 @@ Keycloak 配置恢复码：确保认证流中 **Recovery Authentication Code** �
 
 - **等保 2.0**：Passkey（基于 WebAuthn 的生物识别 + 持有因素）满足「双因素认证」要求。认证记录中的 authenticatorAttachment 和 userVerification 字段可作为审计证据
 - **GDPR / 个保法**：生物识别数据（指纹、面部）不离开用户设备——认证器只在本地验证，不上传到 Keycloak。这是 Passkey 相比中心化生物识别的核心隐私优势
-- **密码策略**：启用 Passkey 后，仍然需要维护密码策略（最小长度、过期策略）——因为恢复码和密码仍是备用路径
+- **密码策略**：启用 Passkey 后，备用口令仍受密码策略约束。规则边界见 [密码策略只约束口令，不替代 MFA 与 Passkey](/docs/core-capabilities/password-policy/)；Keycloak 怎么配见 [Keycloak 密码策略配置、校验与回滚](/docs/solution-blogs/iam-password-policy-guide/)
 
 ## 验证
 
@@ -302,7 +302,8 @@ Passkey 是基于 WebAuthn/FIDO2 的**产品化品牌名称**（由 Apple/Google
 
 ## 进一步阅读
 
-- [多因素认证](/docs/core-capabilities/multi-factor-authentication/)：MFA 的整体理论框架与协议对比
+- [多因素认证要求至少两类不同因素](/docs/core-capabilities/multi-factor-authentication/)：MFA 的整体理论框架与协议对比
+- [密码策略只约束口令，不替代 MFA 与 Passkey](/docs/core-capabilities/password-policy/)：口令规则与无密码、MFA 的边界
 - [Keycloak 26.7 带来 SCIM 自动配置与安全增强](/docs/solution-blogs/keycloak-26-7-whats-new/)：当前稳定版的核心能力
 - [IAM 等保合规指南](/docs/advanced-topics/iam-compliance-dengbao/)：等保 2.0 对 IAM 认证的要求
 - [IAM 安全最佳实践](/docs/advanced-topics/security-best-practices/)：包括 Token 安全、会话安全、审计日志等
@@ -311,4 +312,4 @@ Passkey 是基于 WebAuthn/FIDO2 的**产品化品牌名称**（由 Apple/Google
 
 ## 本页停在哪
 
-本页停在 Keycloak 上的 Passkey 配置、恢复和回滚。下一页读 [多因素认证（MFA）](/docs/core-capabilities/multi-factor-authentication/)。
+本页停在 Keycloak 上的 Passkey 配置、恢复和回滚。下一页读 [多因素认证要求至少两类不同因素](/docs/core-capabilities/multi-factor-authentication/)。

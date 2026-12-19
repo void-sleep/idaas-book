@@ -51,6 +51,8 @@ sidebar:
 | **[SSO](/docs/core-capabilities/sso-single-sign-on/)** | Single Sign-On | 单点登录 |
 | **[MFA](/docs/core-capabilities/multi-factor-authentication/)** | Multi-Factor Authentication | 多因素认证 |
 | **[2FA](/docs/core-capabilities/multi-factor-authentication/)** | Two-Factor Authentication | 双因素认证 |
+| **[密码策略](/docs/core-capabilities/password-policy/)** | Password Policy | 约束口令怎么设、何时校验的 IAM 能力；不管第二因素，也不把 Passkey 收成口令规则 |
+| **[无密码](/docs/core-capabilities/password-policy/)** | Passwordless | 主登录不再依赖用户记住的口令。Passkey 是一种无密码凭据；是否还要第二因素由认证策略决定 |
 | **[TOTP](/docs/core-capabilities/multi-factor-authentication/)** | Time-based One-Time Password | 基于时间的一次性密码 |
 | **[HOTP](/docs/keycloak/security-features/mfa/)** | HMAC-based One-Time Password | 基于计数的一次性密码 |
 | **[OTP](/docs/core-capabilities/multi-factor-authentication/)** | One-Time Password | 一次性密码 |

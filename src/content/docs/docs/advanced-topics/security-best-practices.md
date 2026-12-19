@@ -28,8 +28,8 @@ IDaaS 是安全基础设施的核心，它保护着所有应用的入口。如�
 - 最小长度 ≥ 12 字符（长度比复杂度更重要）
 - 检查密码是否在已知泄露密码库中（Have I Been Pwned API）
 - 密码历史检查（不能与最近 5 次相同）
-- 但不要强制每 90 天换密码（NIST SP 800-63B 已取消此建议）——对管理员可设定期更换（等保 2.0 要求），普通用户不设；完整分层方案见 [IAM 密码策略实战](/docs/solution-blogs/iam-password-policy-guide/)
-- 泄露密码检测（Keycloak `passwordBlacklist` 策略，配置方法见 [IAM 密码策略实战](/docs/solution-blogs/iam-password-policy-guide/)）
+- 但不要强制每 90 天换密码（NIST SP 800-63B 已取消此建议）——对管理员可设定期更换（等保 2.0 要求），普通用户不设；完整分层方案见 [Keycloak 密码策略配置、校验与回滚](/docs/solution-blogs/iam-password-policy-guide/)
+- 泄露密码检测（Keycloak `passwordBlacklist` 策略，配置方法见 [Keycloak 密码策略配置、校验与回滚](/docs/solution-blogs/iam-password-policy-guide/)）
 - 只在怀疑凭证泄露时要求更改
 
 ### 密码传输
@@ -253,7 +253,7 @@ Keycloak 中可以通过 Authentication Flows 按角色或组配置不同的认�
 
 - [OAuth 2.0 攻击面与防护深度图解](/docs/protocols/oauth2-attack-surface/)：五大攻击面的完整 Mermaid 图解——redirect_uri 劫持、CSRF、授权码拦截、Mix-Up Attack、Token 泄露与 DPoP 防护
 - [OAuth 2.0 DPoP 深度解析](/docs/protocols/oauth2-dpop/)：Sender-Constrained Token 的完整原理、DPoP Proof JWT 结构与 Keycloak 26 DPoP 配置
-- [Passkey / WebAuthn / FIDO2 IAM 企业落地指南](/docs/solution-blogs/keycloak-passkey-webauthn/)：FIDO2 协议 Mermaid 流程图解、Keycloak Passkey 配置与 IAM 企业恢复策略
+- [Keycloak 用 Passkey 做无密码登录与回滚](/docs/solution-blogs/keycloak-passkey-webauthn/)：Keycloak 上 Passkey 的认证流、注册、恢复和回滚
 - [OAuth 2.0 用授权模式签发和约束令牌](/docs/protocols/oauth2-deep-dive/)：授权框架的完整剖析
 - [零信任身份架构](/docs/advanced-topics/zero-trust-identity/)：零信任模型下 IAM 如何成为持续验证中枢
 - [IAM 安全合规与等保 2.0 要求](/docs/advanced-topics/iam-compliance-dengbao/)：身份鉴别、访问控制与审计的等保逐条落地 Checklist

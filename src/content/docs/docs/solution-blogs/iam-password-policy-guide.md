@@ -1,6 +1,6 @@
 ---
-title: "IAM 密码策略实战 - NIST SP 800-63B 与等保 2.0 在 Keycloak 中的落地"
-description: "IAM 密码策略企业落地指南：NIST SP 800-63B 核心建议、等保 2.0 双因素要求、Keycloak 密码策略完整配置、Argon2id 哈希切换、泄露密码检测与常见误区排错"
+title: "Keycloak 密码策略配置、校验与回滚"
+description: "本页写 Keycloak 26.x 的密码策略、Argon2 哈希、泄露黑名单、验证命令和失败回滚。口令规则与 MFA、Passkey 的边界见核心能力页。"
 date: 2026-07-16T00:00:00+08:00
 sidebar:
   order: 73
@@ -15,30 +15,15 @@ sidebar:
 2. "密码哈希用的什么算法？"——你不确定，因为 Keycloak 默认用 PBKDF2，而安全团队要求 Argon2id
 3. "用户改密码时能不能拦截已泄露的密码？"——你查了一圈发现 Keycloak 有 `passwordBlacklist` 但不知道怎么用
 
-这三个问题代表了 IAM 密码安全最常见的三个盲区：策略过弱、哈希过时、泄露检测缺失。本指南不重复密码学理论，只解决"Keycloak 里怎么配、配错了什么症状、怎么验证生效"。
+这三个问题代表了 IAM 密码安全最常见的三个盲区：策略过弱、哈希过时、泄露检测缺失。口令规则管什么、和 MFA、Passkey 差在哪，见 [密码策略只约束口令，不替代 MFA 与 Passkey](/docs/core-capabilities/password-policy/)。本页只解决 Keycloak 里怎么配、配错了什么症状、怎么验证生效。
 
 **适用**：Keycloak 26.x 生产环境，需要满足等保 2.0 三级或企业内部安全审计的 IAM 管理员。
 
 **不适用**：Keycloak 版本低于 20.x（Argon2 支持不完整）；使用外部 LDAP/AD 管理密码的场景（密码策略在 LDAP 侧生效，Keycloak 只做验证代理）。
 
-## 两份标准的交叉对照
+NIST SP 800-63B 现行口令要求、以及密码策略和 MFA、Passkey 的边界，见 [密码策略只约束口令，不替代 MFA 与 Passkey](/docs/core-capabilities/password-policy/)。等保测评表述见 [IAM 安全合规与等保 2.0](/docs/advanced-topics/iam-compliance-dengbao/)。下面只写 Keycloak 怎么配。NIST 现行文本不要求定期更换口令；若审计仍要管理员定期改密，用独立 Realm 或 Required Action，不要把这条写成口令能力本身。
 
-NIST SP 800-63B（2020 修订版）和等保 2.0（GB/T 22239-2019）在密码策略上的要求有重叠也有差异：
-
-| 维度 | NIST SP 800-63B | 等保 2.0 三级 | Keycloak 对应能力 |
-|------|-----------------|--------------|------------------|
-| 最小长度 | ≥ 8（验证者建议 ≥ 8，可允许 ≥ 64） | 口令应有复杂度要求 | `length` |
-| 复杂度 | 不强制大小写/数字/特殊字符组合 | 需大小写、数字、特殊字符 | `upperCase` / `lowerCase` / `digits` / `specialChars` |
-| 定期更换 | **不推荐**定期更换，仅在怀疑泄露时更换 | 建议定期更换 | `forceExpiredPassword` |
-| 密码历史 | 未明确要求 | 不重复最近使用过的密码 | `passwordHistory` |
-| 泄露检测 | **必须**检查已知泄露密码库 | 未明确 | `passwordBlacklist` |
-| 哈希算法 | Argon2id / bcrypt / scrypt / PBKDF2（按顺序） | 未明确指定算法 | `hashAlgorithm` |
-| 用户名/邮箱检查 | 不与用户名相同 | 不与用户名相同 | `notUsername` / `notEmail` |
-| 截断处理 | 不应截断密码长度 | 未明确 | 无截断（Keycloak 支持最长 255 字符） |
-
-关键差异：**NIST 反对定期强制换密码**，而等保 2.0 倾向于定期更换。实践建议：对普通用户不强制定期更换（遵循 NIST），但对管理员和高权限角色仍设 90 天更换周期（满足等保审计期望）。Keycloak 可以通过不同 Realm 或认证流实现分层策略。
-
-## Keycloak 密码策略完整配置
+## Keycloak 密码策略配置
 
 ### 步骤 1：设置密码策略
 
@@ -48,7 +33,7 @@ NIST SP 800-63B（2020 修订版）和等保 2.0（GB/T 22239-2019）在密码�
 |------|--------|------|
 | `hashAlgorithm` | `argon2` | 见下节详细说明 |
 | `hashingIterations` | `27`（Argon2 的内存/迭代参数，非 PBKDF2 的迭代次数） | Argon2 模式下的 `iterations` 参数 |
-| `length` | `12` | NIST 最低 8，但企业建议 12+ |
+| `length` | `12` | 现行 NIST 单因素口令最短 15；此处 12 是本笔记的部署取值，不是 NIST 下限 |
 | `upperCase` | `1` | 等保要求 |
 | `lowerCase` | `1` | 等保要求 |
 | `digits` | `1` | 等保要求 |
@@ -305,7 +290,7 @@ PBKDF2-SHA256 with 600k+ iterations 仍然符合 NIST SP 800-63B 的最低要求
 
 ### Q3：密码黑名单文件要多大？
 
-NIST 建议至少包含前 10,000 个最常见密码。可以从 [Have I Been Pwned](https://haveibeenpwned.com/Passwords) 下载 SHA1 哈希列表，或使用 [SecLists](https://github.com/danielmiessler/SecLists) 的明文列表。Keycloak 的 `passwordBlacklist` 读取明文列表，建议控制在 50,000 行以内（文件大小约 500KB），避免每次密码校验时的内存和性能开销。
+现行 NIST SP 800-63B 要求把完整口令与常见、预期或已泄露名单比对，并写明名单要大到足以挡住在限速前就能猜中的口令；过大名单对在线攻击的增量收益有限。可以从 [Have I Been Pwned](https://haveibeenpwned.com/Passwords) 下载 SHA1 哈希列表，或使用 [SecLists](https://github.com/danielmiessler/SecLists) 的明文列表。Keycloak 的 `passwordBlacklist` 读取明文列表。
 
 ### Q4：用户密码忘记后重置的密码需要满足策略吗？
 
@@ -322,9 +307,10 @@ NIST 建议至少包含前 10,000 个最常见密码。可以从 [Have I Been Pw
 - [Keycloak 暴力破解检测](/docs/keycloak/security-features/brute-force-detection/)：登录失败锁定与指数退避策略
 - [IAM 安全合规与等保 2.0](/docs/advanced-topics/iam-compliance-dengbao/)：身份鉴别与访问控制的等保逐条落地
 - [Keycloak MFA / 多因子认证](/docs/keycloak/security-features/mfa/)：TOTP 与 WebAuthn/Passkey 配置
-- [Passkey / WebAuthn / FIDO2 IAM 企业落地指南](/docs/solution-blogs/keycloak-passkey-webauthn/)：无密码认证的完整部署路径
+- [密码策略只约束口令，不替代 MFA 与 Passkey](/docs/core-capabilities/password-policy/)：口令规则与 MFA、无密码、Passkey 的边界
+- [Keycloak 用 Passkey 做无密码登录与回滚](/docs/solution-blogs/keycloak-passkey-webauthn/)：无密码认证的配置、恢复与回滚
 - [IAM 最小权限原则落地指南](/docs/solution-blogs/iam-least-privilege-guide/)：权限反模式、JIT 访问与权限审计
 
 ## 本页停在哪
 
-本页停在 NIST SP 800-63B 与等保 2.0 在 Keycloak 里的密码策略落地。下一页读 [Keycloak 密码策略](/docs/keycloak/security-features/password-policies/)。
+本页停在 Keycloak 密码策略的配置、校验和回滚。口令规则边界见 [密码策略只约束口令，不替代 MFA 与 Passkey](/docs/core-capabilities/password-policy/)。下一页读 [Keycloak 密码策略只在改密时生效](/docs/keycloak/security-features/password-policies/)。

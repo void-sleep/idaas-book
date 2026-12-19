@@ -9,7 +9,7 @@ sidebar:
 
 默认浏览器流里看得到 OTP，不等于每个用户登录都要输动态口令。用户还没有 OTP 凭证时，条件子流不执行，密码正确就会回到应用。要强制某个用户先注册，给他加 Required Action `Configure OTP`，然后用一次登录确认停在配置页。
 
-下面的浏览器流和跳转来自 Keycloak 26.8.3 本地 Realm，2026-12-19 跑过。OTP 策略路径以官方 [One Time Password (OTP) policies](https://www.keycloak.org/docs/latest/server_admin/#one-time-password-otp-policies) 为准。本页不展开 Passkey 落地，那是 [Passkey / WebAuthn / FIDO2 IAM 企业落地指南](/docs/solution-blogs/keycloak-passkey-webauthn/) 的事。MFA 能力边界见 [多因素认证（MFA）— IAM 安全核心：TOTP、FIDO2、WebAuthn 与自适应认证](/docs/core-capabilities/multi-factor-authentication/)。
+下面的浏览器流和跳转来自 Keycloak 26.8.3 本地 Realm，2026-12-19 跑过。OTP 策略路径以官方 [One Time Password (OTP) policies](https://www.keycloak.org/docs/latest/server_admin/#one-time-password-otp-policies) 为准。本页不展开 Passkey 落地，那是 [Keycloak 用 Passkey 做无密码登录与回滚](/docs/solution-blogs/keycloak-passkey-webauthn/) 的事。MFA 能力边界见 [多因素认证要求至少两类不同因素](/docs/core-capabilities/multi-factor-authentication/)。
 
 OTP 是 One-Time Password。TOTP 按时间窗口计算，见 [RFC 6238](https://www.rfc-editor.org/rfc/rfc6238)。26.8.3 新 Realm 默认 `otpPolicyType` 是 `totp`，6 位，周期 30 秒。
 

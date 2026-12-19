@@ -1,6 +1,6 @@
 ---
 title: "阅读指南"
-description: "IDaaS Book 的阅读入口：适合谁读、各部分写什么，以及按角色从哪一页开始。"
+description: "本页是阅读入口：适合谁读、各部分写什么，以及按角色从哪一页开始。核心能力含密码策略、MFA 与 Passkey 边界。"
 sidebar:
   order: 1
 ---
@@ -23,7 +23,7 @@ sidebar:
 |------|------|
 | [基础](/docs/fundamentals/) | IDaaS / IAM、认证与授权、身份生命周期 |
 | [协议与标准](/docs/protocols/) | OAuth 2.0 / 2.1、OIDC、SAML、LDAP、SCIM、JWT |
-| [核心能力](/docs/core-capabilities/) | 单点登录、多因素认证、联邦、审计 |
+| [核心能力](/docs/core-capabilities/) | 单点登录、密码策略、多因素认证、联邦、审计 |
 | [实现与实践](/docs/implementation/) | 市场分层、开源身份软件定位、集成模式、生产部署 |
 | [Keycloak 实战](/docs/keycloak/) | 部署、主题、安全、排障 |
 | [解决方案](/docs/solution-blogs/) | 可复现的配置与失败路径 |
