@@ -1,293 +1,76 @@
 ---
-title: "Keycloak IAM 架构深度解析 — 核心组件、部署架构与扩展机制"
-description: "Keycloak IAM 架构深度解析：核心组件设计原理、数据库架构、集群部署架构、高可用机制与性能调优策略。覆盖 IAM Realm 隔离、认证流引擎、SPI 扩展与企业级 IAM 选型对比。"
+title: "Keycloak 的身份配置按 Realm 隔离，扩展走 SPI"
+description: "Keycloak 把身份配置放进相互隔离的 Realm，请求经认证流、SPI 和 Infinispan 缓存落到数据库。集群靠共享库和分布式会话协作。本页只讲这些运行时结构，不写产品定位和安装步骤。"
 date: 2024-04-01T00:00:00+08:00
+lastmod: 2026-12-19T00:00:00+08:00
 sidebar:
   order: 41
 ---
 
+一次浏览器登录在 Keycloak 里走的是这条路：应用把浏览器重定向到某个 Realm 的认证端点；认证流按配置调用一串 Authenticator；用户和客户端配置从数据库读出，并进入本地缓存；认证会话和用户会话放在 Infinispan；最后向应用返回令牌或断言。产品定位见 [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)。
 
-## Keycloak 的设计哲学
+当前官方发行版是 Quarkus 发行版。官方容器镜像使用 OpenJDK 21，见 [Server Developer Guide](https://www.keycloak.org/docs/latest/server_development/)。
 
-Keycloak 是 Red Hat 主导开源的 IAM 解决方案。它的设计哲学可概括为：
+## 进程里有哪几层
 
-1. **开箱即用**：快速部署，即可使用完整 SSO、社交登录、MFA
-2. **标准优先**：完整实现 OAuth 2.0、OIDC、SAML 2.0
-3. **可扩展**：SPI（Service Provider Interface）机制允许深度定制
-4. **云原生**：支持容器化、Kubernetes、Operator 部署
-
-## 架构全景
+对外暴露的是三套界面：管理控制台、账户控制台、登录与注册页。它们和应用走的协议端点一起，落到同一套服务层：认证流执行、身份提供方、用户联邦、客户端管理。再往下是 SPI（Service Provider Interface）扩展点、Infinispan 缓存，以及用 JPA 写入的关系数据库。库结构变更由 Liquibase 管。
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                        Keycloak Server                       │
-│                                                              │
-│  ┌───────────────┐  ┌──────────────┐  ┌──────────────────┐  │
-│  │  Admin Console │  │  Account     │  │  Login/Register  │  │
-│  │  (管理控制台)   │  │  Console     │  │  Themes (登录页)  │  │
-│  │  Angular SPA   │  │  (用户自助)   │  │  FTL Templates   │  │
-│  └───────┬───────┘  └──────┬───────┘  └────────┬─────────┘  │
-│          │                 │                    │            │
-│  ┌───────┴─────────────────┴────────────────────┴─────────┐  │
-│  │                    REST API Layer                       │  │
-│  │           (JAX-RS + Admin REST + Realms Admin)          │  │
-│  └──────────────────────────┬─────────────────────────────┘  │
-│                              │                                │
-│  ┌───────────────────────────┴──────────────────────────────┐ │
-│  │                    Service Layer                          │ │
-│  │  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌────────────┐  │ │
-│  │  │Auth Flow │ │Identity  │ │User      │ │Client      │  │ │
-│  │  │Executor  │ │Provider  │ │Federation│ │Manager     │  │ │
-│  │  └──────────┘ └──────────┘ └──────────┘ └────────────┘  │ │
-│  └───────────────────────────┬──────────────────────────────┘ │
-│                              │                                │
-│  ┌───────────────────────────┴──────────────────────────────┐ │
-│  │                    SPI Layer (扩展点)                     │ │
-│  │  ┌────────┐ ┌────────┐ ┌────────┐ ┌──────┐ ┌─────────┐ │ │
-│  │  │User    │ │Auth    │ │Event   │ │Theme │ │Required │ │ │
-│  │  │Storage │ │Flow    │ │Listener│ │      │ │Action   │ │ │
-│  │  └────────┘ └────────┘ └────────┘ └──────┘ └─────────┘ │ │
-│  └───────────────────────────┬──────────────────────────────┘ │
-│                              │                                │
-│  ┌───────────────────────────┴──────────────────────────────┐ │
-│  │                    Infinispan (缓存层)                    │ │
-│  │   ┌────────────┐ ┌────────────┐ ┌──────────────────┐    │ │
-│  │   │User Cache  │ │Realm Cache │ │Auth Session Cache│    │ │
-│  │   └────────────┘ └────────────┘ └──────────────────┘    │ │
-│  └───────────────────────────┬──────────────────────────────┘ │
-│                              │                                │
-│  ┌───────────────────────────┴──────────────────────────────┐ │
-│  │                    Persistence (持久层)                   │ │
-│  │         JPA (Hibernate) → PostgreSQL / MySQL              │ │
-│  │         Liquibase (数据库迁移管理)                         │ │
-│  └──────────────────────────────────────────────────────────┘ │
-└──────────────────────────────────────────────────────────────┘
+浏览器 / 应用
+    → 登录页、管理控制台、协议端点
+        → 认证流 / 身份提供方 / 用户联邦 / 客户端
+            → SPI
+                → Infinispan
+                    → 数据库
 ```
 
-## 核心概念
+管理控制台能做的事，Admin REST API 也能做。调用方式见 [Keycloak Admin REST API](/docs/keycloak/admin-api/)。本页不写接口清单。
 
-### Realm（域）
+## Realm 是隔离单位
 
-Realm 是 Keycloak 中最核心的隔离单位。一个 Realm 管理一组用户、凭证、角色和组。不同 Realm 之间完全隔离。
+[Server Administration Guide](https://www.keycloak.org/docs/latest/server_admin/#core-concepts-and-terms) 写明：一个 Realm 管理一组用户、凭证、角色和组；用户属于某个 Realm，也在这个 Realm 登录；Realm 之间互相隔离，只能管理和认证自己控制的用户。
 
-**多租户模式**：
-- 每个客户一个 Realm（强隔离，适合 SaaS 供应商）
-- 单 Realm + 用户组（简单场景，管理方便）
+Client 是向这个 Realm 请求认证的实体，通常就是一个应用或服务。用户、组、角色、客户端、认证流都挂在 Realm 下。换一个 Realm，这些配置不共享。
 
-选择建议：
-- 如果客户之间需要完全独立的身份策略、主题、管理员 → 独立 Realm
-- 如果只是用户分组，策略相同 → 单 Realm + 组
+安装后默认存在 `master` Realm。官方入门文档要求它只用来管理 Keycloak 本身，不要把业务应用和业务用户放进去。见 [Getting Started on Docker](https://www.keycloak.org/getting-started/getting-started-docker)。
 
-### Client（客户端）
+Realm 隔离的是 Keycloak 内的身份配置，不自动隔离业务数据。多租户怎么选 Realm、组或 Organizations，见[多租户 IAM](/docs/advanced-topics/multi-tenant-iam/) 和 [Keycloak Organizations 多租户实践](/docs/solution-blogs/keycloak-organizations-multitenancy/)。
 
-代表接入 Keycloak 的应用。Client 是协议维度的概念。
+## 认证流是执行图
 
-| 类型 | 说明 | 对应流程 |
-|-----|------|---------|
-| confidential | 后端应用，有 client_secret | 授权码模式 |
-| public | SPA、移动 App，无 client_secret | 授权码 + PKCE |
-| bearer-only | 纯资源服务器，只验证 token | 不需要认证 |
+浏览器登录不是一张固定表单，而是一条可配置的执行图。每个 Authenticator 根据当前状态决定继续、挑战用户，还是失败。常见的 Browser Flow 先看已有会话 Cookie；没有会话再要用户名密码；条件满足时再要 OTP 或 Passkey。
 
-### Authentication Flow（认证流）
+认证进行中的状态放在 `authenticationSessions`。这是分布式缓存：集群里任一节点都能读到，但官方缓存文档仍建议生产部署做会话粘性，尽量把同一次认证送回创建该会话的节点，减少状态搬运。见 [Configuring distributed caches](https://www.keycloak.org/server/caching)。
 
-Keycloak 的认证流是一个执行图（DAG），由多个 `Authenticator` 组成：
+自定义认证步骤实现 Authenticator SPI。编排和扩展的动手页在 [Keycloak 高级特性](/docs/keycloak/advanced-features/)。
 
-```
-Browser Flow 示例：
+## SPI 是扩展面
 
-  [Cookie] ──认证通过──→ [Done]
-      │
-   未通过
-      │
-  [Username/Password Form]
-      │
-  [OTP Form (Conditional)]  ← MFA 条件执行（可以配置）
-      │
-  [Done]
-```
+用户存储、认证、事件、主题、协议映射、身份提供方都通过 SPI 插入。内置的 LDAP / Active Directory 用户联邦走 User Storage SPI；自己的用户库要实现 `UserStorageProvider`。自定义 JAR 放进 `providers/`。
 
-每个 Authenticator 可以返回：
-- `SUCCESS`：进入下一个
-- `ATTEMPTED`：等待用户交互
-- `CHALLENGE`：需要用户响应
-- `FAILURE`：认证中断
-- `FORCE_CHALLENGE`：强制重新挑战
+SPI 解决的是「这台服务器怎么接进你的身份源和认证步骤」，不改变应用对外看到的 OIDC / SAML 接口。升级时要单独验证自定义 Provider，因为它跟着服务器版本走。
 
-### User Storage SPI
+## 持久化和缓存分开
 
-Keycloak 不强制将用户存储在自己的数据库中。通过 User Storage SPI，可以将任何外部用户存储集成进来。
+Realm、用户、授权配置这类持久数据以数据库为准。每个节点用本地缓存减少回库：`realms`、`users`、`authorization`、`keys`。官方默认里，realms / users / authorization 各自最多 10,000 条；keys 最多 1,000 条，并默认一小时过期。节点改了库以后，靠复制缓存 `work` 把失效消息发给其他节点。
 
-内置实现：
-- LDAP
-- Active Directory  
-- Kerberos
+会话类数据走分布式缓存：`sessions`、`clientSessions`、`offlineSessions`、`offlineClientSessions`、`authenticationSessions`、`actionTokens`。登录失败计数默认写数据库；只有打开已弃用的 `login-failures:v1` 时，才回到嵌入式 `loginFailures` 缓存。这些默认值以当前 [Configuring distributed caches](https://www.keycloak.org/server/caching) 为准。
 
-自定义实现：开发 `UserStorageProvider` 接口。
+`start-dev` 使用开发模式的本地缓存，不能拿来证明多节点登录可用。生产集群要按当前版本的分布式缓存配置来，不要自行再加一层 Redis 当通用高可用答案。
 
-## 缓存架构
+## 集群共享什么
 
-Keycloak 使用 Infinispan 作为分布式缓存层：
-
-### 缓存类型
-
-| 缓存名 | 内容 | 重要性 |
-|--------|------|--------|
-| realms | Realm 配置 | 关键 |
-| users | 用户数据 | 关键 |
-| authorization | 授权数据 | 关键 |
-| keys | 密钥信息 | 关键 |
-| sessions | 用户会话 | 高 |
-| authenticationSessions | 认证中的会话 | 中 |
-| offlineSessions | 离线令牌 | 中 |
-| loginFailures | 登录失败计数 | 低 |
-| work | 跨节点 invalidation/通知 | 管理 |
-
-### 缓存拓扑
-
-**local**：单节点，仅内存缓存。
-**distributed**：多节点集群，通过 Infinispan 网格共享缓存。
-
-### 缓存配置建议
-
-```properties
-# keycloak.conf
-cache=ispn
-cache-stack=kubernetes   # 或 tcp/jdbcPing
-
-# 为不同缓存配置条目限额
-cache-embedded-default-max-entries=10000
-```
-
-## 集群与高可用
-
-### 集群部署架构
+多节点部署时，各节点连同一套数据库，并组成 Infinispan 集群。本地缓存靠 `work` 失效；认证会话和用户会话靠分布式缓存让其他节点能接手。负载均衡后面仍应保留会话粘性。
 
 ```
-              [Load Balancer (Nginx/HAProxy)]
-                     │
-        ┌────────────┼────────────┐
-        ▼            ▼            ▼
-   [Keycloak-1] [Keycloak-2] [Keycloak-N]
-        │            │            │
-        └────────────┼────────────┘
-                     │
-              [PostgreSQL Cluster]
-              [Infinispan Cache]
+负载均衡
+  → Keycloak 节点 × N
+      → 共享数据库
+      → Infinispan
 ```
 
-### 集群要求
+Kubernetes 上的 Operator / Helm、反向代理和探针见 [Kubernetes 生产部署](/docs/implementation/kubernetes-production/)。缓存失效和跨站点问题见 [Keycloak 集群缓存调优](/docs/solution-blogs/keycloak-cluster-cache-tuning/)。容量不能按用户数套一张通用配置表；要在目标版本和目标拓扑上测认证峰值、延迟和故障切换。
 
-1. **共享数据库**：所有节点连接同一个数据库实例
-2. **IP 组播或替代发现**：节点之间能互相发现
-3. **共享缓存**：Infinispan 分布式缓存或外部 Infinispan 集群
+## 本页停在哪
 
-### 关键配置
-
-```
-# 集群模式
-cache=ispn
-cache-stack=kubernetes  # 或 tcp/jdbcPing
-
-# 负载均衡器要求
-proxy-address-forwarding=true
-
-# Session 所有者
-# 生产建议使用分布式 Session
-```
-
-### Kubernetes 部署要点
-
-参见 [Keycloak IAM Kubernetes 生产部署](/docs/implementation/kubernetes-production/)。
-
-## 性能调优
-
-### 数据库
-
-- 单节点连接池大小约为该节点 HTTP 工作线程数的 0.25–0.5 倍；数据库侧允许的最大连接数需按 节点数 × 单节点池大小 预留
-- 索引优化：确保 `USER_SESSION`、`CLIENT_SESSION` 等大表有合适索引
-- 定期清理过期 Session：`keycloak` 有内置定时任务
-
-### 缓存
-
-- realms/users 缓存默认不过期（lifespan=-1），依靠跨节点 invalidation 维持一致性，如需限制可显式设置 lifespan；keys 缓存默认有较短 lifespan 以支持签名密钥轮换
-- 集群环境下缓存一致性检查
-
-### JVM 调优
-
-```
--Xms2g -Xmx4g
--XX:MaxMetaspaceSize=512m
--XX:+UseG1GC
--XX:MaxGCPauseMillis=200
-```
-
-### 资源建议
-
-| 规模 | CPU | 内存 | 节点数 | 数据库 |
-|-----|-----|------|--------|--------|
-| 小型（< 1000 用户） | 2核 | 2GB | 1 | PostgreSQL |
-| 中型（1K-10K 用户） | 4核 | 4GB | 2 | PostgreSQL HA |
-| 大型（10K-100K 用户） | 8核 | 8GB | 3+ | PostgreSQL HA + PgBouncer |
-| 超大型（> 100K 用户） | 16核+ | 16GB+ | 4+ | 定制架构 |
-
-## 监控指标
-
-关键指标：
-- 认证请求速率（authn_per_second）
-- 认证延迟（p50/p95/p99）
-- Token 签发速率
-- 活跃 Session 数
-- 缓存命中率
-- 数据库查询延迟
-- JVM 堆使用率和 GC 频率
-
-Keycloak 暴露 Prometheus metrics（通过 `/metrics` 端点或 Micrometer 集成）。
-
-## 小结
-
-Keycloak 是 IDaaS 开源方案里被广泛选用的一个。理解其架构——Realm 隔离、认证流引擎、SPI 扩展机制、缓存架构和集群部署——是从"会用"到"精通"的关键。在生产环境中，重点投入数据库优化、缓存调优、集群高可用和监控。
-
-> 🗺️ **部署实操**：理解架构后，下一步是把 Keycloak 跑在生产环境。参考 [Keycloak 生产环境完整部署路线图](/docs/solution-blogs/keycloak-production-roadmap/)——从零到高可用的八步实践指南，每一步都有对应决策和详细配置。
-
-> **授权实战**：理解 Realm/Client/Role/Group 的组织模型后，可进一步参考 [Keycloak 细粒度权限与授权策略实战](/docs/solution-blogs/keycloak-fine-grained-authz/)，涵盖 Groups vs Roles 选型、Authorization Services 策略配置和 Policy Evaluation 调试方法。
->
-> **Kubernetes 集成**：如果团队需要将 Keycloak 管理的身份接入 Kubernetes 集群认证，[Dex + Keycloak 联合身份](/docs/solution-blogs/dex-keycloak-federation/) 是标准组合——Keycloak 管理用户和组，Dex 作为 OIDC 代理向 Kubernetes API Server 提供认证。
->
-> 如果团队技术栈偏 Go/云原生，且希望 API-first、微服务化组合身份能力，[Ory（Hydra/Kratos/Keto）](/docs/implementation/ory-deep-dive/) 代表了另一种值得评估的架构范式。
->
-> 本章聚焦架构与原理。主题定制、Admin REST API、密码策略 / MFA / 暴力破解、SPI 与认证流实战、与 Grafana / GitLab / Jenkins 等第三方软件的集成等动手操作，见[Keycloak 实战指南](/docs/keycloak/)。
-
-## IAM 常见问题（FAQ）
-
-### IAM 架构中 Keycloak 的定位是什么？
-
-在 IAM 架构中，Keycloak 承担 **身份提供者（IDP）** 和 **访问管理（AM）** 两个角色：它认证用户（IDP），并管理客户端、角色、权限和会话（AM）。在企业 IAM 体系里，Keycloak 通常作为统一的认证入口，通过 OIDC/SAML 协议向下游应用暴露标准身份接口，通过 LDAP/SCIM 向上游目录同步用户数据。
-
-### Keycloak 多个 Realm 适合做多租户 IAM 吗？
-
-分场景。Realm 的隔离性极强（用户、角色、客户端、认证流完全独立），天然适合需要强数据隔离的 IAM 多租户场景。但每个 Realm 会占用独立的数据库表和缓存空间，几十个 Realm 后管理复杂度明显上升。如果是轻隔离需求（同一组织不同部门），建议在单个 Realm 内用 Group 层次做逻辑隔离。
-
-### IAM 架构中 Realm、Client、Role、Group 的关系是怎样的？
-
-- **Realm**：IAM 的顶级命名空间，代表一个独立的安全域
-- **Client**：IAM 要保护的应用/服务，每个应用一个 Client
-- **Role**：IAM 权限的最小单位，分为 Realm Role（全局）和 Client Role（应用级）
-- **Group**：IAM 用户的组织容器，可嵌套，可继承 Role
-
-典型 IAM 权限映射链：`用户 → 加入 Group → Group 被赋予 Role → Role 绑定到 Client 的权限范围`。
-
-### Keycloak IAM 集群中 Session 如何共享？
-
-Keycloak 使用 Infinispan 分布式缓存实现跨节点的 Session 共享。用户登录后，认证 Session 被写入 Infinispan 缓存，所有节点都能读取。在 Kubernetes 环境中，推荐使用 `cache-stack=kubernetes` 配置 DNS 发现；如果集群规模较大，可部署外部 Infinispan 集群替代嵌入式缓存。此外，负载均衡器必须启用 sticky session（基于 `AUTH_SESSION_ID` 或 `KEYCLOAK_SESSION` Cookie），否则单次认证流程跨节点可能导致状态不一致。
-
-### IAM 架构选型：自建 Keycloak vs 买 SaaS IAM？
-
-| 维度 | 自建 Keycloak | SaaS IAM（Auth0/Okta/Entra ID） |
-|------|-------------|-------------------------------|
-| 成本 | 基础设施 + 运维人力 | 按 MAU 计费，用户量大时成本线性增长 |
-| 可控性 | 完全可控（定制 SPI、主题、部署拓扑） | 受限于平台能力 |
-| 合规 | 数据在自己机房 | 需要评估数据驻留和 SOC2/等保合规 |
-| 运维 | 需要团队掌握 Infinispan、PostgreSQL、K8s | 平台托管，但出问题时依赖对方 SLA |
-| 适用 | 有运维团队、需要深度定制、数据合规要求高 | 团队小、需要快速上线、接受云服务模式 |
-
-一句话：有运维能力和合规要求的团队选 Keycloak（或评估 [Authentik](/docs/implementation/authentik-deep-dive/)、[Zitadel](/docs/implementation/zitadel-deep-dive/) 等现代替代品）；求快和省心的团队用 SaaS IAM。
+本页只写运行时结构：请求路径、Realm 隔离、认证流、SPI、缓存和集群共享的状态。本地启动和第一个 Realm，见 [Keycloak 入门先跑通 start-dev 和管理控制台](/docs/keycloak/getting-started/)。生产部署从 [Keycloak 生产环境部署路线图](/docs/solution-blogs/keycloak-production-roadmap/) 往下走。
