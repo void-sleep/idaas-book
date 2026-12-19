@@ -11,7 +11,7 @@ sidebar:
 
 ## 设计哲学
 
-OAuth 2.0（RFC 6749）是由 IETF 制定的授权框架，它的核心使命简单而明确：**让用户可以在不向第三方应用暴露自己密码的情况下，授权该应用访问自己在服务提供商处的受保护资源。**
+OAuth 2.0（[RFC 6749](https://www.rfc-editor.org/rfc/rfc6749)）是由 IETF 制定的授权框架，它的核心使命简单而明确：**让用户可以在不向第三方应用暴露自己密码的情况下，授权该应用访问自己在服务提供商处的受保护资源。**
 
 ### OAuth 2.0 解决的真实问题
 
@@ -32,7 +32,7 @@ OAuth 2.0（RFC 6749）是由 IETF 制定的授权框架，它的核心使命简
 
 ## 核心角色
 
-OAuth 2.0 定义了四个核心角色：
+OAuth 2.0 定义了四个核心角色（[RFC 6749 §1.1](https://www.rfc-editor.org/rfc/rfc6749#section-1.1)）：
 
 ```
 资源所有者（Resource Owner）
@@ -53,7 +53,7 @@ OAuth 2.0 定义了四个核心角色：
 
 ## 授权模式（Grant Types）
 
-OAuth 2.0 定义了四种核心授权模式，加上 PKCE 扩展和 Device Flow：
+OAuth 2.0 定义了四种核心授权模式（[RFC 6749 §1.3](https://www.rfc-editor.org/rfc/rfc6749#section-1.3)），加上 PKCE 扩展和 Device Flow：
 
 ### 授权码模式（Authorization Code）
 
@@ -104,7 +104,7 @@ sequenceDiagram
 
 ### PKCE 增强的授权码模式
 
-PKCE（Proof Key for Code Exchange，RFC 7636）是授权码模式的增强版，主要针对**公开客户端**（如移动 App、SPA 单页应用）无法安全存储 client_secret 的问题。
+PKCE（Proof Key for Code Exchange，[RFC 7636](https://www.rfc-editor.org/rfc/rfc7636)）是授权码模式的增强版，主要针对**公开客户端**（如移动 App、SPA 单页应用）无法安全存储 client_secret 的问题。
 
 PKCE 的核心思想：客户端在授权请求时提供一个 `code_challenge`（由 `code_verifier` 生成的 SHA-256 哈希），在交换 token 时提供 `code_verifier`，授权服务器验证两者的匹配关系。
 
@@ -117,11 +117,11 @@ POST /token
 code=yyy&code_verifier=zzz&...
 ```
 
-**目前的标准推荐：所有应用都使用 PKCE 增强的授权码模式**，无论是否是公开客户端。OAuth 2.1 草案已将其设为强制要求。
+**目前的安全基线：授权码客户端都应使用 PKCE**。[RFC 9700](https://www.rfc-editor.org/rfc/rfc9700) 规定公开客户端 MUST 使用 PKCE，机密客户端 RECOMMENDED 使用 PKCE。OAuth 2.1 仍是 [Internet-Draft](https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/)，不能写成已发布 RFC。
 
 ### 客户端凭证模式（Client Credentials）
 
-用于**机器对机器（M2M）**通信的场景。客户端用自己的凭证（client_id + client_secret 或 private key）直接换取 token。
+用于**机器对机器（M2M）**通信的场景（[RFC 6749 §4.4](https://www.rfc-editor.org/rfc/rfc6749#section-4.4)）。客户端用自己的凭证（client_id + client_secret 或 private key）直接换取 token。
 
 ```
 客户端         授权服务器
@@ -138,17 +138,17 @@ code=yyy&code_verifier=zzz&...
 
 ### 隐式模式（Implicit Flow）
 
-**已不推荐使用**。历史上为纯前端应用设计，token 直接在 URL 片段中返回。
+**已不推荐使用**。历史上为纯前端应用设计，token 直接在 URL 片段中返回（[RFC 6749 §4.2](https://www.rfc-editor.org/rfc/rfc6749#section-4.2)）。
 
-OAuth 2.1 已明确淘汰了隐式模式。如果你在维护使用隐式模式的旧系统，建议尽快迁移到 PKCE 增强的授权码模式。
+[RFC 9700](https://www.rfc-editor.org/rfc/rfc9700) 规定客户端 SHOULD NOT 使用 Implicit Grant。如果你在维护使用隐式模式的旧系统，建议尽快迁移到 PKCE 增强的授权码模式。
 
 ### 密码模式（Resource Owner Password Credentials）
 
-**已不推荐使用**。用户直接将密码交给客户端，客户端用密码换 token。
+**已不得使用**。用户直接将密码交给客户端，客户端用密码换 token（[RFC 6749 §4.3](https://www.rfc-editor.org/rfc/rfc6749#section-4.3)）。
 
-OAuth 2.1 同样淘汰了此模式。唯一的例外是遗留系统的过渡方案，且应明确标记为废弃。
+[RFC 9700](https://www.rfc-editor.org/rfc/rfc9700) 规定 Resource Owner Password Credentials Grant MUST NOT 使用。遗留系统若仍在过渡，应明确标记为废弃。
 
-### 设备授权模式（Device Flow，RFC 8628）
+### 设备授权模式（Device Flow，[RFC 8628](https://www.rfc-editor.org/rfc/rfc8628)）
 
 适用于输入受限的设备（智能电视、打印机、IoT 设备）。详细原理、Keycloak 配置、CLI 集成示例和排错指南见 [OAuth 2.0 设备授权流程实战指南](/docs/solution-blogs/oauth2-device-authorization-grant/)。
 
@@ -194,7 +194,7 @@ graph TD
 | 授权码 + PKCE | Web/SPA/移动 App | ✅ 用户授权 | 前端拿 code → 后端换 token | **唯一推荐** |
 | 客户端凭证 | 微服务间、后台任务 | ❌ 无用户 | client_id + secret 直接换 | ✅ 保留 |
 | 设备授权 | TV/IoT/CLI | ✅ 用户异地验证 | 设备轮询 + 用户异地确认 | ✅ 保留 |
-| 令牌交换（Token Exchange） | 网关/服务间代表用户下调受众与 scope | ❌ 无用户交互 | 用已有 token 换新 token（RFC 8693） | ✅ 保留（RFC 8693） |
+| 令牌交换（Token Exchange） | 网关/服务间代表用户下调受众与 scope | ❌ 无用户交互 | 用已有 token 换新 token（[RFC 8693](https://www.rfc-editor.org/rfc/rfc8693)） | ✅ 保留（RFC 8693） |
 | 隐式模式 | （历史）纯前端 SPA | ✅ 用户授权 | token 直接在 URL 返回 | ❌ 已移除 |
 | ROPC 密码模式 | （历史）遗留系统 | ✅ 用户给密码 | 用用户密码换 token | ❌ 已移除 |
 
@@ -204,7 +204,7 @@ graph TD
 
 ### Access Token
 
-访问令牌，是 OAuth 2.0 的核心产物。可以是：
+访问令牌，是 OAuth 2.0 的核心产物（[RFC 6749 §1.4](https://www.rfc-editor.org/rfc/rfc6749#section-1.4)）。以 Bearer 方式使用时，持有即可访问（[RFC 6750](https://www.rfc-editor.org/rfc/rfc6750)）。可以是：
 
 - **不透明字符串**（Reference Token）：资源服务器需要调用授权服务器的 introspection 端点来验证。
 - **JWT 格式**（Self-contained Token）：资源服务器可以自行验证（非对称签名），减少网络调用，但吊销困难。
@@ -217,12 +217,12 @@ Access Token 应该具有：
 
 ### Refresh Token
 
-刷新令牌，用于在 Access Token 过期后获取新的 Access Token，避免用户重复认证。
+刷新令牌，用于在 Access Token 过期后获取新的 Access Token，避免用户重复认证（[RFC 6749 §1.5](https://www.rfc-editor.org/rfc/rfc6749#section-1.5)）。
 
 Refresh Token 的特点：
 
 - 有效期较长（数小时到数天）
-- 启用 Refresh Token Rotation（OAuth 2.0 Security BCP 推荐的最佳实践）：每次使用后发放新 RT、旧 RT 失效；若检测到旧 RT 被重用，应立即吊销该令牌链
+- 启用 Refresh Token Rotation（[RFC 9700 §2.2.2](https://www.rfc-editor.org/rfc/rfc9700#section-2.2.2)）：每次使用后发放新 RT、旧 RT 失效；若检测到旧 RT 被重用，应立即吊销该令牌链
 - 泄露后可以吊销该令牌链
 - 仅在后端（机密客户端）使用，SPA 应使用 BFF 模式
 
@@ -239,7 +239,7 @@ grant_type=authorization_code
 &client_secret=xxx
 ```
 
-### Token Introspection（RFC 7662）
+### Token Introspection（[RFC 7662](https://www.rfc-editor.org/rfc/rfc7662)）
 
 资源服务器验证 Token 有效性的标准方式。端点地址由授权服务器元数据中的 `introspection_endpoint` 字段给出（路径由实现定义，示例中 `/introspect` 仅为演示），资源服务器以此向授权服务器证明身份：
 
@@ -264,7 +264,7 @@ token=xxx
 
 ### Scope 设计
 
-Scope 是 OAuth 2.0 的权限粒度控制机制。好的 Scope 设计：
+Scope 是 OAuth 2.0 的权限粒度控制机制（[RFC 6749 §3.3](https://www.rfc-editor.org/rfc/rfc6749#section-3.3)）。好的 Scope 设计：
 
 ```
 ❌ /api/users/read  （粒度太细，管理成本高）
@@ -288,11 +288,11 @@ OAuth 2.0 的一个重要特性是用户可以对授权的 Scope 进行确认。
 
 ### 关键安全措施
 
-1. **始终使用 state 参数**防止 CSRF 攻击。生成随机 state 值并在回调时验证。
-2. **严格验证 redirect_uri**：精确匹配，不使用通配符。
-3. **使用 PKCE**：所有模式都建议使用。
-4. **Refresh Token Rotation**：每次使用 Refresh Token 后发放新 Token。
-5. **Sender-Constrained Token**：使用 [DPoP（RFC 9449）](/docs/protocols/oauth2-dpop/) 或 mTLS 将 Token 绑定到特定客户端。
+1. **始终使用 state 参数**防止 CSRF 攻击。生成随机 state 值并在回调时验证（[RFC 6749 §10.12](https://www.rfc-editor.org/rfc/rfc6749#section-10.12)）。
+2. **严格验证 redirect_uri**：精确匹配，不使用通配符（[RFC 6749 §3.1.2](https://www.rfc-editor.org/rfc/rfc6749#section-3.1.2)、[RFC 9700 §4.1.3](https://www.rfc-editor.org/rfc/rfc9700#section-4.1.3)）。
+3. **使用 PKCE**：公开客户端 MUST，机密客户端 RECOMMENDED（[RFC 9700](https://www.rfc-editor.org/rfc/rfc9700)）。
+4. **Refresh Token Rotation**：每次使用 Refresh Token 后发放新 Token（[RFC 9700 §2.2.2](https://www.rfc-editor.org/rfc/rfc9700#section-2.2.2)）。
+5. **Sender-Constrained Token**：使用 [DPoP（RFC 9449）](/docs/protocols/oauth2-dpop/) 或 [mTLS（RFC 8705）](https://www.rfc-editor.org/rfc/rfc8705) 将 Token 绑定到特定客户端。
 6. **短生命周期**：Access Token 5-15分钟，通过 Refresh Token 续期。
 7. **Token 黑名单**：维护被吊销 Token 的标识列表。
 
@@ -311,17 +311,17 @@ OAuth 2.0 的一个重要特性是用户可以对授权的 Scope 进行确认。
 
 ## OAuth 2.1
 
-OAuth 2.1 将上述最佳实践和扩展 RFC 整合成统一规范。详细变化（PKCE 强制、Implicit 废弃、DPoP、iss 参数等）请参阅独立章节：
+OAuth 2.1 仍是把上述最佳实践和扩展 RFC 整合成统一规范的 [Internet-Draft](https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/)，不是已发布 RFC。已发布的安全要求以 [RFC 9700](https://www.rfc-editor.org/rfc/rfc9700) 为准。详细变化请参阅独立章节：
 
 → [OAuth 2.1 相比 OAuth 2.0 的变化 — 废弃、新增与迁移指南](/docs/protocols/oauth2.1-changes/)
 
 核心要点速览：
 
-1. **PKCE 对所有客户端强制**——不再区分公共/机密客户端
-2. **Implicit Grant 和 ROPC 被移除**——全部改为 Auth Code + PKCE
-3. **redirect_uri 必须精确匹配**——杜绝宽松匹配导致的劫持
-4. **Refresh Token 必须有发件人约束**——DPoP (RFC 9449) 或 mTLS
-5. **iss 参数强制**——防止 Mix-Up Attack (RFC 9207)
+1. **PKCE**：[RFC 9700](https://www.rfc-editor.org/rfc/rfc9700) 对公开客户端 MUST、对机密客户端 RECOMMENDED；OAuth 2.1 草案方向是授权码客户端都用 PKCE
+2. **Implicit Grant 和 ROPC**：RFC 9700 分别规定 SHOULD NOT 与 MUST NOT；草案不再把它们作为迁移目标
+3. **redirect_uri 精确匹配**：RFC 9700 要求按预注册值做精确字符串匹配
+4. **Refresh Token 约束**：公开客户端须发件人约束或轮换（RFC 9700 §2.2.2）；DPoP 见 [RFC 9449](https://www.rfc-editor.org/rfc/rfc9449)，mTLS 见 [RFC 8705](https://www.rfc-editor.org/rfc/rfc8705)
+5. **iss 参数**：多授权服务器场景用授权响应中的 `iss` 防 Mix-Up（[RFC 9207](https://www.rfc-editor.org/rfc/rfc9207)）
 
 ## 小结
 
@@ -337,6 +337,20 @@ OAuth 2.0 是 IDaaS 世界的"授权语言"。理解它不仅仅是记住四种�
 - [OpenID Connect](/docs/protocols/openid-connect/)：在 OAuth 2.0 之上构建的身份认证层
 - [Keycloak 细粒度权限与授权策略](/docs/solution-blogs/keycloak-fine-grained-authz/)：基于 OAuth Scope 的 RBAC/ABAC 实战落地
 - [RBAC、ABAC、ReBAC 授权模型对比](/docs/advanced-topics/authorization-models/)：OAuth Scope 设计与授权模型的协同
+
+## 参考规范
+
+- [RFC 6749 — The OAuth 2.0 Authorization Framework](https://www.rfc-editor.org/rfc/rfc6749)
+- [RFC 6750 — Bearer Token Usage](https://www.rfc-editor.org/rfc/rfc6750)
+- [RFC 7636 — PKCE](https://www.rfc-editor.org/rfc/rfc7636)
+- [RFC 7662 — Token Introspection](https://www.rfc-editor.org/rfc/rfc7662)
+- [RFC 8628 — Device Authorization Grant](https://www.rfc-editor.org/rfc/rfc8628)
+- [RFC 8693 — Token Exchange](https://www.rfc-editor.org/rfc/rfc8693)
+- [RFC 8705 — Mutual-TLS Client Authentication and Certificate-Bound Access Tokens](https://www.rfc-editor.org/rfc/rfc8705)
+- [RFC 9207 — Authorization Server Issuer Identification](https://www.rfc-editor.org/rfc/rfc9207)
+- [RFC 9449 — DPoP](https://www.rfc-editor.org/rfc/rfc9449)
+- [RFC 9700 — OAuth 2.0 Security Best Current Practice](https://www.rfc-editor.org/rfc/rfc9700)
+- [draft-ietf-oauth-v2-1](https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/)
 
 ## 本页停在哪
 

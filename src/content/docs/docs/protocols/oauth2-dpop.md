@@ -13,7 +13,7 @@ sidebar:
 
 ## DPoP 要解决什么问题
 
-OAuth 2.0 的 Access Token 默认是 **Bearer Token**——谁持有这个 Token，谁就能用它访问资源。这个设计简单直接，但也留下了一个隐患：**Bearer Token 一旦泄露，任何人都可以冒充合法用户**。
+OAuth 2.0 的 Access Token 默认是 **Bearer Token**——谁持有这个 Token，谁就能用它访问资源（[RFC 6750](https://www.rfc-editor.org/rfc/rfc6750)）。这个设计简单直接，但也留下了一个隐患：**Bearer Token 一旦泄露，任何人都可以冒充合法用户**。
 
 现实中的泄露场景比想象中更常见：
 
@@ -22,9 +22,9 @@ OAuth 2.0 的 Access Token 默认是 **Bearer Token**——谁持有这个 Token
 - Token 在 TLS 终止代理和上游应用之间以明文传输（内网并不总是安全的）
 - Refresh Token 在移动设备上被恶意 App 提取
 
-DPoP（Demonstration of Proof-of-Possession，RFC 9449）解决的就是这个问题：**把 Token 绑定到一个只有合法客户端持有的私钥上，即使 Token 被窃取，攻击者拿不到对应的私钥就无法使用**。
+DPoP（Demonstration of Proof-of-Possession，[RFC 9449](https://www.rfc-editor.org/rfc/rfc9449)）解决的就是这个问题：**把 Token 绑定到一个只有合法客户端持有的私钥上，即使 Token 被窃取，攻击者拿不到对应的私钥就无法使用**。
 
-这是 OAuth 安全模型从"持有即有权"到"持有+证明"的关键演进。它和 PKCE 一起构成了 OAuth 2.1 安全基线的两大支柱——PKCE 保护授权码不被截获，DPoP 保护 Token 不被重放。
+这是 OAuth 安全模型从"持有即有权"到"持有+证明"的关键演进。PKCE（[RFC 7636](https://www.rfc-editor.org/rfc/rfc7636)、[RFC 9700](https://www.rfc-editor.org/rfc/rfc9700)）保护授权码不被截获，DPoP 保护 Token 不被重放。OAuth 2.1 仍是草案，DPoP 本身由 RFC 9449 定义，不是 OAuth 2.1 正文的一部分。
 
 ## DPoP 核心原理
 
@@ -108,9 +108,9 @@ sequenceDiagram
 ```
 
 关键字段：
-- `typ: "dpop+jwt"`：标识这是一个 DPoP 类型的 JWT
-- `alg`：签名算法，必须是 `RS256`/`ES256`/`EdDSA` 等非对称算法，不能用 `HS256`（共享密钥）
-- `jwk`：嵌入公钥（可以是完整的 JWK 或引用 `jku`）
+- `typ: "dpop+jwt"`：标识这是一个 DPoP 类型的 JWT（[RFC 9449 §4.2](https://www.rfc-editor.org/rfc/rfc9449#section-4.2)）
+- `alg`：签名算法，必须是非对称算法，不能用 MAC（共享密钥）（RFC 9449 §4.2）
+- `jwk`：嵌入公钥 JWK（RFC 9449 §4.2）
 
 **JWT Payload：**
 ```json
@@ -124,17 +124,17 @@ sequenceDiagram
 ```
 
 关键字段：
-- `jti`：唯一 ID，防止重放（授权服务器验证 nonce 的去重窗口）
-- `htm`：HTTP 方法（GET/POST/PUT/DELETE），必须与实际请求一致
-- `htu`：HTTP URI，必须与实际请求的完整 URL 一致（不含 fragment）
+- `jti`：唯一 ID，防止重放（[RFC 9449 §4.2](https://www.rfc-editor.org/rfc/rfc9449#section-4.2)）
+- `htm`：HTTP 方法，必须与实际请求一致
+- `htu`：HTTP 目标 URI，不含 query 和 fragment（RFC 9449 §4.2）
 - `iat`：签发时间戳，必须在合理的时间窗口内
-- `ath`：Access Token 的 SHA-256 哈希的 Base64url 编码，把 Proof 和 Token 绑定
+- `ath`：Access Token 哈希，把 Proof 和 Token 绑定；向资源服务器出示 Access Token 时需要（RFC 9449 §4.2）
 
 ## 与 mTLS 的对比
 
 DPoP 和 mTLS 都实现了 sender-constrained token，但适用场景不同：
 
-| 维度 | DPoP (RFC 9449) | mTLS (RFC 8705) |
+| 维度 | DPoP ([RFC 9449](https://www.rfc-editor.org/rfc/rfc9449)) | mTLS ([RFC 8705](https://www.rfc-editor.org/rfc/rfc8705)) |
 |------|----------------|-----------------|
 | 绑定层 | 应用层（HTTP Header） | 传输层（TLS） |
 | 密钥载体 | JWT 中嵌入 JWK 公钥 | X.509 客户端证书 |
@@ -208,7 +208,7 @@ curl -s -X POST https://keycloak.example.com/realms/<REALM>/protocol/openid-conn
 | `use_dpop_nonce` 错误 | 资源服务器要求 nonce 但客户端未提供 | 从上一个响应的 `DPoP-Nonce` header 获取 nonce，嵌入 DPoP Proof |
 | `invalid_dpop_proof` | DPoP Proof JWT 签名验证失败 | 检查公私钥匹配、alg 是否使用非对称算法、jwk 是否正确嵌入 |
 | `dpop_jkt_missing` | Access Token 中缺少 `cnf.jkt`（公钥指纹） | 确认 Token 请求时携带了有效的 DPoP Proof |
-| `htm`/`htu` 不匹配 | DPoP Proof 中的 `htu` 与实际请求 URL 不一致 | 确保 `htu` 包含完整的 scheme + host + path（不含 query string 和 fragment） |
+| `htm`/`htu` 不匹配 | DPoP Proof 中的 `htu` 与实际请求 URL 不一致 | 确保 `htu` 是 HTTP 目标 URI，不含 query 和 fragment（RFC 9449 §4.2） |
 | 代理环境下 DPoP 失败 | API 网关/反向代理修改了 URL，但 DPoP Proof 中的 `htu` 基于原始请求 | 配置代理透传原始 URL（如 Nginx 的 `X-Forwarded-Proto` / `X-Forwarded-Host`） |
 | Token 刷新后旧 DPOP Proof 失败 | 刷新后的 Access Token 有新的 `ath` 值，DPoP Proof 需更新 `ath` | 每次获取新 Token 后重新构造 DPoP Proof |
 
@@ -216,16 +216,16 @@ curl -s -X POST https://keycloak.example.com/realms/<REALM>/protocol/openid-conn
 
 1. **Nonce 管理**：DPoP 使用服务器下发的 nonce 防重放，客户端必须在 nonce 有效期内（通常几分钟）使用它。实现时要处理 nonce 过期重试的逻辑。
 2. **密钥轮换**：客户端密钥对建议定期轮换（如每 30 天）。轮换后需要重新获取 Token（新 Token 绑定新公钥）。
-3. **时钟偏差**：`iat` 允许 ±5 秒的时钟偏差。如果客户端和服务端时钟偏差过大，DPoP Proof 会被拒绝。
+3. **时钟偏差**：RFC 9449 允许服务器为时钟偏差接受略偏未来的 `iat`，窗口由实现决定，规范没有给出固定的 ±5 秒。如果客户端和服务端时钟偏差过大，DPoP Proof 会被拒绝。
 4. **DPoP + PKCE 组合**：SPA 场景中 DPoP 和 PKCE 互补——PKCE 保护授权码交换阶段，DPoP 保护 Token 使用阶段。两者应同时启用。
-5. **与 OAuth 2.1 的关系**：OAuth 2.1 草稿中 DPoP 是推荐但非强制的（与 PKCE 不同，PKCE 在 OAuth 2.1 中是强制的）。
+5. **与 OAuth 2.1 的关系**：OAuth 2.1 仍是草案。DPoP 由 RFC 9449 定义；PKCE 的已发布要求见 RFC 9700（公开客户端 MUST，机密客户端 RECOMMENDED）。
 6. **Token exchange 会改变 sender-constraint 语义**：Keycloak 26.7.3 修复的缺陷 #50963 指出，V1 token-exchange 会**剥离**绑定在 access token 上的 DPoP 约束。链路中一旦出现 token exchange，换手后的令牌可能已不再是 sender-constrained——不要默认「入口用了 DPoP」等于全链路都受 DPoP 保护。Standard Token Exchange V2 的规则在两个版本间变化过（26.6 拒绝所有 sender-constrained 令牌，26.7 起允许客户端交换自己签发的令牌），逐版本行为见 [Keycloak Token Exchange 实战](/docs/solution-blogs/keycloak-token-exchange/)，这一条的背景与其他 26.7.3 修复条目见 [Keycloak 26.7.3 安全补丁解读](/docs/solution-blogs/keycloak-26-7-3-security-patch/)。
 
 ## FAQ
 
 ### Q1: DPoP 能替代 PKCE 吗？
 
-不能。PKCE 保护的是授权码（Authorization Code）不被截获后的重放；DPoP 保护的是 Access Token 不被泄露后的重放。两者攻击面不同，互为补充而非替代。在 OAuth 2.1 中，PKCE 对所有客户端强制，DPoP 推荐但可选用。
+不能。PKCE 保护的是授权码（Authorization Code）不被截获后的重放；DPoP 保护的是 Access Token 不被泄露后的重放。两者攻击面不同，互为补充而非替代。RFC 9700 对 PKCE 有已发布要求；DPoP 是 RFC 9449 的可选发件人约束，不是所有部署的强制项。
 
 ### Q2: DPoP Proof 每次 API 请求都要重新签名，性能开销大吗？
 
@@ -237,7 +237,7 @@ ECDSA 签名操作在毫秒级（P-256 曲线约 1-2ms），对绝大多数应�
 
 ### Q4: DPoP 和 OAuth 2.0 Token Binding 是什么关系？
 
-IETF 废弃了 TLS Token Binding（RFC 8471），DPoP 是它的应用层替代方案。与 TLS Token Binding 需要浏览器和反向代理都支持不同，DPoP 是纯 HTTP 层方案，不依赖传输层特性。
+TLS Token Binding 由 [RFC 8471](https://www.rfc-editor.org/rfc/rfc8471) 定义。DPoP 是应用层的持有证明方案，不依赖浏览器或反向代理实现 Token Binding。本文未核到 IETF 正式废弃 RFC 8471 的记录，因此不把它写成已废弃标准。
 
 ## 小结
 
@@ -250,7 +250,11 @@ DPoP 将 OAuth 2.0 的安全性从"持有 Token 即有权"提升到"持有 Token
 
 ## 延伸阅读
 
-- [RFC 9449 — OAuth 2.0 Demonstrating Proof of Possession (DPoP)](https://datatracker.ietf.org/doc/rfc9449/)：DPoP 规范原文
+- [RFC 9449 — OAuth 2.0 Demonstrating Proof of Possession (DPoP)](https://www.rfc-editor.org/rfc/rfc9449)：DPoP 规范原文
+- [RFC 6750 — Bearer Token Usage](https://www.rfc-editor.org/rfc/rfc6750)
+- [RFC 8705 — Mutual-TLS Client Authentication and Certificate-Bound Access Tokens](https://www.rfc-editor.org/rfc/rfc8705)
+- [RFC 8471 — The Token Binding Protocol Version 1.0](https://www.rfc-editor.org/rfc/rfc8471)
+- [RFC 9700 — OAuth 2.0 Security Best Current Practice](https://www.rfc-editor.org/rfc/rfc9700)
 - [OAuth 2.0 攻击面与防护深度图解](/docs/protocols/oauth2-attack-surface/)：Token 泄露攻击面分析与 DPoP 防护
 - [OAuth 2.1 相比 OAuth 2.0 的变化](/docs/protocols/oauth2.1-changes/)：DPoP 在 OAuth 2.1 中的定位
 - [OAuth 2.0 用授权模式签发和约束令牌](/docs/protocols/oauth2-deep-dive/)：OAuth 2.0 完整流程

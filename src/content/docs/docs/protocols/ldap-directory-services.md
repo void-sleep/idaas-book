@@ -27,6 +27,8 @@ sidebar:
 
 ## LDAP 协议基础
 
+当前 LDAPv3 协议文本是 [RFC 4511](https://www.rfc-editor.org/rfc/rfc4511)；信息模型见 [RFC 4512](https://www.rfc-editor.org/rfc/rfc4512)。
+
 ### LDAP 数据模型
 
 LDAP 数据以**树状结构**（Directory Information Tree, DIT）组织：
@@ -43,8 +45,8 @@ cn=张三    cn=engineers
 
 每个节点称为一个 **Entry**（条目），具有：
 
-- **DN（Distinguished Name）**：唯一标识符，如 `cn=张三,ou=users,dc=example,dc=com`
-- **ObjectClass**：定义条目类型（如 `person`, `organizationalPerson`, `inetOrgPerson`）
+- **DN（Distinguished Name）**：唯一标识符，如 `cn=张三,ou=users,dc=example,dc=com`（字符串表示见 [RFC 4514](https://www.rfc-editor.org/rfc/rfc4514)）
+- **ObjectClass**：定义条目类型（如 `person`, `organizationalPerson`, `inetOrgPerson`；后者见 [RFC 2798](https://www.rfc-editor.org/rfc/rfc2798)）
 - **Attributes**：属性（如 `mail`, `uid`, `userPassword`）
 
 ### 常见 ObjectClass
@@ -64,7 +66,7 @@ top
 
 | 操作 | 描述 |
 |-----|------|
-| Bind | 认证连接到 LDAP 服务器 |
+| Bind | 认证连接到 LDAP 服务器（[RFC 4511](https://www.rfc-editor.org/rfc/rfc4511)、[RFC 4513](https://www.rfc-editor.org/rfc/rfc4513)） |
 | Search | 查询目录（最常用操作） |
 | Compare | 比较某个属性值 |
 | Add | 添加新条目 |
@@ -93,6 +95,8 @@ ldapsearch -H ldaps://ldap.example.com \
 ```
 
 ### LDAP Filter 语法
+
+过滤器的字符串表示由 [RFC 4515](https://www.rfc-editor.org/rfc/rfc4515) 定义。
 
 ```
 运算符：
@@ -130,7 +134,7 @@ Microsoft Active Directory 是最广泛部署的目录服务。多数企业仍�
 
 ### AD 用户认证
 
-AD 域登录默认使用 Kerberos 进行认证，但也支持 NTLM（向后兼容）：
+AD 域登录默认使用 Kerberos 进行认证（[RFC 4120](https://www.rfc-editor.org/rfc/rfc4120)），但也支持 NTLM（向后兼容）：
 
 ```
 Kerberos 认证流程（简化版）：
@@ -144,7 +148,7 @@ Kerberos 认证流程（简化版）：
 
 ### AD + LDAP
 
-AD 通过 LDAP 暴露目录查询接口。LDAP 协议本身通过 **bind 操作**完成认证，可以是简单 bind（DN + 密码）或 SASL bind（如 GSS-SPNEGO/Kerberos）；AD 域登录默认走 Kerberos，而 LDAP 认证两者皆可。IDaaS 系统通常通过 LDAP（而不是 Kerberos）与 AD 交互进行用户同步。
+AD 通过 LDAP 暴露目录查询接口。LDAP 协议本身通过 **bind 操作**完成认证，可以是简单 bind（DN + 密码）或 SASL bind（如 GSS-SPNEGO/Kerberos）（[RFC 4513](https://www.rfc-editor.org/rfc/rfc4513)）；AD 域登录默认走 Kerberos，而 LDAP 认证两者皆可。IDaaS 系统通常通过 LDAP（而不是 Kerberos）与 AD 交互进行用户同步。
 
 ```
 # 在 AD 中搜索用户（memberOf 反向查询为 AD 特有，标准 LDAP 需配置 memberOf overlay）
@@ -215,11 +219,11 @@ App → LDAP → IAM → AD/LDAP
 
 ### LDAPS（LDAP over SSL）
 
-使用专用端口（636），在整个连接期间全程加密。这是生产环境的推荐方式。
+使用专用端口（636），在整个连接期间全程加密。这是生产环境的推荐方式。端口 636 是 LDAPS 的常用部署约定；LDAPv3 的 TLS 与认证机制见 [RFC 4513](https://www.rfc-editor.org/rfc/rfc4513)。
 
 ### StartTLS
 
-在普通 LDAP 连接（端口 389）上通过 StartTLS 扩展升级到 TLS。但 StartTLS 存在降级风险，RFC 9325 等建议优先使用专用端口的 LDAPS；新部署若无端口限制应直接用 LDAPS，仅在必须复用 389 端口时才考虑 StartTLS。
+在普通 LDAP 连接（端口 389）上通过 StartTLS 扩展升级到 TLS（[RFC 4511](https://www.rfc-editor.org/rfc/rfc4511)、[RFC 4513](https://www.rfc-editor.org/rfc/rfc4513)）。但 StartTLS 存在降级风险。[RFC 9325](https://www.rfc-editor.org/rfc/rfc9325) 规定：当协议同时定义动态升级和独立 TLS 端口时，实现 MUST 支持独立 TLS 端口，管理员 MUST 优先配置该端口。新部署若无端口限制应直接用 LDAPS，仅在必须复用 389 端口时才考虑 StartTLS。
 
 ### TLS 最佳实践
 
@@ -231,7 +235,7 @@ App → LDAP → IAM → AD/LDAP
 
 1. **合理设计索引**：对频繁搜索的属性建立索引（uid, mail, member 等）。
 2. **限制搜索范围**：搜索结果数量限制 + 搜索时间限制。
-3. **分页查询**：使用 Simple Paged Results Control（RFC 2696）。
+3. **分页查询**：使用 Simple Paged Results Control（[RFC 2696](https://www.rfc-editor.org/rfc/rfc2696)）。
 4. **读写分离**：主服务器负责写，只读副本负责查询。
 5. **连接池**：客户端使用连接池，避免频繁建立和断开连接。
 6. **缓存**：合理利用 LDAP 服务器和客户端的缓存。
@@ -273,7 +277,7 @@ IAM 的一个常见坑是：用户登录时，IAM 去 LDAP 查询组成员关系
 
 | 维度 | LDAP | SCIM |
 |------|------|------|
-| 协议年代 | 1993（LDAPv3：1997） | 2015（SCIM 2.0：RFC 7643/7644） |
+| 协议年代 | 1993（LDAPv3：1997；现行文本 RFC 4511，2006） | 2015（SCIM 2.0：[RFC 7643](https://www.rfc-editor.org/rfc/rfc7643)/[RFC 7644](https://www.rfc-editor.org/rfc/rfc7644)） |
 | 数据格式 | LDIF / ASN.1 BER | JSON |
 | 操作模式 | 查询为主（IAM 主动拉取） | 推送为主（身份源主动同步） |
 | 用户生命周期 | 无原生支持（需脚本/定时任务） | 原生支持（创建、更新、禁用、删除事件） |
@@ -285,6 +289,18 @@ IAM 的一个常见坑是：用户登录时，IAM 去 LDAP 查询组成员关系
 ## 小结
 
 LDAP 和目录服务是 IAM 基础设施的「身份水源」——对于大多数企业来说，Active Directory 仍然是员工的权威身份源。IAM 平台的核心能力之一就是与这些目录服务无缝集成：通过 LDAP/LDAPS 读取已有身份数据，再通过 OIDC/SAML 向现代应用暴露标准化的身份服务。关于 Keycloak 对接 LDAP/AD 的具体配置步骤、同步策略和排错方法，参见 [Keycloak LDAP / AD 用户联邦实战指南](/docs/solution-blogs/keycloak-ldap-ad-federation/)。
+
+## 参考规范
+
+- [RFC 4511 — LDAP: The Protocol](https://www.rfc-editor.org/rfc/rfc4511)
+- [RFC 4512 — LDAP: Directory Information Models](https://www.rfc-editor.org/rfc/rfc4512)
+- [RFC 4513 — LDAP: Authentication Methods and Security Mechanisms](https://www.rfc-editor.org/rfc/rfc4513)
+- [RFC 4514 — LDAP: String Representation of Distinguished Names](https://www.rfc-editor.org/rfc/rfc4514)
+- [RFC 4515 — LDAP: String Representation of Search Filters](https://www.rfc-editor.org/rfc/rfc4515)
+- [RFC 2696 — Simple Paged Results](https://www.rfc-editor.org/rfc/rfc2696)
+- [RFC 2798 — inetOrgPerson](https://www.rfc-editor.org/rfc/rfc2798)
+- [RFC 4120 — Kerberos V5](https://www.rfc-editor.org/rfc/rfc4120)
+- [RFC 9325 — TLS/DTLS Recommendations](https://www.rfc-editor.org/rfc/rfc9325)
 
 ## 本页停在哪
 

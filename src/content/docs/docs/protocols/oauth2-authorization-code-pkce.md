@@ -11,13 +11,13 @@ sidebar:
 
 ## 为什么需要这份图解
 
-OAuth 2.0 授权码流程（Authorization Code Flow）是所有现代身份协议的基础。OIDC 基于它、单页应用靠它、移动 App 也用它——但大部分资料要么只有文字描述，要么跳过了关键的安全细节。
+OAuth 2.0 授权码流程（Authorization Code Flow，[RFC 6749 §4.1](https://www.rfc-editor.org/rfc/rfc6749#section-4.1)）是所有现代身份协议的基础。OIDC 基于它、单页应用靠它、移动 App 也用它——但大部分资料要么只有文字描述，要么跳过了关键的安全细节。
 
 这份图解的目标是：**一图看懂完整交互，然后逐帧理解每个参数的设计意图和攻击面。**
 
 ## 授权码流程完整时序图
 
-下面是 OAuth 2.0 Authorization Code Flow 的标准交互，包含四个角色：用户（Resource Owner）、客户端（Client）、授权服务器（Authorization Server）和资源服务器（Resource Server）。
+下面是 OAuth 2.0 Authorization Code Flow 的标准交互，包含四个角色：用户（Resource Owner）、客户端（Client）、授权服务器（Authorization Server）和资源服务器（Resource Server）（[RFC 6749 §1.1](https://www.rfc-editor.org/rfc/rfc6749#section-1.1)）。
 
 ```mermaid
 sequenceDiagram
@@ -56,17 +56,17 @@ sequenceDiagram
 | 步骤 | 关键参数 | 为什么这么设计 |
 |------|----------|---------------|
 | 2 | `response_type=code` | 指定使用授权码模式（不是 implicit） |
-| 2 | `state` | 随机值，防止 CSRF——客户端在第 8 步验证，攻击者无法伪造 |
-| 2 | `redirect_uri` | 必须在授权服务器上预注册，防止令牌被重定向到攻击者控制的地址 |
+| 2 | `state` | 随机值，防止 CSRF——客户端在第 8 步验证，攻击者无法伪造（[RFC 6749 §10.12](https://www.rfc-editor.org/rfc/rfc6749#section-10.12)） |
+| 2 | `redirect_uri` | 必须在授权服务器上预注册，防止令牌被重定向到攻击者控制的地址（[RFC 6749 §3.1.2](https://www.rfc-editor.org/rfc/rfc6749#section-3.1.2)） |
 | 4 | 用户在授权服务器页面上登录 | 客户端永远看不到用户的密码——这是 OAuth 的核心理念 |
 | 6 | `code` 通过浏览器返回 | 授权码作为中间凭证，即使被截获也没有用——因为没有 client_secret |
 | 9 | `code` + `client_secret` | 授权码 + 客户端密钥双重验证，确保只有合法客户端能换取 token |
 | 9 | `redirect_uri` 再次发送 | 防止授权码被注入到其他客户端的回调中（mix-up attack 防护） |
-| 12 | `Authorization: Bearer` | Bearer token——持有即有权，所以必须通过 HTTPS 传输 |
+| 12 | `Authorization: Bearer` | Bearer token——持有即有权，所以必须通过 HTTPS 传输（[RFC 6750](https://www.rfc-editor.org/rfc/rfc6750)） |
 
 ## PKCE：授权码流程的安全补丁
 
-**PKCE（Proof Key for Code Exchange，RFC 7636）** 是授权码流程的关键安全扩展。它最初为移动 App 设计（因为移动端无法安全存储 client_secret），但现在 **OAuth 2.1 要求所有客户端都必须使用 PKCE**。
+**PKCE（Proof Key for Code Exchange，[RFC 7636](https://www.rfc-editor.org/rfc/rfc7636)）** 是授权码流程的关键安全扩展。它最初为移动 App 设计（因为移动端无法安全存储 client_secret）。[RFC 9700](https://www.rfc-editor.org/rfc/rfc9700) 规定公开客户端 MUST 使用 PKCE，机密客户端 RECOMMENDED 使用 PKCE。OAuth 2.1 仍是草案，不能写成已发布强制要求。
 
 ### PKCE 的威胁模型
 
@@ -113,9 +113,9 @@ sequenceDiagram
 
 ```text
 code_verifier = 随机生成的高熵字符串
-                （长度 43-128，字符集 A-Z a-z 0-9 - . _ ~）
+                （长度 43-128，字符集 A-Z a-z 0-9 - . _ ~；RFC 7636 §4.1）
 
-code_challenge = BASE64URL(SHA256(code_verifier))
+code_challenge = BASE64URL(SHA256(code_verifier))  （S256；RFC 7636 §4.2）
 
 验证时：
   授权服务器重新计算 SHA256(code_verifier)
@@ -147,10 +147,10 @@ sequenceDiagram
 ```
 
 **防护措施：**
-- 授权服务器必须严格校验 redirect_uri 与注册值完全匹配（不允许通配符、不允许部分匹配）
+- 授权服务器必须严格校验 redirect_uri 与注册值完全匹配（不允许通配符、不允许部分匹配）（[RFC 9700 §4.1.3](https://www.rfc-editor.org/rfc/rfc9700#section-4.1.3)）
 - 客户端使用 PKCE——即使攻击者截获 code，没有 code_verifier 也无法换 token
 - 使用 `state` 参数防止 CSRF
-- 需要连参数一起保护时，用 PAR（RFC 9126）把授权请求放到后通道提交，前端通道只留 `request_uri`；Keycloak 侧的两种强制方式与报错区别见 [Keycloak PAR 实战](/docs/solution-blogs/keycloak-par-pushed-authorization-requests/)
+- 需要连参数一起保护时，用 PAR（[RFC 9126](https://www.rfc-editor.org/rfc/rfc9126)）把授权请求放到后通道提交，前端通道只留 `request_uri`；Keycloak 侧的两种强制方式与报错区别见 [Keycloak PAR 实战](/docs/solution-blogs/keycloak-par-pushed-authorization-requests/)
 
 ### 2. CSRF 与 State 参数
 
@@ -161,20 +161,20 @@ https://auth-server.com/authorize?client_id=victim_app&redirect_uri=victim_app.c
 
 如果受害者在 victim_app 已经登录授权服务器，授权服务器会直接返回授权码到 `victim_app.com/callback?code=CODE&state=ATTACKER_STATE`。虽然攻击者在不同源无法读取 iframe 内容，但如果 victim_app 不验证 state，攻击者可以用自己已知的 state 去预测整个流程。
 
-**防护**：客户端生成随机 `state`，在回调中验证 `state` 与自己存储的一致。攻击者无法预测合法的 `state` 值。
+**防护**：客户端生成随机 `state`，在回调中验证 `state` 与自己存储的一致。攻击者无法预测合法的 `state` 值（[RFC 6749 §10.12](https://www.rfc-editor.org/rfc/rfc6749#section-10.12)）。
 
-### 3. Mix-Up Attack（RFC 9207）
+### 3. Mix-Up Attack（[RFC 9207](https://www.rfc-editor.org/rfc/rfc9207)）
 
 攻击者注册一个恶意客户端，其 `iss`（issuer）指向一个伪造的授权服务器。当用户通过正常客户端发起授权时，攻击者构造请求使授权码从恶意授权服务器发放——但 code 最终会被送到合法客户端。
 
 **防护**：
-- 客户端在 `/token` 请求中发送 `redirect_uri`（已在标准中强制）
-- 授权服务器在 token 响应中返回 `iss` 参数（OAuth 2.1 / RFC 9207）
+- 客户端在 `/token` 请求中发送 `redirect_uri`（[RFC 6749 §4.1.3](https://www.rfc-editor.org/rfc/rfc6749#section-4.1.3)）
+- 授权服务器在**授权响应**（重定向回客户端）中返回 `iss` 参数（[RFC 9207](https://www.rfc-editor.org/rfc/rfc9207)）
 - 客户端验证返回的 `iss` 与预期的授权服务器一致
 
 ## OAuth 2.0 → 2.1 的关键变更
 
-OAuth 2.1 不是新协议，而是对 2.0 的**安全整合**——把实践社区公认的最佳安全措施变成强制要求：
+OAuth 2.1 不是新协议，而是对 2.0 的**安全整合草案**（[draft-ietf-oauth-v2-1](https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/)）。已发布、可执行的安全要求以 [RFC 9700](https://www.rfc-editor.org/rfc/rfc9700) 为准：
 
 ```mermaid
 graph TD
@@ -201,15 +201,15 @@ graph TD
     style ADD4 fill:#c8e6c9
 ```
 
-| 变更 | 2.0 状态 | 2.1 要求 |
+| 变更 | OAuth 2.0（RFC 6749） | 已发布安全基线 / 草案方向 |
 |------|---------|---------|
-| Implicit Grant | 可用 | **移除**（用 Authorization Code + PKCE 替代） |
-| Resource Owner Password Grant | 可用 | **移除**（不安全，用户密码暴露给客户端） |
-| PKCE | 可选，推荐给 public client | **强制**（所有客户端必须使用） |
-| redirect_uri 匹配 | 允许宽松匹配 | **精确匹配**（不允许通配符） |
-| Refresh Token | 无轮换要求 | **必须轮换**（sender-constrained 或一次性） |
-| Bearer Token in URI | 允许（`?access_token=...`） | **禁止**（仅允许 POST body 或 Header） |
-| issuer 验证 | 无要求 | **强制**（防止 Mix-Up Attack） |
+| Implicit Grant | 可用 | RFC 9700：SHOULD NOT；草案不再作为推荐流程 |
+| Resource Owner Password Grant | 可用 | RFC 9700：MUST NOT |
+| PKCE | RFC 7636 扩展，原针对公开客户端 | RFC 9700：公开客户端 MUST，机密客户端 RECOMMENDED |
+| redirect_uri 匹配 | 注册了完整 URI 时按简单字符串比较（RFC 6749 §3.1.2.3） | RFC 9700：对预注册 URI 做精确字符串匹配 |
+| Refresh Token | 无轮换要求 | RFC 9700 §2.2.2：公开客户端须发件人约束或轮换 |
+| Bearer Token in URI | RFC 6750 定义了 query 传法 | RFC 9700：客户端 MUST NOT 把 Access Token 放进 URI query |
+| issuer 验证 | RFC 6749 授权响应不含 issuer | RFC 9207：授权响应带 `iss`；RFC 9700 要求多 AS 场景绑定 issuer |
 
 ## 实际配置示例
 
@@ -248,9 +248,9 @@ code_challenge_method = "S256"
 
 | 误区 | 真相 |
 |------|------|
-| "PKCE 只是给移动 App 用的" | OAuth 2.1 强制所有客户端使用 PKCE，单页应用和服务端应用都在范围内 |
+| "PKCE 只是给移动 App 用的" | RFC 9700 要求公开客户端 MUST 使用 PKCE，机密客户端 RECOMMENDED；单页应用和服务端应用都应纳入基线 |
 | "用了 HTTPS 就不需要 PKCE 了" | HTTPS 保护传输层，但无法防止授权码被截获后转发——PKCE 保护的是应用层 |
-| "state 参数是可有可无的" | state 是防止 CSRF 的唯一机制——没有 state，攻击者可以让受害者绑定攻击者的账号 |
+| "state 参数是可有可无的" | RFC 6749 把 `state` 作为防 CSRF 的推荐机制——没有 state，攻击者可以让受害者绑定攻击者的账号 |
 | "OAuth 是认证协议" | OAuth 2.0 是**授权**协议，不负责认证。认证是 OIDC（基于 OAuth 2.0 构建）的职责 |
 | "响应类型是 code 就一定安全" | 不加 PKCE 的授权码流程仍然存在授权码拦截风险 |
 | "PKCE 校验失败一定是 provider 的问题" | 同一浏览器并发发起多条授权流时，后发的流会覆盖先发的 code verifier cookie，在 provider 侧表现为 `pkce_verification_failed`。网关/代理场景下常见诱因是把静态资源也纳入受保护路由，参见 [Envoy Gateway 原生 OIDC + Keycloak 落地与排错](/docs/solution-blogs/envoy-gateway-oidc-keycloak/) |
@@ -263,11 +263,21 @@ code_challenge_method = "S256"
 - 了解 [SAML 2.0](/docs/protocols/saml2/) 的另一种 SSO 实现方式
 - 动手实践：[Keycloak 入门](/docs/keycloak/getting-started/) 中的 OIDC 客户端配置
 
+## 参考规范
+
+- [RFC 6749 — The OAuth 2.0 Authorization Framework](https://www.rfc-editor.org/rfc/rfc6749)
+- [RFC 6750 — Bearer Token Usage](https://www.rfc-editor.org/rfc/rfc6750)
+- [RFC 7636 — PKCE](https://www.rfc-editor.org/rfc/rfc7636)
+- [RFC 9126 — Pushed Authorization Requests](https://www.rfc-editor.org/rfc/rfc9126)
+- [RFC 9207 — Authorization Server Issuer Identification](https://www.rfc-editor.org/rfc/rfc9207)
+- [RFC 9700 — OAuth 2.0 Security Best Current Practice](https://www.rfc-editor.org/rfc/rfc9700)
+- [draft-ietf-oauth-v2-1](https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/)
+
 ## FAQ——IAM 视角下 PKCE 的常见疑问
 
 **Q: IAM 系统中 PKCE 是必须的吗？**
 
-OAuth 2.1 规范草案已将 PKCE 列为所有客户端的强制要求，不再区分 public/confidential client。在 IAM 实践中，这意味着：无论你的客户端是 SPA、移动 App、CLI 还是后端服务，都应该启用 PKCE S256。即使你的授权服务器暂时不强制要求，也应在 IAM 安全策略中将其作为基线——PKCE 的额外成本几乎为零，但缺失它会让授权码流程暴露在拦截风险中。
+OAuth 2.1 仍是草案。已发布的 [RFC 9700](https://www.rfc-editor.org/rfc/rfc9700) 规定公开客户端 MUST 使用 PKCE，机密客户端 RECOMMENDED。在 IAM 实践中，这意味着：无论你的客户端是 SPA、移动 App、CLI 还是后端服务，都应该启用 PKCE S256。即使你的授权服务器暂时不强制要求，也应在 IAM 安全策略中将其作为基线——PKCE 的额外成本几乎为零，但缺失它会让授权码流程暴露在拦截风险中。
 
 **Q: PKCE 和 IAM 中的 token binding（DPoP/mTLS）是什么关系？**
 

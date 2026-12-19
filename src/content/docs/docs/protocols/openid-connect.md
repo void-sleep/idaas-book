@@ -25,7 +25,7 @@ OAuth 2.0 解决的是**授权**问题——我允许这个应用访问我的资
 - 没有标准化的发现机制
 - 没有会话管理
 
-**OpenID Connect（OIDC）** 就是 OAuth 2.0 之上的一个薄层，专门解决认证问题。
+**OpenID Connect（OIDC）** 就是 OAuth 2.0 之上的一个薄层，专门解决认证问题（[OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html)）。
 
 ## OIDC 的核心概念
 
@@ -33,9 +33,9 @@ OIDC = OAuth 2.0 + 身份认证 + JWT
 
 OIDC 在 OAuth 2.0 基础上增加了：
 
-- **ID Token**（JWT 格式）：携带用户身份信息的安全令牌
-- **UserInfo 端点**：获取用户额外属性的标准接口
-- **发现文档**：自动发现服务器配置的标准机制
+- **ID Token**（JWT 格式）：携带用户身份信息的安全令牌（[OpenID Connect Core 1.0 §2](https://openid.net/specs/openid-connect-core-1_0.html#IDToken)）
+- **UserInfo 端点**：获取用户额外属性的标准接口（[Core §5.3](https://openid.net/specs/openid-connect-core-1_0.html#UserInfo)）
+- **发现文档**：自动发现服务器配置的标准机制（[OpenID Connect Discovery 1.0](https://openid.net/specs/openid-connect-discovery-1_0.html)）
 - **会话管理**：登录、登出、会话状态
 
 在需要与 SAML 应用或其他 IAM 协议互通时，不要用 email 替代 `iss + sub` 作为用户主键；跨协议的标识映射和生命周期测试见 [IAM 多协议集成实战](/docs/solution-blogs/iam-multi-protocol-integration/)。
@@ -54,7 +54,7 @@ OIDC 在 OAuth 2.0 基础上增加了：
 
 ### JWT 结构
 
-JWT（JSON Web Token，RFC 7519）由三部分组成，用 `.` 分隔：
+JWT（JSON Web Token，[RFC 7519](https://www.rfc-editor.org/rfc/rfc7519)）由三部分组成，用 `.` 分隔：
 
 ```
 Header.Payload.Signature
@@ -87,15 +87,15 @@ Header.Payload.Signature
 
 ### 关键 Claims 说明
 
-**sub（Subject）**：用户的唯一标识符。这个标识符应当是**成对标识符**（Pairwise Subject Identifier），即为每个客户端生成不同的 sub 值，防止跨应用用户追踪。
+**sub（Subject）**：用户的唯一标识符。OIDC 定义了 public 与 pairwise 两种 Subject Identifier；pairwise 为每个客户端生成不同的 sub 值，防止跨应用用户追踪（[Core §8](https://openid.net/specs/openid-connect-core-1_0.html#SubjectIDTypes)）。
 
-**iss（Issuer）**：必须与 OIDC 发现文档中的 issuer 完全匹配，包括协议（https）和尾部斜杠的有无。
+**iss（Issuer）**：必须与 OIDC 发现文档中的 issuer 完全匹配，包括协议（https）和尾部斜杠的有无（[Core §2](https://openid.net/specs/openid-connect-core-1_0.html#IDToken)、[Discovery 1.0](https://openid.net/specs/openid-connect-discovery-1_0.html)）。
 
-**aud（Audience）**：必须是接收此 Token 的客户端 ID。验证 ID Token 时，必须检查 aud 包含自己的 client_id。
+**aud（Audience）**：必须是接收此 Token 的客户端 ID。验证 ID Token 时，必须检查 aud 包含自己的 client_id（[Core §3.1.3.7](https://openid.net/specs/openid-connect-core-1_0.html#IDTokenValidation)）。
 
-**nonce**：从授权请求中传入，在 ID Token 中原样返回，用于防止 ID Token **重放攻击**（将 ID Token 绑定到本次授权请求）。注意：防 **CSRF** 的是 `state` 参数，不是 `nonce`，二者职责不同，不可混用。
+**nonce**：从授权请求中传入，在 ID Token 中原样返回，用于防止 ID Token **重放攻击**（将 ID Token 绑定到本次授权请求）。注意：防 **CSRF** 的是 `state` 参数，不是 `nonce`，二者职责不同，不可混用（[Core §3.1.2.1](https://openid.net/specs/openid-connect-core-1_0.html#AuthRequest)、[§15.5.2](https://openid.net/specs/openid-connect-core-1_0.html#NonceNotes)）。
 
-**amr（Authentication Methods Reference）**：声明本次认证使用了哪些方式，amr 值由 RFC 8176 注册库规范：
+**amr（Authentication Methods Reference）**：声明本次认证使用了哪些方式，amr 值由 [RFC 8176](https://www.rfc-editor.org/rfc/rfc8176) 注册库规范：
 - `pwd` — 密码
 - `otp` — 一次性密码
 - `mfa` — 多因素认证（表示本次认证**已使用多种因素**，是认证强度声明，而非单一认证方法）
@@ -104,7 +104,7 @@ Header.Payload.Signature
 - `fpt` — 指纹
 - `face` — 面部识别
 
-**acr（Authentication Context Class Reference）**：认证的强度级别标识。
+**acr（Authentication Context Class Reference）**：认证的强度级别标识（[Core §2](https://openid.net/specs/openid-connect-core-1_0.html#IDToken)）。
 
 ## OIDC 认证流程
 
@@ -224,11 +224,11 @@ OIDC 流程（在 OAuth 2.0 之上）：
   /token → {access_token + id_token} → 验证 ID Token → 登录完成
 ```
 
-> ⚠️ 安全提醒：OIDC 的授权码交换环节同样面临 OAuth 2.0 的所有[攻击面](/docs/protocols/oauth2-attack-surface/)——redirect_uri 劫持、CSRF、授权码拦截等。因此 OAuth 2.1 要求所有 OIDC 客户端也必须启用 PKCE。详见 [OAuth 2.0 授权码流程与 PKCE 图解](/docs/protocols/oauth2-authorization-code-pkce/)。
+> ⚠️ 安全提醒：OIDC 的授权码交换环节同样面临 OAuth 2.0 的所有[攻击面](/docs/protocols/oauth2-attack-surface/)——redirect_uri 劫持、CSRF、授权码拦截等。因此公开客户端必须启用 PKCE，机密客户端也应启用（[RFC 9700](https://www.rfc-editor.org/rfc/rfc9700)）。详见 [OAuth 2.0 授权码流程与 PKCE 图解](/docs/protocols/oauth2-authorization-code-pkce/)。
 
 ### 关键 Scope
 
-OIDC 的核心 scope：
+OIDC 的核心 scope（[Core §5.4](https://openid.net/specs/openid-connect-core-1_0.html#ScopeClaims)、[§11](https://openid.net/specs/openid-connect-core-1_0.html#OfflineAccess)）：
 
 - `openid`：必须的 scope，表示这是一个 OIDC 请求
 - `profile`：用户的基本信息（姓名、昵称、头像、地区等）
@@ -253,12 +253,12 @@ OIDC 认证 + 授权（同时获取 ID Token 和 Access Token）：
   scope=openid profile email photos:read
 
 注：response_type=token 的隐式流程（Implicit Flow）已被 OAuth 2.0 Security BCP
-（RFC 9700）不推荐使用，不应作为新项目的授权示例。
+（[RFC 9700](https://www.rfc-editor.org/rfc/rfc9700)）规定为 SHOULD NOT，不应作为新项目的授权示例。
 ```
 
 ## UserInfo 端点
 
-用于获取用户更详细的属性信息。
+用于获取用户更详细的属性信息（[OpenID Connect Core 1.0 §5.3](https://openid.net/specs/openid-connect-core-1_0.html#UserInfo)）。
 
 ```
 GET /userinfo
@@ -279,7 +279,7 @@ Authorization: Bearer <access_token>
 
 ## 发现文档（Discovery）
 
-OIDC 通过 `/.well-known/openid-configuration` 提供自动发现机制：
+OIDC 通过 `/.well-known/openid-configuration` 提供自动发现机制（[OpenID Connect Discovery 1.0](https://openid.net/specs/openid-connect-discovery-1_0.html)）：
 
 ```
 GET https://idp.example.com/.well-known/openid-configuration
@@ -309,7 +309,7 @@ GET https://idp.example.com/.well-known/openid-configuration
 
 ### RP-Initiated Logout
 
-由客户端（Relying Party）发起的登出：
+由客户端（Relying Party）发起的登出（[OpenID Connect RP-Initiated Logout 1.0](https://openid.net/specs/openid-connect-rpinitiated-1_0.html)）：
 
 ```
 GET /end_session?
@@ -322,7 +322,7 @@ OP 执行登出后重定向到 `post_logout_redirect_uri`。
 
 ### Back-Channel Logout
 
-OP 主动通知所有已登录的 RP 某个用户已登出：
+OP 主动通知所有已登录的 RP 某个用户已登出（[OpenID Connect Back-Channel Logout 1.0](https://openid.net/specs/openid-connect-backchannel-1_0.html)）：
 
 ```
 POST /backchannel_logout
@@ -335,11 +335,13 @@ logout_token=<JWT>
 
 ### Session Management
 
-OIDC Session Management 1.0 已于 2022 年 9 月随 RP-Initiated / Front-Channel / Back-Channel Logout 一同成为 OpenID Foundation 的 Final 规范（不是长期草案）。它定义基于 OP iframe 的会话状态检测，由浏览器主动发现「OP 会话已结束」并触发本地登出；但由于第三方 Cookie 限制（Safari ITP、Firefox ETP），这种前端检测在生产环境中的可靠性已明显下降。新部署应把 RP-Initiated Logout 作为基础，并用 Back-Channel Logout 覆盖需要即时登出的服务端应用与网关。四种机制的边界、客户端的互斥开关与登出令牌校验清单见 [IAM 单点登出排错](/blog/keycloak-single-logout/)。
+[OIDC Session Management 1.0](https://openid.net/specs/openid-connect-session-1_0.html) 已于 2022 年 9 月随 [RP-Initiated Logout](https://openid.net/specs/openid-connect-rpinitiated-1_0.html)、[Front-Channel Logout](https://openid.net/specs/openid-connect-frontchannel-1_0.html)、[Back-Channel Logout](https://openid.net/specs/openid-connect-backchannel-1_0.html) 一同成为 OpenID Foundation 的 Final 规范（不是长期草案）。它定义基于 OP iframe 的会话状态检测，由浏览器主动发现「OP 会话已结束」并触发本地登出；但由于第三方 Cookie 限制（Safari ITP、Firefox ETP），这种前端检测在生产环境中的可靠性已明显下降。新部署应把 RP-Initiated Logout 作为基础，并用 Back-Channel Logout 覆盖需要即时登出的服务端应用与网关。四种机制的边界、客户端的互斥开关与登出令牌校验清单见 [IAM 单点登出排错](/blog/keycloak-single-logout/)。
 
 ## 安全考量
 
 ### ID Token 验证清单
+
+下列校验对应 [OpenID Connect Core 1.0 §3.1.3.7](https://openid.net/specs/openid-connect-core-1_0.html#IDTokenValidation)。
 
 ```
 □ JWT 签名是否有效？（用 JWKS 中的公钥验证）
@@ -385,7 +387,19 @@ OIDC 解决「单点登录」——用户如何在多个应用间共享一次登
 
 **Q5: 如何判断 IAM 系统的 OIDC 实现是否安全？**
 
-对照本章 6.8 节的验证清单逐项检查。额外注意三点：(1) 生产环境必须用 RS256/ES256 签名算法，不用 `none`；(2) `redirect_uri` 必须精确匹配——OAuth 攻击面的第一条就是 redirect_uri 劫持，详见 [OAuth 2.0 攻击面与防护](/docs/protocols/oauth2-attack-surface/)；(3) 如果用的是公共客户端（SPA、移动端），必须启用 PKCE——OAuth 2.1 已将 PKCE 强制化。
+对照本页「ID Token 验证清单」逐项检查（[Core §3.1.3.7](https://openid.net/specs/openid-connect-core-1_0.html#IDTokenValidation)）。额外注意三点：(1) 生产环境必须用 RS256/ES256 签名算法，不用 `none`（Core 规定 ID Token MUST NOT 使用 `none`，除非授权端点不返回 ID Token 且客户端明确请求）；(2) `redirect_uri` 必须精确匹配——OAuth 攻击面的第一条就是 redirect_uri 劫持，详见 [OAuth 2.0 攻击面与防护](/docs/protocols/oauth2-attack-surface/)；(3) 如果用的是公共客户端（SPA、移动端），必须启用 PKCE（[RFC 9700](https://www.rfc-editor.org/rfc/rfc9700)）。
+
+## 参考规范
+
+- [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html)
+- [OpenID Connect Discovery 1.0](https://openid.net/specs/openid-connect-discovery-1_0.html)
+- [OpenID Connect RP-Initiated Logout 1.0](https://openid.net/specs/openid-connect-rpinitiated-1_0.html)
+- [OpenID Connect Front-Channel Logout 1.0](https://openid.net/specs/openid-connect-frontchannel-1_0.html)
+- [OpenID Connect Back-Channel Logout 1.0](https://openid.net/specs/openid-connect-backchannel-1_0.html)
+- [OpenID Connect Session Management 1.0](https://openid.net/specs/openid-connect-session-1_0.html)
+- [RFC 7519 — JSON Web Token](https://www.rfc-editor.org/rfc/rfc7519)
+- [RFC 8176 — Authentication Method Reference Values](https://www.rfc-editor.org/rfc/rfc8176)
+- [RFC 9700 — OAuth 2.0 Security Best Current Practice](https://www.rfc-editor.org/rfc/rfc9700)
 
 ## 本页停在哪
 
