@@ -1,238 +1,70 @@
 ---
-title: "Hanko 以 Passkey 为先做开源认证"
-description: "Hanko 开源 IAM 认证平台深度解析：Passkey/WebAuthn 优先的 Go 后端架构、前端组件及与 Keycloak/Auth0 的选型对比"
+title: "Hanko 把 Passkey 登录做进应用，不是完整 IdP"
+description: "Hanko 是开源认证与用户管理系统，把 Passkey 登录和用户管理做进应用。SAML 企业登录里它当服务提供方，不当身份提供方。本页只写它干什么、不干什么，以及和 SuperTokens、Keycloak 的边界。"
 date: 2026-07-10T00:00:00+08:00
+lastmod: 2026-12-19T00:00:00+08:00
 sidebar:
   order: 53
 ---
 
+Hanko 是一套开源认证与用户管理系统。官方文档把它写成：围绕一套灵活 API 的认证与用户管理，支持密码、Passkey、双因素认证（2FA）、单点登录（SSO），以及用来接进网站或应用的 Hanko Elements。见 [Welcome to the Hanko documentation](https://docs.hanko.io/)。仓库 README 把它写成开源认证与用户管理方案，并写明支持密码、MFA、Passkey、社交登录和 SAML SSO。见 [teamhanko/hanko](https://github.com/teamhanko/hanko)。本书把它放在应用认证一侧，不是完整身份服务器。
 
-Hanko 是一个开源认证与用户管理方案，由德国团队 Hanko.io 开发，Go 语言编写，以 [AGPL-3.0](https://github.com/teamhanko/hanko/blob/main/LICENSE) 发布。当前稳定版以 [GitHub Releases](https://github.com/teamhanko/hanko/releases) 为准。它把 Passkey（FIDO2/WebAuthn）放在认证方式的前面，同时仍支持密码、MFA 和社交登录。
+仓库根目录 [LICENSE](https://github.com/teamhanko/hanko/blob/main/LICENSE) 是 GNU Affero General Public License v3。README 的 Licenses 写明：hanko-elements 和 hanko-frontend-sdk 按 MIT 发布；仓库其余部分，包括 backend，按 AGPL-3.0 发布。非 copyleft 的商业许可需另行申请。见同一 README。许可证允许自建和改源码，不等于免运维。当前稳定版以 [GitHub Releases](https://github.com/teamhanko/hanko/releases) 为准。
 
-官方把它写成认证与用户管理方案，不是完整企业 IAM。它不承担 Keycloak 那种目录联邦和管理面。
+## 它干什么
 
-## 核心差异点
+你在写一个应用，需要注册、登录和用户管理。Hanko 把这些事做进应用：后端提供认证 API，前端用 Hanko Elements 或 Frontend SDK 接进去。官方文档写明，你可以在自建部署和 Hanko Cloud 之间切换。见 Welcome。
 
-Hanko 与 Keycloak、Authentik 等全栈 IAM 平台的关键区别：
+官方把 Passkey 放在防钓鱼认证方式里。README 写的隐私原则是数据最小化和防钓鱼。文档入口也写：Hanko 走隐私优先，关注数据最小化和 Passkey 这类防钓鱼认证。见 Welcome 和 README。Passkey 按 WebAuthn 做。后端 README 把核心 API 写成 Passkey（WebAuthn）、密码、验证码，以及 JWT 管理。见 [Hanko backend](https://github.com/teamhanko/hanko/blob/main/backend/README.md)。
 
-| 维度 | Hanko | Keycloak / Authentik |
-|------|-------|---------------------|
-| **定位** | 应用侧认证与用户管理 | 全栈 IAM（认证+授权+联邦+用户管理） |
-| **认证优先** | Passkey/WebAuthn 第一，密码可选甚至可禁用 | 密码+TOTP 为主，Passkey 作为 MFA 选项 |
-| **集成方式** | `<hanko-auth>` Web Component 一行标签嵌入 | OIDC/SAML 协议对接，需自行开发登录页 |
-| **前端 SDK** | React/Vue/Angular 等框架的一等公民支持 | 无官方前端 SDK，依赖社区适配器 |
-| **部署复杂度** | Docker Compose 5 分钟起步 | Docker Compose / Helm / Operator 多组件 |
-| **IAM 深度** | 轻量——不覆盖 LDAP 联邦、SCIM 供应、细粒度 RBAC | 深度覆盖企业 IAM 全场景 |
+接入面分三块。backend 是认证 API。Hanko Elements 是 Web Components，用来加注册、登录和资料设置。见 [Hanko Elements guide](https://docs.hanko.io/guides/hanko-elements/introduction)。Frontend SDK 给自己写登录页的人用。见 README。本页不写嵌入步骤。
 
-选 Hanko 的理由不是「功能更多」，而是「如果你只需要一个现代化、接入快、用户零门槛的认证层，Hanko 是最简路径」。
+登录成功后，Hanko 建会话。会话用 JWT 表示，令牌里带 `session_id`；服务端按这个标识查库，因此可以远程吊销。受保护请求把会话令牌放在 Cookie 或 `Authorization: Bearer` 里。应用后端用 JWKS 核对 Hanko 签发的 JWT。见 [Sessions and tokens in Hanko](https://docs.hanko.io/guides/session-management) 和 [Get JSON Web Key Set](https://docs.hanko.io/api-reference/public/well-known/get-json-web-key-set)。这是它作为应用会话层的边界，不是功能清单。
 
-## 架构概览
+社交登录走 OAuth 2.0 或 OpenID Connect。用户到 Apple、Google、GitHub 等第三方身份提供方（Identity Provider，IdP）登录，Hanko 这边是依赖方（RP）。也可以接自定义 OAuth / OIDC 提供方。见 [Using social SSO with Hanko](https://docs.hanko.io/guides/social-sso/introduction)。
 
-```mermaid
-flowchart TB
-    subgraph "前端层"
-        FE[Web / Mobile App]
-        ELEMENTS[Hanko Elements<br/>&lt;hanko-auth&gt; Web Component]
-        SDK[Hanko Frontend SDK<br/>JS/TS Client]
-    end
+SAML 企业登录是另一条路。官方写明：Hanko 支持兼容 SAML 2.0 的 IdP；接入时，Hanko 项目是服务提供方（SP），外部系统是 IdP。见 [Using SAML SSO with Hanko](https://docs.hanko.io/guides/enterprise-sso/introduction)。公开接口里的 SAML metadata 也写成下载 SAML service provider metadata。见 [Get SAML Metadata](https://docs.hanko.io/api-reference/public/saml/get-saml-metadata)。README 写了 SAML SSO，指的是这条企业登录，不是把 Hanko 写成对外的 SAML IdP。
 
-    subgraph "Hanko Backend (Go)"
-        API[Auth API<br/>REST + WebSocket]
-        PASSKEY[Passkey / WebAuthn<br/>注册 + 验证]
-        PASSCODE[Email Passcode<br/>邮件验证码登录]
-        OAUTH[OAuth SSO<br/>Google/Apple/GitHub]
-        SAML[SAML Enterprise SSO]
-        SESSION[Session Management<br/>服务器端会话]
-        JWT[JWT Issuing<br/>应用集成]
-    end
+交付分两条：自建，或者 Hanko Cloud。自建时后端要接数据库；官方 backend README 目前写支持 PostgreSQL 和 MySQL。见 Hanko backend。本页不写安装步骤。
 
-    subgraph "存储层"
-        DB[(PostgreSQL)]
-    end
+只想给已有用户加 Passkey、不换整套认证时，官方另有 Passkey API。文档写明：Passkey API 不是完整认证方案，要和另一套认证系统一起用。见 [Introduction to Passkey API](https://docs.hanko.io/passkey-api/introduction)。那是另一件产品，不是本页的 Hanko 认证系统。
 
-    FE --> ELEMENTS
-    ELEMENTS --> SDK
-    SDK --> API
-    API --> PASSKEY
-    API --> PASSCODE
-    API --> OAUTH
-    API --> SAML
-    API --> SESSION
-    API --> JWT
-    API --> DB
+## 它不干什么
 
-    style ELEMENTS fill:#4a90d9,color:#fff
-    style API fill:#e67e22,color:#fff
-    style JWT fill:#27ae60,color:#fff
-```
+Hanko 不是完整 IAM。官方把它写成认证与用户管理，不是给许多应用当统一登录源的那台 IdP。Keycloak 才是可自建的完整身份服务器：自有用户库、管理面，应用走 OIDC、OAuth 2.0 或 SAML。见 [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)。
 
-Hanko 后端是一个独立的 Go 服务，内置所有认证逻辑。前端通过 Hanko Elements（Web Component）或 Hanko Frontend SDK 与后端交互。Session 由服务端管理，应用通过 JWT 验证用户身份。
+它不对外当 SAML 身份提供方。企业登录文档把 Hanko 项目写成 SP，把 Auth0、Microsoft Entra、Google Workspace、Okta 写成可接的 IdP。见 Using SAML SSO with Hanko。应用要把登录交给一台会签发 SAML 断言的 IdP 时，不要把 Hanko 当成那台 IdP。
 
-## 关键能力
+社交登录也不把 Hanko 变成那些平台的 IdP。用户仍在第三方 IdP 登录，Hanko 接回调。见 Using social SSO with Hanko。
 
-### 1. Passkey-first 认证
+它也不是业务系统的授权引擎。会话只说明这个人登录了。订单能不能改，仍由应用自己判断。README 的功能表仍把 Organizations、Roles、Permissions 标成进行中。见 README。不要按已经交付的企业授权面来选型。
 
-Hanko 的 Passkey 实现基于 WebAuthn 标准，覆盖完整的 Passkey 生命周期：
+它不是入口登录门。应用自己不会走登录、只能在 HTTP 入口拦请求时，要另外放网关。Hanko 仍是应用里的认证层。
 
-- **注册**：调用 `navigator.credentials.create()` 创建公私钥对，私钥存储在用户设备的安全区域（TPM/Secure Enclave），公钥上传到 Hanko 后端
-- **验证**：调用 `navigator.credentials.get()` 让用户通过生物识别或设备 PIN 完成签名
-- **跨设备**：支持通过 QR 码 + Bluetooth 的 Cross-Device Authentication（由操作系统处理）
-- **降级**：设备不支持 WebAuthn 时自动降级为 Email Passcode，确保覆盖所有用户
+官方 README 和文档入口没有把 LDAP / Active Directory 用户联邦写成它的能力。目录联邦仍看 Keycloak。
 
-Hanko 的后端只存储公钥，不接触私钥——即使数据库泄露，攻击者也无法完成 WebAuthn 签名。
+自建时，数据库、邮件发送、WebAuthn 的 RP ID 与 origin、升级和备份都在你这边。没有人值班这些事，自建带来的是运维负担。当前这份 SAML 企业连接指南的操作步骤按 Hanko Cloud 控制台来写。见 Using SAML SSO with Hanko。自建是否同一套步骤，以当时官方文档为准。
 
-### 2. Hanko Elements（Web Component）
+## 和相邻软件差在哪
 
-Hanko 提供了 `<hanko-auth>` Web Component，一行标签就能嵌入完整的登录/注册 UI：
+和 [SuperTokens](/docs/implementation/supertokens-deep-dive/) 比，两者都在应用认证一侧。官方把 SuperTokens 写成开源认证提供者：前端 SDK 走你自己的后端，Core 只给后端访问。见 [SuperTokens 把登录和会话做进应用，不是完整 IdP](/docs/implementation/supertokens-deep-dive/)。Hanko 的接入面是认证 API、Hanko Elements 和 Frontend SDK；官方把 Passkey 放在防钓鱼登录里。SuperTokens 也支持 Passkey，但官方入口把邮箱密码、无密码、社交登录和 Passkey 并列。你在写一个应用、登录要以 Passkey 为先、认证面收在应用里时，先看 Hanko。需要前端只跟自己的后端说话、Core 留在私网时，先看 SuperTokens。
 
-```html
-<!-- 一行标签搞定登录/注册/Passkey/Passcode 全流程 -->
-<hanko-auth api="https://auth.example.com"></hanko-auth>
-```
+和 [Keycloak](/docs/fundamentals/what-is-keycloak/) 比，两者都能自建，也都能给应用加登录。差别在职责。Keycloak 是完整身份服务器：应用把浏览器送到它那里登录，它签发令牌或断言；配置按 Realm 隔离，扩展走 SPI，见 [Keycloak 的身份配置按 Realm 隔离，扩展走 SPI](/docs/implementation/keycloak-architecture/)。它把 LDAP / Active Directory 用户联邦做成身份服务器上的能力，也可以对外当 OIDC / SAML 身份提供方。Hanko 把认证和用户管理做进你的应用；SAML 企业登录里它当 SP。应用全部能走标准 OIDC / SAML、还要把目录当用户联邦时，先看 Keycloak。Hanko 不是 Keycloak 的替代品。
 
-组件支持的页面：
-- 登录（Passkey / Email Passcode / 密码 / OAuth SSO）
-- 注册（Passkey 创建 + 邮件验证）
-- 用户 Profile（管理 Passkey、密码、邮箱）
-- MFA 设置（TOTP、Security Key）
+和 [Logto](/docs/implementation/logto-deep-dive/) 比，Logto 是独立的 IdP。应用把登录交给它，租户按 Organization 隔离。见 [Logto 面向 SaaS 客户身份，不是企业目录 IAM](/docs/implementation/logto-deep-dive/)。Hanko 把登录收在应用里。产品是多租户 SaaS、应用能把登录委托给独立身份服务器时，先看 Logto。
 
-组件通过 CSS 变量自定义样式，支持多语言（含中文）。不需要自己写登录页、回调处理、Token 刷新的逻辑。
+和 [oauth2-proxy](/docs/implementation/oauth2-proxy-deep-dive/)、[Pomerium](/docs/implementation/pomerium-deep-dive/) 比，后两者站在应用前面做入口认证，自己不是 IdP。Hanko 不替代这道门。已经有 IdP、只想给没有登录页的 HTTP 应用加一道门时，先看网关。
 
-### 3. 多种认证方式
+开源身份软件怎么按职责选，看[开源身份软件按职责选型，不按功能多少排名](/docs/advanced-topics/opensource-iam-comparison/)。本页不排名。完全闭源的商业产品本书不展开介绍。
 
-| 方式 | 状态 | 适用场景 |
-|------|------|---------|
-| **Passkey / WebAuthn** | ✅ 核心功能 | 所有支持的设备，推荐首选 |
-| **Email Passcode** | ✅ 生产可用 | Passkey 降级或无需注册的临时访问 |
-| **密码** | ✅ 可选开启 | 遗留兼容，可全局禁用 |
-| **OAuth SSO** | ✅ Google/Apple/GitHub | 社交登录，支持自定义 OIDC Provider |
-| **SAML Enterprise SSO** | ✅ 生产可用 | 企业级单点登录 |
-| **TOTP MFA** | ✅ 作为第二因素 | 敏感操作额外验证 |
+## 何时用
 
-密码功能是完全可选的：你可以在配置中关闭密码登录，强制所有用户使用 Passkey 或 Email Passcode。
+你在写一个应用，需要注册、登录和用户管理，并且要把 Passkey 和防钓鱼登录做进应用时，再评估 Hanko。交付可以是自建，也可以是 Hanko Cloud；选哪一条，看你能不能值班数据库、邮件和 WebAuthn 配置。
 
-### 4. API-first 设计
+需要一台带用户库、管理面和多协议下游的完整 IdP 时，先看 Keycloak。你在写一个应用、只需要注册登录和会话、前端只跟自己的后端说话时，先看 SuperTokens。产品是多租户 SaaS、应用把登录委托出去时，先看 Logto。只需要把上游身份转成 OIDC 时，先看 Dex。已经有 IdP、只缺入口登录门时，看 oauth2-proxy 或 Pomerium。只想给已有账号加 Passkey、不换整套认证时，看官方 Passkey API，不要把 Hanko 整套认证系统当成那一件事。团队不接受自建值班、也不走 Hanko Cloud 时，自建不是默认答案。
 
-Hanko 后端暴露完整的 REST API，不强制使用 Hanko Elements。如果你需要自定义 UI，可以直接调用 API：
-
-- `POST /passcode/login/initialize` — 发送 Email Passcode
-- `POST /passcode/login/finalize` — 验证 Passcode 并获取 JWT
-- `POST /webauthn/registration/initialize` — 开始 Passkey 注册
-- `POST /webauthn/registration/finalize` — 完成 Passkey 注册
-- `POST /webauthn/login/initialize` — 开始 Passkey 登录
-- `POST /webauthn/login/finalize` — 完成 Passkey 登录并获取 JWT
-- `GET /user` — 获取当前用户信息
-- `POST /logout` — 登出并销毁 Session
-
-### 5. JWT 与应用集成
-
-Hanko 不充当 OIDC Provider（不像 Keycloak 对外签发 ID Token）。它的集成模式是：
-
-```
-用户 → <hanko-auth> 登录 → Hanko Backend 签发 JWT → 前端将 JWT 发往后端 → 后端验证 JWT
-```
-
-后端验证 JWT 需要 Hanko 的 JWKS 端点（`/.well-known/jwks.json`）。对于 Node.js 后端，官方提供 `@teamhanko/hanko-node` middleware；其他语言可以用标准 JWT 库 + JWKS 验证。
-
-如果你的应用需要通过 OIDC 与其他系统对接，Hanko 不是合适的方案——那时你需要的是 Keycloak 或 Authentik 作为 OIDC Provider。
-
-## 快速部署（Docker Compose）
-
-Hanko 官方提供了完整的 Docker Compose 配置，包含后端、前端示例和邮件模拟器：
-
-```yaml
-# docker-compose.yml
-version: "3.8"
-services:
-  hanko:
-    image: ghcr.io/teamhanko/hanko:latest
-    ports:
-      - "8000:8000"   # public API
-      - "8001:8001"   # admin API
-    environment:
-      - DATABASE_URL=postgres://hanko:changeme@postgres:5432/hanko
-      - PASSLINK_SMTP_HOST=mailhog
-      - PASSLINK_SMTP_PORT=1025
-      - SERVER_PUBLIC_ADDRESS=http://localhost:8000
-      - SERVER_ADMIN_ADDRESS=http://localhost:8001
-      - WEBAUTHN_RP_ID=localhost
-      - WEBAUTHN_RP_ORIGIN=http://localhost:8888
-      - SECRET=change-me-to-a-random-32-byte-string
-    depends_on:
-      - postgres
-      - mailhog
-
-  postgres:
-    image: postgres:16-alpine
-    environment:
-      POSTGRES_USER: hanko
-      POSTGRES_PASSWORD: changeme
-      POSTGRES_DB: hanko
-    volumes:
-      - pg_data:/var/lib/postgresql/data
-
-  mailhog:
-    image: mailhog/mailhog
-    ports:
-      - "8025:8025"   # MailHog Web UI
-
-volumes:
-  pg_data:
-```
-
-关键配置项：
-
-| 参数 | 作用 | 生产注意事项 |
-|------|------|------------|
-| `SERVER_PUBLIC_ADDRESS` | 对外的 API 地址 | 生产环境必须是 HTTPS |
-| `WEBAUTHN_RP_ID` | WebAuthn 的 Relying Party ID | 必须是有效域名（非 localhost），决定 Passkey 的作用域 |
-| `WEBAUTHN_RP_ORIGIN` | Web 应用的 origin | 必须与部署的域名一致 |
-| `SECRET` | JWT 签名和 Session 加密密钥 | 至少 32 字节随机串，通过环境变量注入 |
-| `DATABASE_URL` | PostgreSQL 连接串 | 生产环境建议使用托管 PostgreSQL |
-
-## 与 Keycloak 的定位互补
-
-Hanko 和 Keycloak 不是竞争关系，而是互补关系：
-
-**Hanko 做认证体验，Keycloak 做身份基础设施。**
-
-如果你的场景是：
-- 面向消费者的 SaaS 应用，希望用户 3 秒内完成无密码登录 → **Hanko**
-- 企业内部应用，需要 OIDC Provider + LDAP 联邦 + 细粒度 RBAC → **Keycloak**
-- 两者都需要 → **Hanko 做用户端认证，Keycloak 做 OIDC Provider 和后台服务之间的身份层**
-
-实际上可以把 Hanko 和 Keycloak 组合使用：Hanko 负责用户注册和登录，登录成功后发放 JWT；Keycloak 作为 OIDC Provider，通过 Token Exchange 将 Hanko JWT 转换为 OIDC Token，供下游 OIDC 客户端消费。
-
-## 常见问题（FAQ）
-
-### Hanko 能替代 Keycloak 做企业 IAM 吗？
-
-不适合。Hanko 做的是应用侧认证与用户管理，不是完整企业 IAM。它不承担 LDAP/AD 联邦、SCIM 供应和细粒度 RBAC。官方 README 写了 SAML SSO；是否把它当企业 IdP，仍要按你的协议和目录需求核对，不要默认它能替换 Keycloak。
-
-### Passkey 是不是只支持最新设备？
-
-WebAuthn 在 2022 年后发布的设备和浏览器上基本覆盖。Chrome 67+、Edge 79+、Safari 14+、Firefox 60+ 均支持。对于不支持的设备，Hanko 会降级到 Email Passcode。在实际用户中，Passkey 支持率已超过 95%。
-
-### Hanko 的 Session 是怎么管理的？
-
-Hanko 使用服务器端 Session（不是 JWT 自包含 Token），Session ID 存储在 HttpOnly + Secure + SameSite Cookie 中。Session 在服务端可随时吊销，支持远程登出。JWT 用于跨域传递身份到应用后端。
-
-### Hanko 能对接企业微信/飞书/钉钉吗？
-
-不直接支持。Hanko 的 OAuth SSO 支持 Google、Apple、GitHub 以及自定义 OIDC Provider。如果你需要对接企业微信/飞书/钉钉，可以用 Keycloak 作为中间 IdP，通过 Keycloak 的 Identity Provider 功能连接这些平台，然后用 Keycloak 作为 Hanko 的自定义 OIDC Provider。
-
-### Hanko 适合多少用户规模？
-
-官方未公布具体的性能基准数据。基于 Go 语言的单机能力，Hanko 在 4 核 8G 的服务器上可以支撑数万级别的并发 Passkey 注册和验证。对于 10 万+ 用户的场景，建议进行自己的压力测试，并根据结果考虑水平扩展。
-
-## 小结
-
-Hanko 不是全栈企业 IAM。它做应用侧认证与用户管理，Passkey 优先，但仍支持密码、MFA 和社交登录。Web Component 接入和 Go 后端，适合面向终端用户的 SaaS 认证层。
-
-如果你的项目需要快速搭建用户认证、不想维护密码逻辑、也暂时不需要企业级 IAM 能力（LDAP、SCIM、细粒度 RBAC），Hanko 值得评估。如果你的需求更重——企业 SSO、身份联邦、多协议授权——Keycloak 或 Authentik 是更稳妥的选择。
-
-更多信息参见 [Hanko GitHub](https://github.com/teamhanko/hanko)、[Hanko 官方文档](https://docs.hanko.io)、[Passkeys.io](https://www.passkeys.io)（Hanko 维护的 Passkey 体验站）。关于其他开源 IAM 方案，参考本书 [IDaaS 方案全景对比](/docs/implementation/other-idaas-solutions/)。
+自建前先核对许可证：backend 是 AGPL-3.0，Elements 和 Frontend SDK 是 MIT。网络服务上的修改版，AGPL-3.0 对源码提供有额外要求，以 LICENSE 为准。SAML 企业登录按 SP 来接，不要按 IdP 来接。
 
 ## 本页停在哪
 
-本页停在 Hanko 的 Passkey 认证定位、部署和与 Keycloak 的互补。下一页读 [OpenBao 是身份驱动的密钥管理与加密引擎](/docs/implementation/openbao-deep-dive/)。
+本页只回答 Hanko 干什么、不干什么，以及和 SuperTokens、Keycloak、Logto、oauth2-proxy、Pomerium 的边界。安装、接应用和会话配置以官方文档为准，见 [Welcome to the Hanko documentation](https://docs.hanko.io/) 和 [Hanko backend](https://github.com/teamhanko/hanko/blob/main/backend/README.md)。本书还没有 Hanko 的可复现方案页。Keycloak 的产品定位见 [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)。SuperTokens 的定位见 [SuperTokens 把登录和会话做进应用，不是完整 IdP](/docs/implementation/supertokens-deep-dive/)。Logto 的定位见 [Logto 面向 SaaS 客户身份，不是企业目录 IAM](/docs/implementation/logto-deep-dive/)。入口网关见 [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/) 和 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。下一页读 [OpenBao 是身份驱动的密钥管理与加密引擎](/docs/implementation/openbao-deep-dive/)。
