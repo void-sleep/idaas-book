@@ -92,6 +92,7 @@ sidebar:
 | **[PAM](/docs/core-capabilities/privileged-access/)** | Privileged Access Management | 特权访问管理。控制特权账号和特权会话：谁能获得提升后的访问、能用多久、走哪条路径、留下什么记录。最小权限是规则，零信任是架构；PAM 不是二者的别名 |
 | **[机器身份](/docs/core-capabilities/machine-identity/)** | Machine Identity | 服务、工作负载或非人客户端证明自己是谁。不是人的登录，也不是密钥管理本身 |
 | **[工作负载身份](/docs/core-capabilities/machine-identity/)** | Workload Identity | 机器身份里针对运行中进程的那一类。SPIFFE 是其中一种协议，不是这个能力的全部 |
+| **[设备身份](/docs/core-capabilities/device-trust/)** | Device Identity | 这台设备是谁，以及它是否出现在清单里。设备证书可以标识设备，本身不单独授予访问。不是人的登录，也不是工作负载身份 |
 | **[密钥](/docs/core-capabilities/keys-and-certificates/)** | Cryptographic Key | 签名密钥证明令牌或断言来自签发方；加密密钥保护数据或令牌。加密不是认证，密钥库也不是这项能力本身 |
 | **[证书](/docs/core-capabilities/keys-and-certificates/)** | Certificate | 把公钥绑到主体的数据结构。TLS 证书认证服务器，mTLS 还可认证客户端。证书不是用户会话 |
 | **AM** | Access Management | 访问管理 |
@@ -143,7 +144,7 @@ sidebar:
 | **[策略管理器 / PA](/docs/advanced-topics/zero-trust-identity/)** | Policy Administrator。NIST SP 800-207 的组件：按 PE 的决定，指挥 PEP 建立或拆除主体到资源的通信路径，并可签发会话凭证。有的实现把 PE 和 PA 做成同一个服务 |
 | **[策略执行点 / PEP](/docs/advanced-topics/zero-trust-identity/)** | Policy Enforcement Point。NIST SP 800-207 的组件：启用、监视并终止主体与企业资源之间的连接。可以是客户端代理、资源前网关，或单一门户。AuthZEN 也把询问 PDP 的调用方叫做 PEP |
 | **ZTNA** | Zero Trust Network Access。NIST SP 800-215 把零信任架构下的网络通信范式叫做 ZTNA：经客户端或浏览器、策略控制器和网关到达具体资源。微隔离和 SDP 是常见实现手段。它不是零信任架构本身 |
-| **[设备信任](/docs/core-capabilities/sso-single-sign-on/)** | 把设备是否受管、系统版本、补丁和越狱等状态当作访问条件。主体登录成功，所用设备仍要单独核对 |
+| **[设备信任](/docs/core-capabilities/device-trust/)** | 把设备是否受管、系统版本、补丁和越狱等状态当作访问条件。主体登录成功，所用设备仍要单独核对 |
 | **[纵深防御](/docs/fundamentals/iam-fundamentals/)** | 多层安全防御策略 |
 | **威胁建模** | 系统性地识别和评估安全威胁 |
 | **[CSRF](/docs/protocols/oauth2-attack-surface/)** | Cross-Site Request Forgery，跨站请求伪造 |

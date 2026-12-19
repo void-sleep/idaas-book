@@ -80,7 +80,7 @@ graph TD
     L --> O["PEP 执行<br/>策略执行点"]
 ```
 
-图里的评估维度只说明零信任决策会吃哪些输入。信号怎么组合成放行、拦截或加验，见[条件访问](/docs/advanced-topics/iam-conditional-access/)。设备信号从哪来、IAM 用什么，本页不展开。
+图里的评估维度只说明零信任决策会吃哪些输入。信号怎么组合成放行、拦截或加验，见[条件访问](/docs/advanced-topics/iam-conditional-access/)。设备信号从哪来、IAM 用什么，见 [设备身份与设备信任核对设备，不是人的登录](/docs/core-capabilities/device-trust/)。
 
 ## 零信任的核心技术支柱
 
@@ -191,7 +191,7 @@ Barclay Osborn、Justin McWilliams、Betsy Beyer 与 Max Saltonstall 在 2016 �
 
 请求先到面向互联网的 Access Proxy。2014 年论文写明：Google 的企业应用通过这个代理同时暴露给外部和内部客户端，并在客户端与应用之间强制加密。代理按应用配置，做访问控制检查，检查通过后再把请求交给后端。应用域名在公共 DNS 里用 CNAME 指向这个代理。Access Proxy 在访问路径上执行决策，对应本页前面的 PEP。
 
-代理里的 Access Control Engine 按每次请求做服务级授权。输入包括用户、用户所属组、设备证书、设备清单里的设备信息，以及推断出的用户和设备信任等级。任一检查失败就拒绝。用户身份来自用户库、组库和外部化的 SSO；SSO 校验主凭证和第二因素，签发短时令牌。设备要先出现在设备清单里，才能拿到设备证书；证书用来标识设备，本身不单独授予访问权。设备信号从哪来、IAM 用什么，本页不展开。
+代理里的 Access Control Engine 按每次请求做服务级授权。输入包括用户、用户所属组、设备证书、设备清单里的设备信息，以及推断出的用户和设备信任等级。任一检查失败就拒绝。用户身份来自用户库、组库和外部化的 SSO；SSO 校验主凭证和第二因素，签发短时令牌。设备要先出现在设备清单里，才能拿到设备证书；证书用来标识设备，本身不单独授予访问权。设备信号从哪来、IAM 用什么，见 [设备身份与设备信任核对设备，不是人的登录](/docs/core-capabilities/device-trust/)。
 
 Google 没有一次切完。2014 年论文写的迁移是分阶段的：应用先同时从特权网络和 VPN 可达，再让外部和非特权网络走 Access Proxy，最后特权网络也改走代理。能判断的是：先让应用经过执行点，再收缩 VPN。
 
@@ -259,7 +259,7 @@ graph LR
 
 登录和入口立住之后，再收短令牌有效期，并留下认证与访问审计。密钥、令牌、会话怎么防护，见[安全实践](/docs/advanced-topics/security-best-practices/)。
 
-登录、入口、短令牌和审计都立住之后，再把设备信号接进决策。按当前信号决定放行、拦截或加验，见[条件访问](/docs/advanced-topics/iam-conditional-access/)。设备信号从哪来，本页不展开。
+登录、入口、短令牌和审计都立住之后，再把设备信号接进决策。按当前信号决定放行、拦截或加验，见[条件访问](/docs/advanced-topics/iam-conditional-access/)。设备信号从哪来，见 [设备身份与设备信任核对设备，不是人的登录](/docs/core-capabilities/device-trust/)。
 
 人的访问路径能核对之后，再给工作负载签发身份，让服务间调用不再只看源 IP。见 [SPIFFE 给工作负载签发可验证身份](/docs/protocols/spiffe/) 和 [机器身份证明非人客户端是谁，不是人的登录](/docs/core-capabilities/machine-identity/)。
 
