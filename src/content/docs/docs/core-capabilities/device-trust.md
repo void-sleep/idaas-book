@@ -24,7 +24,7 @@ NIST 术语表把 non-person entity（NPE）写成：“An entity related to inf
 
 受管和未受管也是信号。NIST SP 800-207 写明：被发现已被破坏、有已知漏洞、或不受企业管理的资产，可以和处于最安全状态的企业资产区别对待，包括拒绝全部连接。个人持有的设备可以被允许访问部分资源，而不是全部。BeyondCorp 在 802.1x 上把未识别和未受管设备分到修复网或访客网。本页不写那套网络切换。
 
-MDM、企业移动管理（enterprise mobility management，EMM）和统一终端管理（unified endpoint management，UEM）是产出这些信号的一类系统，不是 IAM。NIST 术语表把 MDM 写成：“The administration of mobile devices such as smartphones, tablets, computers, laptops, and desktop computers.” 见 [mobile device management (MDM)](https://csrc.nist.gov/glossary/term/mobile_device_management)。SP 800-124r2 写明：“EMM, which is sometimes referred to as UEM (unified endpoint management), is a solution used to deploy, configure, and actively manage mobile devices in an enterprise environment.” 它可以按系统版本、是否越狱或 root、品牌型号或管理客户端版本，限制或阻止访问企业服务；也可以在设备处于不安全状态时主动拒绝访问企业数据。这些动作发生在设备管理侧。IAM 要用的，是它们报出来的状态。
+MDM、企业移动管理（enterprise mobility management，EMM）和统一终端管理（unified endpoint management，UEM）是产出这些信号的一类系统，不是 IAM。NIST 术语表把 MDM 写成：“The administration of mobile devices such as smartphones, tablets, computers, laptops, and desktop computers.” 见 [mobile device management (MDM)](https://csrc.nist.gov/glossary/term/mobile_device_management)。SP 800-124r2 写明：“EMM, which is sometimes referred to as UEM (unified endpoint management), is a solution used to deploy, configure, and actively manage mobile devices in an enterprise environment.” 它可以按系统版本、是否越狱或 root、品牌型号或管理客户端版本，限制或阻止访问企业服务。这些动作发生在设备管理侧。IAM 要用的，是它们报出来的状态。
 
 代理或网关也可以观察到设备。NIST SP 800-207 把 PEP 写成可以是客户端上的代理，也可以是资源前的网关。它们处在请求路径上，能把看到的设备材料交给决策侧。观察到了，不等于决策已经做完。网关怎么当 PEP，见零信任页。本页不写 ZTNA 和 VPN。
 
