@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-左侧导航按「基础 → 协议 → 能力 → 实践 → 高级」排列。术语见[术语表](/docs/glossary/)，落地笔记见[解决方案](/docs/solution-blogs/)。技术错误和过时内容见[勘误](/docs/errata/)。
+左侧导航按「基础 → 协议 → 能力 → 实践 → 高级」排列。术语见[术语表](/docs/glossary/)，落地笔记见[解决方案](/docs/solution-blogs/)。
 
 ## 适合谁读
 
@@ -44,7 +44,3 @@ sidebar:
 机器身份的能力边界见 [机器身份证明非人客户端是谁，不是人的登录](/docs/core-capabilities/machine-identity/)。客户端凭证、Keycloak 服务账号和 OpenBao 的密钥定位仍在后续页。
 
 要直接动手，先看 [Keycloak 的身份配置按 Realm 隔离，扩展走 SPI](/docs/implementation/keycloak-architecture/)，再按 [Keycloak 实战](/docs/keycloak/) 配置。
-
-## 本页停在哪
-
-本页只说明适合谁读、各部分写什么、按角色从哪开始。下一页读 [IDaaS 基础](/docs/fundamentals/)。

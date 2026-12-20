@@ -41,8 +41,6 @@ export default defineConfig({
       // Hugo's menu tree became `weight`-ordered sections; keep the reading order.
       sidebar: [
         { label: '阅读指南', collapsed: true, items: [{ slug: 'docs' }] },
-        { slug: 'docs/glossary', label: '术语表' },
-        { slug: 'docs/errata', label: '勘误' },
         { label: '基础', collapsed: true, items: [{ autogenerate: { directory: 'docs/fundamentals', collapsed: true } }] },
         { label: '协议与标准', collapsed: true, items: [{ autogenerate: { directory: 'docs/protocols', collapsed: true } }] },
         { label: '核心能力', collapsed: true, items: [{ autogenerate: { directory: 'docs/core-capabilities', collapsed: true } }] },
@@ -50,6 +48,7 @@ export default defineConfig({
         { label: 'Keycloak 实战', collapsed: true, items: [{ autogenerate: { directory: 'docs/keycloak', collapsed: true } }] },
         { label: '高级主题', collapsed: true, items: [{ autogenerate: { directory: 'docs/advanced-topics', collapsed: true } }] },
         { label: '解决方案', collapsed: true, items: [{ autogenerate: { directory: 'docs/solution-blogs', collapsed: true } }] },
+        { slug: 'docs/glossary', label: '术语表' },
       ],
       credits: false,
       social: [
