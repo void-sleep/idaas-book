@@ -40,7 +40,7 @@ curl -s http://localhost:8080/admin/realms/myrealm \
 
 已有用户的旧短密码仍能登录。策略只在设密或改密时校验。要让旧账号跟上新策略，给用户加 Required Action `Update Password`。细节和失败路径见 [Keycloak 密码策略只在改密时生效](/docs/keycloak/security-features/password-policies/)。
 
-LDAP / Active Directory 用户的密码在目录侧，Keycloak 密码策略管不到。见 [Keycloak LDAP / Active Directory 用户联邦 — 配置、同步与排错](/docs/solution-blogs/keycloak-ldap-ad-federation/)。
+LDAP / Active Directory 用户的密码在目录侧，Keycloak 密码策略管不到。见 [Keycloak 把 LDAP 和 AD 当用户联邦源](/docs/solution-blogs/keycloak-ldap-ad-federation/)。
 
 ## 暴力破解：锁定后正确密码也失败
 
@@ -69,4 +69,4 @@ Passkey / WebAuthn 不在默认浏览器流里打开。26.8.3 默认 **WebAuthn 
 
 本地 `start-dev` 用 HTTP 访问 `localhost` 不会报 `HTTPS required`。生产必须走 HTTPS。反代后出现 `HTTPS required` 或 `Invalid parameter: redirect_uri`，先看 [Keycloak HTTPS Required 错误与反向代理排错指南](/blog/keycloak-https-required/)，不要先改密码策略。
 
-Access Token 寿命、SSO Session、PKCE 和 redirect URI 白名单分别见对应页。会话字段互相夹住时，看 [IAM 会话超时排错：Keycloak SSO/Client Session 约束](/blog/keycloak-session-timeouts/)。
+Access Token 寿命、SSO Session、PKCE 和 redirect URI 白名单分别见对应页。会话字段互相夹住时，看 [Keycloak 会话超时：SSO 与 Client Session 约束](/blog/keycloak-session-timeouts/)。

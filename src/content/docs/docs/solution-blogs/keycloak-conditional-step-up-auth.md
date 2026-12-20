@@ -1,5 +1,5 @@
 ---
-title: "Keycloak 条件认证与 Step-Up 实战 — 按角色/IP/场景分级认证"
+title: "Keycloak 按角色和 IP 做 Step-Up"
 description: "Keycloak Authentication Flow 条件认证完整实战：基于角色、IP 地址、应用敏感度的分级 OTP/MFA 配置、Step-Up 认证流程、条件子流编排与排错"
 date: 2026-07-11T00:00:00+08:00
 lastmod: 2026-07-11T00:00:00+08:00

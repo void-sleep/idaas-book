@@ -1,6 +1,6 @@
 ---
-title: "IAM 网关认证：Envoy Gateway 原生 OIDC + Keycloak 落地与排错"
-description: "IAM 网关认证实战：用 Envoy Gateway SecurityPolicy 原生 OIDC 对接 Keycloak。含 redirectURL 与路由匹配约束、并发授权流导致 pkce_verification_failed 的根因、cookieDomain 与升级后强制重登的定位与回滚。"
+title: "Envoy Gateway 用原生 OIDC 接 Keycloak"
+description: "用 Envoy Gateway SecurityPolicy 的原生 OIDC 对接 Keycloak。写清 redirectURL、并发授权导致的 pkce_verification_failed，以及升级后强制重登和回滚。"
 date: 2026-09-14T21:00:00+08:00
 lastmod: 2026-09-14T21:00:00+08:00
 sidebar:

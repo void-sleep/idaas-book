@@ -1,6 +1,6 @@
 ---
-title: "Keycloak 社交登录配置：Google / GitHub / Apple / Microsoft 统一入口"
-description: "企业 IAM 社交身份提供商集成指南：在 Keycloak 中配置 Google、GitHub、Apple、Microsoft Entra ID 作为外部 IdP，实现用户一键登录。含回调地址、属性映射、JIT Provisioning 和常见错误排错方案。"
+title: "Keycloak 接 Google、GitHub、Apple、Microsoft"
+description: "在 Keycloak 里把 Google、GitHub、Apple、Microsoft 配成外部身份提供方。写清回调地址、属性映射、首次登录建号和常见错误。"
 date: 2026-07-12T00:00:00+08:00
 sidebar:
   order: 56

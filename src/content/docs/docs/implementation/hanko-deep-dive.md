@@ -2,7 +2,7 @@
 title: "Hanko 把 Passkey 登录做进应用，不是完整 IdP"
 description: "Hanko 是开源认证与用户管理系统，把 Passkey 登录和用户管理做进应用。SAML 企业登录里它当服务提供方，不当身份提供方。它干什么、不干什么，以及和 SuperTokens、Keycloak 的边界。"
 date: 2026-07-10T00:00:00+08:00
-lastmod: 2026-12-19T00:00:00+08:00
+lastmod: 2026-12-20T00:00:00+08:00
 sidebar:
   order: 53
 ---

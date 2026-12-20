@@ -50,9 +50,9 @@ RFC 9470 把这件事写成认证不足挑战：资源服务器发现当前访�
 
 ## 从这两条跟出来的失败
 
-上游盲信未签名身份头。oauth2-proxy 可以把邮箱、用户名、组写进 HTTP 头，方案笔记里常见的是 `X-Auth-Request-Email` 这类头。Pomerium 给上游的是可验签的 `X-Pomerium-Jwt-Assertion`；`X-Pomerium-Claim-Email` 这类未签名头，只在上游只接受网关流量、并且入口已清掉客户端同名头时才能用。应用若直接信未签名头，客户端或旁路流量可以自己声明身份。入口必须覆盖或清掉客户端同名头，后端也只应接受来自入口的流量。可复现的验签和头信任边界，见 [Pomerium Core 代理认证实战：Keycloak + JWT 验签保护内部应用](/docs/solution-blogs/pomerium-core-keycloak-proxy-auth/) 和 [IAM 网关：Keycloak + oauth2-proxy 集成指南](/docs/solution-blogs/keycloak-oauth2-proxy/)。
+上游盲信未签名身份头。oauth2-proxy 可以把邮箱、用户名、组写进 HTTP 头，方案笔记里常见的是 `X-Auth-Request-Email` 这类头。Pomerium 给上游的是可验签的 `X-Pomerium-Jwt-Assertion`；`X-Pomerium-Claim-Email` 这类未签名头，只在上游只接受网关流量、并且入口已清掉客户端同名头时才能用。应用若直接信未签名头，客户端或旁路流量可以自己声明身份。入口必须覆盖或清掉客户端同名头，后端也只应接受来自入口的流量。可复现的验签和头信任边界，见 [Pomerium Core 接 Keycloak 后仍要验签 JWT](/docs/solution-blogs/pomerium-core-keycloak-proxy-auth/) 和 [IAM 网关：Keycloak + oauth2-proxy 集成指南](/docs/solution-blogs/keycloak-oauth2-proxy/)。
 
-网关会话还在，令牌或会话已吊销，应用没有再核。网关 Cookie 未过期，只说明入口还认这份会话。IdP 侧的会话或访问令牌可能已经被吊销。应用若只看网关放行，不再核对令牌或会话是否仍有效，吊销就停在入口之外。会话和令牌怎么刷新、吊销，见 [IAM 会话管理与 Token 生命周期 — SSO 会话、Token 刷新与吊销机制](/docs/advanced-topics/iam-session-management/)。零信任页也写过：本地校验 JWT 签名，不等于每次请求都向 IAM 重新询问。
+网关会话还在，令牌或会话已吊销，应用没有再核。网关 Cookie 未过期，只说明入口还认这份会话。IdP 侧的会话或访问令牌可能已经被吊销。应用若只看网关放行，不再核对令牌或会话是否仍有效，吊销就停在入口之外。会话和令牌怎么刷新、吊销，见 [会话和 Token 从签发管到吊销](/docs/advanced-topics/iam-session-management/)。零信任页也写过：本地校验 JWT 签名，不等于每次请求都向 IAM 重新询问。
 
 路由策略允许路径，应用策略仍应拒绝动作。网关可以按路径、域名或组放行。应用里的动作可能更细：同一路径上的读和写、普通查询和导出、业务接口和管理接口。路由允许进 `/admin/`，不等于这个主体可以改权限或删数据。
 
@@ -71,4 +71,4 @@ IdP 登录成功，设备或 Step-Up 要求从未评估。人在 IdP 登录成�
 
 ## 下一步读哪
 
-入口网关干什么、不干什么，见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/) 和 [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/)。零信任架构以及 PE、PA、PEP 的位置，见 [零信任 IAM 架构 — 身份驱动的持续安全验证体系](/docs/advanced-topics/zero-trust-identity/)。按当前信号决定放行、拦截或加验，见 [IAM 条件访问与自适应认证策略设计 — 从策略模型到落地实践](/docs/advanced-topics/iam-conditional-access/)。可复现的对接和上游验签，见 [Pomerium Core 代理认证实战：Keycloak + JWT 验签保护内部应用](/docs/solution-blogs/pomerium-core-keycloak-proxy-auth/) 和 [IAM 网关：Keycloak + oauth2-proxy 集成指南](/docs/solution-blogs/keycloak-oauth2-proxy/)。
+入口网关干什么、不干什么，见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/) 和 [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/)。零信任架构以及 PE、PA、PEP 的位置，见 [零信任 IAM 架构 — 身份驱动的持续安全验证体系](/docs/advanced-topics/zero-trust-identity/)。按当前信号决定放行、拦截或加验，见 [IAM 条件访问与自适应认证策略设计 — 从策略模型到落地实践](/docs/advanced-topics/iam-conditional-access/)。可复现的对接和上游验签，见 [Pomerium Core 接 Keycloak 后仍要验签 JWT](/docs/solution-blogs/pomerium-core-keycloak-proxy-auth/) 和 [IAM 网关：Keycloak + oauth2-proxy 集成指南](/docs/solution-blogs/keycloak-oauth2-proxy/)。

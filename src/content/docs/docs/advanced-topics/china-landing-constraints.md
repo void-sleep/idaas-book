@@ -8,7 +8,7 @@ sidebar:
 
 中国落地身份系统时，等保、信创、企业微信 / 飞书 / 钉钉要分开核对。等保是对信息系统的分级安全要求，不是某个 IAM 产品的功能开关。信创是信息技术应用创新，约束运行栈落在哪一套芯片和基础软件上。企业微信、飞书、钉钉是工作入口和上游身份源，不替代企业身份提供方（Identity Provider，IdP）。三项互相独立：过了其中一项，其余两项仍要单独看。
 
-市场怎么按托管和自建分开，见 [IDaaS 市场先分成托管服务与开源自建](/docs/implementation/other-idaas-solutions/)。等保里身份鉴别、访问控制和审计的逐条对照，见 [IAM 安全合规与等保 2.0 要求 Checklist — 身份认证、访问控制与审计落地指南](/docs/advanced-topics/iam-compliance-dengbao/)。审计日志设计见 [IDaaS 审计与合规 — 等保、ISO 27001 与异常检测实践](/docs/core-capabilities/audit-and-compliance/)。Keycloak 对接三家工作入口的回调、属性映射和失败路径，见 [Keycloak 集成企业微信 / 飞书 / 钉钉 — IAM 统一身份认证方案](/docs/solution-blogs/keycloak-wecom-feishu-dingtalk/)。
+市场怎么按托管和自建分开，见 [IDaaS 市场先分成托管服务与开源自建](/docs/implementation/other-idaas-solutions/)。等保里身份鉴别、访问控制和审计的逐条对照，见 [等保 2.0 对身份认证、访问控制和审计的要求](/docs/advanced-topics/iam-compliance-dengbao/)。审计日志设计见 [IDaaS 审计与合规 — 等保、ISO 27001 与异常检测实践](/docs/core-capabilities/audit-and-compliance/)。Keycloak 对接三家工作入口的回调、属性映射和失败路径，见 [Keycloak 集成企业微信 / 飞书 / 钉钉 — IAM 统一身份认证方案](/docs/solution-blogs/keycloak-wecom-feishu-dingtalk/)。
 
 ## 等保约束的是系统，不是产品功能
 

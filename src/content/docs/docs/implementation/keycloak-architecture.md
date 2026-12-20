@@ -2,7 +2,7 @@
 title: "Keycloak 的身份配置按 Realm 隔离，扩展走 SPI"
 description: "Keycloak 把身份配置放进相互隔离的 Realm，请求经认证流、SPI 和 Infinispan 缓存落到数据库。集群靠共享库和分布式会话协作。运行时结构包括请求路径、Realm、认证流、SPI 和缓存。"
 date: 2024-04-01T00:00:00+08:00
-lastmod: 2026-12-19T00:00:00+08:00
+lastmod: 2026-12-20T00:00:00+08:00
 sidebar:
   order: 41
 ---

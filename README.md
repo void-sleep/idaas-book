@@ -32,7 +32,7 @@
 
 ## 贡献指南
 
-欢迎指出技术错误、过时内容，或补充可复现的落地笔记。
+欢迎指出技术错误、过时内容，或补充可复现的落地笔记。写法见 [CONTRIBUTING.md](./CONTRIBUTING.md)。
 
 [Issue](https://github.com/void-sleep/idaas-book/issues) · [Pull Request](https://github.com/void-sleep/idaas-book/pulls)
 

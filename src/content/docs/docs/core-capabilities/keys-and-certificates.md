@@ -8,7 +8,7 @@ sidebar:
 
 密钥和证书在身份系统里做三件不同的事。签名密钥让身份提供方（Identity Provider，IdP）或授权服务器证明一张令牌或一份断言来自它。TLS 证书认证对端服务器；双向 TLS（mutual TLS，mTLS）还可以认证客户端。加密密钥保护数据或令牌的内容。这三件事都不等于用户已经登录，也不等于某个进程已经有了机器身份。
 
-令牌怎么签、`kid` 怎么对上公钥，见 [JWT 深入解读 — 结构、声明、验证与安全最佳实践](/docs/protocols/jwt-deep-dive/)。工作负载怎么出示 SVID 证书，见 [SPIFFE 给工作负载签发可验证身份](/docs/protocols/spiffe/)。密钥引擎产品定位见 [OpenBao 管机器密钥，不是给人登录的身份提供方](/docs/implementation/openbao-deep-dive/)。非人客户端怎么证明自己是谁，见 [机器身份证明非人客户端是谁，不是人的登录](/docs/core-capabilities/machine-identity/)。令牌绑到持有证明，见 [OAuth 2.0 DPoP 深度解析 — Sender-Constrained Token 的原理与实战](/docs/protocols/oauth2-dpop/)。
+令牌怎么签、`kid` 怎么对上公钥，见 [JWT 深入解读 — 结构、声明、验证与安全最佳实践](/docs/protocols/jwt-deep-dive/)。工作负载怎么出示 SVID 证书，见 [SPIFFE 给工作负载签发可验证身份](/docs/protocols/spiffe/)。密钥引擎产品定位见 [OpenBao 管机器密钥，不是给人登录的身份提供方](/docs/implementation/openbao-deep-dive/) 和 [Vault 管机器密钥，当前许可证是 BSL](/docs/implementation/vault-deep-dive/)。在线 CA 见 [step-ca 签发短期证书，不是给人登录的 IdP](/docs/implementation/step-ca-deep-dive/)。非人客户端怎么证明自己是谁，见 [机器身份证明非人客户端是谁，不是人的登录](/docs/core-capabilities/machine-identity/)。令牌绑到持有证明，见 [DPoP 把令牌绑到持有证明](/docs/protocols/oauth2-dpop/)。
 
 ## 签名密钥证明令牌或断言来自签发方
 

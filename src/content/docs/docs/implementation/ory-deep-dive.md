@@ -2,7 +2,7 @@
 title: "Ory 按组件拼认证与授权，不是开箱即用 IAM"
 description: "Ory 是可自建的开源身份组件栈：Hydra 管 OAuth 与 OIDC，Kratos 管身份，Keto 管权限，Oathkeeper 管入口。这套栈干什么、不干什么，以及和 Keycloak 的边界。"
 date: 2026-07-09T00:00:00+08:00
-lastmod: 2026-12-19T00:00:00+08:00
+lastmod: 2026-12-20T00:00:00+08:00
 sidebar:
   order: 52
 ---
@@ -21,15 +21,19 @@ Hydra、Kratos、Keto、Oathkeeper 的仓库 LICENSE 都是 Apache License 2.0�
 
 ## 各组件各干什么
 
-Hydra、Kratos、Keto、Oathkeeper 没有单独专页。下面只写各自的职责，配置和接口以官方文档为准。
+Hydra、Kratos、Keto、Oathkeeper 没有单独专页。下面按五个问题写各自的职责：干什么、不干什么、和相邻软件差在哪、何时用、从哪读下去。配置和接口以官方文档为准。
 
-**Hydra** 是 OpenID Certified 的 OAuth 2.0 服务器和 OIDC 提供方，负责单点登录、API 访问授权、令牌签发和委托。它不存用户库，登录和同意由你自己的应用完成。见 [Ory Hydra](https://www.ory.com/docs/oss/hydra)、[login and consent](https://www.ory.com/docs/oauth2-oidc/custom-login-consent/flow) 和 [ory/hydra](https://github.com/ory/hydra)。
+**Hydra** 是 OpenID Certified 的 OAuth 2.0 服务器和 OIDC 提供方，负责单点登录、API 访问授权、令牌签发和委托。官方写明它可以接已有用户管理系统，不强迫你用某一套用户库。见 [Introduction to Ory Hydra](https://www.ory.com/docs/oss/hydra)、[login and consent](https://www.ory.com/docs/oauth2-oidc/custom-login-consent/flow) 和 [ory/hydra](https://github.com/ory/hydra)。它不存用户库，登录和同意由你自己的应用完成。它不是 SAML 身份提供方。已有用户系统、只需要一台 OAuth 2.0 / OIDC 服务器时，评估 Hydra。需要自带登录页和用户库时，先看 Keycloak。只需要把上游身份转成 OIDC 时，先看 Dex。
 
-**Kratos** 管身份、凭据和会话，并提供注册、登录、恢复、验证、资料和多因素认证这些自助流程。官方文档写明它不带 HTML 渲染引擎，登录界面由你自己做，或者走 Ory Network 的 Account Experience。凭据可以是密码、Passkey、验证码或社交登录。见 [Ory Kratos](https://www.ory.com/docs/oss/kratos/intro)、[Credentials](https://www.ory.com/docs/kratos/concepts/credentials) 和 [ory/kratos](https://github.com/ory/kratos)。
+**Kratos** 管身份、凭据和会话，并提供注册、登录、恢复、验证、资料和多因素认证这些自助流程。官方文档写明它不带 HTML 渲染引擎，登录界面由你自己做，或者走 Ory Network 的 Account Experience。凭据可以是密码、Passkey、验证码或社交登录。自托管时唯一外部依赖是关系库，支持 SQLite、PostgreSQL、MySQL、CockroachDB。见 [Introduction to Ory Kratos](https://www.ory.com/docs/oss/kratos/intro)、[Credentials](https://www.ory.com/docs/kratos/concepts/credentials) 和 [ory/kratos](https://github.com/ory/kratos)。Kratos 不是企业目录，也不对外当完整 IdP 给许多应用签发 SAML 断言。要把注册、登录、会话做成 API、并且愿意自己做登录界面时，评估 Kratos。需要管理台和登录页时，先看 Keycloak。
 
-**Keto** 按 Google Zanzibar 模型做基于关系的授权，用来回答细粒度权限。它是权限服务，不负责登录。见 [Ory Keto](https://www.ory.com/docs/oss/keto) 和 [ory/keto](https://github.com/ory/keto)。关系授权的模型见 [IAM RBAC、ABAC、ReBAC 授权模型对比与选型指南](/docs/advanced-topics/authorization-models/)。
+**Keto** 按 Google Zanzibar 模型做基于关系的授权，用来回答细粒度权限。官方把它写成权限系统，可用 Ory Permission Language 写 RBAC、ABAC 以及更细的模型。见 [Introduction to Ory Keto](https://www.ory.com/docs/oss/keto) 和 [ory/keto](https://github.com/ory/keto)。它是权限服务，不负责登录。关系授权的模型见 [IAM RBAC、ABAC、ReBAC 授权模型对比与选型指南](/docs/advanced-topics/authorization-models/)。和 [OpenFGA](/docs/implementation/openfga-deep-dive/)、[SpiceDB](/docs/implementation/spicedb-deep-dive/) 比，三者都按关系回答权限。Keto 是 Ory 栈里的组件。权限要按对象关系推导，并且你已经在用 Ory 栈时，评估 Keto。只要一台独立授权服务时，看 OpenFGA 或 SpiceDB。
 
-**Oathkeeper** 在网络入口按身份和策略控制访问：可以当反向代理，也可以给已有 API 网关当决策点。它可以单独用，也可以和 Hydra、Keto 或 Keycloak 一起用。见 [Ory Oathkeeper](https://www.ory.com/docs/oss/oathkeeper) 和 [ory/oathkeeper](https://github.com/ory/oathkeeper)。
+**Oathkeeper** 在网络入口按身份和策略控制访问。官方把它写成可以当策略执行点：作为上游 API 或网站前面的反向代理，拒绝未授权请求，放行已授权请求。若你已经有 Kong、Nginx、Envoy 这类网关，Oathkeeper 也可以接进去，当决策点。见 [Introduction to Ory Oathkeeper](https://www.ory.com/docs/oss/oathkeeper) 和 [ory/oathkeeper](https://github.com/ory/oathkeeper)。
+
+Oathkeeper 不依赖其他服务，也不需要数据库。配置可用 YAML、JSON 或环境变量。`oathkeeper serve` 开两个端口：一个做反向代理，一个做 Access Control Decision API。决策分四步：匹配访问规则、认证、授权、改写请求。认证可以核对 Bearer Token、Basic 或 Cookie。授权可以问这个用户有没有某项权限。改写可以把用户标识写进请求头，或签发一枚 JWT 给上游。见同一介绍页。它可以单独用，也可以和 Hydra、Keto 或 Keycloak 一起用。
+
+Oathkeeper 不是身份提供方。它不存用户，不签发登录令牌。应用已经会讲 OIDC 时，不必为了登录再套一层代理。网关放行不等于授权，失败路径见 [网关放行不等于授权，也不等于 Step-Up 已完成](/docs/advanced-topics/gateway-pep-failure-paths/)。和 [oauth2-proxy](/docs/implementation/oauth2-proxy-deep-dive/)、[Authelia](/docs/implementation/authelia-deep-dive/)、[Pomerium](/docs/implementation/pomerium-deep-dive/) 比，这些都站在入口拦请求。Oathkeeper 是 Ory 栈里的代理，不是整套栈。栈页已经能分清它干什么、不干什么，本书不另开 Oathkeeper 专页。
 
 官方 Open Source 清单里还有 Polis：把企业 SAML / OIDC 身份提供方接成单点登录。见 [Ory Polis](https://www.ory.com/docs/oss/polis)。本书当前栈页只展开 Hydra、Kratos、Keto、Oathkeeper。
 

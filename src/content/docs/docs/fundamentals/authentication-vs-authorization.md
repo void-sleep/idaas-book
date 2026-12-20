@@ -1,7 +1,8 @@
 ---
-title: "IAM 认证与授权深度辨析 — AuthN vs AuthZ 的核心区别与设计原则"
+title: "认证回答是谁，授权回答能做什么"
 description: "IAM 认证与授权完整对比：认证方式分类、授权模型（RBAC/ABAC/ReBAC）、两者核心区别、常见反模式与实践要点"
 date: 2024-01-03T00:00:00+08:00
+lastmod: 2026-12-20T00:00:00+08:00
 sidebar:
   order: 14
 ---

@@ -2,6 +2,7 @@
 title: "SPIFFE 给工作负载签发可验证身份"
 description: "SPIFFE 如何给工作负载签发 SPIFFE ID 和 SVID，以及 Workload API 如何取回身份。人的登录和授权决策不在这份规范里。"
 date: 2026-12-19T00:00:00+08:00
+lastmod: 2026-12-20T00:00:00+08:00
 sidebar:
   order: 30
 ---
@@ -10,7 +11,7 @@ SPIFFE（Secure Production Identity Framework for Everyone）给工作负载签�
 
 微服务、容器编排和云环境里，IP 地址和网络位置变化很快。SPIFFE 总览写明：只允许特定 IP 之间通信的网络策略，在这种复杂度下难以扩展；组织需要一套面向工作负载的一等身份框架。零信任把身份当成访问决策的输入，见 [零信任 IAM 架构](/docs/advanced-topics/zero-trust-identity/)。SPIFFE 覆盖其中的工作负载身份。零信任架构本身仍由那一章展开。
 
-常见实现是 [SPIRE](https://spiffe.io/docs/latest/spire-about/)。可复现的 SPIRE 签发与 mTLS 验证、回滚见 [SPIRE 签发 SVID 后，mTLS 仍要核对 SPIFFE ID](/docs/solution-blogs/spire-mtls-svid/)。
+常见实现是 SPIRE。它干什么、不干什么，见 [SPIRE 给已证明的工作负载签发 SVID](/docs/implementation/spire-deep-dive/)。可复现的 SPIRE 签发与 mTLS 验证、回滚见 [SPIRE 签发 SVID 后，mTLS 仍要核对 SPIFFE ID](/docs/solution-blogs/spire-mtls-svid/)。
 
 ## SPIFFE 解决什么
 

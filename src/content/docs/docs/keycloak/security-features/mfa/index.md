@@ -39,7 +39,7 @@ OTP 是 One-Time Password。TOTP 按时间窗口计算，见 [RFC 6238](https://
 
 用 FreeOTP 或 Google Authenticator 扫描二维码，输入当前一次性验证码。注册成功后，下次登录在密码之后还要输动态口令。手机丢了，在管理控制台或账户控制台删掉这条 OTP 凭证；如果仍要强制重新注册，再加一次 **Configure OTP**。
 
-只给一个用户加 **Configure OTP**，其他没有 OTP 的用户仍然只用密码登录。要让某些角色或来源地址必须走第二因素，去改认证流，不要以为默认条件子流已经做到。按角色或 IP 分级见 [Keycloak 条件认证与 Step-Up 实战 — 按角色/IP/场景分级认证](/docs/solution-blogs/keycloak-conditional-step-up-auth/)。
+只给一个用户加 **Configure OTP**，其他没有 OTP 的用户仍然只用密码登录。要让某些角色或来源地址必须走第二因素，去改认证流，不要以为默认条件子流已经做到。按角色或 IP 分级见 [Keycloak 按角色和 IP 做 Step-Up](/docs/solution-blogs/keycloak-conditional-step-up-auth/)。
 
 ## 失败时怎么判断
 

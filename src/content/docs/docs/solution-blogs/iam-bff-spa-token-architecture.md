@@ -1,6 +1,6 @@
 ---
 title: "IAM BFF 模式与 SPA Token 安全：架构选择与并发刷新排错"
-description: "IAM BFF 模式落地实战：按 RFC 10017 区分 BFF / Token-Mediating Backend / 浏览器 OAuth 客户端，给出 Cookie 与 CSRF 硬性要求、Keycloak 侧最小配置、单飞刷新实现，以及并发刷新 invalid_grant 与会话被永久撤销的定位和回滚。"
+description: "按 RFC 10017 区分 BFF、Token-Mediating Backend 和浏览器 OAuth 客户端。写清 Cookie、CSRF、Keycloak 最小配置，以及并发刷新 invalid_grant 的定位和回滚。"
 date: 2026-09-13T00:00:00+08:00
 lastmod: 2026-09-13T22:00:00+08:00
 sidebar:

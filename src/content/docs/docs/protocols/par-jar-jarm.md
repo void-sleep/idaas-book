@@ -2,6 +2,7 @@
 title: "PAR 改授权请求投递，JAR 签请求，JARM 封装响应"
 description: "PAR 改变授权请求怎么送达，JAR 把请求参数放进签名并可加密的 Request Object，JARM 把授权响应参数装进 JWT。三者各自改什么、不改什么。"
 date: 2026-12-19T00:00:00+08:00
+lastmod: 2026-12-20T00:00:00+08:00
 sidebar:
   order: 33
 ---

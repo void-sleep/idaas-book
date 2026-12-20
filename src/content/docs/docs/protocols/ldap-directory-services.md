@@ -1,7 +1,8 @@
 ---
-title: "LDAP 与目录服务 — IAM 身份源集成、Active Directory 对接与目录同步"
+title: "LDAP 用 Bind 访问目录，Kerberos 另算"
 description: "LDAP 如何访问目录、IAM 如何把 AD 当身份源，并划清 LDAP 与 Kerberos。LDAP 用 Bind 和 Search 访问目录；Windows 域登录走 Kerberos 票据，不是同一份协议。"
 date: 2024-02-04T00:00:00+08:00
+lastmod: 2026-12-20T00:00:00+08:00
 sidebar:
   order: 28
 ---
@@ -161,7 +162,7 @@ ldapsearch -H ldaps://dc.example.com \
 
 ### OpenLDAP
 
-最广泛使用的开源 LDAP 服务器。
+OpenLDAP 是开源 LDAP 实现。它干什么、不干什么，见 [OpenLDAP 用 slapd 存目录，本身不是身份服务器](/docs/implementation/openldap-deep-dive/)。
 
 ```bash
 # 安装

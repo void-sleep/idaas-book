@@ -18,11 +18,11 @@ RFC 8705 把 mutual TLS 写成：“in addition to the normal TLS server authent
 
 RFC 5280 第 3.1 节写明：公钥证书是“data structures that bind public key values to subjects”。绑定由受信任的 CA 对证书签名来断言。见 [RFC 5280](https://www.rfc-editor.org/rfc/rfc5280)。对端核对证书链之后，知道的是：这把公钥被绑到某个主体上，并且对面能证明自己持有对应私钥。
 
-握手建立的共享密钥用来保护应用层流量。RFC 8446 把保密性写成通道建立后的数据只对端点可见。加密让旁路读不到内容。认证回答对端是谁。授权回答这次调用能不能做。认证与授权的分界见 [IAM 认证与授权深度辨析 — AuthN vs AuthZ 的核心区别与设计原则](/docs/fundamentals/authentication-vs-authorization/)。
+握手建立的共享密钥用来保护应用层流量。RFC 8446 把保密性写成通道建立后的数据只对端点可见。加密让旁路读不到内容。认证回答对端是谁。授权回答这次调用能不能做。认证与授权的分界见 [认证回答是谁，授权回答能做什么](/docs/fundamentals/authentication-vs-authorization/)。
 
 NIST SP 800-207 写明：“Authentication and authorization (both subject and device) are discrete functions performed before a session to an enterprise resource is established.” 同一出版物还写明，零信任不按物理位置或网络位置给出隐式信任。见 [NIST SP 800-207](https://doi.org/10.6028/NIST.SP.800-207)。服务间调用若只看源 IP，或只看通道已经加密，这次调用是否该被允许，仍没有决定。
 
-RFC 8705 还定义了把 OAuth 访问令牌绑到客户端证书上。同一规范写明，证书绑定令牌和 mTLS 客户端认证“don't necessarily need to be deployed or used together”。令牌怎么绑到持有证明，见 [OAuth 2.0 DPoP 深度解析 — Sender-Constrained Token 的原理与实战](/docs/protocols/oauth2-dpop/)。服务间 mTLS 不是 OAuth 令牌绑定。
+RFC 8705 还定义了把 OAuth 访问令牌绑到客户端证书上。同一规范写明，证书绑定令牌和 mTLS 客户端认证“don't necessarily need to be deployed or used together”。令牌怎么绑到持有证明，见 [DPoP 把令牌绑到持有证明](/docs/protocols/oauth2-dpop/)。服务间 mTLS 不是 OAuth 令牌绑定。
 
 ## 工作负载身份回答哪个进程在调用
 

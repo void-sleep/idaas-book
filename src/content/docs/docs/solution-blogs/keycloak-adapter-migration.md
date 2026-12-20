@@ -35,7 +35,7 @@ sidebar:
 | `keycloak-admin-client` | 不属于应用保护 Adapter，是 Admin REST API 客户端；按独立客户端库的版本策略维护 |
 | `keycloak-js` 等浏览器端组件 | 不要套用服务端 Adapter 的结论；按当前 Keycloak 文档、浏览器安全模型和依赖版本单独评估 |
 
-**本书建议**：新建服务端应用时直接使用框架的标准 OIDC 客户端；已有应用先盘点组件、协议流程和回滚路径，再分批迁移。Keycloak 当前升级指南仍单列了 JavaScript 与 Node.js Adapter 的升级说明，因此不能用“所有 Adapter 已彻底移除”作为事实判断。参考 [Securing Applications Guide](https://www.keycloak.org/docs/latest/securing_apps/) 与 [Upgrading Guide](https://www.keycloak.org/docs/latest/upgrading/index.html)。
+**本书建议**：新建服务端应用时直接使用框架的标准 OIDC 客户端；已有应用先盘点组件、协议流程和回滚路径，再分批迁移。Keycloak 当前升级指南仍单列了 JavaScript 与 Node.js Adapter 的升级说明，因此不能用“所有 Adapter 已彻底移除”作为事实判断。参考 [Securing Applications Guide](https://www.keycloak.org/securing-apps/overview) 与 [Upgrading Guide](https://www.keycloak.org/docs/latest/upgrading/index.html)。
 
 > **版本边界**：上面的判断针对 Keycloak 26.7.x 文档。升级前应以目标版本的官方文档和 release notes 为准；不要因为服务端迁移目标是标准 OIDC，就跳过 `keycloak-js`、Admin Client 或自定义 SPI 的兼容性检查。
 
@@ -356,10 +356,10 @@ curl -s https://kc.example.com/realms/myrealm/.well-known/openid-configuration |
 
 ## 相关资源
 
-- [Keycloak Securing Applications Guide](https://www.keycloak.org/docs/latest/securing_apps/) — 官方应用安全指南，包含标准 OIDC 库推荐
+- [Keycloak Securing Applications Guide](https://www.keycloak.org/securing-apps/overview) — 官方应用安全指南，包含标准 OIDC 库推荐
 - [Spring Security OAuth2 Client](https://docs.spring.io/spring-security/reference/servlet/oauth2/client/index.html) — Spring Security 的 OAuth2 客户端文档
 - [openid-client (Node.js)](https://github.com/panva/node-openid-client) — Node.js 生态使用广泛的 OIDC 依赖方库
-- [Authlib (Python)](https://docs.authlib.org/en/latest/client/frameworks.html) — Python Flask/Django 的 OAuth/OIDC 客户端库
+- [Authlib OAuth Client](https://docs.authlib.org/en/latest/oauth2/client/index.html) — Python Flask/Django 的 OAuth/OIDC 客户端库
 - [Keycloak 入门指南](/docs/keycloak/getting-started/) — 如果还没开始用 Keycloak，从这里起步
 - [OAuth 2.0 授权码与 PKCE 流程](/docs/protocols/oauth2-authorization-code-pkce/) — 理解迁移后的底层安全机制
 - [域名重定向循环排错](/blog/keycloak-redirect-loop-troubleshooting/) — 迁移后如果遇到重定向问题，这里找答案

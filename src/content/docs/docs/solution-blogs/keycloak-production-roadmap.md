@@ -226,7 +226,7 @@ Keycloak 的分布式缓存由 Infinispan 驱动，三种缓存类型：
 
 1. 在 Keycloak 中启用 metrics 端点：`kc.sh start --metrics-enabled=true`
 2. 配置 Prometheus ServiceMonitor 抓取 `/metrics`
-3. 导入 Grafana Dashboard（[21997](https://grafana.com/grafana/dashboards/21997-keycloak-metrics/)）
+3. 导入 Grafana Dashboard（[21997](https://grafana.com/grafana/dashboards/21997)）
 
 > 📖 完整监控配置：[Keycloak 用 Prometheus 指标做启用、采集与告警](/docs/solution-blogs/keycloak-prometheus-metrics/)
 
@@ -354,6 +354,10 @@ IdP 是整个 IAM 体系的安全基石，被攻破 = 所有应用失守。
 如果你还在用 WildFly 版，建议参考[迁移指南](/docs/solution-blogs/keycloak-adapter-migration/)升级到 Quarkus 发行版后再按下面的部署顺序做。
 
 ---
+
+## 回滚
+
+路线图里每一步都先留回退点：数据库变更前做快照，反向代理和 hostname 改之前保存旧配置，集群扩容前保留单节点可运行的部署。某一步失败时，只退回这一步，不要同时改数据库、代理和缓存。回滚后先看 `/health/ready`，再走一遍登录和 token 刷新。各步的具体回滚命令见对应方案页，例如 [PostgreSQL](/docs/solution-blogs/keycloak-postgresql-config/)、[Hostname v2](/docs/solution-blogs/keycloak-hostname-v2-config/) 和 [高可用](/docs/solution-blogs/keycloak-ha-dr/)。
 
 ## 小结
 

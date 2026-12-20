@@ -2,6 +2,7 @@
 title: "IAM 是能力范畴，IDaaS 是交付形态"
 description: "IAM 和 IDaaS 到底有什么区别？从部署模式、成本结构、演进路径到选型决策，一篇覆盖 IAM vs IDaaS 的核心差异和实战选型。含对比表格、FAQ 和适用场景分析。"
 date: 2026-07-12T00:00:00+08:00
+lastmod: 2026-12-20T00:00:00+08:00
 sidebar:
   order: 12
 ---

@@ -2,6 +2,7 @@
 title: "OAuth 2.0 攻击面与防护 — IAM 安全威胁分析与防御指南"
 description: "IAM OAuth 2.0 五大攻击面完整分析：Redirect URI 劫持、CSRF/State 伪造、授权码拦截、Mix-Up 攻击与 Token 泄露。附 IAM 安全防御措施、Mermaid 图解与生产检查清单"
 date: 2026-07-08T00:00:00+08:00
+lastmod: 2026-12-20T00:00:00+08:00
 sidebar:
   order: 23
 ---

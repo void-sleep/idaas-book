@@ -1,5 +1,5 @@
 ---
-title: "OAuth 2.0 设备授权流程（Device Authorization Grant）IAM 实战指南"
+title: "OAuth 设备授权码给输入受限的设备用"
 description: "IAM 设备授权流程 RFC 8628 全解析：Device Code Grant 原理、Keycloak 配置、CLI 工具集成、Mermaid 时序图、常见错误排错与安全考量"
 date: 2026-07-13T00:00:00+08:00
 sidebar:
@@ -319,7 +319,7 @@ RFC 8628 Section 5.4 专门讨论了远程钓鱼：攻击者自己发起 Device 
 - 增加了不必要的轮询延迟
 - 用户体验差——SPA 明明就在同一个浏览器里，为什么要用手机？
 
-有人用 Device Flow 做 SPA 的"扫码登录"——但这种场景用 [FIDO2 Cross-Device Authentication](https://developers.google.com/identity/fido2) 或 OIDC 的 CIBA（Client Initiated Backchannel Authentication）更合适。
+有人用 Device Flow 做 SPA 的"扫码登录"——但这种场景用 [Passkey 跨设备登录](https://developers.google.com/identity/passkeys/use-cases) 或 OIDC 的 CIBA（Client Initiated Backchannel Authentication）更合适。
 
 ### Q3: Keycloak 的 Device Flow 对 Public Client 有什么特殊要求？
 
@@ -366,6 +366,6 @@ Refresh Token 是长期凭证，需要安全存储。对于 CLI 工具，推荐�
 - [RFC 8628: OAuth 2.0 Device Authorization Grant](https://datatracker.ietf.org/doc/html/rfc8628)
 - [OAuth 2.1 Authorization Framework (draft-ietf-oauth-v2-1-13)](https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/) — 确认 Device Flow 在 OAuth 2.1 中保留
 - [Keycloak Server Administration Guide: OIDC Clients](https://www.keycloak.org/docs/latest/server_admin/#_oidc_clients)
-- [Keycloak Device Authorization Endpoint 源码](https://github.com/keycloak/keycloak/blob/main/services/src/main/java/org/keycloak/protocol/oidc/endpoints/DeviceAuthorizationEndpoint.java)
+- [Keycloak DeviceEndpoint 源码](https://github.com/keycloak/keycloak/blob/main/services/src/main/java/org/keycloak/protocol/oidc/grants/device/endpoints/DeviceEndpoint.java)
 - [AWS CLI SSO 实现（基于 Device Authorization Grant）](https://docs.aws.amazon.com/cli/latest/userguide/sso-configure-token.html)
 - [GitHub CLI OAuth Device Flow 实现](https://docs.github.com/en/developers/apps/building-oauth-apps/authorizing-oauth-apps#device-flow)

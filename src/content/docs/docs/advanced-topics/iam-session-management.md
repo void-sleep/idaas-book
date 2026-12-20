@@ -1,5 +1,5 @@
 ---
-title: "IAM 会话管理与 Token 生命周期 — SSO 会话、Token 刷新与吊销机制"
+title: "会话和 Token 从签发管到吊销"
 description: "IAM 会话管理全解析：OAuth Token 生命周期、SSO 会话架构、刷新与吊销机制、Keycloak Session 配置，附 Mermaid 流程图与 FAQ。"
 date: 2026-07-10T00:00:00+08:00
 sidebar:
@@ -132,7 +132,7 @@ Keycloak 的会话超时分散在两个 Tab：**Realm Settings → Sessions** �
 
 `SSO Session Idle` 是用户无操作后的空闲超时，`SSO Session Max` 是绝对超时——无论用户是否活跃，到达时间后必须重新认证。
 
-客户端会话是用户会话的子会话，它的到期时刻还要与用户会话到期时刻取最小值，因此**把 Client Session Max 调得比 SSO Session Max 更大不会延长 Refresh Token 的有效期**；26.5 起这种越界配置会在保存时被直接拒绝。各字段的取值优先级、校验报错文本与 `kcadm` 配置示例见 [IAM 会话超时排错：Keycloak SSO Session 与 Client Session 约束](/blog/keycloak-session-timeouts/)。
+客户端会话是用户会话的子会话，它的到期时刻还要与用户会话到期时刻取最小值，因此**把 Client Session Max 调得比 SSO Session Max 更大不会延长 Refresh Token 的有效期**；26.5 起这种越界配置会在保存时被直接拒绝。各字段的取值优先级、校验报错文本与 `kcadm` 配置示例见 [Keycloak 会话超时：SSO 与 Client Session 约束](/blog/keycloak-session-timeouts/)。
 
 ### 会话吊销场景
 
@@ -201,7 +201,7 @@ Keycloak 的 Session 存储与部署模式相关：
 - **集群模式**：Infinispan 分布式缓存，Session 在节点间复制。节点发现和传输栈应按当前 Keycloak 版本的集群文档配置，不要直接复制旧版 `DNS_PING` 示例
 - **外部存储**：Keycloak 支持 Infinispan 外部缓存服务器（适用于大规模部署），但 Session 本身仍以内存为主，不建议通过数据库持久化 Session
 
-高可用场景下，建议至少 2 个节点 + Infinispan 分布式缓存。配置细节见 [Keycloak 高可用与灾备方案](/docs/solution-blogs/keycloak-ha-dr/)；集群发现机制以 [Keycloak 官方集群文档](https://www.keycloak.org/server/high-availability) 为准。
+高可用场景下，建议至少 2 个节点 + Infinispan 分布式缓存。配置细节见 [Keycloak 高可用与灾备方案](/docs/solution-blogs/keycloak-ha-dr/)；集群发现机制以 [Keycloak 高可用概述](https://www.keycloak.org/high-availability/introduction) 为准。
 
 ### Q5：IAM 会话固定攻击是什么？怎么防？
 

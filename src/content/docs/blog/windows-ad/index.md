@@ -10,7 +10,7 @@ tags: ["active-directory", "auth"]
 
 实验环境是测试林。截图来自 Windows Server 2012 R2，域名是 `iam.local`。更新的 Server Manager 菜单文字会不一样，要做的仍是：加角色、提升为新林、重启、建用户、核对 LDAP / LDAPS。下面的 PowerShell 和端口检查没有在本机跑过，因为当前环境没有 Windows Server。
 
-协议本身见 [LDAP 与目录服务 — IAM 身份源集成、Active Directory 对接与目录同步](/docs/protocols/ldap-directory-services/)。Keycloak 怎么接这个目录，见 [Keycloak LDAP / Active Directory 用户联邦 — 配置、同步与排错](/docs/solution-blogs/keycloak-ldap-ad-federation/)。
+协议本身见 [LDAP 用 Bind 访问目录，Kerberos 另算](/docs/protocols/ldap-directory-services/)。Keycloak 怎么接这个目录，见 [Keycloak 把 LDAP 和 AD 当用户联邦源](/docs/solution-blogs/keycloak-ldap-ad-federation/)。
 
 ## 前置
 

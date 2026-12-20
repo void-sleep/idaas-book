@@ -39,7 +39,7 @@ IDaaS 市场先按谁运行身份运行时分开，再谈产品名。一边是�
 
 Okta、Auth0、Microsoft Entra ID、阿里云 IDaaS、腾讯云 IDaaS、华为云 OneAccess、竹云是完全闭源的商业身份服务。选型时只需记住：它们卖的是托管运行时、连接器和合同约束，登录仍走 OIDC / SAML 这类标准协议。
 
-国内落地还要另看等保、信创，以及企业微信、飞书、钉钉怎么当工作入口。这些约束收在 [中国落地要单独核对等保、信创和工作入口](/docs/advanced-topics/china-landing-constraints/)。等保逐条对照见 [IAM 安全合规与等保 2.0 要求 Checklist — 身份认证、访问控制与审计落地指南](/docs/advanced-topics/iam-compliance-dengbao/)。工作入口的回调和失败路径见 [Keycloak 集成企业微信 / 飞书 / 钉钉 — IAM 统一身份认证方案](/docs/solution-blogs/keycloak-wecom-feishu-dingtalk/)。
+国内落地还要另看等保、信创，以及企业微信、飞书、钉钉怎么当工作入口。这些约束收在 [中国落地要单独核对等保、信创和工作入口](/docs/advanced-topics/china-landing-constraints/)。等保逐条对照见 [等保 2.0 对身份认证、访问控制和审计的要求](/docs/advanced-topics/iam-compliance-dengbao/)。工作入口的回调和失败路径见 [Keycloak 集成企业微信 / 飞书 / 钉钉 — IAM 统一身份认证方案](/docs/solution-blogs/keycloak-wecom-feishu-dingtalk/)。
 
 ## 开源一侧还要按职责拆
 

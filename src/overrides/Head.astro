@@ -1,0 +1,50 @@
+---
+const { head, entry, id } = Astro.locals.starlightRoute;
+const pageTitle = entry.data.title;
+const description = entry.data.description ?? '';
+const canonical = Astro.site
+  ? new URL(Astro.url.pathname, Astro.site).href
+  : Astro.url.href;
+const isHome = id === '' || id === 'index' || Astro.url.pathname === '/';
+const patched = head.map((item) => {
+  if (item.tag === 'title' && item.content === 'IDaaS Book | IDaaS Book') {
+    return { ...item, content: 'IDaaS Book' };
+  }
+  return item;
+});
+const jsonLd = isHome
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'Book',
+      name: 'IDaaS Book',
+      description:
+        '中文 IDaaS / IAM 专业书籍：从身份基础与 OAuth、OIDC、SAML，写到单点登录、权限治理、安全与零信任落地。',
+      inLanguage: 'zh-CN',
+      url: 'https://idaas.xlabs.club/',
+      license: 'https://creativecommons.org/licenses/by-nc/4.0/',
+    }
+  : {
+      '@context': 'https://schema.org',
+      '@type': 'TechArticle',
+      headline: pageTitle,
+      description,
+      inLanguage: 'zh-CN',
+      url: canonical,
+      isPartOf: {
+        '@type': 'Book',
+        name: 'IDaaS Book',
+        url: 'https://idaas.xlabs.club/',
+      },
+    };
+---
+
+{
+  patched.map(({ tag: Tag, attrs, content }) => (
+    <Tag {...attrs} set:html={content} />
+  ))
+}
+<meta property="og:image" content="https://idaas.xlabs.club/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:image" content="https://idaas.xlabs.club/og.png" />
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

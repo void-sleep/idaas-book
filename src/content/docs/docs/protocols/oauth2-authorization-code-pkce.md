@@ -2,6 +2,7 @@
 title: "OAuth 2.0 授权码流程与 PKCE — IAM 认证授权核心协议图解"
 description: "IAM OAuth 2.0 授权码流程完整图解：PKCE 安全增强机制、code_challenge/code_verifier 生命周期、OAuth 2.1 强制要求与 IAM 认证协议选型参考"
 date: 2026-07-07T00:00:00+08:00
+lastmod: 2026-12-20T00:00:00+08:00
 sidebar:
   order: 22
 ---

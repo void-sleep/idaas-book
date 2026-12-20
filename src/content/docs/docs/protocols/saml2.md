@@ -2,6 +2,7 @@
 title: "IAM SAML 2.0 身份联邦 — 断言、绑定、元数据与 SSO 流程图解"
 description: "企业 IAM SAML 2.0 深度解读：SP-Initiated 与 IdP-Initiated SSO 时序图、断言结构、元数据交换、与 OIDC 选型对比及 IAM 安全最佳实践"
 date: 2024-02-03T00:00:00+08:00
+lastmod: 2026-12-20T00:00:00+08:00
 sidebar:
   order: 26
 ---
@@ -324,7 +325,7 @@ IdP 使用自己的私钥对断言进行数字签名，SP 用 IdP 元数据中�
 
 ### 教育联邦（Shibboleth）
 
-Shibboleth 是教育和研究领域的 SAML 实现标准。eduGAIN、InCommon 等教育身份联邦使用 Shibboleth 实现跨机构身份认证（注：eduroam 属于基于 RADIUS 的无线网络漫游联邦，与 SAML 协议不同，不应混淆）。近年来 Shibboleth IdP（v4+）也增加了 OIDC 支持，不少教育联邦正在 SAML 与 OIDC 双协议运行。
+Shibboleth 是教育和研究领域的 SAML 实现标准。eduGAIN、InCommon 等教育身份联邦使用 Shibboleth 实现跨机构身份认证（注：eduroam 属于基于 RADIUS 的无线网络漫游联邦，与 SAML 协议不同，不应混淆）。近年来 Shibboleth IdP（v4+）也增加了 OIDC 支持，不少教育联邦正在 SAML 与 OIDC 双协议运行。Shibboleth IdP 干什么、不干什么，见 [Shibboleth IdP 签发 SAML 断言，面向联邦](/docs/implementation/shibboleth-idp-deep-dive/)。
 
 ### 中国场景（CAS + SAML）
 

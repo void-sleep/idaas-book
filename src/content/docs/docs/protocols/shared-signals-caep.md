@@ -2,6 +2,7 @@
 title: "SSF 传递安全事件，CAEP 不代替会话吊销"
 description: "OpenID SSF 在 Transmitter 和 Receiver 之间传递 SET 安全事件；CAEP 是其上的连续访问评估事件配置。它和会话吊销、RFC 7009 令牌吊销、零信任持续评估以及微软 CAE 的边界。"
 date: 2026-12-19T00:00:00+08:00
+lastmod: 2026-12-20T00:00:00+08:00
 sidebar:
   order: 32
 ---

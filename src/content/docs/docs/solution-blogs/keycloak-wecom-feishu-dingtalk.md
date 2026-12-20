@@ -124,7 +124,7 @@ Keycloak 在这一架构中扮演 **Identity Broker（身份中介）**角色：
 | **Client ID** | 应用的 `CorpId` + 自建应用凭据 | 飞书应用的 `App ID` | 钉钉应用的 `Client ID` |
 | **Client Secret** | 自建应用的 `Secret` | 飞书应用的 `App Secret` | 钉钉应用的 `Client Secret` |
 
-> ⚠️ **企业微信用户信息端点差异**：企业微信的 `/getuserinfo` 端点接收的参数名是 `access_token` 而非标准 `Authorization: Bearer` header，需要在 Keycloak 中自定义 User Info 请求方式或使用自定义 Identity Provider 插件（如 [keycloak-services-social-weixin](https://github.com/joe-stifler/keycloak-services-social-weixin)）。
+> ⚠️ **企业微信用户信息端点差异**：企业微信的 `/getuserinfo` 端点接收的参数名是 `access_token` 而非标准 `Authorization: Bearer` header，需要在 Keycloak 中自定义 User Info 请求方式，或使用仍在维护的自定义 Identity Provider 插件。原先引用的 `keycloak-services-social-weixin` 仓库已经 404。
 
 ### 第四步：配置属性映射（Mappers）
 
@@ -211,14 +211,7 @@ curl -I "https://sso.example.com/realms/example/broker/feishu/endpoint"
 
 ### 方案 A：使用社区插件
 
-GitHub 上有针对企业微信的 Keycloak 插件，封装了非标准 API 调用：
-
-```bash
-# 社区插件示例（需验证兼容性）
-# https://github.com/joe-stifler/keycloak-services-social-weixin
-```
-
-部署方式：将 JAR 放入 `providers/` 目录，重启 Keycloak，在 Identity Providers 列表中选择新增的「WeChat Work」类型。
+企业微信的令牌和用户信息接口不是标准 OAuth。社区插件如果还在维护，可以把这些非标准调用封进 Keycloak Identity Provider。部署前先核对插件仓库是否还在、是否匹配当前 Keycloak 版本。将 JAR 放入 `providers/` 目录，重启 Keycloak，再在 Identity Providers 列表中选择对应类型。
 
 ### 方案 B：通过企业微信 OAuth 2.0 代理（推荐）
 

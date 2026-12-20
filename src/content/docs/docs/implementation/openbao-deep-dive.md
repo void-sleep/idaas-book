@@ -2,7 +2,7 @@
 title: "OpenBao 管机器密钥，不是给人登录的身份提供方"
 description: "OpenBao 是开源密钥与加密管理系统，集中存放并按身份发放机器凭证。它干什么、不干什么，以及和 Keycloak 的边界；它不是给人登录的身份提供方。"
 date: 2026-07-11T00:00:00+08:00
-lastmod: 2026-12-19T00:00:00+08:00
+lastmod: 2026-12-20T00:00:00+08:00
 sidebar:
   order: 54
 ---
@@ -41,7 +41,7 @@ JWT/OIDC 认证方法可以接受外部 IdP 的登录结果，让人或工作负
 
 和 [Keycloak](/docs/fundamentals/what-is-keycloak/) 比，两者都能自建，也都认证调用方。差别在职责。Keycloak 是完整身份服务器：应用把浏览器送到它那里登录，它签发令牌或断言；配置按 Realm 隔离，扩展走 SPI，见 [Keycloak 的身份配置按 Realm 隔离，扩展走 SPI](/docs/implementation/keycloak-architecture/)。OpenBao 管的是服务能不能拿到数据库密码、证书或加密密钥。Keycloak 管人能不能登录这个应用。应用全部能走标准 OIDC / SAML、还要把目录当用户联邦时，先看 Keycloak。应用要动态取数据库凭证或管内部证书时，才评估 OpenBao。OpenBao 不是 Keycloak 的替代品。
 
-和 HashiCorp Vault 的分界先看许可证和分叉，不看功能导览。官方首页 FAQ 问分叉进度，以及计划从哪一版 HashiCorp Vault 分出，并问现有 MPL 2.0 代码会不会改许可。见 [OpenBao](https://openbao.org/)。OpenBao 仓库 LICENSE 仍是 MPL-2.0。Vault 仓库当前 [LICENSE](https://github.com/hashicorp/vault/blob/main/LICENSE) 是 Business Source License，Licensed Work 写的是 Vault Version 1.15.0 or later。Vault 专页本书还没写；许可证变化和产品边界留给 Vault 专页。
+和 [Vault](/docs/implementation/vault-deep-dive/) 的分界先看许可证和分叉，不看功能导览。官方首页 FAQ 问分叉进度，以及计划从哪一版 HashiCorp Vault 分出，并问现有 MPL 2.0 代码会不会改许可。见 [OpenBao](https://openbao.org/)。OpenBao 仓库 LICENSE 仍是 MPL-2.0。Vault 仓库当前 LICENSE 是 Business Source License，Licensed Work 写的是 Vault Version 1.15.0 or later。许可证变化见 Vault 专页。
 
 和 [Hanko](/docs/implementation/hanko-deep-dive/)、[SuperTokens](/docs/implementation/supertokens-deep-dive/) 比，后两者把登录和会话做进应用。OpenBao 不做应用登录。你在写一个应用、只需要注册登录和会话时，先看应用认证库。
 

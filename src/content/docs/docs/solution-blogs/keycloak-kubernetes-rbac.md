@@ -1,5 +1,5 @@
 ---
-title: "Keycloak 直连 Kubernetes OIDC 认证 — API Server 集成与 RBAC 绑定"
+title: "Keycloak 给 Kubernetes API Server 做 OIDC"
 description: "Keycloak 作为 Kubernetes 集群 OIDC Provider 的完整配置指南，覆盖 kube-apiserver 参数、客户端配置、groups claim 映射、kubelogin 接入与常见排错"
 date: 2026-07-11T00:00:00+08:00
 lastmod: 2026-07-11T00:00:00+08:00

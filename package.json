@@ -1,7 +1,7 @@
 {
   "name": "idaas-book",
   "version": "2.0.0",
-  "description": "A book about IDaaS",
+  "description": "中文 IDaaS / IAM 专业书籍：从身份基础与 OAuth、OIDC、SAML，写到单点登录、权限治理、安全与零信任落地。",
   "author": "void-sleep",
   "license": "CC BY-NC 4.0",
   "type": "module",

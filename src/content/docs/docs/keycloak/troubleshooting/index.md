@@ -43,11 +43,11 @@ curl -s 'http://localhost:8080/realms/myrealm/protocol/openid-connect/auth?clien
 |------|--------|------|
 | 登录页报 `HTTPS required`，或授权请求报 `Invalid parameter: redirect_uri` | Realm 是否存在；回调是否登记 | [Keycloak HTTPS Required 错误与反向代理排错指南](/blog/keycloak-https-required/) |
 | 登录成功后在 Keycloak 和应用之间反复跳，或浏览器报 `ERR_TOO_MANY_REDIRECTS` / 401 | 用户名密码是否正确；这不是 HTTPS required 那一页 | [IAM 网关 Keycloak 重定向循环与 401 排错](/blog/keycloak-redirect-loop-troubleshooting/) |
-| SSO Session Idle 已改，用户仍很快要重新登录；Refresh Token 突然 `invalid_token` | 不要先改暴力破解锁定 | [IAM 会话超时排错：Keycloak SSO/Client Session 约束](/blog/keycloak-session-timeouts/) |
+| SSO Session Idle 已改，用户仍很快要重新登录；Refresh Token 突然 `invalid_token` | 不要先改暴力破解锁定 | [Keycloak 会话超时：SSO 与 Client Session 约束](/blog/keycloak-session-timeouts/) |
 | 应用 A 退出后应用 B 仍登录；停在 “You are logged out”；`/oauth2/sign_out` 后又免登 | 这不是会话 Idle 配短了 | [IAM 单点登出排错：Keycloak 登出不彻底的原因与修复](/blog/keycloak-single-logout/) |
 | 启动卡在 Liquibase，数据库初始化失败 | 进程根本没在听 8080 | [Keycloak Liquibase 与 MySQL 组复制冲突排查与解决](/blog/keycloak-liquibase-mysql-group-replication/) |
-| Kubernetes 上导入导出 Realm 失败 | 本地 `kc.sh export` 能成功、集群挂载路径不对 | [Keycloak Kubernetes 导入导出与数据迁移实战](/blog/keycloak-export-import-on-k8s/) |
-| 接 PgBouncer 后出现 `prepared statement "S_1" does not exist` | 这不是 Realm 导入问题 | [Keycloak + PgBouncer 排错：prepared statement does not exist 与通过环境变量配 JDBC URL 参数](/blog/keycloak-pgbouncer-prepared-statement/) |
+| Kubernetes 上导入导出 Realm 失败 | 本地 `kc.sh export` 能成功、集群挂载路径不对 | [Keycloak Kubernetes 导入导出与数据迁移实战](/docs/solution-blogs/keycloak-export-import-on-k8s/) |
+| 接 PgBouncer 后出现 `prepared statement "S_1" does not exist` | 这不是 Realm 导入问题 | [prepared statement does not exist](/blog/keycloak-pgbouncer-prepared-statement/) |
 | oauth2-proxy 报 `csrf cookie not found`、`expected audience`，或 Nginx 401 | Keycloak 登录页本身能打开 | [IAM 网关 oauth2-proxy 常见错误排错](/blog/oauth2-proxy-common-errors/) |
 
 正确密码却提示 `Invalid username or password.`，先查是不是暴力破解锁定，见 [Keycloak 锁定后仍提示用户名或密码错误](/docs/keycloak/security-features/brute-force-detection/)。刷新后跳到另一节点又掉登录，或日志出现 `SuspectException` / `JGRP000006`，见 [Keycloak 集群缓存深度调优与排错指南](/docs/solution-blogs/keycloak-cluster-cache-tuning/)。

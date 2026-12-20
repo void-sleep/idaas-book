@@ -2,6 +2,7 @@
 title: "SAML 2.0 攻击面与安全防护 — IAM 身份联邦安全深度分析"
 description: "企业 IAM SAML 2.0 四大攻击面（XML 签名包装、断言重放、XXE 注入、元数据伪造）的 Mermaid 攻击流程图解与完整防护方案，含 XSW 检测代码示例"
 date: 2026-07-12T00:00:00+08:00
+lastmod: 2026-12-20T00:00:00+08:00
 sidebar:
   order: 27
 ---

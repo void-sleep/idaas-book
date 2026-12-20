@@ -121,22 +121,36 @@ sidebar:
 | **[Keycloak](/docs/fundamentals/what-is-keycloak/)** | Red Hat 主导开源的 IAM/IDaaS 平台，企业自建身份中台的事实标准之一 |
 | **[CAS](/docs/implementation/cas-apereo/)** | Apereo CAS，教育领域广泛使用的 SSO 服务器 |
 | **[Dex](/docs/implementation/dex-identity/)** | 最初由 CoreOS 开发、现由 dexidp 社区维护的轻量级 OIDC 身份代理 |
-| **[OpenLDAP](/docs/protocols/ldap-directory-services/)** | 开源 LDAP 实现 |
+| **[OpenLDAP](/docs/implementation/openldap-deep-dive/)** | 开源 LDAP 实现。slapd 存目录，本身不是身份服务器。协议见 [LDAP 与目录服务](/docs/protocols/ldap-directory-services/) |
 | **[AD](/docs/protocols/ldap-directory-services/)** | Active Directory，微软目录服务 |
 | **[AD FS](/docs/solution-blogs/adfs-migration-entra-id/)** | Active Directory Federation Services，Windows Server 的联邦身份服务角色；新部署已被建议改为 Microsoft Entra ID。迁移路径见 [AD FS 迁移 Microsoft Entra ID](/docs/solution-blogs/adfs-migration-entra-id/) |
-| **Okta** | 商业 IDaaS 领导者 |
-| **Auth0** | 面向开发者的 IDaaS（已被 Okta 收购） |
-| **Azure AD** | 微软的云身份服务，2023 年起更名为 Microsoft Entra ID |
-| **[OPA](/docs/advanced-topics/authorization-models/)** | Open Policy Agent，CNCF 毕业项目，通用策略引擎 |
-| **OpenFGA** | 开源 ReBAC 实现，CNCF Sandbox（截至本稿） |
+| **Okta** | 完全闭源的商业身份服务。选型边界见 [IDaaS 市场先分成托管服务与开源自建](/docs/implementation/other-idaas-solutions/) |
+| **Auth0** | 完全闭源的商业身份服务。选型边界见 [IDaaS 市场先分成托管服务与开源自建](/docs/implementation/other-idaas-solutions/) |
+| **Azure AD** | 微软云身份服务的旧称，现名 Microsoft Entra ID。完全闭源商业产品，选型边界见 [IDaaS 市场先分成托管服务与开源自建](/docs/implementation/other-idaas-solutions/) |
+| **Microsoft Entra ID** | 完全闭源的商业身份服务。选型边界见 [IDaaS 市场先分成托管服务与开源自建](/docs/implementation/other-idaas-solutions/) |
+| **[OPA](/docs/implementation/opa-deep-dive/)** | Open Policy Agent，CNCF 毕业项目，通用策略引擎。不负责登录 |
+| **[OpenFGA](/docs/implementation/openfga-deep-dive/)** | 开源关系授权引擎（Apache 2.0），CNCF Incubating。不负责登录 |
+| **[SpiceDB](/docs/implementation/spicedb-deep-dive/)** | 受 Zanzibar 启发的开源权限数据库（Apache 2.0）。不负责登录 |
+| **[Cedar](/docs/implementation/cedar-deep-dive/)** | 开源授权策略语言和评估规范（Apache 2.0）。不是身份服务器 |
+| **[Casbin](/docs/implementation/casbin-deep-dive/)** | 开源访问控制库（Apache 2.0）。嵌进应用做授权，不是身份服务器 |
+| **[MaxKey](/docs/implementation/maxkey-deep-dive/)** | Dromara 社区的开源 IAM（Apache 2.0）。自己存用户并签发令牌 |
+| **[WSO2 Identity Server](/docs/implementation/wso2-identity-server-deep-dive/)** | 可自建的开源 IAM（Apache 2.0）。自己存用户并签发令牌 |
+| **[Shibboleth IdP](/docs/implementation/shibboleth-idp-deep-dive/)** | 开源 SAML 身份提供方（Apache 2.0），面向联邦 |
+| **[FreeIPA](/docs/implementation/freeipa-deep-dive/)** | Linux 域身份系统（GPL-3.0）。目录、Kerberos 和证书 |
+| **[LLDAP](/docs/implementation/lldap-deep-dive/)** | 轻量 LDAP 认证服务器（GPL-3.0）。不是完整目录 |
+| **[SPIRE](/docs/implementation/spire-deep-dive/)** | SPIFFE 的一种运行时（Apache 2.0）。给已证明的工作负载签发 SVID |
+| **[Teleport](/docs/implementation/teleport-deep-dive/)** | 基于身份的基础设施访问平台。Community 仓库许可证是 AGPL-3.0。不是通用 IdP |
+| **[Vault](/docs/implementation/vault-deep-dive/)** | HashiCorp Vault，管机器密钥。当前仓库许可证是 BSL 1.1 |
+| **[step-ca](/docs/implementation/step-ca-deep-dive/)** | Smallstep 在线 CA（Apache 2.0）。签发 X.509 和 SSH 证书，不是给人登录的 IdP |
 | **[Zitadel](/docs/implementation/zitadel-deep-dive/)** | Go 语言事件驱动开源 IAM（AGPL-3.0），事件溯源 + CQRS 架构，原生多租户，支持 OIDC/OAuth2/SAML/Passkey。详见 [Zitadel 用组织隔离租户，本身不是反代网关](/docs/implementation/zitadel-deep-dive/) |
 | **[Logto](/docs/implementation/logto-deep-dive/)** | TypeScript 编写的现代开源 CIAM（MPL-2.0），面向 SaaS 和 AI 应用，原生多租户 Organization，支持 OIDC/OAuth 2.1/SAML，30+ SDK，MCP AI Agent 集成。详见 [Logto 面向 SaaS 客户身份，不是企业目录 IAM](/docs/implementation/logto-deep-dive/) |
-| **[SuperTokens](/docs/implementation/supertokens-deep-dive/)** | Java 开源用户认证方案，定位 Auth0/Firebase Auth/AWS Cognito 替代品。三层架构（Frontend SDK + Backend SDK + Core），内置会话管理与自动 Token 刷新。详见 [SuperTokens 把登录和会话做进应用，不是完整 IdP](/docs/implementation/supertokens-deep-dive/) |
+| **[SuperTokens](/docs/implementation/supertokens-deep-dive/)** | 开源用户认证方案。把登录和会话做进应用，不是完整 IdP。详见 [SuperTokens 把登录和会话做进应用，不是完整 IdP](/docs/implementation/supertokens-deep-dive/) |
 | **[Authentik](/docs/implementation/authentik-deep-dive/)** | Python/Django 开源身份提供方与 SSO 平台。开源核心以 MIT 发布，企业目录另有许可。认证行为用 Flow 编排，Outpost 把认证延伸到目标网络。 |
 | **[Casdoor](/docs/implementation/casdoor-deep-dive/)** | Casbin 社区的开源 IAM（Apache 2.0），Go 后端 + React 前端，内置 Casbin 授权，支持 OAuth、OIDC、SAML。 |
 | **[Ory](/docs/implementation/ory-deep-dive/)** | Go 编写的云原生身份组件栈。Hydra 做 OAuth 2.1 / OIDC，Kratos 做用户认证与身份管理，Keto 做权限，Oathkeeper 做身份感知反向代理。各组件以 Apache 2.0 发布。Hydra、Kratos、Keto、Oathkeeper 没有单独专页，见本栈页。 |
 | **[Pomerium](/docs/implementation/pomerium-deep-dive/)** | 身份感知代理（IAP），把认证与授权做进反向代理。源码以 Apache 2.0 发布；官方二进制和镜像从 v0.34 起使用 Pomerium Community Edition License。 |
 | **[oauth2-proxy](/docs/implementation/oauth2-proxy-deep-dive/)** | 反向代理前的 OAuth2 / OIDC 登录门（MIT）。不存储用户、不管理密码、不签发令牌。 |
+| **[Authelia](/docs/implementation/authelia-deep-dive/)** | 反向代理旁边的认证服务器（Apache 2.0）。给入口补登录和二次验证；用户在文件或 LDAP 后端。OIDC 提供方目前仍是 open beta。 |
 | **[Hanko](/docs/implementation/hanko-deep-dive/)** | Go 编写的开源认证与用户管理方案（AGPL-3.0），以 Passkey 为先；不是完整企业 IAM。 |
 | **[OpenBao](/docs/implementation/openbao-deep-dive/)** | HashiCorp Vault 的开源社区分支（MPL-2.0），身份驱动的密钥管理与加密引擎，管机器身份和密钥，不做人的登录。 |
 | **[Istio](/docs/implementation/istio-deep-dive/)** | 开源服务网格（Apache 2.0）。可终止服务间 mTLS 并执行授权策略；不是身份提供方。 |

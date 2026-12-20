@@ -2,6 +2,7 @@
 title: "AuthZEN 用标准接口询问授权决策"
 description: "OpenID AuthZEN Authorization API 让 PEP 向 PDP 询问一次授权决策。RBAC、ABAC、ReBAC 是授权模型；OPA 是策略引擎。"
 date: 2026-12-19T00:00:00+08:00
+lastmod: 2026-12-20T00:00:00+08:00
 sidebar:
   order: 31
 ---
