@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://idaas.xlabs.club/sitemap-index.xml
