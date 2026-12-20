@@ -26,7 +26,7 @@ Base URL: https://idaas.xlabs.club/
 ## 协议
 
 - [OAuth 2.0 用授权模式签发和约束令牌](/docs/protocols/oauth2-deep-dive/): 授权方式与安全边界。
-- [OpenID Connect — ID Token、UserInfo 端点与认证流程](/docs/protocols/openid-connect/): ID Token、UserInfo 与认证流程。
+- [OpenID Connect 用 ID Token 证明登录](/docs/protocols/openid-connect/): ID Token、UserInfo 与认证流程。
 - [IAM SAML 2.0 身份联邦 — 断言、绑定、元数据与 SSO 流程图解](/docs/protocols/saml2/): 断言、绑定、元数据与 SSO。
 - [SCIM 2.0 是跨域身份同步标准](/docs/protocols/scim-protocol/): 跨域身份同步协议。
 - [IAM 认证协议选型：OAuth、OIDC、SAML、LDAP、SCIM](/docs/advanced-topics/iam-protocol-selection-guide/): 协议怎么选。
@@ -34,7 +34,7 @@ Base URL: https://idaas.xlabs.club/
 ## 能力与边界
 
 - [IAM 是能力范畴，IDaaS 是交付形态](/docs/fundamentals/iam-vs-idaas/): IAM 与 IDaaS 的差别。
-- [IAM 认证与授权深度辨析 — AuthN vs AuthZ 的核心区别与设计原则](/docs/fundamentals/authentication-vs-authorization/): 认证与授权的边界。
+- [认证回答是谁，授权回答能做什么](/docs/fundamentals/authentication-vs-authorization/): 认证与授权的边界。
 - [IAM 单点登录（SSO）架构模式、会话管理与跨域方案](/docs/core-capabilities/sso-single-sign-on/): SSO 架构、会话与跨域。
 - [多因素认证要求至少两类不同因素](/docs/core-capabilities/multi-factor-authentication/): MFA 与 Passkey 的边界。
 - [IAM RBAC、ABAC、ReBAC 授权模型对比与选型指南](/docs/advanced-topics/authorization-models/): 授权模型怎么选。
@@ -54,7 +54,7 @@ Base URL: https://idaas.xlabs.club/
 
 - [IAM 网关 Keycloak 重定向循环与 401 排错](/blog/keycloak-redirect-loop-troubleshooting/): Cookie、反向代理 Header、OIDC 回调、TLS 终结和 SameSite。
 - [IAM 单点登出排错：Keycloak 登出不彻底的原因与修复](/blog/keycloak-single-logout/): RP-Initiated Logout 与 Back-Channel Logout。
-- [IAM 会话超时排错：Keycloak SSO/Client Session 约束](/blog/keycloak-session-timeouts/): SSO Session 与 Client Session 的取值优先级。
+- [Keycloak 会话超时：SSO 与 Client Session 约束](/blog/keycloak-session-timeouts/): SSO Session 与 Client Session 的取值优先级。
 - [Keycloak HTTPS Required 错误与反向代理排错指南](/blog/keycloak-https-required/): HTTPS required 与反向代理头。
 - [IAM 网关 oauth2-proxy 常见错误排错](/blog/oauth2-proxy-common-errors/): CSRF Cookie、audience、redirect loop 与 401。
 - [Keycloak 排障先分清症状再进对应博客](/docs/keycloak/troubleshooting/): Keycloak 排障索引。
