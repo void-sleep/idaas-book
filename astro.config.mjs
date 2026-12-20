@@ -4,7 +4,6 @@ import starlightBlog from 'starlight-blog';
 import astroMermaid from 'astro-mermaid';
 import { satteri } from '@astrojs/markdown-satteri';
 import { blogZhI18nPlugin } from './src/plugins/blog-zh-i18n.ts';
-import ldifLang from './src/grammars/ldif.mjs';
 
 // 外链新窗口打开：构建期给 <a href="http(s)://..."> 注入 target/rel，零运行时。
 const externalLinks = {
@@ -58,7 +57,6 @@ export default defineConfig({
       expressiveCode: {
         themes: ['github-dark', 'github-light'],
         shiki: {
-          langs: [ldifLang],
           langAlias: {
             conf: 'ini',
             promql: 'kusto',

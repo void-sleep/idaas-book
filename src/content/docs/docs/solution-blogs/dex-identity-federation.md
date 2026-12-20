@@ -38,7 +38,7 @@ docker run -d --name idaas-dex-ldap --network idaas-dex-net \
 
 等目录起来后写入用户和组。`userPassword: foo` 只用于本实验。
 
-```ldif
+```text
 dn: ou=People,dc=example,dc=org
 objectClass: organizationalUnit
 ou: People
