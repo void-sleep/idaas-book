@@ -92,7 +92,7 @@ spec:
 
 ## Keycloak 端配置
 
-Keycloak 端的客户端创建、Audience Mapper 配置、角色映射等步骤与 Nginx Ingress 方案完全一致。详细步骤参考 [Keycloak + oauth2-proxy 集成指南 — Keycloak 端配置](/docs/solution-blogs/keycloak-oauth2-proxy/#keycloak-端配置)，这里只强调 Traefik 场景下容易遗漏的两个点：
+Keycloak 端的客户端创建、Audience Mapper 配置、角色映射等步骤与 Nginx Ingress 方案完全一致。详细步骤参考 [Keycloak + oauth2-proxy 集成指南 — Keycloak 端配置](/docs/solution-blogs/keycloak-oauth2-proxy/#keycloak-端配置)，Traefik 场景下容易遗漏的两个点：
 
 ### 不要让 `errors` 中间件并发启动登录
 
@@ -233,7 +233,7 @@ entryPoints:
 
 Traefik 的 `errors` 中间件如果把多个未认证请求都重定向到 oauth2-proxy 的登录入口，浏览器可能同时请求 HTML、JavaScript、favicon 或 service worker。若这些请求都触发登录流程，每次响应都可能重新设置 `_oauth2_proxy_csrf` Cookie；后写入的 Cookie 会覆盖先前与 `state` 配对的值，最终回调返回 `CSRF token mismatch` 或 `csrf cookie not found`。
 
-这不是 Keycloak 用户会话失效，而是**同一个浏览器会话里启动了多个授权事务**。oauth2-proxy 项目的 [Issue #3463](https://github.com/oauth2-proxy/oauth2-proxy/issues/3463) 在 v7.11.0 + Traefik 场景报告了相同机制；截至本文更新时该 Issue 仍是问题讨论，不能把它当作已修复的版本承诺。
+这不是 Keycloak 用户会话失效，而是**同一个浏览器会话里启动了多个授权事务**。oauth2-proxy 项目的 [Issue #3463](https://github.com/oauth2-proxy/oauth2-proxy/issues/3463) 在 v7.11.0 + Traefik 场景报告了相同机制；截至这次核对，该 Issue 仍是问题讨论，不能把它当作已修复的版本承诺。
 
 先用一个最小化回调验证是否命中该分支：
 
@@ -521,7 +521,3 @@ kcadm.sh get clients/<client-id> -r myrealm > client-backup.json
 - [IDaaS 集成模式与实践](/docs/implementation/integration-patterns/)：网关模式与其他集成模式的对比
 - [Traefik ForwardAuth 官方文档](https://doc.traefik.io/traefik/middlewares/http/forwardauth/)
 - [oauth2-proxy Keycloak OIDC Provider 文档](https://oauth2-proxy.github.io/oauth2-proxy/configuration/providers/keycloak_oidc)
-
-## 本页停在哪
-
-本页停在 Traefik ForwardAuth 接 oauth2-proxy 的配置与排错。下一页读 [IAM 网关认证：Envoy Gateway 原生 OIDC + Keycloak](/docs/solution-blogs/envoy-gateway-oidc-keycloak/)。

@@ -1,6 +1,6 @@
 ---
 title: "Authentik 用 Flow 编排认证，本身不是反代网关"
-description: "Authentik 是可自建的开源身份提供方，用 Flow 编排登录，用 Outpost 接 LDAP、RADIUS 和代理认证。本页只写它干什么、不干什么，以及和 Keycloak、oauth2-proxy、Pomerium 的边界。"
+description: "Authentik 是可自建的开源身份提供方，用 Flow 编排登录，用 Outpost 接 LDAP、RADIUS 和代理认证。它干什么、不干什么，以及和 Keycloak、oauth2-proxy、Pomerium 的边界。"
 date: 2026-07-08T00:00:00+08:00
 lastmod: 2026-12-19T00:00:00+08:00
 sidebar:
@@ -21,7 +21,7 @@ Authentik 是一台可以自己部署的身份提供方（Identity Provider，Id
 
 用户可以是 Authentik 本地账号，也可以从 Source 进来：LDAP / Active Directory、外部 IdP，或别的系统通过 SCIM 推过来。Source 把用户带进 Authentik；Provider 把 Authentik 接到应用。两个方向不要混。见 [Sources and providers](https://docs.goauthentik.io/docs/core/concepts/#sources-and-providers)。
 
-一套部署必须有 server、worker 和 PostgreSQL。外部 Outpost 可选。见 [Architecture](https://docs.goauthentik.io/docs/core/architecture/)。本页不写安装步骤。
+一套部署必须有 server、worker 和 PostgreSQL。外部 Outpost 可选。见 [Architecture](https://docs.goauthentik.io/docs/core/architecture/)。安装步骤见官方文档。
 
 ## 它不干什么
 
@@ -41,7 +41,7 @@ Authentik 不是业务系统的授权引擎。令牌或请求头里可以带组�
 
 和 [Dex](/docs/implementation/dex-identity/) 比，Dex 是 OIDC 身份代理：把上游身份转成下游可用的令牌，不接管用户库。Authentik 是完整 IdP。只需要把某个上游目录转成 OIDC、不想运维完整 IAM 时，先看 Dex。
 
-开源身份软件怎么按职责选，看[开源身份软件按职责选型，不按功能多少排名](/docs/advanced-topics/opensource-iam-comparison/)。本页不排名。
+开源身份软件怎么按职责选，看[开源身份软件按职责选型，不按功能多少排名](/docs/advanced-topics/opensource-iam-comparison/)。
 
 ## 何时用
 
@@ -50,7 +50,3 @@ Authentik 不是业务系统的授权引擎。令牌或请求头里可以带组�
 应用全部能走标准 OIDC / SAML、团队已经在运维 Keycloak，并且不需要 Flow 这套编排时，先看 Keycloak。只需要把上游身份转成 OIDC 时，先看 Dex。已经有 IdP、只缺入口登录门时，看 oauth2-proxy 或 Pomerium。团队不接受自建值班时，自建不是默认答案。
 
 `authentik/enterprise/` 里的能力不在 MIT 核心里。选型时先核对你要的是开源核心还是 Enterprise，不要把两套许可当成同一件事。
-
-## 本页停在哪
-
-本页只回答 Authentik 干什么、不干什么，以及和 Keycloak、oauth2-proxy、Pomerium、Dex 的边界。安装、Flow 配置和 Outpost 部署以官方文档为准，见 [Installation and Configuration](https://docs.goauthentik.io/docs/install-config/)。可复现的 OIDC 配置、验证和失败路径见 [Authentik 签发 OIDC 身份后，应用仍要核对回调与声明](/docs/solution-blogs/authentik-oidc-login/)。Keycloak 的产品定位见 [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)。入口网关见 [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/) 和 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。下一页读 [Zitadel 用组织隔离租户，本身不是反代网关](/docs/implementation/zitadel-deep-dive/)。

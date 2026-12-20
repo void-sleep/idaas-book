@@ -9,7 +9,7 @@ sidebar:
 
 Keycloak 默认使用嵌入式 H2 数据库，方便本地开发和快速体验。但 H2 不支持高可用、不适合并发写入、数据文件容易损坏——生产环境必须换成 PostgreSQL（或 MySQL/MariaDB/Oracle）。
 
-这篇指南覆盖从零到一的生产数据库配置，不只是在 `docker-compose.yml` 里改一行 `DB_VENDOR`——而是把连接池、Kubernetes Secret、备份考虑、常见线上排错一起讲清楚。
+生产数据库配置不只是在 `docker-compose.yml` 里改一行 `DB_VENDOR`。连接池、Kubernetes Secret、备份和常见线上排错都要一起核对。
 
 ## 适用与不适用
 
@@ -20,7 +20,7 @@ Keycloak 默认使用嵌入式 H2 数据库，方便本地开发和快速体验�
 | 在 Kubernetes 中通过 Helm/Operator 部署 Keycloak | ✅ 适用 |
 | 已有 PostgreSQL 但遇到连接超时/连接池耗尽 | ✅ 适用（参见连接池调优） |
 | 只是本地开发验证功能 | ❌ H2 足够 |
-| 需要 Oracle/MSSQL 数据库（本文以 PostgreSQL 为例，但大部分配置思路通用） | ⚠️ 参考思路 |
+| 需要 Oracle/MSSQL 数据库（下面以 PostgreSQL 为例，但大部分配置思路通用） | ⚠️ 参考思路 |
 
 ## 总体架构
 
@@ -296,7 +296,3 @@ Keycloak 的数据库配置在开发阶段用 H2 没问题，但上生产前必�
 - 每次升级前备份数据库
 
 更多 Keycloak 生产部署内容参见 [Keycloak 高可用与灾难恢复指南](/docs/solution-blogs/keycloak-ha-dr/) 和 [Keycloak Kubernetes 生产部署](/docs/implementation/kubernetes-production/)。
-
-## 本页停在哪
-
-本页停在从 H2 迁到 PostgreSQL、连接池和回滚。下一页读 [IAM：Keycloak Hostname v2 配置](/docs/solution-blogs/keycloak-hostname-v2-config/)。

@@ -1,6 +1,6 @@
 ---
 title: "中国落地要单独核对等保、信创和工作入口"
-description: "等保是对信息系统的分级安全要求。信创约束运行栈，密码算法另按商用密码要求核对。企业微信、飞书、钉钉是工作入口。三项互相独立。本页只划边界，不替代对照表、采购清单或 Keycloak 对接笔记。"
+description: "等保是对信息系统的分级安全要求。信创约束运行栈，密码算法另按商用密码要求核对。企业微信、飞书、钉钉是工作入口。三项互相独立。不替代对照表、采购清单或 Keycloak 对接笔记。"
 date: 2026-12-20T00:00:00+08:00
 sidebar:
   order: 63
@@ -8,7 +8,7 @@ sidebar:
 
 中国落地身份系统时，等保、信创、企业微信 / 飞书 / 钉钉要分开核对。等保是对信息系统的分级安全要求，不是某个 IAM 产品的功能开关。信创是信息技术应用创新，约束运行栈落在哪一套芯片和基础软件上。企业微信、飞书、钉钉是工作入口和上游身份源，不替代企业身份提供方（Identity Provider，IdP）。三项互相独立：过了其中一项，其余两项仍要单独看。
 
-市场怎么按托管和自建分开，见 [IDaaS 市场先分成托管服务与开源自建](/docs/implementation/other-idaas-solutions/)。等保里身份鉴别、访问控制和审计的逐条对照，见 [IAM 安全合规与等保 2.0 要求 Checklist — 身份认证、访问控制与审计落地指南](/docs/advanced-topics/iam-compliance-dengbao/)。审计日志设计见 [IDaaS 审计与合规 — 等保、ISO 27001 与异常检测实践](/docs/core-capabilities/audit-and-compliance/)。Keycloak 对接三家工作入口的回调、属性映射和失败路径，见 [Keycloak 集成企业微信 / 飞书 / 钉钉 — IAM 统一身份认证方案](/docs/solution-blogs/keycloak-wecom-feishu-dingtalk/)。本页不写对照表，不写采购目录，也不写 Keycloak 配置。
+市场怎么按托管和自建分开，见 [IDaaS 市场先分成托管服务与开源自建](/docs/implementation/other-idaas-solutions/)。等保里身份鉴别、访问控制和审计的逐条对照，见 [IAM 安全合规与等保 2.0 要求 Checklist — 身份认证、访问控制与审计落地指南](/docs/advanced-topics/iam-compliance-dengbao/)。审计日志设计见 [IDaaS 审计与合规 — 等保、ISO 27001 与异常检测实践](/docs/core-capabilities/audit-and-compliance/)。Keycloak 对接三家工作入口的回调、属性映射和失败路径，见 [Keycloak 集成企业微信 / 飞书 / 钉钉 — IAM 统一身份认证方案](/docs/solution-blogs/keycloak-wecom-feishu-dingtalk/)。
 
 ## 等保约束的是系统，不是产品功能
 
@@ -16,7 +16,7 @@ sidebar:
 
 等保 2.0 的基线标准是 GB/T 22239-2019《信息安全技术 网络安全等级保护基本要求》。全国标准信息公共服务平台记为推荐性、现行，2019-05-10 发布，2019-12-01 实施，全部代替 GB/T 22239-2008；2025-05-30 复审结论为继续有效。见 [GB/T 22239-2019](https://std.samr.gov.cn/gb/search/gbDetailed?id=88F4E6DA63434198E05397BE0A0ADE2D)。这份标准给出的是等级保护基本要求，不是某一款身份软件的功能清单。
 
-身份系统处理登录、授权和审计日志，这些落在防止未经授权访问和留存网络日志的义务里。是否纳入某一次测评，取决于该系统的定级和测评对象范围。买了带“等保”字样的产品，也不等于你的系统已经满足对应等级。逐条控制点和 Checklist 不在本页展开。
+身份系统处理登录、授权和审计日志，这些落在防止未经授权访问和留存网络日志的义务里。是否纳入某一次测评，取决于该系统的定级和测评对象范围。买了带“等保”字样的产品，也不等于你的系统已经满足对应等级。逐条控制点和 Checklist 见等保页。
 
 《数据安全法》第二十七条写明：“利用互联网等信息网络开展数据处理活动，应当在网络安全等级保护制度的基础上，履行上述数据安全保护义务。”见 [中华人民共和国数据安全法](https://www.cac.gov.cn/2021-06/11/c_1624994566919140.htm)。等保是基础制度，数据安全义务另行叠加。
 
@@ -24,9 +24,9 @@ sidebar:
 
 北京市经济和信息化局 2023 年印发的政策写明：“加快打造信息技术应用创新（以下简称信创）产业高地”，并把集成电路、基础软件列为技术创新生态的支持对象。见 [北京市关于加快打造信息技术应用创新产业高地的若干政策措施](https://www.beijing.gov.cn/zhengce/zhengcefagui/202305/t20230511_3092996.html)。中国政府网 2023 年报道北京信创产业时，把高性能芯片、操作系统、数据库、整机终端、系统集成、网络安全服务写进同一条产业链。见 [北京十项措施打造信创产业高地](https://www.gov.cn/lianbo/difang/202305/content_6855920.htm)。
 
-中国信息安全测评中心公布的安全可靠测评结果公告，按中央处理器、操作系统、数据库等类别列出产品。见 [安全可靠测评结果公告（2026年第3号）](https://www.itsec.gov.cn/aqkkcp/cpgg/202609/t20260920_275291.html)。本页不转抄产品名单，也不把这份公告写成采购目录。公告本身没有把“安全可靠测评”定义成信创的同义词；项目文件如果要求送测或入围，按该项目的测评要求另核。
+中国信息安全测评中心公布的安全可靠测评结果公告，按中央处理器、操作系统、数据库等类别列出产品。见 [安全可靠测评结果公告（2026年第3号）](https://www.itsec.gov.cn/aqkkcp/cpgg/202609/t20260920_275291.html)。这份公告不是采购目录。公告本身没有把“安全可靠测评”定义成信创的同义词；项目文件如果要求送测或入围，按该项目的测评要求另核。
 
-对身份系统，信创先落到运行时能不能装在项目要求的处理器、操作系统和数据库上。开源 IdP 能跑在 x86 和常见 Linux 上，不等于它已经在目标国产栈上验证过。本页不给出已认证产品清单，也不把某一款开源身份软件写成已经满足信创。
+对身份系统，信创先落到运行时能不能装在项目要求的处理器、操作系统和数据库上。开源 IdP 能跑在 x86 和常见 Linux 上，不等于它已经在目标国产栈上验证过。开源身份软件能跑在常见 Linux 上，不等于已经满足信创。
 
 密码算法是另一条约束。《密码法》第八条写明：“商用密码用于保护不属于国家秘密的信息。”第二十七条要求：“法律、行政法规和国家有关规定要求使用商用密码进行保护的关键信息基础设施，其运营者应当使用商用密码进行保护。”见 [中华人民共和国密码法](https://www.oscca.gov.cn/sca/xxgk/2023-06/04/content_1057225.shtml)。国家密码管理局发布过 SM2、SM3 等密码行业标准，也公布了 GB/T 39786-2021《信息安全技术 信息系统密码应用基本要求》。见 [标准规范_国家密码管理局](https://www.oscca.gov.cn/sca/xxgk/bzgf.shtml)。身份系统的签名、TLS 和存储加密用哪一套算法，要按项目是否落入商用密码要求来核，不能用“已经信创适配”一句带过。密钥与证书各自证明什么，见 [密钥与证书证明来源和对端，不是会话本身](/docs/core-capabilities/keys-and-certificates/)。
 
@@ -38,11 +38,11 @@ sidebar:
 
 企业微信开发者中心把网页授权登录写成构造 OAuth2 链接：“如果企业需要在打开的网页里面携带用户的身份信息，第一步需要构造如下的链接来获取code参数”，授权地址是 `https://open.weixin.qq.com/connect/oauth2/authorize`。见 [构造网页授权链接](https://developer.work.weixin.qq.com/document/path/91022)。用 `code` 换身份时，企业成员返回 `userid`，非企业成员返回 `openid`。见 [获取访问用户身份](https://developer.work.weixin.qq.com/document/path/91023)。系统浏览器里的 Web 登录另走 `https://login.work.weixin.qq.com/wwlogin/sso/login`。见 [Web登录组件](https://developer.work.weixin.qq.com/document/path/98152)。这些页面写的是 OAuth2 授权和企业微信登录，没有把企业微信写成 OIDC Provider。
 
-飞书开放平台当前登录流程概述写明：“网页应用登录是基于 OAuth 2.0 标准协议实现的，通过飞书账号授权登录第三方应用的能力。”见 [登录流程概述](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/authen-v1/login-overview)。授权页是 `https://accounts.feishu.cn/open-apis/authen/v1/authorize`，授权码有效期 5 分钟，且只能使用一次。见 [获取授权码](https://open.feishu.cn/document/common-capabilities/sso/api/obtain-oauth-code)。用户信息接口返回 `open_id`、`union_id` 等字段；飞书写明手机号和邮箱“未经过用户本人实时验证，不建议开发者直接将其作为业务系统的登录凭证”。见 [获取用户信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/authen-v1/user_info/get)。旧版 OIDC 令牌接口已标为历史版本。本页不把飞书当前登录写成标准 OIDC。
+飞书开放平台当前登录流程概述写明：“网页应用登录是基于 OAuth 2.0 标准协议实现的，通过飞书账号授权登录第三方应用的能力。”见 [登录流程概述](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/authen-v1/login-overview)。授权页是 `https://accounts.feishu.cn/open-apis/authen/v1/authorize`，授权码有效期 5 分钟，且只能使用一次。见 [获取授权码](https://open.feishu.cn/document/common-capabilities/sso/api/obtain-oauth-code)。用户信息接口返回 `open_id`、`union_id` 等字段；飞书写明手机号和邮箱“未经过用户本人实时验证，不建议开发者直接将其作为业务系统的登录凭证”。见 [获取用户信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/authen-v1/user_info/get)。旧版 OIDC 令牌接口已标为历史版本。飞书当前登录不是标准 OIDC。
 
 钉钉开放平台的网页登录文档写明：“基于OAuth 2.0标准协议”，企业内部应用“仅支持本组织员工登录，天然防止跨组织访问”。登录地址是 `https://login.dingtalk.com/oauth2/auth`，`scope` 当前只支持 `openid` 或 `openid corpid`。见 [网页方式登录应用（第三方网站）](https://open.dingtalk.com/document/development/tutorial-obtaining-user-personal-information)。换用户令牌的接口是 `POST /v1.0/oauth2/userAccessToken`，主机 `api.dingtalk.com`。见 [获取登录用户的访问凭证](https://open.dingtalk.com/document/development/obtain-identity-credentials)。钉钉把应用内免登和浏览器网页登录分开写：免登是用户进入应用后不再输钉钉账号密码。见 [身份验证（免登）概述](https://open.dingtalk.com/document/development/sso-overview)。这些页面没有把钉钉网页登录写成 OIDC，也没有出现 ID Token。
 
-回调地址、属性映射、失败码和回滚，只在 Keycloak 对接笔记里写。本页只划边界：工作入口可以当上游身份源，不能直接替代企业 IdP。
+回调地址、属性映射、失败码和回滚，只在 Keycloak 对接笔记里写。工作入口可以当上游身份源，不能直接替代企业 IdP。
 
 ## 三项独立，出境另看
 
@@ -50,7 +50,7 @@ sidebar:
 
 数据是否出境，是相关的落地条件，不是第四条主线。《网络安全法》第三十七条要求关键信息基础设施运营者在境内收集和产生的个人信息和重要数据应当在境内存储；因业务需要确需向境外提供的，按照规定进行安全评估。《个人信息保护法》第三十八条规定向境外提供个人信息的条件，第四十条要求关键信息基础设施运营者和处理个人信息达到规定数量的处理者将境内收集和产生的个人信息存储在境内。见 [中华人民共和国个人信息保护法](https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm)。《数据出境安全评估办法》第二条适用于向境外提供境内收集和产生的重要数据和个人信息。见 [数据出境安全评估办法](https://www.cac.gov.cn/2022-07/07/c_1658811536396503.htm)。身份数据和登录日志放在哪里，要按这些条款另核，不能用等保、信创或工作入口里的任一项代替。
 
-完全闭源的商业 IDaaS 产品，本书不展开介绍。市场页只保留选型需要的一句边界。
+
 
 ## 完成核对前先问这五件事
 
@@ -62,18 +62,6 @@ sidebar:
 
 缺第一项，就会把产品功能当成等保结论。缺第四项，就会把工作入口当成企业 IdP。
 
-## 何时不用这页来解
+等保是系统级要求。身份鉴别、访问控制和审计的逐条对照，见等保 Checklist。审计事件和日志设计，见审计与合规页。
 
-你要解决的是等保里身份鉴别、访问控制和审计的逐条对照，去读等保 Checklist。本页只说明等保是系统级要求。
-
-你要解决的是审计事件怎么设计、日志怎么留，去读审计与合规页。
-
-你要解决的是信创采购目录、送测流程或产品适配报告，本页不提供。
-
-你要解决的是 Keycloak 怎么配企业微信、飞书、钉钉的回调和映射，去读对接笔记。
-
-你要解决的是托管还是自建，去读市场分层页。完全闭源商业产品不在本页展开。
-
-## 本页停在哪
-
-本页写中国落地时等保、信创和工作入口各自约束什么，以及三项为什么要分开核对。下一页读 [IAM 安全合规与等保 2.0 要求 Checklist — 身份认证、访问控制与审计落地指南](/docs/advanced-topics/iam-compliance-dengbao/)。
+Keycloak 对接企业微信、飞书、钉钉的回调和映射，见对接笔记。托管还是自建，见市场分层页。

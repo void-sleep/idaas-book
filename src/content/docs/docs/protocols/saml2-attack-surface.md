@@ -301,7 +301,3 @@ IdP-Initiated SSO 的本质问题是 SP 无法验证「这个断言是由合法�
 4. [OWASP XXE Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html)
 5. [SAML Raider — Burp Suite Extension](https://github.com/SAMLRaider/SAMLRaider)
 6. [NIST SP 800-63C — Federation and Assertions](https://pages.nist.gov/800-63-3/sp800-63c.html)
-
-## 本页停在哪
-
-本页只讲 SAML 2.0 的攻击面和防护。下一页读 [SCIM 2.0 是跨域身份同步标准](/docs/protocols/scim-protocol/)。

@@ -1,6 +1,6 @@
 ---
 title: "Supabase Auth vs Keycloak — 对比、集成与互补实践"
-description: "Supabase 和 Keycloak 如何选？两者如何集成？本文从认证能力、授权模型、多租户、企业 SSO 四个维度深度对比，并提供 Keycloak 作为 Supabase 外部 OIDC Provider 的完整集成方案。"
+description: "Supabase 和 Keycloak 如何选？两者如何集成？对比看认证能力、授权模型、多租户和企业 SSO。Keycloak 可作为 Supabase 的外部 OIDC Provider。"
 date: 2026-07-09T00:00:00+08:00
 ---
 
@@ -13,7 +13,7 @@ date: 2026-07-09T00:00:00+08:00
 
 一个常见的问题是：**我的项目用 Supabase，还需要 Keycloak 吗？如果要，怎么集成？**
 
-本文回答这三个问题：对比、集成、互补。
+对比、集成和互补。
 
 ## Supabase Auth vs Keycloak：能力对比
 
@@ -249,7 +249,3 @@ Supabase 和 Keycloak 不是替代关系，是互补关系：
 - **需要对接企业客户** → 加 Keycloak 处理 SAML/LDAP
 - **需要多租户** → Keycloak Realm + Supabase RLS
 - **需要合规审计** → Keycloak 统一认证审计
-
-## 本页停在哪
-
-本页停在 Supabase Auth 与 Keycloak 的对比，以及 Keycloak 作为外部 OIDC 源。下一页读 [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)。

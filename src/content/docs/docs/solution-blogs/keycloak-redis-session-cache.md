@@ -13,7 +13,7 @@ sidebar:
 
 Keycloak 默认用 Infinispan 做分布式缓存，节点间通过 JGroups 同步数据。但 Infinispan 在 Kubernetes 环境中有几个常见痛点：Pod 重启后缓存丢失、JGroups 发现偶尔分裂、跨区域延迟让同步变慢。**外挂 Redis 把 Session 数据放到独立缓存层，让每个 Keycloak 节点变成无状态**——Pod 随便重启，Session 还在 Redis 里。
 
-> **版本说明**：Keycloak 26.7.x（26.7.0 于 2026-07-09 发布，26.7.3 于 2026-08-31 发布）引入了免外部缓存的多集群 HA 模式。如果你刚从 26.7 起步且只用单集群，可以跳过本文。如果你在 25.x / 早期 26.x，或者需要跨集群/跨数据中心共享 Session，Redis 外挂仍然是经过生产验证的选择。
+> **版本说明**：Keycloak 26.7.x（26.7.0 于 2026-07-09 发布，26.7.3 于 2026-08-31 发布）引入了免外部缓存的多集群 HA 模式。如果你刚从 26.7 起步且只用单集群，可以不部署 Redis 外挂。如果你在 25.x / 早期 26.x，或者需要跨集群/跨数据中心共享 Session，Redis 外挂仍然是经过生产验证的选择。
 
 ## 适用与不适用
 
@@ -24,7 +24,7 @@ Keycloak 默认用 Infinispan 做分布式缓存，节点间通过 JGroups 同�
 | 跨数据中心 / 跨 K8s 集群共享 Session | ✅ 适用 |
 | Keycloak 26.7+ 单集群部署 | ❌ 用内置多集群 HA 模式即可 |
 | 只跑单节点 Keycloak | ❌ 不需要分布式会话 |
-| 只需要缓存 Client/Realm 配置（非 Session） | ⚠️ 可以参考，但本文侧重 Session 缓存 |
+| 只需要缓存 Client/Realm 配置（非 Session） | ⚠️ 可以参考，但 Session 缓存是另一件事 |
 
 ## 架构概览
 
@@ -293,7 +293,3 @@ Redis 挂掉后，Keycloak 节点还能继续处理已缓存在本地的 Session
 - Keycloak 26.7 Release Notes (multi-cluster HA without external cache): <https://www.keycloak.org/2026/07/keycloak-2670-released.html>
 - Infinispan Remote Cache Configuration: <https://infinispan.org/docs/stable/titles/configuring/configuring.html>
 - Redis production deployment guide (Bitnami Helm): <https://github.com/bitnami/charts/tree/main/bitnami/redis>
-
-## 本页停在哪
-
-本页停在 Redis 外部会话缓存的配置、验证和回滚。下一页读 [Keycloak 用 Prometheus 指标做启用、采集与告警](/docs/solution-blogs/keycloak-prometheus-metrics/)。

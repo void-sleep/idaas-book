@@ -11,7 +11,7 @@ sidebar:
 
 你决定用 Keycloak 作为企业的 IAM（身份与访问管理）平台。看完了[入门文档](/docs/keycloak/getting-started/)，`start-dev` 也能跑起来了——但离生产环境还有很长的路。你需要的不是另一篇零散的配置教程，而是一张**从零到高可用的完整路线图**：先做什么、后做什么、每一步有哪些坑、遇到问题该跳转到哪篇详细文档。
 
-本文就是这张图。
+
 
 ## 适用与不适用
 
@@ -351,7 +351,7 @@ IdP 是整个 IAM 体系的安全基石，被攻破 = 所有应用失守。
 - 缓存配置通过 `standalone-ha.xml` 中的 Infinispan subsystem，不需要 `--cache-stack`
 - 没有 `--proxy` 参数，需通过环境变量 `KEYCLOAK_FRONTEND_URL` 或 proxy-address-forwarding SPI
 
-如果你还在用 WildFly 版，建议参考[迁移指南](/docs/solution-blogs/keycloak-adapter-migration/)升级到 Quarkus 发行版后再使用本文。
+如果你还在用 WildFly 版，建议参考[迁移指南](/docs/solution-blogs/keycloak-adapter-migration/)升级到 Quarkus 发行版后再按下面的部署顺序做。
 
 ---
 
@@ -366,8 +366,4 @@ Keycloak 从零到生产就绪，核心是**八个里程碑**：部署方式选�
 - [Keycloak 分布式缓存配置](https://www.keycloak.org/server/caching)：确认生产模式的缓存启用方式；当前文档说明 `jdbc-ping` 是默认传输栈，不能把旧版 `kubernetes` 等值当作无条件推荐。
 - [Keycloak 配置参考](https://www.keycloak.org/server/all-config)：按目标发行版核对 CLI 选项；`proxy` 已被标记为弃用，`proxy-headers` 优先级更高。
 
-本文的资源规格、RPO/RTO 和工期只能作为设计问题清单，不是 Keycloak 的通用性能或上线承诺。生产上线前至少完成目标版本的压测、数据库恢复和 OIDC/SAML 回归。
-
-## 本页停在哪
-
-本页停在从入门到高可用的部署顺序，不展开每一步的全部配置。下一页读 [Keycloak 生产数据库配置指南](/docs/solution-blogs/keycloak-postgresql-config/)。
+这里的资源规格、RPO/RTO 和工期只能作为设计问题清单，不是 Keycloak 的通用性能或上线承诺。生产上线前至少完成目标版本的压测、数据库恢复和 OIDC/SAML 回归。

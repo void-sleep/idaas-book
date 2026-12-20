@@ -6,7 +6,6 @@ sidebar:
   order: 25
 ---
 
-
 ## OAuth 2.0 缺了什么？
 
 OAuth 2.0 解决的是**授权**问题——我允许这个应用访问我的资源。但它没有解决**认证**问题——这个用户是谁？
@@ -387,7 +386,7 @@ OIDC 解决「单点登录」——用户如何在多个应用间共享一次登
 
 **Q5: 如何判断 IAM 系统的 OIDC 实现是否安全？**
 
-对照本页「ID Token 验证清单」逐项检查（[Core §3.1.3.7](https://openid.net/specs/openid-connect-core-1_0.html#IDTokenValidation)）。额外注意三点：(1) 生产环境必须用 RS256/ES256 签名算法，不用 `none`（Core 规定 ID Token MUST NOT 使用 `none`，除非授权端点不返回 ID Token 且客户端明确请求）；(2) `redirect_uri` 必须精确匹配——OAuth 攻击面的第一条就是 redirect_uri 劫持，详见 [OAuth 2.0 攻击面与防护](/docs/protocols/oauth2-attack-surface/)；(3) 如果用的是公共客户端（SPA、移动端），必须启用 PKCE（[RFC 9700](https://www.rfc-editor.org/rfc/rfc9700)）。
+对照「ID Token 验证清单」逐项检查（[Core §3.1.3.7](https://openid.net/specs/openid-connect-core-1_0.html#IDTokenValidation)）。额外注意三点：(1) 生产环境必须用 RS256/ES256 签名算法，不用 `none`（Core 规定 ID Token MUST NOT 使用 `none`，除非授权端点不返回 ID Token 且客户端明确请求）；(2) `redirect_uri` 必须精确匹配——OAuth 攻击面的第一条就是 redirect_uri 劫持，详见 [OAuth 2.0 攻击面与防护](/docs/protocols/oauth2-attack-surface/)；(3) 如果用的是公共客户端（SPA、移动端），必须启用 PKCE（[RFC 9700](https://www.rfc-editor.org/rfc/rfc9700)）。
 
 ## 参考规范
 
@@ -400,7 +399,3 @@ OIDC 解决「单点登录」——用户如何在多个应用间共享一次登
 - [RFC 7519 — JSON Web Token](https://www.rfc-editor.org/rfc/rfc7519)
 - [RFC 8176 — Authentication Method Reference Values](https://www.rfc-editor.org/rfc/rfc8176)
 - [RFC 9700 — OAuth 2.0 Security Best Current Practice](https://www.rfc-editor.org/rfc/rfc9700)
-
-## 本页停在哪
-
-本页停在 OIDC 的 ID Token、UserInfo、发现文档和会话。下一页读 [SAML 2.0](/docs/protocols/saml2/)。

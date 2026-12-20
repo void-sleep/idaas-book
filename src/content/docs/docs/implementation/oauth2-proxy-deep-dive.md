@@ -1,6 +1,6 @@
 ---
 title: "oauth2-proxy 在应用前拦登录，本身不是 IdP"
-description: "oauth2-proxy 是开源入口登录门：没有会话就把浏览器送到身份提供方，有会话再放行。本页只写它干什么、不干什么，以及和 Pomerium、Keycloak 的边界。"
+description: "oauth2-proxy 是开源入口登录门：没有会话就把浏览器送到身份提供方，有会话再放行。它干什么、不干什么，以及和 Pomerium、Keycloak 的边界。"
 date: 2026-07-08T00:00:00+08:00
 lastmod: 2026-12-20T00:00:00+08:00
 sidebar:
@@ -19,9 +19,9 @@ oauth2-proxy 是一道站在应用前面的登录门。官方文档把它写成�
 
 官方端点文档写明：`/oauth2/auth` 只返回 202 或 401，给 Nginx `auth_request` 用；其余路径在认证通过后才代理到上游。见 [Endpoints](https://oauth2-proxy.github.io/oauth2-proxy/features/endpoints/) 和 [Nginx](https://oauth2-proxy.github.io/oauth2-proxy/configuration/integrations/nginx)。Traefik 的 ForwardAuth 也是同一类接法：入口代理先问「这个请求登录了没有」，再决定转不转给应用。
 
-上游若要知道当前用户是谁，oauth2-proxy 可以把邮箱、用户名、组这类信息写进 HTTP 头。README 写明：专用 Provider 实现可以取出更多用户细节，再作为 HTTP 头转给上游应用。见仓库 README。这些头不是客户端可以自己声明的身份凭证。入口必须覆盖或清掉客户端同名头，后端也只应接受来自入口的流量。可复现的头复制和信任边界见方案笔记，本页不写。
+上游若要知道当前用户是谁，oauth2-proxy 可以把邮箱、用户名、组这类信息写进 HTTP 头。README 写明：专用 Provider 实现可以取出更多用户细节，再作为 HTTP 头转给上游应用。见仓库 README。这些头不是客户端可以自己声明的身份凭证。入口必须覆盖或清掉客户端同名头，后端也只应接受来自入口的流量。可复现的头复制和信任边界见方案笔记。
 
-它可以按邮箱、域名或组限制谁能进这个应用。见 Welcome。这是入口放行条件，不是业务系统里的授权引擎。本页不写安装步骤。
+它可以按邮箱、域名或组限制谁能进这个应用。见 Welcome。这是入口放行条件，不是业务系统里的授权引擎。安装步骤见官方文档。
 
 ## 它不干什么
 
@@ -47,14 +47,10 @@ oauth2-proxy 不是 IdP。它不存企业用户库，不管密码，也不签发
 
 和 [Ory](/docs/implementation/ory-deep-dive/) 比，Oathkeeper 也是入口代理。它是 Ory 栈里的组件。oauth2-proxy 是单独的登录门，不附带 Hydra、Kratos、Keto。
 
-Nginx `auth_request` 和 Traefik ForwardAuth 是入口代理的接口，本身不做认证。它们要指向一个认证后端；oauth2-proxy 常当这个后端。开源身份软件怎么按职责选，看[开源身份软件按职责选型，不按功能多少排名](/docs/advanced-topics/opensource-iam-comparison/)。本页不排名。完全闭源的商业产品本书不展开介绍。
+Nginx `auth_request` 和 Traefik ForwardAuth 是入口代理的接口，本身不做认证。它们要指向一个认证后端；oauth2-proxy 常当这个后端。开源身份软件怎么按职责选，看[开源身份软件按职责选型，不按功能多少排名](/docs/advanced-topics/opensource-iam-comparison/)。
 
 ## 何时用
 
 已经有 IdP，内部 HTTP 应用没有登录页，并且已经有反向代理可挂 ForwardAuth 或 `auth_request` 时，再评估 oauth2-proxy。只需要「登录后才能访问」，并且接受用请求头把身份交给后端时，它的职责刚好落在这一层。
 
 需要一台带用户库和管理面的 IdP 时，先看 Keycloak。需要代理自己做数据面、按路由写策略、并让上游验签身份时，看 Pomerium。应用已经会讲 OIDC 或 SAML 时，先让应用直接对接 IdP。团队不接受自建值班时，自建不是默认答案。
-
-## 本页停在哪
-
-本页只回答 oauth2-proxy 干什么、不干什么，以及和 Pomerium、Keycloak、完整 IdP 的边界。安装和接口以官方文档为准，见 [Welcome](https://oauth2-proxy.github.io/oauth2-proxy/)。可复现的 Keycloak 对接见 [IAM 网关：Keycloak + oauth2-proxy 集成指南](/docs/solution-blogs/keycloak-oauth2-proxy/)。Traefik 入口见 [IAM 入口认证：Traefik ForwardAuth + Keycloak + oauth2-proxy](/docs/solution-blogs/traefik-forwardauth-keycloak/)。常见报错见 [IAM 网关 oauth2-proxy 常见错误排错](/blog/oauth2-proxy-common-errors/)。重定向循环和 401 见 [IAM 网关 Keycloak 重定向循环与 401 排错](/blog/keycloak-redirect-loop-troubleshooting/)。本页停在部署步骤之前。Keycloak 的产品定位见 [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)。Pomerium 的定位见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。零信任里策略执行点的位置见 [零信任身份架构](/docs/advanced-topics/zero-trust-identity/)。下一页读 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。

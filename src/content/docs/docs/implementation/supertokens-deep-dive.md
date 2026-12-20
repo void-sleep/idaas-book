@@ -1,6 +1,6 @@
 ---
 title: "SuperTokens 把登录和会话做进应用，不是完整 IdP"
-description: "SuperTokens 是开源认证提供者，把登录和会话做进应用。前端 SDK 只访问你自己的后端，Core 不对外暴露。本页只写它干什么、不干什么，以及和 Keycloak、Logto、Hanko 的边界。"
+description: "SuperTokens 是开源认证提供者，把登录和会话做进应用。前端 SDK 只访问你自己的后端，Core 不对外暴露。它干什么、不干什么，以及和 Keycloak、Logto、Hanko 的边界。"
 date: 2026-07-10T00:00:00+08:00
 lastmod: 2026-12-19T00:00:00+08:00
 sidebar:
@@ -21,7 +21,7 @@ Core 仓库的 [LICENSE.md](https://github.com/supertokens/supertokens-core/blob
 
 登录方式由你在应用里接。官方文档列了邮箱密码、无密码、社交登录和 Passkey。社交登录走 ThirdParty recipe：用户到 Google 等第三方身份提供方登录，你的应用仍是依赖方（RP）。见 [Social Login](https://supertokens.com/docs/authentication/social/introduction)。Passkey 按 WebAuthn 做独立的无密码登录，需要安全上下文，并且 RP ID、origin 要和前端部署一致。见 [Passkey Authentication](https://supertokens.com/docs/authentication/passkeys/introduction)。
 
-交付分两条：托管服务，或者自建 Core。自建时 Core 要接数据库；官方自建页目前写支持 PostgreSQL。见 [Self-host SuperTokens](https://supertokens.com/docs/deployment/self-host-supertokens)。本页不写安装步骤。
+交付分两条：托管服务，或者自建 Core。自建时 Core 要接数据库；官方自建页目前写支持 PostgreSQL。见 [Self-host SuperTokens](https://supertokens.com/docs/deployment/self-host-supertokens)。安装步骤见官方文档。
 
 ## 它不干什么
 
@@ -45,7 +45,7 @@ Core 不能当公开登录站。官方自建页写明：Core 暴露的接口可�
 
 和 [oauth2-proxy](/docs/implementation/oauth2-proxy-deep-dive/)、[Pomerium](/docs/implementation/pomerium-deep-dive/) 比，后两者站在应用前面做入口认证，自己不是 IdP。SuperTokens 不替代这道门。已经有 IdP、只想给没有登录页的 HTTP 应用加一道门时，先看网关。
 
-开源身份软件怎么按职责选，看[开源身份软件按职责选型，不按功能多少排名](/docs/advanced-topics/opensource-iam-comparison/)。本页不排名。完全闭源的商业产品本书不展开介绍。
+开源身份软件怎么按职责选，看[开源身份软件按职责选型，不按功能多少排名](/docs/advanced-topics/opensource-iam-comparison/)。
 
 ## 何时用
 
@@ -54,7 +54,3 @@ Core 不能当公开登录站。官方自建页写明：Core 暴露的接口可�
 需要一台带用户库、管理面和多协议下游的完整 IdP 时，先看 Keycloak。产品是多租户 SaaS、应用把登录委托出去时，先看 Logto。登录要以 Passkey 为先、认证面收在应用里时，先看 Hanko。只需要把上游身份转成 OIDC 时，先看 Dex。已经有 IdP、只缺入口登录门时，看 oauth2-proxy 或 Pomerium。团队不接受自建值班、也不走托管时，自建不是默认答案。
 
 自建前先核对许可证：Core 主体是 Apache 2.0，`ee/` 是企业许可。托管才有的 Unified Login、以及带付费标记的企业登录，不要写进自建默认能力。
-
-## 本页停在哪
-
-本页只回答 SuperTokens 干什么、不干什么，以及和 Keycloak、Logto、Hanko、oauth2-proxy、Pomerium 的边界。安装、接应用和会话配置以官方文档为准，见 [Introduction](https://supertokens.com/docs/) 和 [Self-host SuperTokens](https://supertokens.com/docs/deployment/self-host-supertokens)。本书还没有 SuperTokens 的可复现方案页。Keycloak 的产品定位见 [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)。Logto 的定位见 [Logto 面向 SaaS 客户身份，不是企业目录 IAM](/docs/implementation/logto-deep-dive/)。Hanko 的定位见 [Hanko 把 Passkey 登录做进应用，不是完整 IdP](/docs/implementation/hanko-deep-dive/)。入口网关见 [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/) 和 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。下一页读 [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/)。

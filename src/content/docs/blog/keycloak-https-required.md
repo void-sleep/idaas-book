@@ -55,5 +55,3 @@ Keycloak 各个 Realm 默认的登录设置里，`Require SSL` 为 `external req
    - 也可以直接在管理控制台 → Realm → Realm Settings → Login → Require SSL 处改为 `none`。
 
 > ⚠️ **不建议**直接写库 `update REALM set ssl_required='NONE'`：直接改库绕过了 Infinispan 缓存层，可能导致缓存与数据库不一致，且不在 Keycloak 官方支持范围内。请优先使用 `kcadm.sh` 或控制台。
-
-这篇停在 HTTPS required / Invalid redirect_uri 的代理头、主机名和 Require SSL。登录后反复跳转或 401，看 [IAM 网关 Keycloak 重定向循环与 401 排错](/blog/keycloak-redirect-loop-troubleshooting/)。

@@ -1,6 +1,6 @@
 ---
 title: "SPIFFE 给工作负载签发可验证身份"
-description: "本页讲 SPIFFE 如何给工作负载签发 SPIFFE ID 和 SVID，以及 Workload API 如何取回身份。人的登录和授权决策不在这份规范里。"
+description: "SPIFFE 如何给工作负载签发 SPIFFE ID 和 SVID，以及 Workload API 如何取回身份。人的登录和授权决策不在这份规范里。"
 date: 2026-12-19T00:00:00+08:00
 sidebar:
   order: 30
@@ -10,7 +10,7 @@ SPIFFE（Secure Production Identity Framework for Everyone）给工作负载签�
 
 微服务、容器编排和云环境里，IP 地址和网络位置变化很快。SPIFFE 总览写明：只允许特定 IP 之间通信的网络策略，在这种复杂度下难以扩展；组织需要一套面向工作负载的一等身份框架。零信任把身份当成访问决策的输入，见 [零信任 IAM 架构](/docs/advanced-topics/zero-trust-identity/)。SPIFFE 覆盖其中的工作负载身份。零信任架构本身仍由那一章展开。
 
-常见实现是 [SPIRE](https://spiffe.io/docs/latest/spire-about/)。本页写到协议边界，不写 SPIRE 部署。可复现的 SPIRE 签发与 mTLS 验证、回滚见 [SPIRE 签发 SVID 后，mTLS 仍要核对 SPIFFE ID](/docs/solution-blogs/spire-mtls-svid/)。
+常见实现是 [SPIRE](https://spiffe.io/docs/latest/spire-about/)。可复现的 SPIRE 签发与 mTLS 验证、回滚见 [SPIRE 签发 SVID 后，mTLS 仍要核对 SPIFFE ID](/docs/solution-blogs/spire-mtls-svid/)。
 
 ## SPIFFE 解决什么
 
@@ -63,7 +63,7 @@ X.509-SVID 把 SPIFFE ID 写进证书的 URI SAN。见 [X509-SVID.md](https://gi
 
 路径验证走 [RFC 5280](https://www.rfc-editor.org/rfc/rfc5280)。验证所需的 CA bundle 如何取回，由 Workload API 规定，不在 X.509-SVID 文本里。
 
-X.509-SVID 可以用来建立加密通信通道。服务间 mTLS 怎么落地，本页不展开。
+X.509-SVID 可以用来建立加密通信通道。服务间 mTLS 怎么落地，见 mTLS 页。
 
 ### JWT-SVID
 
@@ -134,7 +134,7 @@ Workload Endpoint 不得要求客户端做直接认证。引导阶段的工作�
 
 OAuth 2.0 的 Client Credentials 解决的是客户端向授权服务器换取访问令牌。见 [OAuth 2.0](/docs/protocols/oauth2-deep-dive/)。那是授权服务器签发的访问令牌，不是工作负载之间的 SPIFFE 身份。两者可以同时存在：先用 SVID 证明进程身份，再另行决定它能调哪些 API。
 
-人的身份、机器身份能力层、密钥管理，以及服务间 mTLS 的部署边界，都不在本页。服务间 mTLS 认证持钥对端，以及它和工作负载身份、SPIRE、Istio 的边界，见 [服务间 mTLS 核对持钥对端，工作负载身份另核](/docs/core-capabilities/mtls-workload-identity/)。
+人的身份、机器身份能力层、密钥管理，以及服务间 mTLS 的部署边界，分别在对应页。服务间 mTLS 认证持钥对端，以及它和工作负载身份、SPIRE、Istio 的边界，见 [服务间 mTLS 核对持钥对端，工作负载身份另核](/docs/core-capabilities/mtls-workload-identity/)。
 
 ## 和零信任的关系
 
@@ -158,7 +158,3 @@ OAuth 2.0 的 Client Credentials 解决的是客户端向授权服务器换取�
 - [RFC 7517](https://www.rfc-editor.org/rfc/rfc7517)
 - [RFC 7519](https://www.rfc-editor.org/rfc/rfc7519)
 - [About SPIRE](https://spiffe.io/docs/latest/spire-about/)
-
-## 本页停在哪
-
-本页停在 SPIFFE 的身份命名、SVID、Workload API、信任域与联邦，以及它解决什么、不解决什么。本页不写 SPIRE 部署，也不写服务间 mTLS 落地。下一页读 [零信任 IAM 架构](/docs/advanced-topics/zero-trust-identity/)。

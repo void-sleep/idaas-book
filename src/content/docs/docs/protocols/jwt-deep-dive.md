@@ -329,7 +329,3 @@ oauth2-proxy 会验证 ID Token 中的 `aud` 字段。如果 Keycloak 客户端�
 - [RFC 8725 — JWT Best Current Practices](https://www.rfc-editor.org/rfc/rfc8725)
 - [RFC 6750 — Bearer Token Usage](https://www.rfc-editor.org/rfc/rfc6750)
 - [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html)
-
-## 本页停在哪
-
-本页停在 JWT 的结构、声明、验证和常见攻击。下一页读 [OpenID Connect](/docs/protocols/openid-connect/)。

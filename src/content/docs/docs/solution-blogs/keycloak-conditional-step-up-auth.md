@@ -16,15 +16,15 @@ sidebar:
 - 普通用户从公司内网登录，你不想强制 OTP，但外网必须；
 - 敏感操作（比如修改手机号、删除项目）需要二次认证，普通浏览不打扰。
 
-这三类需求的核心诉求一致：**不是所有人都需要同一套认证流程，认证强度应该随场景动态调整**。Keycloak 的 Authentication Flow 框架就是为这个设计的。本文给出三种最常用的条件认证模式和完整配置步骤。
+这三类需求的核心诉求一致：**不是所有人都需要同一套认证流程，认证强度应该随场景动态调整**。Keycloak 的 Authentication Flow 框架就是为这个设计的。三种最常用的条件认证模式和完整配置步骤如下。
 
 ## 适用与不适用
 
 | 适用 | 不适用 |
 |------|--------|
 | 按角色分级 MFA（管理员强制 OTP / 普通用户可选） | 所有用户一刀切——直接用 Browser Flow 配一个 REQUIRED OTP 即可，不用条件流 |
-| 按网络位置决定是否要求 OTP（内网免/外网强制） | 硬件 Token / SMS 验证码——需要自定义 SPI 实现，不在本文范围 |
-| 敏感操作 Step-Up（改密码/改手机号要求二次认证） | 纯粹的 FIDO2/WebAuthn 无密码登录——本系列另有 [MFA 专题](/docs/core-capabilities/multi-factor-authentication/) |
+| 按网络位置决定是否要求 OTP（内网免/外网强制） | 硬件 Token / SMS 验证码——需要自定义 SPI 实现 |
+| 敏感操作 Step-Up（改密码/改手机号要求二次认证） | 纯粹的 FIDO2/WebAuthn 无密码登录，见 [MFA 专题](/docs/core-capabilities/multi-factor-authentication/) |
 | Keycloak 17+ (Quarkus) 任意版本 | Keycloak 旧 WildFly 版本（UI 位置不同，但概念一致） |
 
 ## 前置知识：Authentication Flow 的执行语义
@@ -308,7 +308,3 @@ kcadm.sh update realms/myrealm -s 'browserFlow=browser'
 - [IAM 条件访问与自适应认证策略设计](/docs/advanced-topics/iam-conditional-access/)：条件访问的策略模型与设计方法论
 - [Keycloak 细粒度权限与授权策略实战](/docs/solution-blogs/keycloak-fine-grained-authz/)：认证之后，授权怎么配
 - [Keycloak 官方文档 — Server Administration Guide — Authentication Flows](https://www.keycloak.org/docs/latest/server_admin/#_authentication-flows)
-
-## 本页停在哪
-
-本页停在按角色、IP 和场景做条件 OTP 与 Step-Up。下一页读 [IAM 条件访问与自适应认证](/docs/advanced-topics/iam-conditional-access/)。

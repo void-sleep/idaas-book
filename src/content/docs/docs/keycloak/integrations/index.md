@@ -7,7 +7,7 @@ sidebar:
 ---
 
 
-Keycloak 接入开源软件时，先判断目标软件是否原生支持 OIDC/SAML；只有不支持或需要统一保护多个 Web 应用时，才把 `oauth2-proxy` 放在入口。Grafana、GitLab、Vault、Harbor 等常见软件的配置字段并不相同，本节只给出协议边界和最小可验证配置，不把“能跳转到登录页”当成集成完成。
+Keycloak 接入开源软件时，先判断目标软件是否原生支持 OIDC/SAML；只有不支持或需要统一保护多个 Web 应用时，才把 `oauth2-proxy` 放在入口。Grafana、GitLab、Vault、Harbor 等常见软件的配置字段并不相同，集成完成的标准是最小可验证配置通过，不是“能跳转到登录页”。
 
 > 前置：先在 Keycloak 创建一个 `confidential` Client，记录 `client_id`、`client_secret`、`redirect_uri`。除非特别说明，统一用 **OIDC + 授权码模式 + PKCE**。
 
@@ -288,7 +288,3 @@ Keycloak 与开源生态的集成主要分三条路：**原生 OIDC**（Grafana�
 [oauth2-proxy]: https://oauth2-proxy.github.io/oauth2-proxy/
 [jenkins-oidc]: https://plugins.jenkins.io/oic-auth/
 [jenkins-keycloak]: https://plugins.jenkins.io/keycloak/
-
-## 本页停在哪
-
-本页停在 Grafana、GitLab 等软件的协议边界和最小配置。下一页读 [Keycloak 排障先分清症状再进对应博客](/docs/keycloak/troubleshooting/)。

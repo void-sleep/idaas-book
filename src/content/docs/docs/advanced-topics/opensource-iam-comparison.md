@@ -1,6 +1,6 @@
 ---
 title: "开源身份软件按职责选型，不按功能多少排名"
-description: "已经决定自建之后，本页按职责给开源身份软件分流：完整 IAM、身份代理、网关、应用认证库和密钥引擎。本页给决策表和适用条件，不排名，也不比较商业托管产品。"
+description: "已经决定自建之后，按职责给开源身份软件分流：完整 IAM、身份代理、网关、应用认证库和密钥引擎。决策表和适用条件，不排名，也不比较商业托管产品。"
 date: 2026-07-11T00:00:00+08:00
 lastmod: 2026-12-19T00:00:00+08:00
 sidebar:
@@ -9,7 +9,7 @@ sidebar:
 
 已经决定自建之后，开源身份软件先按职责分流，再在同一职责里比协议、运维和许可证。完整 IAM、身份代理、认证网关、应用认证库、密钥引擎分属不同职责。把它们放进一张功能清单里排名，会把网关和身份服务器比成一回事。
 
-商业托管和开源自建怎么分，见 [IDaaS 市场先分成托管服务与开源自建](/docs/implementation/other-idaas-solutions/)。本页不比较完全闭源商业产品，也不用 star 数或年成本当论据。
+商业托管和开源自建怎么分，见 [IDaaS 市场先分成托管服务与开源自建](/docs/implementation/other-idaas-solutions/)。完全闭源商业产品不比较，也不用 star 数或年成本当论据。
 
 ## 先问你要的是哪一类软件
 
@@ -25,7 +25,7 @@ sidebar:
 
 ## 按职责对照
 
-下表只写职责和边界。许可证以各产品专页为准；本书尚未单开专页的软件，这里只留职责，不写产品导览。
+许可证以各产品专页为准。尚未单开专页的软件，只保留职责。
 
 | 软件 | 职责 | 边界 | 从哪读 |
 |------|------|------|----------|
@@ -43,7 +43,7 @@ sidebar:
 | Hanko | 以 Passkey 为先的应用认证 | 应用认证，不是完整企业 IAM | [Hanko 把 Passkey 登录做进应用，不是完整 IdP](/docs/implementation/hanko-deep-dive/) |
 | OpenBao | 密钥与机器凭证 | 机器身份和密钥，不做人的 SSO | [OpenBao 管机器密钥，不是给人登录的身份提供方](/docs/implementation/openbao-deep-dive/) |
 
-Authelia 是反向代理侧的登录与 MFA 伴侣，职责靠近认证网关。Janssen 是开源企业 IAM。这两者本书还没有专页，本页不展开。
+Authelia 是反向代理侧的登录与 MFA 伴侣，职责靠近认证网关。Janssen 是开源企业 IAM。这两者本书还没有专页。
 
 ## 同一职责里怎么收窄
 
@@ -61,8 +61,4 @@ Authelia 是反向代理侧的登录与 MFA 伴侣，职责靠近认证网关。
 
 候选收到两个之后，不要继续加功能列。各自接上你的第一个真应用，走通登录、单点登录、MFA 和登出。验收看回调、会话和登出是否按你的失败路径工作。
 
-生产部署的共性约束见 [Kubernetes 生产部署：以 Keycloak 为例](/docs/implementation/kubernetes-production/)。本页不给一键体验命令；各产品怎么跑起来，写在各自的专页或实战页。
-
-## 本页停在哪
-
-本页只回答开源身份软件按职责怎么选。市场上托管和自建怎么分，读 [IDaaS 市场先分成托管服务与开源自建](/docs/implementation/other-idaas-solutions/)。选定某一软件后，读上表里的专页。Keycloak 的运行时结构见 [Keycloak 的身份配置按 Realm 隔离，扩展走 SPI](/docs/implementation/keycloak-architecture/)。
+生产部署的共性约束见 [Kubernetes 生产部署：以 Keycloak 为例](/docs/implementation/kubernetes-production/)。各产品怎么跑起来，写在各自的专页或实战页。

@@ -9,9 +9,7 @@ sidebar:
 ---
 
 
-## 本章导读
-
-[Keycloak][] 是 Red Hat 主导开源的 IAM（身份认证与访问控制）解决方案，凭借对 OAuth 2.0、OpenID Connect、SAML 2.0、LDAP 等标准的完整实现，成为企业落地 IDaaS 的事实标准之一。本书在 [Keycloak 的身份配置按 Realm 隔离，扩展走 SPI](/docs/implementation/keycloak-architecture/) 已经从架构层面深度解析了 Keycloak 的内核；本章则从**实战**角度出发，把工程中最常被问到、最容易踩坑的五大主题独立成章：
+[Keycloak][] 实现 OAuth 2.0、OpenID Connect、SAML 2.0 和 LDAP。运行时结构见 [Keycloak 的身份配置按 Realm 隔离，扩展走 SPI](/docs/implementation/keycloak-architecture/)。实战里最容易踩坑的是这五件事：
 
 1. **主题定制** —— 如何让登录页、账户中心、管理控制台、邮件模板贴合企业品牌与中文习惯。
 2. **Admin REST API 调用** —— 如何用脚本/SDK 自动化管理：Realm、Client、User、Role 的增删改查。
@@ -48,12 +46,4 @@ sidebar:
 - **要过等保 / 安全合规**：看「安全防护」与「高级特性 · 事件审计」。
 - **要把现有开源系统统一接入 SSO**：看「第三方开源集成」，按系统查找对应配方。
 
-## 关键词索引
-
-为便于搜索引擎与 AI Agent 检索，本章覆盖的关键词包括：Keycloak、IAM、IDaaS、SSO、单点登录、OpenID Connect、OIDC、OAuth 2.0、SAML、MFA、OTP、TOTP、主题定制、Themes、Keycloakify、React 主题、FreeMarker、Admin REST API、用户管理、密码策略、暴力破解检测、Brute Force、SPI、Service Provider Interface、认证流、Authentication Flow、事件监听、Event Listener、身份联邦、Identity Brokering、多租户、Multi-Tenant、密钥轮换、Key Rotation、Grafana SSO、GitLab SSO、Jenkins SSO、NGINX Ingress OAuth2、Vault JWT Auth、Harbor OIDC、MinIO OIDC、Nextcloud OIDC、Kubernetes。
-
 [keycloak]: https://www.keycloak.org
-
-## 本页停在哪
-
-本页只列 Keycloak 实战的入口，不展开各小节步骤。下一页读 [Keycloak 入门先跑通 start-dev 和管理控制台](/docs/keycloak/getting-started/)。

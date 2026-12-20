@@ -10,7 +10,7 @@ Token Exchange 用一张已经持有的安全令牌，向授权服务器换一�
 
 [RFC 8693](https://www.rfc-editor.org/rfc/rfc8693.html) 标题是 *OAuth 2.0 Token Exchange*，2020 年 1 月发布，Standards Track。摘要写明：这份规范定义一套基于 HTTP 和 JSON 的 Security Token Service（STS）协议，让客户端向 OAuth 2.0 授权服务器请求并取得安全令牌，包括带 impersonation 和 delegation 语义的令牌。
 
-授权码流程和 PKCE 见 [OAuth 2.0 授权码流程与 PKCE](/docs/protocols/oauth2-authorization-code-pkce/)。各种 grant type 怎么选，见 [OAuth 2.0 用授权模式签发和约束令牌](/docs/protocols/oauth2-deep-dive/)。Keycloak 上 V1 / V2 开关、报错串和回滚，见 [Keycloak Token Exchange 实战](/docs/solution-blogs/keycloak-token-exchange/)。本页不写产品配置。
+授权码流程和 PKCE 见 [OAuth 2.0 授权码流程与 PKCE](/docs/protocols/oauth2-authorization-code-pkce/)。各种 grant type 怎么选，见 [OAuth 2.0 用授权模式签发和约束令牌](/docs/protocols/oauth2-deep-dive/)。Keycloak 上 V1 / V2 开关、报错串和回滚，见 [Keycloak Token Exchange 实战](/docs/solution-blogs/keycloak-token-exchange/)。产品配置见 Keycloak 实战页。
 
 ## Token Exchange 是什么
 
@@ -157,7 +157,3 @@ RFC 8693 附录 A.2 的 delegation 例子里，签出的 JWT 是：
 - [RFC 7662 OAuth 2.0 Token Introspection](https://www.rfc-editor.org/rfc/rfc7662)
 - [RFC 7519 JSON Web Token (JWT)](https://www.rfc-editor.org/rfc/rfc7519)
 - [RFC 6750 Bearer Token Usage](https://www.rfc-editor.org/rfc/rfc6750)
-
-## 本页停在哪
-
-本页停在 RFC 8693 的换手模型、请求与响应参数，以及 impersonation 与 delegation 的区别。本页不写 Keycloak 的 V1 / V2 开关、报错串和回滚。下一页读 [Keycloak Token Exchange 实战](/docs/solution-blogs/keycloak-token-exchange/)。

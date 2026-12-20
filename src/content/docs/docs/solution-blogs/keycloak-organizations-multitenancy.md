@@ -14,7 +14,7 @@ sidebar:
 
 Keycloak Organizations 提供了第三条路：**在同一个 Realm 内用组织（Organization）建模 B2B 租户**。用户仍然是 Realm 用户，但通过组织归属获得受限的上下文——包括独立的成员集合、独立的组织组层级、独立绑定的上游 IdP 和独立的邮件域名路由。它没有把 Realm 变小，而是把「租户」从配置边界变成了 Realm 内的运行时数据对象。
 
-这篇文章只讲落地时会真正卡住的地方：成员到底是 managed 还是 unmanaged、claim 为什么是空的、存量 Realm 打开开关后为什么什么都没发生。
+落地时会卡住的地方：成员到底是 managed 还是 unmanaged、claim 为什么是空的、存量 Realm 打开开关后为什么什么都没发生。
 
 ## 适用 / 不适用
 
@@ -238,7 +238,3 @@ Organizations 解决的是配置与运维上的重复：不必为每个客户建
 - [多租户 IAM 架构设计与方案对比](/docs/advanced-topics/multi-tenant-iam/)
 - [Keycloak LDAP / AD 用户联邦](/docs/solution-blogs/keycloak-ldap-ad-federation/)
 - [身份联邦与代理](/docs/core-capabilities/identity-federation-brokering/)
-
-## 本页停在哪
-
-本页停在 Organizations 的成员生命周期、claim 映射和回滚。下一页读 [多租户 IAM 架构](/docs/advanced-topics/multi-tenant-iam/)。

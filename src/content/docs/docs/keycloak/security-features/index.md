@@ -7,7 +7,7 @@ sidebar:
   order: 13
 ---
 
-新建 Realm 默认没有密码策略，暴力破解检测关着，浏览器登录也不会强制 OTP。控制台里看到开关，不等于登录已经被拦住。本页只做三项核对：弱密码改不上去、连续失败后正确密码也进不去、未注册 OTP 的用户仍能只用密码登录。
+新建 Realm 默认没有密码策略，暴力破解检测关着，浏览器登录也不会强制 OTP。控制台里看到开关，不等于登录已经被拦住。三项核对：弱密码改不上去、连续失败后正确密码也进不去、未注册 OTP 的用户仍能只用密码登录。
 
 下面的行为以 Keycloak 26.8.3、`start-dev` 本地 Realm 为准，命令在 2026-12-19 跑过。控制台路径以官方 [Server Administration Guide](https://www.keycloak.org/docs/latest/server_admin/) 为准。本地密码只用于这台实验机。
 
@@ -69,8 +69,4 @@ Passkey / WebAuthn 不在默认浏览器流里打开。26.8.3 默认 **WebAuthn 
 
 本地 `start-dev` 用 HTTP 访问 `localhost` 不会报 `HTTPS required`。生产必须走 HTTPS。反代后出现 `HTTPS required` 或 `Invalid parameter: redirect_uri`，先看 [Keycloak HTTPS Required 错误与反向代理排错指南](/blog/keycloak-https-required/)，不要先改密码策略。
 
-Access Token 寿命、SSO Session、PKCE 和 redirect URI 白名单不在本页展开。会话字段互相夹住时，看 [IAM 会话超时排错：Keycloak SSO/Client Session 约束](/blog/keycloak-session-timeouts/)。
-
-## 本页停在哪
-
-本页停在三项登录核对：弱密码被拒、锁定后正确密码也失败、默认 OTP 不拦未注册用户。下一页读 [Keycloak 密码策略只在改密时生效](/docs/keycloak/security-features/password-policies/)。
+Access Token 寿命、SSO Session、PKCE 和 redirect URI 白名单分别见对应页。会话字段互相夹住时，看 [IAM 会话超时排错：Keycloak SSO/Client Session 约束](/blog/keycloak-session-timeouts/)。

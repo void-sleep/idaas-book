@@ -300,5 +300,3 @@ kubectl -n app annotate ingress internal-app \
 - Traefik ForwardAuth middleware 文档：<https://doc.traefik.io/traefik/reference/routing-configuration/http/middlewares/forwardauth/>
 - Keycloak hostname/proxy headers 文档：<https://www.keycloak.org/server/hostname>
 - Keycloak OIDC endpoints 文档：<https://www.keycloak.org/securing-apps/oidc-layers>
-
-这篇停在 NGINX Ingress 与 Traefik ForwardAuth 接 oauth2-proxy 的配置和回滚。解决方案里的对应笔记是 [IAM 网关：Keycloak + oauth2-proxy 集成指南](/docs/solution-blogs/keycloak-oauth2-proxy/)。

@@ -8,7 +8,7 @@ sidebar:
 
 密码策略是 IAM 对口令这种知识因素的规则：用户能设什么、校验方何时拒绝、拒绝之后做什么。它不决定这次登录要不要第二因素，也不把通行密钥（Passkey）收成另一种口令。
 
-MFA 的方法与协议边界见 [多因素认证要求至少两类不同因素](/docs/core-capabilities/multi-factor-authentication/)。Keycloak 上 Passkey 的配置、恢复和回滚见 [Keycloak 用 Passkey 做无密码登录与回滚](/docs/solution-blogs/keycloak-passkey-webauthn/)。Keycloak 内置策略何时生效见 [Keycloak 密码策略只在改密时生效](/docs/keycloak/security-features/password-policies/)。哈希切换、黑名单挂载和失败回滚见 [Keycloak 密码策略配置、校验与回滚](/docs/solution-blogs/iam-password-policy-guide/)。本页不写这些步骤。
+MFA 的方法与协议边界见 [多因素认证要求至少两类不同因素](/docs/core-capabilities/multi-factor-authentication/)。Keycloak 上 Passkey 的配置、恢复和回滚见 [Keycloak 用 Passkey 做无密码登录与回滚](/docs/solution-blogs/keycloak-passkey-webauthn/)。Keycloak 内置策略何时生效见 [Keycloak 密码策略只在改密时生效](/docs/keycloak/security-features/password-policies/)。哈希切换、黑名单挂载和失败回滚见 [Keycloak 密码策略配置、校验与回滚](/docs/solution-blogs/iam-password-policy-guide/)。这些步骤见上面的 Keycloak 页。
 
 ## 密码策略管什么
 
@@ -33,11 +33,11 @@ NIST 对集中校验口令的现行要求里，和策略直接相关的有这些
 - 设定或更改口令时，必须把完整口令与常见、预期或已泄露名单比对，不得只比对子串。名单可包括泄露语料、词典词，以及服务名、用户名及其变体。命中后必须要求另选，并给出拒绝原因。
 - 必须限速失败认证。
 - 必须允许密码管理器和自动填充。
-- 必须以加盐哈希保存，盐至少 32 位。具体算法与成本参数不在本页展开。
+- 必须以加盐哈希保存，盐至少 32 位。具体算法与成本参数见密码策略实战页。
 
 口令本身不能防钓鱼。同一节写明：Passwords are not phishing-resistant。加长口令、拉高组合要求，挡不住把口令交给假登录页。
 
-等保 2.0 对口令复杂度和双因素的测评表述见 [IAM 安全合规与等保 2.0](/docs/advanced-topics/iam-compliance-dengbao/)。本页不复述等保条文，也不把等保的组合要求写成 NIST 要求。
+等保 2.0 对口令复杂度和双因素的测评表述见 [IAM 安全合规与等保 2.0](/docs/advanced-topics/iam-compliance-dengbao/)。等保的组合要求不是 NIST 要求。
 
 ## 何时生效，何时不回头检查
 
@@ -61,12 +61,8 @@ NIST 对集中校验口令的现行要求里，和策略直接相关的有这些
 
 | 你要判断的事 | 去哪读 |
 |----------------|--------|
-| 口令规则管什么、不管什么 | 本页 |
+| 口令规则管什么、不管什么 | 密码策略 |
 | MFA、WebAuthn、FIDO2、Passkey 各在哪一层 | [多因素认证要求至少两类不同因素](/docs/core-capabilities/multi-factor-authentication/) |
 | Keycloak 默认无策略、旧口令仍能登录 | [Keycloak 密码策略只在改密时生效](/docs/keycloak/security-features/password-policies/) |
 | Keycloak 策略组合、Argon2、黑名单、验证与回滚 | [Keycloak 密码策略配置、校验与回滚](/docs/solution-blogs/iam-password-policy-guide/) |
 | Passkey 认证流与设备丢失 | [Keycloak 用 Passkey 做无密码登录与回滚](/docs/solution-blogs/keycloak-passkey-webauthn/) |
-
-## 本页停在哪
-
-本页写密码策略作为 IAM 能力管什么、何时生效，以及它和 MFA、无密码、Passkey 的边界。下一页读 [多因素认证要求至少两类不同因素](/docs/core-capabilities/multi-factor-authentication/)。

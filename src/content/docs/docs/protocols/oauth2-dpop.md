@@ -7,7 +7,7 @@ sidebar:
 ---
 
 
-本页只讲 DPoP。OAuth 2.0 总览见 [OAuth 2.0](/docs/protocols/oauth2-deep-dive/)。
+DPoP。OAuth 2.0 总览见 [OAuth 2.0](/docs/protocols/oauth2-deep-dive/)。
 
 > DPoP 解决的是令牌被窃取后的重放风险，不会替代零信任 IAM 的 `iss`、`aud`、`exp`、权限和会话状态检查。若需要决定普通请求与高风险请求分别采用本地验签还是 introspection，可参考[零信任 IAM 中 JWT 与 Introspection 的边界](/docs/advanced-topics/zero-trust-identity/)。
 
@@ -237,7 +237,7 @@ ECDSA 签名操作在毫秒级（P-256 曲线约 1-2ms），对绝大多数应�
 
 ### Q4: DPoP 和 OAuth 2.0 Token Binding 是什么关系？
 
-TLS Token Binding 由 [RFC 8471](https://www.rfc-editor.org/rfc/rfc8471) 定义。DPoP 是应用层的持有证明方案，不依赖浏览器或反向代理实现 Token Binding。本文未核到 IETF 正式废弃 RFC 8471 的记录，因此不把它写成已废弃标准。
+TLS Token Binding 由 [RFC 8471](https://www.rfc-editor.org/rfc/rfc8471) 定义。DPoP 是应用层的持有证明方案，不依赖浏览器或反向代理实现 Token Binding。目前没有核到 IETF 正式废弃 RFC 8471 的记录，因此不把它写成已废弃标准。
 
 ## 小结
 
@@ -259,7 +259,3 @@ DPoP 将 OAuth 2.0 的安全性从"持有 Token 即有权"提升到"持有 Token
 - [OAuth 2.1 相比 OAuth 2.0 的变化](/docs/protocols/oauth2.1-changes/)：DPoP 在 OAuth 2.1 中的定位
 - [OAuth 2.0 用授权模式签发和约束令牌](/docs/protocols/oauth2-deep-dive/)：OAuth 2.0 完整流程
 - [IAM 协议选型指南](/docs/advanced-topics/iam-protocol-selection-guide/)：协议选型决策框架
-
-## 本页停在哪
-
-本页只讲 DPoP 的持有证明、流程和 Keycloak 配置。下一页读 [核心能力](/docs/core-capabilities/)。

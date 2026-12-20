@@ -1,13 +1,12 @@
 ---
 title: "IAM 条件访问与自适应认证策略设计 — 从策略模型到落地实践"
-description: "本页讲条件访问：按当前信号决定放行、拦截或加验。零信任架构、密钥会话防护和入口网关分别在其他页，本页不重讲。"
+description: "条件访问按设备、位置、时间和风险等当前信号，决定这次访问是放行、拦截还是加验，并给出可执行的策略模型。"
 date: 2026-07-13T00:00:00+08:00
 sidebar:
   order: 62
 ---
 
-
-本页讲按当前信号决定放行、拦截或加验。密钥、令牌、会话和攻击面见[安全实践](/docs/advanced-topics/security-best-practices/)。零信任架构以及 PE、PA、PEP 的位置见[零信任](/docs/advanced-topics/zero-trust-identity/)。入口网关干什么、不干什么见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。
+按当前信号决定放行、拦截或加验。密钥、令牌、会话和攻击面见[安全实践](/docs/advanced-topics/security-best-practices/)。零信任架构以及 PE、PA、PEP 的位置见[零信任](/docs/advanced-topics/zero-trust-identity/)。入口网关干什么、不干什么见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。
 
 ## 条件访问解决什么问题
 
@@ -15,7 +14,7 @@ sidebar:
 
 条件访问（Conditional Access）把这个静态决策变成动态评估：**每次访问请求都带着当前的安全信号，策略引擎根据信号组合决定放行、拦截或要求额外验证**。它不是"要不要认证"的决策——用户已经认证了——而是"这个认证在当前上下文中够不够用"的决策。
 
-本页聚焦条件访问的策略设计方法论，不绑定特定产品。Keycloak Authentication Flow 的条件子流是实现方式之一（详见 [Keycloak 条件认证与 Step-Up 实战](/docs/solution-blogs/keycloak-conditional-step-up-auth/)），但策略模型本身是通用的。关于 IAM 整体架构中的认证层设计，参阅 [IAM 架构设计指南](/docs/advanced-topics/iam-architecture-design/)。
+条件访问的策略模型不绑定特定产品。Keycloak Authentication Flow 的条件子流是实现方式之一（详见 [Keycloak 条件认证与 Step-Up 实战](/docs/solution-blogs/keycloak-conditional-step-up-auth/)），但策略模型本身是通用的。关于 IAM 整体架构中的认证层设计，参阅 [IAM 架构设计指南](/docs/advanced-topics/iam-architecture-design/)。
 
 ## 核心概念：信号、条件、动作
 
@@ -156,8 +155,6 @@ Keycloak 的 Authentication Flow 框架原生支持条件子流，可以映射�
 
 Keycloak 条件认证的完整配置步骤和排错指南见 [Keycloak 条件认证与 Step-Up 实战](/docs/solution-blogs/keycloak-conditional-step-up-auth/)。
 
-完全闭源的商业 IdP 也可能提供条件访问，本书不展开介绍。
-
 ## 常见问题（FAQ）
 
 **Q1: 条件访问和零信任是什么关系？**
@@ -183,10 +180,6 @@ Keycloak 条件认证的完整配置步骤和排错指南见 [Keycloak 条件认
 
 ## 小结
 
-条件访问把 IAM 的认证决策从"登录时刻的一次性检查"升级为"每次请求的持续评估"。核心方法论是统一的——信号 → 条件 → 动作。Keycloak 的 Authentication Flow 是本页用来落地这套模型的开源实现。
+条件访问把 IAM 的认证决策从"登录时刻的一次性检查"升级为"每次请求的持续评估"。核心方法论是统一的——信号 → 条件 → 动作。Keycloak 的 Authentication Flow 是落地这套模型的一种开源实现。
 
 关键的思维转变：不要问"这个用户认证了没有"，而要问"这个用户在**当前上下文**中应该被授予**什么级别的访问权限**"。
-
-## 本页停在哪
-
-本页停在按当前信号决定放行、拦截或加验。密钥和会话防护见[安全实践](/docs/advanced-topics/security-best-practices/)，零信任架构见[零信任](/docs/advanced-topics/zero-trust-identity/)，入口网关见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。下一页读 [解决方案](/docs/solution-blogs/)。

@@ -1,6 +1,6 @@
 ---
 title: "网关放行不等于授权，也不等于 Step-Up 已完成"
-description: "网关当 PEP 放行 HTTP 请求后，应用仍要判断这个主体能不能改订单、导出数据或调用管理接口。有效网关会话也不证明认证强度或新鲜度已经满足。本页写这些失败路径和下一步该核对哪几页。"
+description: "网关当 PEP 放行 HTTP 请求后，应用仍要判断这个主体能不能改订单、导出数据或调用管理接口。有效网关会话也不证明认证强度或新鲜度已经满足。失败之后该核对哪几页。"
 date: 2026-12-20T00:00:00+08:00
 sidebar:
   order: 66
@@ -12,7 +12,7 @@ NIST SP 800-207（2020 年 8 月）第 3 节把 PEP 写成：“This system is r
 
 同一出版物第 2 节写明：企业不应依赖隐含信任，即主体达到某个基础认证水平（例如登录一台资产）之后，后续资源请求都被当成同样有效。第 2 节还写明：“The PDP/PEP cannot apply additional policies beyond its location in the flow of traffic.” 网关停在自己所在的那一跳。过了这一跳，后面的策略它执行不到。
 
-PE、PA、PEP 与 IdP、网关、应用各停在哪，见 [零信任 IAM 架构 — 身份驱动的持续安全验证体系](/docs/advanced-topics/zero-trust-identity/)。Pomerium 和 oauth2-proxy 干什么、不干什么，见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/) 和 [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/)。RFC 9470 的挑战边界见 [RFC 9470 用认证不足挑战要求更强或更新的认证](/docs/advanced-topics/rfc9470-step-up/)。本页只写网关当 PEP 时的失败路径。
+PE、PA、PEP 与 IdP、网关、应用的分工，见 [零信任 IAM 架构 — 身份驱动的持续安全验证体系](/docs/advanced-topics/zero-trust-identity/)。Pomerium 和 oauth2-proxy 干什么、不干什么，见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/) 和 [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/)。RFC 9470 的挑战边界见 [RFC 9470 用认证不足挑战要求更强或更新的认证](/docs/advanced-topics/rfc9470-step-up/)。网关当 PEP 时的失败路径在这里。
 
 ## 放行只证明请求过了入口
 
@@ -44,7 +44,7 @@ curl -sI -X PATCH https://app.example.com/orders/123
 
 网关会话还在，只说明这个浏览器或客户端当前持有一份网关认可的会话。资源若要求更强的认证上下文，或要求认证事件不能太旧，这份会话并没有自动满足。
 
-RFC 9470 把这件事写成认证不足挑战：资源服务器发现当前访问令牌对应的认证事件不够强，或者不够新，就返回 `insufficient_user_authentication`。`acr_values` 要认证上下文，`max_age` 要认证新鲜度。挑战怎么发、客户端怎么接，见 [RFC 9470 用认证不足挑战要求更强或更新的认证](/docs/advanced-topics/rfc9470-step-up/)。本页不重写那份协议。
+RFC 9470 把这件事写成认证不足挑战：资源服务器发现当前访问令牌对应的认证事件不够强，或者不够新，就返回 `insufficient_user_authentication`。`acr_values` 要认证上下文，`max_age` 要认证新鲜度。挑战怎么发、客户端怎么接，见 [RFC 9470 用认证不足挑战要求更强或更新的认证](/docs/advanced-topics/rfc9470-step-up/)。协议细节见 RFC 9470 页。
 
 网关放行不是这条挑战。入口可能根本没看 `acr` 或 `auth_time`。即使看了，也只能按自己那一跳的策略执行。导出数据、改权限、调管理接口这类动作，仍要由资源服务器或应用判断当前认证够不够。按当前信号决定放行、拦截或加验，见 [IAM 条件访问与自适应认证策略设计 — 从策略模型到落地实践](/docs/advanced-topics/iam-conditional-access/)。
 
@@ -72,7 +72,3 @@ IdP 登录成功，设备或 Step-Up 要求从未评估。人在 IdP 登录成�
 ## 下一步读哪
 
 入口网关干什么、不干什么，见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/) 和 [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/)。零信任架构以及 PE、PA、PEP 的位置，见 [零信任 IAM 架构 — 身份驱动的持续安全验证体系](/docs/advanced-topics/zero-trust-identity/)。按当前信号决定放行、拦截或加验，见 [IAM 条件访问与自适应认证策略设计 — 从策略模型到落地实践](/docs/advanced-topics/iam-conditional-access/)。可复现的对接和上游验签，见 [Pomerium Core 代理认证实战：Keycloak + JWT 验签保护内部应用](/docs/solution-blogs/pomerium-core-keycloak-proxy-auth/) 和 [IAM 网关：Keycloak + oauth2-proxy 集成指南](/docs/solution-blogs/keycloak-oauth2-proxy/)。
-
-## 本页停在哪
-
-本页写网关当 PEP 的失败路径：放行不等于授权，也不等于 Step-Up 已完成。下一页读 [RFC 9470 用认证不足挑战要求更强或更新的认证](/docs/advanced-topics/rfc9470-step-up/)。

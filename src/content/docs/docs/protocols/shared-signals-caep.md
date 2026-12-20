@@ -1,6 +1,6 @@
 ---
 title: "SSF 传递安全事件，CAEP 不代替会话吊销"
-description: "OpenID SSF 在 Transmitter 和 Receiver 之间传递 SET 安全事件；CAEP 是其上的连续访问评估事件配置。本页划清它和会话吊销、RFC 7009 令牌吊销、零信任持续评估以及微软 CAE 的边界。"
+description: "OpenID SSF 在 Transmitter 和 Receiver 之间传递 SET 安全事件；CAEP 是其上的连续访问评估事件配置。它和会话吊销、RFC 7009 令牌吊销、零信任持续评估以及微软 CAE 的边界。"
 date: 2026-12-19T00:00:00+08:00
 sidebar:
   order: 32
@@ -65,7 +65,7 @@ RISC（Risk Incident Sharing and Coordination）也是 SSF 上的事件配置。
 
 RISC Final 文本把 `sessions-revoked` 标为已弃用。新实现必须改用 CAEP 的 `session-revoked`。账户被禁用和会话被吊销也不是同一件事：前者是 RISC 的 `account-disabled`，后者是 CAEP 的 `session-revoked`。
 
-CAEP Interoperability Profile 在规范页上仍是 Implementer's Draft。本页不把它当成 Final。
+CAEP Interoperability Profile 在规范页上仍是 Implementer's Draft。它不是 Final。
 
 ## 一条 `session-revoked` 怎么走
 
@@ -126,7 +126,7 @@ CAEP 是 OpenID 为这种做法准备的事件配置。它规定事件类型和�
 - 对方不能验 SET、不能处理事件，或者双方没有可信的事件流。发事件不会改变对方的访问。
 - 需要的是一次授权决策。那是 AuthZEN 或本地策略，不是事件总线。
 
-Keycloak 把 SSF Transmitter 标成 experimental，并写明不要用于生产。见 [Keycloak Shared Signals Framework](https://www.keycloak.org/securing-apps/ssf-support)。本页不写它的部署步骤。
+Keycloak 把 SSF Transmitter 标成 experimental，并写明不要用于生产。见 [Keycloak Shared Signals Framework](https://www.keycloak.org/securing-apps/ssf-support)。
 
 ## 参考规范
 
@@ -140,7 +140,3 @@ Keycloak 把 SSF Transmitter 标成 experimental，并写明不要用于生产�
 - [RFC 8936 Poll-Based SET Delivery Using HTTP](https://www.rfc-editor.org/rfc/rfc8936)
 - [RFC 7009 OAuth 2.0 Token Revocation](https://www.rfc-editor.org/rfc/rfc7009)
 - [RFC 8615 Well-Known URIs](https://www.rfc-editor.org/rfc/rfc8615)
-
-## 本页停在哪
-
-本页停在 SSF 的事件传递模型、CAEP 事件类型，以及它们和会话吊销、RFC 7009 令牌吊销、持续访问评估、微软 CAE 的边界。本页不写某一家 Transmitter 的配置。下一页读 [IAM 会话管理](/docs/advanced-topics/iam-session-management/)。

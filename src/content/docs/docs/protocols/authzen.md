@@ -83,7 +83,7 @@ Authorization API 自身的认证不在这份规范范围内。规范建议支�
 | 调用 API 的一方是谁 | 建议用 OAuth 2.0 等方式保护接口 | 不规定具体认证方案 |
 | 拒绝之后怎么办 | Final 规范只要求返回 `decision` | 义务、访问申请审批是另外的工作组草案 |
 
-工作组规范页目前还列出 COAZ Framework 1.0、COAZ-MCP Binding 1.0、Access Request and Approval Profile 1.0、Obligations Profile 1.0。这些是 Working Group Drafts，不是 Authorization API 1.0 Final。本页只写 Final 的 Authorization API。
+工作组规范页目前还列出 COAZ Framework 1.0、COAZ-MCP Binding 1.0、Access Request and Approval Profile 1.0、Obligations Profile 1.0。这些是 Working Group Drafts，不是 Authorization API 1.0 Final。Authorization API 1.0 Final 才是这里的对象。
 
 ## 和 RBAC、ABAC、ReBAC 的边界
 
@@ -119,7 +119,3 @@ OAuth 2.0 用授权模式签发和约束令牌，见 [OAuth 2.0](/docs/protocols
 - [Authorization API 1.0 Final Specification Approved](https://openid.net/authorization-api-1-0-final-specification-approved/)
 - [RFC 6749](https://www.rfc-editor.org/rfc/rfc6749)
 - [RFC 8615](https://www.rfc-editor.org/rfc/rfc8615)
-
-## 本页停在哪
-
-本页停在 AuthZEN Authorization API 的询问模型、HTTPS 默认路径，以及它和 RBAC、ABAC、ReBAC、OPA 的边界。本页不写某一家 PDP 的配置，也不展开 OPA 的部署和策略语言。下一页读 [IAM RBAC、ABAC、ReBAC 授权模型](/docs/advanced-topics/authorization-models/)。

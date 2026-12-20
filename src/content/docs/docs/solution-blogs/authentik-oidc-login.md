@@ -9,9 +9,9 @@ sidebar:
 
 Authentik 是身份提供方（Identity Provider，IdP）。应用把浏览器送到它的 OpenID Connect（OIDC）授权端点，用户登录后，应用用授权码换令牌，再读 userinfo。未登录请求应该被送去登录流；登录成功后，回调和声明对得上，应用才能认这个人。它默认不是反代网关。
 
-本页在写作环境里跑过一次最小路径：Docker 24.0.6、Compose v2.23.0、官方 `compose.yml` 里的 `ghcr.io/goauthentik/server:2026.11.1` 和 `postgres:16-alpine`。官方安装说明见 [Docker Compose installation](https://docs.goauthentik.io/docs/install-config/install/docker-compose/)。OIDC 端点见 [OAuth 2.0 provider](https://docs.goauthentik.io/docs/add-secure-apps/providers/oauth2/)。定位和边界见 [Authentik 用 Flow 编排认证，本身不是反代网关](/docs/implementation/authentik-deep-dive/)。
+写作环境里跑过一次最小路径：Docker 24.0.6、Compose v2.23.0、官方 `compose.yml` 里的 `ghcr.io/goauthentik/server:2026.11.1` 和 `postgres:16-alpine`。官方安装说明见 [Docker Compose installation](https://docs.goauthentik.io/docs/install-config/install/docker-compose/)。OIDC 端点见 [OAuth 2.0 provider](https://docs.goauthentik.io/docs/add-secure-apps/providers/oauth2/)。定位和边界见 [Authentik 用 Flow 编排认证，本身不是反代网关](/docs/implementation/authentik-deep-dive/)。
 
-开源核心是 [MIT](https://github.com/goauthentik/authentik/blob/main/LICENSE)。`authentik/enterprise/` 另有企业许可，见 [Enterprise LICENSE](https://github.com/goauthentik/authentik/blob/main/authentik/enterprise/LICENSE)。本页只用开源核心。
+开源核心是 [MIT](https://github.com/goauthentik/authentik/blob/main/LICENSE)。`authentik/enterprise/` 另有企业许可，见 [Enterprise LICENSE](https://github.com/goauthentik/authentik/blob/main/authentik/enterprise/LICENSE)。只用开源核心。
 
 ## 场景
 
@@ -73,7 +73,7 @@ curl -sS -o /dev/null -w 'ready=%{http_code}\n' http://localhost:9000/-/health/r
 5. Signing Key 选 `authentik Self-signed Certificate`，这样 JWT 用 RS256，JWKS 里有公钥。
 6. Authorization flow 用默认的 implicit consent，演示时不再多一页同意。
 
-官方第一步教程用的是 Grafana，见 [First steps](https://docs.goauthentik.io/docs/install-config/first-steps/)。本页换成下面这个最小 RP，避免再拉一套 Grafana。
+官方第一步教程用的是 Grafana，见 [First steps](https://docs.goauthentik.io/docs/install-config/first-steps/)。下面这个最小 RP 避免再拉一套 Grafana。
 
 本次用 API 建了同一组对象。`GET /api/v3/admin/version/` 返回 `version_current` 为 `2026.11.1`。Discovery 文档：
 
@@ -288,7 +288,3 @@ rm -rf .env data custom-templates certs demo_rp.py
 ```
 
 回到上一套登录：把应用的 issuer、client id、client secret、redirect URI 改回原来的 IdP；如果之前是本地账号，恢复那套配置并重启应用。确认应用不再请求 `http://localhost:9000/application/o/`。演示用的 `localhost`、`demo-user` 和运行时生成的密码不要带进生产。
-
-## 本页停在哪
-
-本页停在 Authentik 2026.11.1 的最小 OIDC 登录、验证、失败路径和回滚。它干什么、不干什么，见 [Authentik 用 Flow 编排认证，本身不是反代网关](/docs/implementation/authentik-deep-dive/)。入口网关见 [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/) 和 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。Keycloak 的定位见 [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)。下一页读 [解决方案](/docs/solution-blogs/)。

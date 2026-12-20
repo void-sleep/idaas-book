@@ -1,6 +1,6 @@
 ---
 title: "服务间 mTLS 核对持钥对端，工作负载身份另核"
-description: "服务间双向 TLS 认证持有私钥的对端，通道加密不等于授权。工作负载身份回答哪个进程在调用；持有任意 TLS 证书不等于策略能点名的身份。SPIFFE、SPIRE 与 Istio 各停在协议、运行时和网格。"
+description: "服务间双向 TLS 认证持有私钥的对端，通道加密不等于授权。工作负载身份回答哪个进程在调用；持有任意 TLS 证书不等于策略能点名的身份。SPIFFE、SPIRE 与 Istio 分别是协议、运行时和网格。"
 date: 2026-12-20T00:00:00+08:00
 sidebar:
   order: 41
@@ -8,7 +8,7 @@ sidebar:
 
 服务间双向 TLS（mutual TLS，mTLS）让两端都出示证书。通道认证的是持有对应私钥的对端。工作负载身份（workload identity）回答哪个运行中的进程在调用。证书可以携带这份身份；拿着任意一张 TLS 证书，还没有策略能点名的工作负载身份。通道加密之后，这次调用能不能做，仍要另做授权。
 
-机器身份怎么证明非人客户端是谁，见 [机器身份证明非人客户端是谁，不是人的登录](/docs/core-capabilities/machine-identity/)。证书把公钥绑到主体，见 [密钥与证书证明来源和对端，不是会话本身](/docs/core-capabilities/keys-and-certificates/)。SPIFFE 怎么命名、出示和取回工作负载身份，见 [SPIFFE 给工作负载签发可验证身份](/docs/protocols/spiffe/)。零信任里 PE、PA、PEP 各停在哪，见 [零信任 IAM 架构 — 身份驱动的持续安全验证体系](/docs/advanced-topics/zero-trust-identity/)。本页不写 SPIRE 安装，也不写 Istio 产品手册。
+机器身份怎么证明非人客户端是谁，见 [机器身份证明非人客户端是谁，不是人的登录](/docs/core-capabilities/machine-identity/)。证书把公钥绑到主体，见 [密钥与证书证明来源和对端，不是会话本身](/docs/core-capabilities/keys-and-certificates/)。SPIFFE 怎么命名、出示和取回工作负载身份，见 [SPIFFE 给工作负载签发可验证身份](/docs/protocols/spiffe/)。零信任里 PE、PA、PEP 的分工，见 [零信任 IAM 架构 — 身份驱动的持续安全验证体系](/docs/advanced-topics/zero-trust-identity/)。SPIRE 安装和 Istio 产品手册分别在方案页和 Istio 页。
 
 ## 服务间 mTLS 认证持有私钥的对端
 
@@ -22,7 +22,7 @@ RFC 5280 第 3.1 节写明：公钥证书是“data structures that bind public 
 
 NIST SP 800-207 写明：“Authentication and authorization (both subject and device) are discrete functions performed before a session to an enterprise resource is established.” 同一出版物还写明，零信任不按物理位置或网络位置给出隐式信任。见 [NIST SP 800-207](https://doi.org/10.6028/NIST.SP.800-207)。服务间调用若只看源 IP，或只看通道已经加密，这次调用是否该被允许，仍没有决定。
 
-RFC 8705 还定义了把 OAuth 访问令牌绑到客户端证书上。同一规范写明，证书绑定令牌和 mTLS 客户端认证“don't necessarily need to be deployed or used together”。令牌怎么绑到持有证明，见 [OAuth 2.0 DPoP 深度解析 — Sender-Constrained Token 的原理与实战](/docs/protocols/oauth2-dpop/)。本页不把服务间 mTLS 写成 OAuth 页。
+RFC 8705 还定义了把 OAuth 访问令牌绑到客户端证书上。同一规范写明，证书绑定令牌和 mTLS 客户端认证“don't necessarily need to be deployed or used together”。令牌怎么绑到持有证明，见 [OAuth 2.0 DPoP 深度解析 — Sender-Constrained Token 的原理与实战](/docs/protocols/oauth2-dpop/)。服务间 mTLS 不是 OAuth 令牌绑定。
 
 ## 工作负载身份回答哪个进程在调用
 
@@ -34,7 +34,7 @@ mTLS 可以把这份身份放进证书里出示。证书里的主体或 URI SAN�
 
 ## SPIFFE 给工作负载命名并签发身份
 
-SPIFFE（Secure Production Identity Framework for Everyone）是工作负载身份的一种协议。规范总览写明三件事：SPIFFE ID 是实体的名字，SVID 携带这份身份并供密码学核对，Workload API 让工作负载取回自己的 SVID。见 [SPIFFE.md](https://github.com/spiffe/spiffe/blob/main/standards/SPIFFE.md)。字段、编码和联邦步骤以 SPIFFE 协议页为准。本页不重写那一章。
+SPIFFE（Secure Production Identity Framework for Everyone）是工作负载身份的一种协议。规范总览写明三件事：SPIFFE ID 是实体的名字，SVID 携带这份身份并供密码学核对，Workload API 让工作负载取回自己的 SVID。见 [SPIFFE.md](https://github.com/spiffe/spiffe/blob/main/standards/SPIFFE.md)。字段、编码和联邦步骤以 SPIFFE 协议页为准。字段、编码和联邦步骤见 SPIFFE 协议页。
 
 X.509-SVID 把 SPIFFE ID 写进证书的 URI SAN。规范写明，用密码学身份建立安全通信通道是值得做的，而 TLS 广泛使用基于 X.509 的认证。见 [X509-SVID.md](https://github.com/spiffe/spiffe/blob/main/standards/X509-SVID.md)。服务间 mTLS 可以用这种 SVID 当证书。用了 SVID，通道上才有一个可以被策略点名的工作负载名字。没有上 SPIFFE，也可以做服务间 mTLS；那时对端核对的是另一套证书主体，不是 SPIFFE ID。
 
@@ -44,7 +44,7 @@ SPIFFE 解决工作负载怎么命名、怎么出示、怎么取回身份。它�
 
 SPIRE 官方页把自己写成：“SPIRE is a production-ready implementation of the SPIFFE APIs that performs node and workload attestation in order to securely issue SVIDs to workloads, and verify the SVIDs of other workloads, based on a predefined set of conditions.” 见 [About SPIRE](https://spiffe.io/docs/latest/spire-about/)。SPIRE 可以给工作负载签发 SVID。它是运行时，不是 SPIFFE 协议本身。
 
-没有上 SPIRE，也可以有其他 SPIFFE 实现，也可以用别的证书做服务间 mTLS。上了 SPIRE，也不等于服务间调用已经按工作负载身份做完授权。本页不写安装、attestation 配置或回滚。可复现的 SPIRE 签发与 mTLS 验证、回滚见 [SPIRE 签发 SVID 后，mTLS 仍要核对 SPIFFE ID](/docs/solution-blogs/spire-mtls-svid/)。
+没有上 SPIRE，也可以有其他 SPIFFE 实现，也可以用别的证书做服务间 mTLS。上了 SPIRE，也不等于服务间调用已经按工作负载身份做完授权。安装、attestation 配置和回滚见 SPIRE 笔记。可复现的 SPIRE 签发与 mTLS 验证、回滚见 [SPIRE 签发 SVID 后，mTLS 仍要核对 SPIFFE ID](/docs/solution-blogs/spire-mtls-svid/)。
 
 ## Istio 可以终止 mTLS，并另行做授权
 
@@ -54,7 +54,7 @@ Istio 安全页把认证分成两类。Peer authentication 用于服务间认证
 
 同一页写明：服务间请求走 mTLS 时，客户端侧代理和服务端侧代理建立 mutual TLS 连接；随后“The server side Envoy authorizes the request. If authorized, it forwards the traffic to the backend service”。授权策略在服务端代理上执行，返回 `ALLOW` 或 `DENY`。“For workloads without authorization policies applied, Istio allows all requests.” mTLS 核对完对端之后，没有授权策略时，请求仍会被放行。通道加密不等于授权。
 
-网格里的 mTLS 可以给零信任提供传输层认证。零信任架构仍要 PE、PA、PEP、身份输入和持续评估。本页不写 Istio 安装、策略 YAML 或迁移步骤。Istio 干什么、不干什么，见 [Istio 终止网格 mTLS 并做授权，本身不是 IdP](/docs/implementation/istio-deep-dive/)。
+网格里的 mTLS 可以给零信任提供传输层认证。零信任架构仍要 PE、PA、PEP、身份输入和持续评估。Istio 干什么、不干什么，见 [Istio 终止网格 mTLS 并做授权，本身不是 IdP](/docs/implementation/istio-deep-dive/)。
 
 ## 相邻边界不在这页
 
@@ -66,7 +66,7 @@ OAuth 2.0 的 Client Credentials 让机密客户端向授权服务器换访问�
 
 数据库密码、API Key、证书放哪、怎么轮换，见 [OpenBao 管机器密钥，不是给人登录的身份提供方](/docs/implementation/openbao-deep-dive/)。密钥库可以保管 TLS 私钥。保管秘密和控制谁能证明自己，是两件事。
 
-每一次访问是否仍值得信任，以及 PE、PA、PEP 各停在哪，见零信任页。服务间 mTLS 可以给那套架构提供对端身份输入，不能单独实现零信任。
+每一次访问是否仍值得信任，以及 PE、PA、PEP 的分工，见零信任页。服务间 mTLS 可以给那套架构提供对端身份输入，不能单独实现零信任。
 
 ## 一次能分开的核对
 
@@ -77,7 +77,3 @@ OAuth 2.0 的 Client Credentials 让机密客户端向授权服务器换访问�
 5. 通道认证之后，授权是否另行做过；网格若在路径上，它是否只终止了 mTLS
 
 缺第 2 项，就会把“对端有证书”当成“这个工作负载已经被点名”。缺第 5 项，就会把通道加密当成这次调用已经被允许。
-
-## 本页停在哪
-
-本页写服务间 mTLS、工作负载身份，以及它们和 SPIFFE、SPIRE、Istio 的边界。下一页读 [实现与实践](/docs/implementation/)。

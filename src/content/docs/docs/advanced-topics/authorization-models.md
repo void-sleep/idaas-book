@@ -6,8 +6,7 @@ sidebar:
   order: 51
 ---
 
-
-本页比较 RBAC、ABAC、ReBAC 及适用边界。Keycloak 里的角色、组和授权服务见[细粒度权限](/docs/solution-blogs/keycloak-fine-grained-authz/)；最小权限的落地见[最小权限](/docs/solution-blogs/iam-least-privilege-guide/)。应用如何向决策点询问允许或拒绝，见 [AuthZEN 用标准接口询问授权决策](/docs/protocols/authzen/)。
+RBAC、ABAC、ReBAC 及适用边界。Keycloak 里的角色、组和授权服务见[细粒度权限](/docs/solution-blogs/keycloak-fine-grained-authz/)；最小权限的落地见[最小权限](/docs/solution-blogs/iam-least-privilege-guide/)。应用如何向决策点询问允许或拒绝，见 [AuthZEN 用标准接口询问授权决策](/docs/protocols/authzen/)。
 
 ## IAM 授权模型的演进
 
@@ -27,7 +26,7 @@ sidebar:
 
 ### RBAC 在 IAM 体系中的定位
 
-在企业 IAM 实践中，RBAC 是使用最广泛的授权模型。它的核心优势在于"角色"这个概念与组织架构天然对齐——HR 系统里叫"部门经理"，IAM 系统里就映射为 `manager` 角色，权限跟着角色走，而非跟着人走。这使得 IAM 权限审计（"谁拥有管理员权限？"）和权限回收（员工离职时移除角色即可）变得直观可控。本节聚焦 Keycloak 中的 RBAC 落地，实际生产环境中常与 [IAM 会话管理](/docs/advanced-topics/iam-session-management/) 配合，确保角色变更后会话及时失效。
+在企业 IAM 实践中，RBAC 是使用最广泛的授权模型。它的核心优势在于"角色"这个概念与组织架构天然对齐——HR 系统里叫"部门经理"，IAM 系统里就映射为 `manager` 角色，权限跟着角色走，而非跟着人走。这使得 IAM 权限审计（"谁拥有管理员权限？"）和权限回收（员工离职时移除角色即可）变得直观可控。Keycloak 里的 RBAC 落地，生产环境中常与 [IAM 会话管理](/docs/advanced-topics/iam-session-management/) 配合，确保角色变更后会话及时失效。
 
 ### 核心模型
 
@@ -364,7 +363,3 @@ OPA 不自己管理用户和角色，而是从 Keycloak 获取用户属性作为
 - **ReBAC 做资源层**：零信任的微隔离场景（"服务 A 能否访问服务 B 的 API"）适合用 ReBAC 的关系模型表达
 
 推荐组合：**PBAC（OPA）做策略决策层 + RBAC 做角色基线 + ReBAC 做资源关系层**。具体架构可参阅 [零信任身份架构](/docs/advanced-topics/zero-trust-identity/)。
-
-## 本页停在哪
-
-本页比较 RBAC、ABAC、ReBAC 及适用边界。下一页读 [IAM / IDaaS 安全最佳实践](/docs/advanced-topics/security-best-practices/)。

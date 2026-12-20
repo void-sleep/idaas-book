@@ -21,7 +21,7 @@ IAM 系统的核心任务是"把正确的身份信息，在正确的时机，以
 | 协议混用 | OIDC + SAML 双栈但未统一会话管理，导致登出不同步 | 用户在一个应用登出，另一个应用会话依然有效 |
 | 安全盲区 | PKCE 缺失、redirect_uri 未校验、state 参数未使用 | OAuth 授权码拦截、CSRF、Mix-Up Attack |
 
-本章不重复 OAuth 2.0、OIDC、SAML 的协议细节——那些在[协议与标准](/docs/protocols/)部分有完整阐述。这里专注于**决策**：你面对一个具体场景时，该选哪个协议、为什么、不选其他协议的原因是什么。
+具体场景里该选哪个协议、为什么、不选其他协议，取决于场景本身。协议细节见[协议与标准](/docs/protocols/)。
 
 一个容易被忽略的边界是：协议选型不能替代授权边界设计。用 OIDC 登录并不等于应用已经完成 API 授权；网关放行后，资源服务器仍需验证 Access Token 的 `iss`、`aud`、有效期和权限。以 IAM 网关为例，见 [Keycloak + oauth2-proxy 的认证与后端校验边界](/docs/solution-blogs/keycloak-oauth2-proxy/)。
 
@@ -344,12 +344,12 @@ OIDC 的发现文档定义了端点位置，OAuth 资源服务的令牌校验则
 
 协议选型和架构设计是 IAM 决策的两个维度：
 
-- **协议**回答"用什么语言传递身份信息"——本章覆盖
+- **协议**回答"用什么语言传递身份信息"
 - **架构**回答"身份数据放哪、谁做决策、如何扩展"——见 [IAM 架构设计指南](/docs/advanced-topics/iam-architecture-design/)
 
 二者需要同步决策。例如，选择了 SAML 意味着你的 IAM 需要支持 XML 签名验证和 Metadata 管理，这会增加运维复杂度从而影响架构的高可用设计。如果选择了 LDAP，你的架构中必须有一个组件承担 LDAP 查询的延迟风险。
 
-建议先完成[协议选型](/docs/protocols/)（本章），再做[架构设计](/docs/advanced-topics/iam-architecture-design/)，最后确定[授权模型](/docs/advanced-topics/authorization-models/)。这样可以先锁定外部接口契约，再把高可用、缓存和权限决策放进架构设计，减少后期返工。
+建议先完成协议选型，再做[架构设计](/docs/advanced-topics/iam-architecture-design/)，最后确定[授权模型](/docs/advanced-topics/authorization-models/)。这样可以先锁定外部接口契约，再把高可用、缓存和权限决策放进架构设计，减少后期返工。
 
 如果你的 IAM 平台需要同时支持多种协议（如 OIDC + SAML），选型完成后建议直接参考 [IAM 多协议集成实战](/docs/solution-blogs/iam-multi-protocol-integration/)，其中包含跨协议会话统一、属性映射和常见排错。
 
@@ -363,7 +363,3 @@ IAM 协议选型的核心原则只有一条：**选最匹配问题域的协议�
 - SCIM 把"建帐号"从手动操作变成 API 调用，是企业 IAM 自动化的重要标志
 
 如果你只记住一件事，记住这个：**拿到一个需求，先问"这是授权还是认证？是内部还是跨组织？有用户在场还是服务间通信？"——三个问题能帮你过滤掉 80% 的错误选项。**
-
-## 本页停在哪
-
-本页停在 OAuth、OIDC、SAML、LDAP、SCIM 的选型边界。下一页读 [IAM 会话管理与 Token 生命周期](/docs/advanced-topics/iam-session-management/)。

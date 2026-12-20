@@ -1,6 +1,6 @@
 ---
 title: "IAM 单点登录（SSO）架构模式、会话管理与跨域方案"
-description: "企业 IAM 单点登录的三种架构模式、Cookie 与 Token 会话，以及 OIDC 的 RP-Initiated、Front-Channel、Back-Channel 登出各停在哪。"
+description: "企业 IAM 单点登录的三种架构模式、Cookie 与 Token 会话，以及 OIDC 的 RP-Initiated、Front-Channel、Back-Channel 登出各自管到哪。"
 date: 2024-03-01T00:00:00+08:00
 lastmod: 2026-12-20T00:00:00+08:00
 sidebar:
@@ -8,7 +8,7 @@ sidebar:
 ---
 
 
-本页讲 SSO 的模式和登出。会话与 Token 的创建、刷新、吊销见[会话管理](/docs/advanced-topics/iam-session-management/)。Keycloak 登出失败的排障见[单点登出](/blog/keycloak-single-logout/)。
+SSO 的模式和登出。会话与 Token 的创建、刷新、吊销见[会话管理](/docs/advanced-topics/iam-session-management/)。Keycloak 登出失败的排障见[单点登出](/blog/keycloak-single-logout/)。
 
 ## IAM SSO 的核心理念
 
@@ -143,21 +143,21 @@ sequenceDiagram
 
 登录一次之后，登出也要传到同一会话上的其他应用。OIDC 把这件事拆成三份 Final 规范。它们互补：RP-Initiated Logout 把登出送到身份提供方（OpenID Provider, OP）；Front-Channel Logout 和 Back-Channel Logout 是 OP 通知其他依赖方（Relying Party, RP）的两条路。三份规范可以单独用，也可以组合用。
 
-SAML Single Logout 是另一套协议，绑定和参数都不同，见 [SAML 2.0](/docs/protocols/saml2/)。本页不写 SAML 登出。Keycloak 的 front/back channel 开关、400 报错、确认页和 oauth2-proxy `sign_out` 留在 [IAM 单点登出排错](/blog/keycloak-single-logout/)。
+SAML Single Logout 是另一套协议，绑定和参数都不同，见 [SAML 2.0](/docs/protocols/saml2/)。SAML 登出见 SAML 页。Keycloak 的 front/back channel 开关、400 报错、确认页和 oauth2-proxy `sign_out` 留在 [IAM 单点登出排错](/blog/keycloak-single-logout/)。
 
-### OIDC 三份登出规范各停在哪
+### OIDC 三份登出规范的边界
 
 [OpenID Connect RP-Initiated Logout 1.0](https://openid.net/specs/openid-connect-rpinitiated-1_0.html) 的摘要是：“This specification defines a mechanism for a Relying Party to request that an OpenID Provider log out the End-User.” 第 2 节写明发起方式：“An RP requests that the OP log out the End-User by redirecting the End-User's User Agent to the OP's Logout Endpoint.” Discovery 里对应的地址是 `end_session_endpoint`。这份规范管的是登出怎么开始。它本身不清掉每一个其他 RP 的会话。OP 真正登出 End-User 之后，才会按各 RP 已登记的机制去通知：“the OP uses the logout mechanism(s) registered by the RPs to notify any RPs logged in as that End-User that they are to likewise log out the End-User.” 规范也写了 RP 可以先清本地会话，因为有的通知路径不可靠，而且 End-User 也可能不批准 OP 登出。
 
 通知其他 RP 时，[OpenID Connect Front-Channel Logout 1.0](https://openid.net/specs/openid-connect-frontchannel-1_0.html) 走 User Agent：“This specification defines a logout mechanism that uses front-channel communication via the User Agent between the OP and RPs being logged out that does not need an OpenID Provider iframe on Relying Party pages.” OP 在登出页里渲染 `iframe`，`src` 指向 RP 登记的 `frontchannel_logout_uri`；RP 收到后清掉该会话的 Cookie 和 HTML5 local storage。这条路依赖正在被登出的那个浏览器。[Back-Channel Logout 1.0](https://openid.net/specs/openid-connect-backchannel-1_0.html) 对照写过：front-channel 里 “the RP's browser session must be active for the communication to succeed.” 没有对应的浏览器会话，Front-Channel 通知发不出去。管理员在没有该浏览器会话时发起的登出，覆盖不到只登记了 Front-Channel 的 RP。浏览器拦截第三方内容时，iframe 也可能读不到 RP 的登录状态（Front-Channel §4.1）。
 
-Back-Channel 不走浏览器。同一份规范的摘要是：“This specification defines a logout mechanism that uses direct back-channel communication between the OP and RPs being logged out; this differs from front-channel logout mechanisms, which communicate logout requests from the OP to RPs via the User Agent.” OP 向已登记的 `backchannel_logout_uri` 发 HTTP POST，正文带 Logout Token。停点有两处：RP 的 back-channel logout URI 必须能被 OP 访问（“the RP's back-channel logout URI must be reachable from all the OPs used.”）；没登记 logout URI 的 RP，OP 没有可 POST 的地址。RP-Initiated 也要求 OP 只通知已登记机制的 RP。
+Back-Channel 不走浏览器。同一份规范的摘要是：“This specification defines a logout mechanism that uses direct back-channel communication between the OP and RPs being logged out; this differs from front-channel logout mechanisms, which communicate logout requests from the OP to RPs via the User Agent.” OP 向已登记的 `backchannel_logout_uri` 发 HTTP POST，正文带 Logout Token。限制有两处：RP 的 back-channel logout URI 必须能被 OP 访问（“the RP's back-channel logout URI must be reachable from all the OPs used.”）；没登记 logout URI 的 RP，OP 没有可 POST 的地址。RP-Initiated 也要求 OP 只通知已登记机制的 RP。
 
-| 规范 | 谁发起、怎么走 | 停在哪 |
+| 规范 | 谁发起、怎么走 | 边界 |
 |------|----------------|--------|
-| RP-Initiated Logout 1.0 | RP 把 User Agent 送到 OP 的 Logout Endpoint | 停在 OP 侧登出请求。不单独清掉其他 RP 会话 |
-| Front-Channel Logout 1.0 | OP 经 User Agent 打开 RP 的 `frontchannel_logout_uri` | 停在正在登出的那个浏览器。没有对应浏览器会话就覆盖不到 |
-| Back-Channel Logout 1.0 | OP 向 RP POST Logout Token | 停在已登记、且 OP 能直连的 logout URI。未登记或不可达，这个 RP 收不到 |
+| RP-Initiated Logout 1.0 | RP 把 User Agent 送到 OP 的 Logout Endpoint | 只管 OP 侧登出请求。不单独清掉其他 RP 会话 |
+| Front-Channel Logout 1.0 | OP 经 User Agent 打开 RP 的 `frontchannel_logout_uri` | 只覆盖正在登出的那个浏览器。没有对应浏览器会话就通知不到 |
+| Back-Channel Logout 1.0 | OP 向 RP POST Logout Token | 只通知已登记、且 OP 能直连的 logout URI。未登记或不可达，这个 RP 收不到 |
 
 ### 理想模式
 
@@ -239,7 +239,7 @@ SSO 是 IAM 体系中最直观的入口功能，也是最核心的能力之一�
 - **企业 IAM SSO**：用户在组织内部的 IdP（如 Keycloak、Azure AD）认证一次，访问所有内部应用。身份由企业内部管理，认证策略由企业控制。
 - **社交登录**：用户用第三方身份提供方（Google、GitHub、微信）的账号登录你的应用。你的应用是 SP，Google 是 IdP——身份在第三方手里，你只能信任他们的认证结论。
 
-在企业 IAM 实践中，常见做法是用身份代理（Identity Broker）模式把两者整合：Keycloak 作为中心 IdP，后端同时接入 AD/LDAP（企业身份）和 Google/GitHub/微信（社交身份），前端应用只需要对接 Keycloak 一种协议。这就是本页[IAM SSO 的三种实现模式](#iam-sso-的三种实现模式)里的"模式三"。
+在企业 IAM 实践中，常见做法是用身份代理（Identity Broker）模式把两者整合：Keycloak 作为中心 IdP，后端同时接入 AD/LDAP（企业身份）和 Google/GitHub/微信（社交身份），前端应用只需要对接 Keycloak 一种协议。这就是[IAM SSO 的三种实现模式](#iam-sso-的三种实现模式)里的"模式三"。
 
 ### Q2：SSO 选了 OIDC 还是 SAML？哪个更适合企业 IAM？
 
@@ -311,7 +311,3 @@ SSO 的性能瓶颈主要集中在 IdP 端：
 | **Token Introspection 高频** | 资源服务器频繁回调 IdP 验证 Access Token | 用本地 JWT 校验代替 introspection（共享 JWKS）、缓存 JWKS 公钥 |
 
 对于 Keycloak 生产环境，[Keycloak 生产运维检查清单](/docs/solution-blogs/keycloak-operations-checklist/) 中有更详细的调优参数。
-
-## 本页停在哪
-
-本页停在 SSO 的模式，以及 OIDC 的 RP-Initiated、Front-Channel、Back-Channel 各停在哪。Keycloak 登出失败看 [IAM 单点登出排错](/blog/keycloak-single-logout/)。下一页读 [密码策略只约束口令，不替代 MFA 与 Passkey](/docs/core-capabilities/password-policy/)。

@@ -219,7 +219,3 @@ spi-connections-ldap-read-timeout-millis=5000
 ## 小结
 
 Keycloak 的 LDAP User Federation 允许企业保留现有的目录服务作为权威身份源，同时享受现代协议（OIDC/SAML）和 Keycloak 生态的红利。配置的核心在于:正确的 Vendor 选择 → 准确的连接参数 → 最小权限服务账号 → 合理的同步策略 → 组和属性映射——五步走完，测试登录，再加监控和告警，就可以平稳运行。遇到问题优先从 ldapsearch 诊断，90% 的配置问题都可以在 Keycloak 和 LDAP 之间的「握手环节」定位。
-
-## 本页停在哪
-
-本页停在 Keycloak 对接 LDAP / AD 的连接、同步和排错。下一页读 [Dex + Keycloak 联合身份](/docs/solution-blogs/dex-keycloak-federation/)。

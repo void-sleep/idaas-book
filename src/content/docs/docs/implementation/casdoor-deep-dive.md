@@ -1,6 +1,6 @@
 ---
 title: "Casdoor 自己存用户并签发令牌，不是认证代理"
-description: "Casdoor 是可自建的开源身份与访问管理平台：应用把登录交给它，由它认证用户并签发令牌。本页只写它干什么、不干什么，以及和 Keycloak、Authentik 的边界。"
+description: "Casdoor 是可自建的开源身份与访问管理平台：应用把登录交给它，由它认证用户并签发令牌。它干什么、不干什么，以及和 Keycloak、Authentik 的边界。"
 date: 2026-07-08T00:00:00+08:00
 lastmod: 2026-12-19T00:00:00+08:00
 sidebar:
@@ -23,7 +23,7 @@ Casdoor 是一台可以自己部署的身份与访问管理（IAM）和单点登
 
 权限默认较宽：组织里的用户可以打开该组织的全部应用。要限制谁能进哪个应用、谁能碰哪份资源，用 Permission。Casdoor 的权限建在 [Casbin](https://casbin.apache.org/) 上，模型可以是 ACL、RBAC、ABAC。应用自己不跑 Casbin，而是调用 Casdoor 暴露的接口，例如 `/api/enforce`。见 [Permissions](https://casdoor.ai/docs/permission/overview)。令牌或接口可以给出判定，最终「这个人能不能改这张订单」仍由应用执行。
 
-运行时是一个 Go 二进制加一份 SQL 数据库。管理控制台和登录页是 React。见 What is Casdoor 的 Architecture。本页不写安装步骤。
+运行时是一个 Go 二进制加一份 SQL 数据库。管理控制台和登录页是 React。见 What is Casdoor 的 Architecture。安装步骤见官方文档。
 
 官方概览还写了 MCP：Casdoor 把自己的管理 API 暴露成 MCP 服务器，并可以作为 MCP 服务器的 OAuth 2.1 授权服务器。见 What is Casdoor。这是 IdP 上的接入面，不改变它作为用户库和令牌签发方的定位。
 
@@ -47,7 +47,7 @@ Casdoor 不是认证代理，也不是嵌进应用的库。官方 README 写明�
 
 和 [oauth2-proxy](/docs/implementation/oauth2-proxy-deep-dive/)、[Pomerium](/docs/implementation/pomerium-deep-dive/) 比，后两者站在应用前面做入口认证。oauth2-proxy 不存用户、不管密码、不签发令牌。Pomerium 把认证和授权做进反向代理，IdP 另外部署。Casdoor 是那台 IdP。已经有 Keycloak、Authentik 或 Casdoor 当 IdP、只想给没有登录页的 HTTP 应用加一道门时，先看网关，不要把 Casdoor 本身当成反代。
 
-开源身份软件怎么按职责选，看[开源身份软件按职责选型，不按功能多少排名](/docs/advanced-topics/opensource-iam-comparison/)。本页不排名。
+开源身份软件怎么按职责选，看[开源身份软件按职责选型，不按功能多少排名](/docs/advanced-topics/opensource-iam-comparison/)。
 
 ## 何时用
 
@@ -56,7 +56,3 @@ Casdoor 不是认证代理，也不是嵌进应用的库。官方 README 写明�
 应用全部能走标准 OIDC / SAML、团队已经在运维 Keycloak，并且不需要 Casbin 这套权限模型时，先看 Keycloak。登录流要按应用拆成不同的 Stage 组合，或要把 LDAP、RADIUS、代理认证放到 Outpost 里跑时，先看 Authentik。只需要把上游身份转成 OIDC 时，先看 Dex。已经有 IdP、只缺入口登录门时，看 oauth2-proxy 或 Pomerium。团队不接受自建值班时，自建不是默认答案。
 
 `ee/` 里的能力不在 Apache 2.0 开源部分里。选型时先核对你要的是开源版还是企业版，不要把两套许可当成同一件事。
-
-## 本页停在哪
-
-本页只回答 Casdoor 干什么、不干什么，以及和 Keycloak、Authentik、oauth2-proxy、Pomerium 的边界。安装、接应用和权限配置以官方文档为准，见 [What is Casdoor](https://casdoor.ai/docs/overview) 和 [Connect an application to Casdoor](https://casdoor.ai/docs/how-to-connect/overview)。可复现的 OIDC 登录、失败路径和回滚见 [Casdoor 签发 OIDC 身份后，应用仍要核对组织与回调](/docs/solution-blogs/casdoor-oidc-login/)。Keycloak 的产品定位见 [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)。Authentik 的定位见 [Authentik 用 Flow 编排认证，本身不是反代网关](/docs/implementation/authentik-deep-dive/)。入口网关见 [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/) 和 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。下一页读 [Authentik 用 Flow 编排认证，本身不是反代网关](/docs/implementation/authentik-deep-dive/)。

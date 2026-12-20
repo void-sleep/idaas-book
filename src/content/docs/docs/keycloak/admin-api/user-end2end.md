@@ -134,7 +134,3 @@ curl http://localhost:8080/admin/realms/myrealm/users \
 
 **Q: 用户属性（attributes）怎么设？**
 在创建请求的 `attributes` 字段中传 JSON 对象，例如 `{"department":"engineering","region":"cn"}`。
-
-## 本页停在哪
-
-本页停在用 curl 走通用户增删改查。下一页读 [Keycloak 安全先核对策略是否真的拦住登录](/docs/keycloak/security-features/)。

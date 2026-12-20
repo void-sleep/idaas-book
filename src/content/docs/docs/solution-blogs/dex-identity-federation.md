@@ -5,7 +5,7 @@ date: 2026-07-09T00:00:00+08:00
 lastmod: 2026-12-19T00:00:00+08:00
 ---
 
-这条笔记把 OpenLDAP 里的用户，经 Dex 签成 OIDC ID Token。Kubernetes API Server 若信任同一个 issuer，就能用令牌里的用户名和 `groups` 做认证。Dex 干什么、不干什么，见 [Dex 把上游身份转成 OIDC，不接管用户库](/docs/implementation/dex-identity/)。上游已经是 Keycloak 时，走 [Dex + Keycloak 联合身份](/docs/solution-blogs/dex-keycloak-federation/)，不要在本页再配一层 LDAP。
+这条笔记把 OpenLDAP 里的用户，经 Dex 签成 OIDC ID Token。Kubernetes API Server 若信任同一个 issuer，就能用令牌里的用户名和 `groups` 做认证。Dex 干什么、不干什么，见 [Dex 把上游身份转成 OIDC，不接管用户库](/docs/implementation/dex-identity/)。上游已经是 Keycloak 时，走 [Dex + Keycloak 联合身份](/docs/solution-blogs/dex-keycloak-federation/)，不要再配一层 LDAP。
 
 下面命令在 2026-12-19 用 Docker 跑过：Dex `ghcr.io/dexidp/dex:v2.46.1`，OpenLDAP `osixia/openldap:1.5.0`。改 kube-apiserver、装 kubelogin、对真实集群执行 `kubectl` 的步骤没有跑，文中单独标明。
 
@@ -213,7 +213,7 @@ RBAC 绑的是组名。若 API Server 加了 `--oidc-groups-prefix=oidc:`，Bind
 | `redirect_uri` 未登记 | 400，`Unregistered redirect_uri.` | 与 `staticClients.redirectURIs` 逐字一致 |
 | `client_id` 写错 | 400，`Invalid client_id provided.` | 对上 `staticClients.id` |
 | 换 token 时 secret 错 | 401，`{"error":"invalid_client","error_description":"Invalid client credentials."}` | 对上 `staticClients.secret` |
-| 用户能登录但 RBAC 仍 403 | 本页未在集群复现 | 查 ID Token 是否含 `groups`，以及 Binding 是否带了 groups prefix |
+| 用户能登录但 RBAC 仍 403 | 这次未在集群复现 | 查 ID Token 是否含 `groups`，以及 Binding 是否带了 groups prefix |
 
 `email` claim 为空时，把 `--oidc-username-claim` 改成别的字段前，先确认 LDAP `emailAttr` 真能读到 `mail`。
 
@@ -227,7 +227,3 @@ docker network rm idaas-dex-net
 ```
 
 若已经改过 kube-apiserver：去掉 OIDC 参数或 `AuthenticationConfiguration` 里对应的 issuer，恢复原来的客户端证书或静态 kubeconfig。Dex 停掉后，旧的 exec 插件用户会立刻认证失败。回滚后用原来的凭据执行 `kubectl get pods`。这一步未在本机集群执行。
-
-## 本页停在哪
-
-本页只记录 OpenLDAP → Dex → OIDC 令牌的实验步骤、验证和失败路径。Dex 的定位见 [Dex 把上游身份转成 OIDC，不接管用户库](/docs/implementation/dex-identity/)。Keycloak 当上游见 [Dex + Keycloak 联合身份](/docs/solution-blogs/dex-keycloak-federation/)。单集群且用户已在 Keycloak 时，见 [Keycloak 直连 Kubernetes OIDC](/docs/solution-blogs/keycloak-kubernetes-rbac/)。

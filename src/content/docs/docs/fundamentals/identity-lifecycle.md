@@ -1,12 +1,12 @@
 ---
 title: "身份生命周期从创建管到注销"
-description: "本页写身份从创建、使用、变更、暂停到注销的阶段。权限是否仍该保留见身份治理；跨域同步见 SCIM，配置见 SCIM 实战。"
+description: "身份从创建、使用、变更、暂停到注销的阶段。权限是否仍该保留见身份治理；跨域同步见 SCIM，配置见 SCIM 实战。"
 date: 2024-01-04T00:00:00+08:00
 sidebar:
   order: 15
 ---
 
-本页写身份从创建、使用、变更、暂停到注销的阶段，以及自动化做到哪一层。权限和账号是否仍该保留，见 [IGA 审查账号与权限是否仍该保留](/docs/core-capabilities/identity-governance/)。它不写 SCIM 的资源模型和 HTTP 操作，也不写 Keycloak 或应用里怎么配置。
+身份从创建、使用、变更、暂停到注销的阶段，以及自动化做到哪一层。权限和账号是否仍该保留，见 [IGA 审查账号与权限是否仍该保留](/docs/core-capabilities/identity-governance/)。它不写 SCIM 的资源模型和 HTTP 操作，也不写 Keycloak 或应用里怎么配置。
 
 跨域同步的协议见 [SCIM 2.0 是跨域身份同步标准](/docs/protocols/scim-protocol/)。Keycloak 与应用的配置、验证和失败路径见 [SCIM 实战写供应配置与失败路径](/docs/solution-blogs/iam-scim-provisioning-guide/)。
 
@@ -110,9 +110,9 @@ sidebar:
 
 ## 阶段变化之后还要不要再审查
 
-权限审查、职责分离和孤立账户复核属于身份治理，定义见 [IGA 审查账号与权限是否仍该保留](/docs/core-capabilities/identity-governance/)。本页只保留阶段模型。
+权限审查、职责分离和孤立账户复核属于身份治理，定义见 [IGA 审查账号与权限是否仍该保留](/docs/core-capabilities/identity-governance/)。
 
-阶段往前走，并不等于审查已经做完。调岗改了部门字段，旧部门的应用权限仍可能留在账号上；离职把主账号标成禁用，某个下游系统里的本地账号仍可能找不到所有者。这些残留要靠治理审查来判定还该不该存在，再回到本页的变更或注销动作去改状态。
+阶段往前走，并不等于审查已经做完。调岗改了部门字段，旧部门的应用权限仍可能留在账号上；离职把主账号标成禁用，某个下游系统里的本地账号仍可能找不到所有者。这些残留要靠治理审查来判定还该不该存在，再回到变更或注销动作去改状态。
 
 ## 自动化：从人工到零接触
 
@@ -179,7 +179,3 @@ SCIM（System for Cross-domain Identity Management）是专门用于跨域身份
 ## 小结
 
 身份生命周期管理是 IDaaS 的骨架，它将离散的身份操作串联成完整的业务流程。好的生命周期管理让"员工入职能在半小时内访问所有需要的系统，离职后一小时内失去所有企业资源的访问权限"。这不仅关乎效率，更关乎安全。关于如何通过 SCIM 自动化实现这一目标，参阅 [SCIM 实战写供应配置与失败路径](/docs/solution-blogs/iam-scim-provisioning-guide/)。
-
-## 本页停在哪
-
-本页停在身份从创建到注销的阶段和自动化。权限是否仍该保留见 [IGA 审查账号与权限是否仍该保留](/docs/core-capabilities/identity-governance/)。下一页读 [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)。

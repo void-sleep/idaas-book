@@ -14,7 +14,7 @@ sidebar:
 
 继续用会有什么问题？部分旧 Adapter 绑定了 Keycloak 特定版本、依赖老旧框架（如 WildFly、`javax.*`），安全修复和框架升级不能再按标准 OIDC 客户端的节奏独立进行。对于保护服务端应用，优先迁移到各语言生态的标准 OIDC 库；但不能把“服务端 Adapter 迁移”误写成“所有名为 adapter 的组件都已删除”。
 
-这篇文章按语言给出迁移路径、最小配置和常见踩坑。
+迁移路径、最小配置和常见踩坑按语言分开写。
 
 ## 适用与不适用
 
@@ -25,11 +25,11 @@ sidebar:
 | 还在用 `keycloak-python` 或自写的 Adapter 模式对接 | 前端 SPA 直接对接 Keycloak（前端用 keycloak-js 的情况不同，需单独评估） |
 | 升级到 Spring Boot 3.x 后发现 Adapter 不兼容 | 应用根本没有认证/授权需求 |
 
-> **注意区分**：`keycloak-admin-client`（REST API 管理客户端，Maven artifact `org.keycloak:keycloak-admin-client`）**不需要迁移**。它是基于标准 REST API 的，与 Adapter 无关。本文讨论的是用于「保护应用、拦截请求」的认证 Adapter。
+> **注意区分**：`keycloak-admin-client`（REST API 管理客户端，Maven artifact `org.keycloak:keycloak-admin-client`）**不需要迁移**。它是基于标准 REST API 的，与 Adapter 无关。要迁移的是用于「保护应用、拦截请求」的认证 Adapter。
 
 ## 先确认：你用的是哪一种 Adapter
 
-| 类型 | 本文判断 |
+| 类型 | 判断 |
 |------|------|
 | 用于保护 Spring、Node.js、Python、.NET 服务端请求的旧专用 Adapter | 纳入迁移评估；新项目优先使用标准 OIDC/OAuth 2.0 客户端 |
 | `keycloak-admin-client` | 不属于应用保护 Adapter，是 Admin REST API 客户端；按独立客户端库的版本策略维护 |
@@ -37,7 +37,7 @@ sidebar:
 
 **本书建议**：新建服务端应用时直接使用框架的标准 OIDC 客户端；已有应用先盘点组件、协议流程和回滚路径，再分批迁移。Keycloak 当前升级指南仍单列了 JavaScript 与 Node.js Adapter 的升级说明，因此不能用“所有 Adapter 已彻底移除”作为事实判断。参考 [Securing Applications Guide](https://www.keycloak.org/docs/latest/securing_apps/) 与 [Upgrading Guide](https://www.keycloak.org/docs/latest/upgrading/index.html)。
 
-> **版本边界**：上面的判断针对本文维护时可见的 Keycloak 26.7.x 文档。升级前应以目标版本的官方文档和 release notes 为准；不要因为服务端迁移目标是标准 OIDC，就跳过 `keycloak-js`、Admin Client 或自定义 SPI 的兼容性检查。
+> **版本边界**：上面的判断针对 Keycloak 26.7.x 文档。升级前应以目标版本的官方文档和 release notes 为准；不要因为服务端迁移目标是标准 OIDC，就跳过 `keycloak-js`、Admin Client 或自定义 SPI 的兼容性检查。
 
 ## 迁移路径：逐语言
 
@@ -192,7 +192,7 @@ app.get('/callback', async (req, res) => {
 ```python
 # keycloak-python / flask-oidc 等老模式
 from keycloak import KeycloakOpenID
-# 这里是 Admin Client，不是本文讨论的 Adapter
+# 这里是 Admin Client，不是认证 Adapter
 # 旧项目常见用 flask-oidc 或其他不标准的方式通过 keycloak.json 对接
 ```
 
@@ -328,7 +328,7 @@ curl -s https://kc.example.com/realms/myrealm/.well-known/openid-configuration |
 
 ### Q1：Keycloak Adapter 弃用后，`keycloak-js` 也必须立刻删除吗？
 
-不应这样推断。本文针对服务端应用保护 Adapter；浏览器端 `keycloak-js`、Admin Client 和自定义 SPI 的生命周期不同。先确认组件用途、当前版本和目标版本文档，再决定是升级、替换还是保留。
+不应这样推断。迁移对象是服务端应用保护 Adapter；浏览器端 `keycloak-js`、Admin Client 和自定义 SPI 的生命周期不同。先确认组件用途、当前版本和目标版本文档，再决定是升级、替换还是保留。
 
 ### Q2：迁移到标准 OIDC 客户端后，Keycloak 还需要改配置吗？
 
@@ -363,7 +363,3 @@ curl -s https://kc.example.com/realms/myrealm/.well-known/openid-configuration |
 - [Keycloak 入门指南](/docs/keycloak/getting-started/) — 如果还没开始用 Keycloak，从这里起步
 - [OAuth 2.0 授权码与 PKCE 流程](/docs/protocols/oauth2-authorization-code-pkce/) — 理解迁移后的底层安全机制
 - [域名重定向循环排错](/blog/keycloak-redirect-loop-troubleshooting/) — 迁移后如果遇到重定向问题，这里找答案
-
-## 本页停在哪
-
-本页停在从 Keycloak Adapter 迁到标准 OIDC 库的路径和回滚。下一页读 [IAM 多协议身份映射](/docs/solution-blogs/iam-multi-protocol-integration/)。

@@ -8,7 +8,7 @@ sidebar:
 ---
 
 
-> **补丁版本更新（2026-09-11）**：本文记录的是 26.7.0 的功能变化。**26.7.3（2026-08-31）是 2026-09-11 记录的 26.7 系列补丁版本，之后以官方发布页为准**：官方列出 20 项安全修复、6 项弱点修复和 19 项缺陷修复，其中 10 项标注 `admin/fine-grained-permissions`，主战场是 FGAP v2 管理面授权与 OIDC 令牌语义。分组解读、升级优先级判断与验证清单见 [Keycloak 26.7.3 安全补丁解读](/docs/solution-blogs/keycloak-26-7-3-security-patch/)。
+> **补丁版本更新（2026-09-11）**：下面是 26.7.0 的功能变化。**26.7.3（2026-08-31）是 2026-09-11 记录的 26.7 系列补丁版本，之后以官方发布页为准**：官方列出 20 项安全修复、6 项弱点修复和 19 项缺陷修复，其中 10 项标注 `admin/fine-grained-permissions`，主战场是 FGAP v2 管理面授权与 OIDC 令牌语义。分组解读、升级优先级判断与验证清单见 [Keycloak 26.7.3 安全补丁解读](/docs/solution-blogs/keycloak-26-7-3-security-patch/)。
 >
 > 26.7.1（2026-08-05）和 26.7.2（2026-08-19）同样是安全修复版本，不新增架构能力，但包含多项**必须升级**的 CVE 修复：
 >
@@ -277,7 +277,3 @@ curl -fsS https://auth.example.com/health/ready
 - [IAM 会话管理](/docs/advanced-topics/iam-session-management/)
 - [Kubernetes 生产部署：以 Keycloak 为例](/docs/implementation/kubernetes-production/)（已更新至 26.7.0）
 - [Keycloak 高可用集群部署与灾难恢复](/docs/solution-blogs/keycloak-ha-dr/)
-
-## 本页停在哪
-
-本页停在 26.7.0 的功能变化和升级前检查。下一页读 [Keycloak 26.7.3 安全补丁解读](/docs/solution-blogs/keycloak-26-7-3-security-patch/)。

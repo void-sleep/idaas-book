@@ -9,7 +9,7 @@ sidebar:
 
 ## 场景
 
-权限越给越多、无人回收、默认角色里夹带了不该有的权限——这是 IAM 系统最常见的退化路径。本指南聚焦**如何在日常运维中落地最小权限原则**，不重复概念定义，只讲可操作的步骤和反模式。
+权限越给越多、无人回收、默认角色里夹带了不该有的权限——这是 IAM 系统最常见的退化路径。日常运维里，最小权限靠可操作的步骤和反模式落地。
 
 **适用**：正在设计或治理企业 IAM 权限体系、需要等保合规（三级要求强制最小权限）、Keycloak 权限爆炸的管理员和架构师。
 
@@ -112,7 +112,7 @@ kcadm.sh get users -r REALM --max 500 | jq '.[] | {username: .username, roles: .
 
 ## 与等保 2.0 的对应关系
 
-等保三级明确要求「最小权限」和「强制访问控制」。对照本指南：
+等保三级明确要求「最小权限」和「强制访问控制」。对照下面的步骤：
 
 | 等保要求 | 对应模式 | 证据 |
 |---------|---------|------|
@@ -180,13 +180,13 @@ printf '%s' "$TOKEN" | cut -d'.' -f2 | base64 -d 2>/dev/null | jq '.resource_acc
 
 1. **10 人以下**：admin / user 两个角色就够了。但必须约定「admin 是紧急权限，日常用 user」。
 2. **10-50 人**：引入职能角色（开发、运维、财务、人事），每个角色 3-5 个权限。开始用 Keycloak Groups 做组织映射。
-3. **50 人以上**：参考本指南的模式一「角色粒度分层」，开始做季度权限审计。
+3. **50 人以上**：参考模式一「角色粒度分层」，开始做季度权限审计。
 
 关键不是一开始就完美，而是**让权限变更可追溯**——哪怕只有两个角色，每次角色分配都有一条审计记录。
 
 ### Q3：IAM 最小权限和零信任是什么关系？
 
-零信任架构的三条核心原则之一是「最低权限访问」。在零信任体系中，IAM 的职责不仅是给你一个角色——而是每次访问都根据用户身份、设备状态、网络位置、行为风险做实时决策。本指南的模式二（JIT 提权）和模式三（默认拒绝）就是零信任理念在 IAM 权限管理中的落地形式。更多架构细节见 [零信任 IAM 架构](/docs/advanced-topics/zero-trust-identity/)。
+零信任架构的三条核心原则之一是「最低权限访问」。在零信任体系中，IAM 的职责不仅是给你一个角色——而是每次访问都根据用户身份、设备状态、网络位置、行为风险做实时决策。模式二（JIT 提权）和模式三（默认拒绝）是零信任理念在 IAM 权限管理中的落地形式。更多架构细节见 [零信任 IAM 架构](/docs/advanced-topics/zero-trust-identity/)。
 
 ### Q4：已经权限爆炸了，IAM 怎么往回改？
 
@@ -204,7 +204,3 @@ printf '%s' "$TOKEN" | cut -d'.' -f2 | base64 -d 2>/dev/null | jq '.resource_acc
 - [Keycloak 细粒度权限与授权策略实战](/docs/solution-blogs/keycloak-fine-grained-authz/)：Authorization Services 的配置实操
 - [IAM 安全合规与等保 2.0 要求](/docs/advanced-topics/iam-compliance-dengbao/)：最小权限的合规视角
 - [IAM 安全最佳实践](/docs/advanced-topics/security-best-practices/)：包括 Token 保护、密钥管理、攻击面防御
-
-## 本页停在哪
-
-本页停在最小权限的反模式、JIT 和审计。下一页读 [IAM RBAC、ABAC、ReBAC 授权模型](/docs/advanced-topics/authorization-models/)。

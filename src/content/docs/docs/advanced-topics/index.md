@@ -1,6 +1,6 @@
 ---
 title: "高级主题"
-description: "本部分现有授权模型、IAM 架构、安全实践、零信任、ZTNA 与 VPN 接入边界、RFC 9470 认证不足挑战、网关当 PEP 的失败路径、条件访问、监控扩展、等保落地和去中心化身份。本页只列入口，不展开各页正文。"
+description: "本部分现有授权模型、IAM 架构、安全实践、零信任、ZTNA 与 VPN 接入边界、RFC 9470 认证不足挑战、网关当 PEP 的失败路径、条件访问、监控扩展、等保落地和去中心化身份。"
 sidebar:
   order: 50
   collapsed: true
@@ -27,8 +27,3 @@ sidebar:
 - [RFC 9470 用认证不足挑战要求更强或更新的认证](/docs/advanced-topics/rfc9470-step-up/)
 - [网关放行不等于授权，也不等于 Step-Up 已完成](/docs/advanced-topics/gateway-pep-failure-paths/)
 
-本页只列入口，不展开各页正文。
-
-## 本页停在哪
-
-本页只列高级主题的入口，不展开各页正文。下一页读 [IAM RBAC、ABAC、ReBAC 授权模型](/docs/advanced-topics/authorization-models/)。

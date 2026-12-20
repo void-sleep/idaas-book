@@ -8,7 +8,7 @@ sidebar:
 ---
 
 
-26.7.3 于 **2026-08-31** 发布。本文写作时（2026-09-11）它是 26.7 系列已记录的补丁版本。部署前以 [官方发布页](https://github.com/keycloak/keycloak/releases) 为准。它不引入新特性，但修复量级值得单独说明：官方 release note 列出 **20 项安全修复（CVE）、6 项弱点修复和 19 项缺陷修复**，合计 45 项。其中 **10 项直接标注 `admin/fine-grained-permissions`（FGAP v2）**，另有 1 项标注 `admin/rbac`。
+26.7.3 于 **2026-08-31** 发布。2026-09-11 时它是 26.7 系列已记录的补丁版本。部署前以 [官方发布页](https://github.com/keycloak/keycloak/releases) 为准。它不引入新特性，但修复量级值得单独说明：官方 release note 列出 **20 项安全修复（CVE）、6 项弱点修复和 19 项缺陷修复**，合计 45 项。其中 **10 项直接标注 `admin/fine-grained-permissions`（FGAP v2）**，另有 1 项标注 `admin/rbac`。
 
 所以这个补丁版本的主战场是**管理面授权与 OIDC 令牌语义**，不是运行时功能。如果你只读 26.7.0 的「新特性」清单，很容易把 26.7.x 理解成 SCIM/AuthZEN/MCP 那一批能力——那些是 26.7.0 的事；判断「我要不要马上升级」，要看的是这一页。
 
@@ -173,7 +173,3 @@ kubectl -n keycloak patch keycloak production-keycloak \
 - [Keycloak 升级指南](https://www.keycloak.org/docs/latest/upgrading/index.html)
 - [CVE-2026-35563 相关 issue #50785](https://github.com/keycloak/keycloak/issues/50785)
 - [Keycloak Downloads（部署前复核最新版本）](https://www.keycloak.org/downloads)
-
-## 本页停在哪
-
-本页停在 26.7.3 的升级判断、验证和回滚。下一页读 [Keycloak 生产环境完整部署路线图](/docs/solution-blogs/keycloak-production-roadmap/)。

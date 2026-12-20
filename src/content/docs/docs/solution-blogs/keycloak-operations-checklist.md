@@ -300,7 +300,3 @@ Keycloak 的 Realm 密钥支持多密钥共存：
 IAM 运维的核心不是"会不会配"，而是"能不能在凌晨三点被叫起来时，30 分钟内定位问题并恢复服务"。这份清单的价值在于把隐性知识显性化——每周照着走一遍，大多数问题在变成事故之前就能被发现。
 
 配合 [Keycloak 集群缓存调优指南](/docs/solution-blogs/keycloak-cluster-cache-tuning/) 中的缓存排错和 [Keycloak 高可用与灾难恢复](/docs/solution-blogs/keycloak-ha-dr/) 中的容灾架构，可以建立完整的 IAM 运维体系。
-
-## 本页停在哪
-
-本页停在日常巡检、告警和应急处理。下一页读 [Keycloak 审计日志配置与 IAM 合规实践](/docs/solution-blogs/keycloak-audit-logging-compliance/)。

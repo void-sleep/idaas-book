@@ -1,6 +1,6 @@
 ---
 title: "阅读指南"
-description: "本页是阅读入口：适合谁读、各部分写什么，以及按角色从哪一页开始。核心能力含密码策略、MFA 与 Passkey 边界。"
+description: "阅读入口：适合谁读、各部分写什么，以及按角色从哪一页开始。核心能力含密码策略、MFA 与 Passkey 边界。"
 sidebar:
   order: 1
 ---

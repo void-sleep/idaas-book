@@ -6,7 +6,7 @@ sidebar:
   order: 54
 ---
 
-本页讲 DID 与 VC 的数据模型。钱包从签发方取凭证走 OpenID4VCI，验证方请求出示走 OpenID4VP。OAuth 2.0 的授权模式和令牌见 [OAuth 2.0 用授权模式签发和约束令牌](/docs/protocols/oauth2-deep-dive/)。
+DID 与 VC 的数据模型。钱包从签发方取凭证走 OpenID4VCI，验证方请求出示走 OpenID4VP。OAuth 2.0 的授权模式和令牌见 [OAuth 2.0 用授权模式签发和约束令牌](/docs/protocols/oauth2-deep-dive/)。
 
 ## 当前身份模型的根本缺陷
 
@@ -165,7 +165,7 @@ VC 是物理世界凭证（护照、驾照、学位证）的数字等价物：
 
 [VC Data Model 2.0](https://www.w3.org/TR/vc-data-model-2.0/) 的摘要写明，它描述可验证凭证的数据模型、防篡改方式，以及签发方、持有者、验证者三方生态。凭证长什么样、出示物长什么样，停在这份规范。验证方怎么在网上向钱包要出示，也不在这份规范里。
 
-这两步由 OpenID 基金会的两份 Final 规范补上。本页只划边界，不列端点清单。
+这两步由 OpenID 基金会的两份 Final 规范补上。
 
 [OpenID for Verifiable Credential Issuance 1.0](https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html)（2025-09-16 Final）的摘要是：“This specification defines an API for the issuance of Verifiable Credentials.” 引言写明：“This specification defines an OAuth-protected API for the issuance of Verifiable Credentials.” 凭证格式可以是 IETF SD-JWT VC、ISO mdoc、W3C VCDM 等。格式定义本身不在这份规范范围里；规范提供 Credential Format Profiles。
 
@@ -173,13 +173,13 @@ VC 是物理世界凭证（护照、驾照、学位证）的数字等价物：
 
 [OpenID for Verifiable Presentations 1.0](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html)（2025-07-09 Final）的摘要是：“This specification defines a protocol for requesting and presenting Credentials.” 引言：“This specification defines a mechanism on top of OAuth 2.0 for requesting and delivering Presentations of Credentials.”
 
-验证方（Verifier）向钱包发 Authorization Request，请求里带 DCQL 查询；钱包返回 `vp_token`。Overview 写明结果是 Presentation，不是 Access Token：“the result of an OpenID4VP interaction is one or more Verifiable Presentations and/or Presentations instead of an Access Token.” 同设备和跨设备流程都有。规范同时写明 OpenID4VP 是框架，互操作需要 profiling。它可以和 SIOPv2 组合，也有 Digital Credentials API 附录。出示完成后停住。签发不归它管。
+验证方（Verifier）向钱包发 Authorization Request，请求里带 DCQL 查询；钱包返回 `vp_token`。Overview 写明结果是 Presentation，不是 Access Token：“the result of an OpenID4VP interaction is one or more Verifiable Presentations and/or Presentations instead of an Access Token.” 同设备和跨设备流程都有。规范同时写明 OpenID4VP 是框架，互操作需要 profiling。它可以和 SIOPv2 组合，也有 Digital Credentials API 附录。出示完成后结束。签发不归它管。
 
-| 层 | 管什么 | 停在哪 |
+| 层 | 管什么 | 边界 |
 | --- | --- | --- |
 | DID Core / VC Data Model | 标识、凭证和出示的数据 | 不规定钱包如何取凭证、验证方如何要出示 |
-| OpenID4VCI 1.0 | 钱包用 OAuth 2.0 向 Credential Issuer 取凭证 | 停在签发 |
-| OpenID4VP 1.0 | 验证方向钱包请求出示，收回 VP Token | 停在出示 |
+| OpenID4VCI 1.0 | 钱包用 OAuth 2.0 向 Credential Issuer 取凭证 | 只管签发 |
+| OpenID4VP 1.0 | 验证方向钱包请求出示，收回 VP Token | 只管出示 |
 
 两份 OpenID 规范都不替代企业 IAM、SSO 或授权策略。员工登录、会话、角色和策略仍走现有身份提供方与授权模型。
 
@@ -214,7 +214,7 @@ VC 可以设置有效期，过期后需要签发者重新签发。
 - 公私部门都必须接受 EUDI Wallet
 - 隐私和选择性披露是核心要求
 
-EUDI Wallet 的 [Architecture and Reference Framework](https://eudi.dev/latest/main/05-data-model-and-data-exchange-protocols/) 第 5.8 节写明，PID 和 attestation 的签发走 OpenID4VCI。第 5.7.1 节写明，近场出示走 ISO/IEC 18013-5；远程出示可以走 OpenID4VP，也可以走 ISO/IEC 18013-7。OpenID4VP 本身是框架，ARF 要求用 HAIP 这类 profile 才能互操作。本页不把这两份协议写成中国落地路径。中国落地约束见 [中国落地要单独核对等保、信创和工作入口](/docs/advanced-topics/china-landing-constraints/)。
+EUDI Wallet 的 [Architecture and Reference Framework](https://eudi.dev/latest/main/05-data-model-and-data-exchange-protocols/) 第 5.8 节写明，PID 和 attestation 的签发走 OpenID4VCI。第 5.7.1 节写明，近场出示走 ISO/IEC 18013-5；远程出示可以走 OpenID4VP，也可以走 ISO/IEC 18013-7。OpenID4VP 本身是框架，ARF 要求用 HAIP 这类 profile 才能互操作。这两份协议不是中国落地路径。中国落地约束见 [中国落地要单独核对等保、信创和工作入口](/docs/advanced-topics/china-landing-constraints/)。
 
 ## 对 IDaaS 的影响
 
@@ -257,7 +257,3 @@ EUDI Wallet 的 [Architecture and Reference Framework](https://eudi.dev/latest/m
 去中心化身份代表了身份管理的范式转变——从"平台拥有你的身份"到"你拥有你的身份"。虽然全面采用还需要时间，但 DID 和 VC 提供的隐私保护、数据自主权和跨域互操作性，正在逐步成为 IDaaS 必须正视的未来方向。关注标准进展、参与社区讨论、适时进行 POC 验证，是务实的前进方式。
 
 > 去中心化身份与「身份即控制平面」的理念相呼应——无论身份载体如何演进，它都是零信任架构的基石。相关内容见[零信任](/docs/advanced-topics/zero-trust-identity/)。
-
-## 本页停在哪
-
-本页停在 DID、VC 的数据模型，以及 OpenID4VCI 签发、OpenID4VP 出示各停在哪。下一页读 [零信任 IAM 架构](/docs/advanced-topics/zero-trust-identity/)。

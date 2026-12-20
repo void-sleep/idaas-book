@@ -17,8 +17,4 @@ sidebar:
 
 身份生命周期写从创建到注销的阶段，不写 SCIM 报文，也不写产品配置。跨域同步协议见 [SCIM 2.0 是跨域身份同步标准](/docs/protocols/scim-protocol/)；Keycloak 与应用配置和失败路径见 [SCIM 实战写供应配置与失败路径](/docs/solution-blogs/iam-scim-provisioning-guide/)。
 
-Keycloak 的运行时结构见 [Keycloak 的身份配置按 Realm 隔离，扩展走 SPI](/docs/implementation/keycloak-architecture/)，入门操作见 [Keycloak 入门先跑通 start-dev 和管理控制台](/docs/keycloak/getting-started/)。本页只列入口，不展开各页正文。
-
-## 本页停在哪
-
-本页只列基础部分的入口，不展开各页正文。下一页读 [IAM 是什么：身份与访问管理入门](/docs/fundamentals/what-is-iam/)。
+Keycloak 的运行时结构见 [Keycloak 的身份配置按 Realm 隔离，扩展走 SPI](/docs/implementation/keycloak-architecture/)，入门操作见 [Keycloak 入门先跑通 start-dev 和管理控制台](/docs/keycloak/getting-started/)。

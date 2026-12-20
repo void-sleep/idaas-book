@@ -1,6 +1,6 @@
 ---
 title: "PAR 改授权请求投递，JAR 签请求，JARM 封装响应"
-description: "PAR 改变授权请求怎么送达，JAR 把请求参数放进签名并可加密的 Request Object，JARM 把授权响应参数装进 JWT。本页划清三者各自改什么、不改什么。"
+description: "PAR 改变授权请求怎么送达，JAR 把请求参数放进签名并可加密的 Request Object，JARM 把授权响应参数装进 JWT。三者各自改什么、不改什么。"
 date: 2026-12-19T00:00:00+08:00
 sidebar:
   order: 33
@@ -12,7 +12,7 @@ PAR 改的是授权请求怎么送到授权服务器。JAR 把授权请求参数
 
 [RFC 9126](https://www.rfc-editor.org/rfc/rfc9126.html) 标题是 *OAuth 2.0 Pushed Authorization Requests*，2021 年 9 月发布，Standards Track。[RFC 9101](https://www.rfc-editor.org/rfc/rfc9101.html) 标题是 *The OAuth 2.0 Authorization Framework: JWT-Secured Authorization Request (JAR)*，2021 年 8 月发布，Standards Track。JARM 不是 RFC。OpenID Foundation 把 *JWT Secured Authorization Response Mode for OAuth 2.0 (JARM)* 列在 Final Specifications；当前文本是 2025 年 8 月的 incorporating errata set 1，见 [oauth-v2-jarm.html](https://openid.net/specs/oauth-v2-jarm.html)。2022 年 11 月的 Final 文本仍在 [oauth-v2-jarm-final.html](https://openid.net/specs/oauth-v2-jarm-final.html)。
 
-Keycloak 上怎么开 PAR、报错怎么分、哪些客户端会断，见 [Keycloak PAR 实战](/docs/solution-blogs/keycloak-par-pushed-authorization-requests/)。本页不写产品配置。
+Keycloak 上怎么开 PAR、报错怎么分、哪些客户端会断，见 [Keycloak PAR 实战](/docs/solution-blogs/keycloak-par-pushed-authorization-requests/)。产品配置见 Keycloak PAR 实战。
 
 ## PAR 只改授权请求的投递方式
 
@@ -144,7 +144,3 @@ JARM 不保护授权请求。它不定义 PAR 端点，也不定义 Request Obje
 - [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html)
 - [RFC 7636 PKCE](https://www.rfc-editor.org/rfc/rfc7636)
 - [OpenID Foundation specifications](https://openid.net/developers/specs/)
-
-## 本页停在哪
-
-本页停在 PAR、JAR、JARM 各自改哪一段消息，以及三者怎么组合、各自不做什么。本页不写 Keycloak 开关、报错串和回滚。下一页读 [Keycloak PAR 实战](/docs/solution-blogs/keycloak-par-pushed-authorization-requests/)。

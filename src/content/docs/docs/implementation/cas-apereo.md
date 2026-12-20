@@ -1,6 +1,6 @@
 ---
 title: "CAS 用服务票据做 Web SSO，不签发 ID Token"
-description: "Apereo CAS 是开源 Web SSO 认证服务器：应用把浏览器送到它，它认证用户并签发服务票据。本页先写它干什么、不干什么，再写 CAS 协议停在哪，以及和 OIDC、SAML、Keycloak、Dex 的边界。"
+description: "Apereo CAS 是开源 Web SSO 认证服务器：应用把浏览器送到它，它认证用户并签发服务票据。它干什么、不干什么，CAS 协议和 OIDC、SAML 的差别，以及和 Keycloak、Dex 的边界。"
 date: 2024-04-02T00:00:00+08:00
 lastmod: 2026-12-19T00:00:00+08:00
 sidebar:
@@ -31,7 +31,7 @@ CAS 不是业务系统的授权引擎。票据校验响应里可以带属性，�
 
 它不是入口网关。浏览器访问一个没有登录页的内部站点时，拦请求、种会话 Cookie 的是 oauth2-proxy 或 Pomerium，不是 CAS。
 
-它也不是托管服务。数据库或目录、反向代理、证书、升级和备份都在你这边。官方建议用 WAR Overlay 叠加自己的配置，不要为了部署去克隆整份源码。见 [Getting Started](https://apereo.github.io/cas/development/planning/Getting-Started.html) 和 [WAR Overlay](https://apereo.github.io/cas/development/installation/WAR-Overlay-Installation.html)。本页不写部署步骤。
+它也不是托管服务。数据库或目录、反向代理、证书、升级和备份都在你这边。官方建议用 WAR Overlay 叠加自己的配置，不要为了部署去克隆整份源码。见 [Getting Started](https://apereo.github.io/cas/development/planning/Getting-Started.html) 和 [WAR Overlay](https://apereo.github.io/cas/development/installation/WAR-Overlay-Installation.html)。部署步骤见官方文档。
 
 CAS 软件和 CAS 协议不是同一件事。软件是这台服务器；协议是它的原生票据协议。应用也可以用 OIDC 或 SAML 跟同一台服务器说话，那时走的不是 CAS 协议。
 
@@ -69,13 +69,13 @@ CAS 2.0 起还有代理认证：应用 A 校验 ST 时提供 HTTPS 的 `pgtUrl`�
 
 `/logout` 销毁 TGC。若开启单点登出（SLO），CAS 会向本次会话里访问过的服务 URL 发送登出 POST。规范把这步写成尽力而为：某个应用没收到或没处理，CAS 仍继续。应用自己的会话不会因为用户点了 CAS 登出就自动消失，除非客户端实现了 SLO。
 
-## 协议停在哪：CAS、OIDC、SAML
+## CAS、OIDC、SAML 的协议边界
 
-CAS 协议停在票据。应用不验签一份自包含的身份令牌，而是把不透明的 ST 送回 CAS，换回用户标识和属性。没有 ID Token，也没有 SAML 断言。
+CAS 协议用票据。应用不验签一份自包含的身份令牌，而是把不透明的 ST 送回 CAS，换回用户标识和属性。没有 ID Token，也没有 SAML 断言。
 
-[OpenID Connect](/docs/protocols/openid-connect/) 停在 ID Token（JWT）和 UserInfo。应用验签 issuer、audience、过期时间和签名，不必为每次登录再向认证服务器做一次票据校验。OIDC 建在 OAuth 2.0 上，同时可以给出访问令牌和刷新令牌。CAS 协议没有这套令牌模型。
+[OpenID Connect](/docs/protocols/openid-connect/) 用 ID Token（JWT）和 UserInfo。应用验签 issuer、audience、过期时间和签名，不必为每次登录再向认证服务器做一次票据校验。OIDC 建在 OAuth 2.0 上，同时可以给出访问令牌和刷新令牌。CAS 协议没有这套令牌模型。
 
-[SAML 2.0](/docs/protocols/saml2/) 停在签名 XML 断言。应用和身份提供方交换元数据，按绑定传送断言，应用验签后读取主体和属性。这是跨组织联邦和大量 SaaS 产品的常用接口。CAS 协议不交换 SAML 元数据，也不发断言。
+[SAML 2.0](/docs/protocols/saml2/) 用签名 XML 断言。应用和身份提供方交换元数据，按绑定传送断言，应用验签后读取主体和属性。这是跨组织联邦和大量 SaaS 产品的常用接口。CAS 协议不交换 SAML 元数据，也不发断言。
 
 同一台 Apereo CAS 服务器可以同时讲这三种语言。官方协议概览写明：新应用没有历史约束时，通常选 OIDC；应用已经带 CAS 客户端时用 CAS 协议；应用是提供 SAML2 单点登录的 SaaS 时用 SAML2。见 [Protocol Overview](https://apereo.github.io/cas/development/protocol/Protocol-Overview.html)。内部实现上，OIDC、OAuth、SAML 这些插件会把外部请求翻译成 CAS 自己的认证和票据流，再翻译回对应协议的响应。对应用来说，看到的仍是它选的那种协议。
 
@@ -87,7 +87,7 @@ CAS 协议停在票据。应用不验签一份自包含的身份令牌，而是�
 
 和 [Dex](/docs/implementation/dex-identity/) 比，Dex 是 OIDC 身份代理：它把上游身份转成下游可用的 OIDC，不接管用户库，下游协议只有 OIDC。CAS 是完整认证服务器，协议面更宽，配置面也更大。只需要把某个上游目录转成 OIDC、不想运维完整认证服务器时，先看 Dex，不要为了这件事引入 CAS。
 
-开源身份软件怎么按职责选，看[开源 IAM 对比与选型](/docs/advanced-topics/opensource-iam-comparison/)。本页不排名。
+开源身份软件怎么按职责选，看[开源 IAM 对比与选型](/docs/advanced-topics/opensource-iam-comparison/)。
 
 ## 何时用
 
@@ -96,7 +96,3 @@ CAS 协议停在票据。应用不验签一份自包含的身份令牌，而是�
 新项目的应用全部能走标准 OIDC / SAML，并且需要自建用户库和管理面时，先看 Keycloak。只需要把上游身份转成 OIDC 时，先看 Dex。应用不会走协议、只能在 HTTP 入口拦请求时，看网关，不要把 CAS 当成反向代理。
 
 选版本时对照官方维护表和发行页，不要把已过维护期的线当成新部署的默认。
-
-## 本页停在哪
-
-本页只回答 CAS 干什么、不干什么，以及 CAS 协议与 OIDC、SAML、Keycloak、Dex 的边界。单点登录的能力模型见[单点登录](/docs/core-capabilities/sso-single-sign-on/)。协议怎么选，见 [IAM 认证协议选型](/docs/advanced-topics/iam-protocol-selection-guide/)。Keycloak 的产品定位见 [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)。Dex 的定位见 [Dex 把上游身份转成 OIDC，不接管用户库](/docs/implementation/dex-identity/)。本书没有 CAS 的部署实战页；安装、服务注册和票据存储以官方文档为准。

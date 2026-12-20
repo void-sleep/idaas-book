@@ -27,7 +27,7 @@ Keycloak 的邮件功能不是可选的装饰品。以下功能都依赖它：
 | 生产或预发布环境，需要忘记密码 / 邮箱验证 | 纯 API/机器身份场景（Client Credentials Grant 不需要邮件） |
 | Keycloak 17+ Quarkus 发行版 | WildFly 旧版 Keycloak（配置参数名不同） |
 | Kubernetes / Docker / 裸金属部署 | Keycloak 内置 H2 开发模式不需要（但可以用 Fake SMTP 验证配置） |
-| 需要使用 Gmail、企业微信邮箱、AWS SES、阿里企业邮等常见 SMTP | 需要高度自定义邮件模板的场景（本文聚焦配置，模板定制见[主题定制](/docs/keycloak/themes/)） |
+| 需要使用 Gmail、企业微信邮箱、AWS SES、阿里企业邮等常见 SMTP | 需要高度自定义邮件模板的场景（模板定制见[主题定制](/docs/keycloak/themes/)） |
 
 ## 最小可用配置
 
@@ -245,7 +245,3 @@ https://auth.example.com/realms/<realm>/login-actions/reset-credentials?token=<t
 - [Keycloak 生产数据库配置 — PostgreSQL 实战](/docs/solution-blogs/keycloak-postgresql-config/)
 - [Keycloak 高可用集群部署](/docs/solution-blogs/keycloak-ha-dr/)
 - IAM 整体概念：[IAM 基础概念](/docs/fundamentals/iam-fundamentals/)
-
-## 本页停在哪
-
-本页停在 SMTP、密码重置和邮箱验证。下一页读 [Keycloak 26.7 带来 SCIM 自动配置与安全增强](/docs/solution-blogs/keycloak-26-7-whats-new/)。

@@ -11,7 +11,7 @@ sidebar:
 
 下面的拒绝信息来自 Keycloak 26.8.3 本地 Realm，2026-12-19 跑过。控制台路径以官方 [Password policies](https://www.keycloak.org/docs/latest/server_admin/#_password-policies) 为准。本地密码只用于实验机。
 
-口令规则管什么、和 MFA、Passkey 差在哪，见 [密码策略只约束口令，不替代 MFA 与 Passkey](/docs/core-capabilities/password-policy/)。Argon2id、泄露密码黑名单和失败回滚见 [Keycloak 密码策略配置、校验与回滚](/docs/solution-blogs/iam-password-policy-guide/)。本页只写 Keycloak 内置策略怎么生效、怎么核对。
+口令规则管什么、和 MFA、Passkey 差在哪，见 [密码策略只约束口令，不替代 MFA 与 Passkey](/docs/core-capabilities/password-policy/)。Argon2id、泄露密码黑名单和失败回滚见 [Keycloak 密码策略配置、校验与回滚](/docs/solution-blogs/iam-password-policy-guide/)。Keycloak 内置策略怎么生效、怎么核对，在这里。
 
 ## 默认没有策略
 
@@ -72,7 +72,3 @@ cat /tmp/reset-short.json
 - 用户来自 LDAP / Active Directory：Keycloak 密码策略不校验目录密码。去目录侧改策略，不要在这个 Realm 里反复加长度。
 
 强制改密后，用户登录会看到 `You need to change your password to activate your account.`。如果仍直接进入账户控制台，说明 Required Action 没加上。
-
-## 本页停在哪
-
-本页停在内置密码策略的生效时机、一次失败改密和三种常见误判。下一页读 [Keycloak 锁定后仍提示用户名或密码错误](/docs/keycloak/security-features/brute-force-detection/)。
