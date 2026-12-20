@@ -5,7 +5,7 @@ sidebar:
   order: 10
 ---
 
-本部分现有这些页：
+基础部分从 IDaaS 和 IAM 是什么读起，再看认证授权、身份生命周期和 Keycloak。现有这些页：
 
 - [什么是 IDaaS — 定义、演进与企业身份即服务的核心价值](/docs/fundamentals/what-is-idaas/)
 - [IAM 是什么：身份与访问管理入门](/docs/fundamentals/what-is-iam/)

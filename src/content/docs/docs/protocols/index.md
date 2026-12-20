@@ -6,7 +6,7 @@ sidebar:
   collapsed: true
 ---
 
-本部分现有这些页：
+协议部分讲身份系统怎么互相说话：授权、认证、联邦、目录和令牌约束。现有这些页：
 
 - [OAuth 2.0 用授权模式签发和约束令牌](/docs/protocols/oauth2-deep-dive/)
 - [OAuth 2.0 授权码流程与 PKCE — IAM 认证授权核心协议图解](/docs/protocols/oauth2-authorization-code-pkce/)

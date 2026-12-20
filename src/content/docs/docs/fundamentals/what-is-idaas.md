@@ -6,7 +6,9 @@ sidebar:
   order: 11
 ---
 
-IDaaS 的定义、演进和交付方式。IAM 本身见[IAM 是什么](/docs/fundamentals/what-is-iam/)。
+IDaaS 把身份管理做成云服务：账号、登录、授权和审计由服务方提供，应用按标准协议来接。
+
+IAM 本身见[IAM 是什么](/docs/fundamentals/what-is-iam/)。
 
 ## 定义
 

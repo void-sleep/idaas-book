@@ -6,7 +6,9 @@ sidebar:
   order: 51
 ---
 
-RBAC、ABAC、ReBAC 及适用边界。Keycloak 里的角色、组和授权服务见[细粒度权限](/docs/solution-blogs/keycloak-fine-grained-authz/)；最小权限的落地见[最小权限](/docs/solution-blogs/iam-least-privilege-guide/)。应用如何向决策点询问允许或拒绝，见 [AuthZEN 用标准接口询问授权决策](/docs/protocols/authzen/)。
+授权要回答的是这个人现在能不能做这件事。常见做法有按角色的 RBAC、按属性的 ABAC，以及按关系的 ReBAC，适用边界不一样。
+
+Keycloak 里的角色、组和授权服务见[细粒度权限](/docs/solution-blogs/keycloak-fine-grained-authz/)；最小权限的落地见[最小权限](/docs/solution-blogs/iam-least-privilege-guide/)。应用如何向决策点询问允许或拒绝，见 [AuthZEN 用标准接口询问授权决策](/docs/protocols/authzen/)。
 
 ## IAM 授权模型的演进
 

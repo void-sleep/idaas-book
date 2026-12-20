@@ -6,7 +6,7 @@ sidebar:
   collapsed: true
 ---
 
-本部分现有这些页：
+高级主题接着基础、协议和能力往下走，覆盖授权模型、架构、安全、零信任和落地约束。现有这些页：
 
 - [IAM 认证协议选型：OAuth、OIDC、SAML、LDAP、SCIM](/docs/advanced-topics/iam-protocol-selection-guide/)
 - [IAM 架构设计指南 — 从单体到零信任的演进](/docs/advanced-topics/iam-architecture-design/)

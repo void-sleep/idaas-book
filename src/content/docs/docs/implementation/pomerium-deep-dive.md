@@ -15,7 +15,7 @@ Pomerium 是一台身份感知代理（Identity-Aware Proxy，IAP）。官方把
 
 本书以可自建的 Pomerium Core 为主。官方文档还列出 Pomerium Zero 和 Pomerium Enterprise 两条控制面。
 
-入口网关干什么、不干什么。零信任架构以及 PE、PA、PEP 的位置见[零信任](/docs/advanced-topics/zero-trust-identity/)。按当前信号决定放行、拦截或加验见[条件访问](/docs/advanced-topics/iam-conditional-access/)。密钥、令牌、会话和攻击面见[安全实践](/docs/advanced-topics/security-best-practices/)。
+入口网关负责把请求拦下来、确认身份并按策略放行。零信任架构以及 PE、PA、PEP 的位置见[零信任](/docs/advanced-topics/zero-trust-identity/)。按当前信号决定放行、拦截或加验见[条件访问](/docs/advanced-topics/iam-conditional-access/)。密钥、令牌、会话和攻击面见[安全实践](/docs/advanced-topics/security-best-practices/)。
 
 ## 它干什么
 

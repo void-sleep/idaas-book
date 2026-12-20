@@ -7,7 +7,9 @@ sidebar:
 ---
 
 
-会话和 Token 的生命周期。SSO 模式见[单点登录](/docs/core-capabilities/sso-single-sign-on/)。
+人登录成功之后，系统还要管会话和 Token 能活多久、怎么刷新、什么时候作废。
+
+SSO 模式见[单点登录](/docs/core-capabilities/sso-single-sign-on/)。
 
 ## IAM 会话管理为什么重要
 

@@ -7,7 +7,7 @@ sidebar:
 ---
 
 
-Keycloak 的界面层由 **Themes（主题）** 驱动，基于 FreeMarker（FTL）模板渲染。通过自定义主题，可以让登录页、账户中心、管理控制台和邮件通知贴合企业品牌，并修正官方中文翻译不符合国人习惯的问题。传统做法是 FTL 主题结构、定制流程与生产部署。现代替代方案是 [Keycloakify](https://github.com/keycloakify/keycloakify)——用 React 编写主题，并给出两者选型对比。
+Keycloak 的界面层由 **Themes（主题）** 驱动，基于 FreeMarker（FTL）模板渲染。通过自定义主题，可以让登录页、账户中心、管理控制台和邮件通知贴合企业品牌，并修正官方中文翻译不符合国人习惯的问题。传统做法是改 FTL 主题结构，再走定制流程和生产部署。现代替代方案是 [Keycloakify](https://github.com/keycloakify/keycloakify)，用 React 编写主题。两者怎么选，后文对比。
 
 ## 主题类型
 

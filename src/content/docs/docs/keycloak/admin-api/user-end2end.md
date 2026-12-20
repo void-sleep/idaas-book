@@ -7,7 +7,7 @@ sidebar:
 ---
 
 
-Keycloak Admin REST API，curl 模拟用户增加修改删除的完整例子。
+下面用 curl 走一遍 Keycloak Admin REST API：先拿管理令牌，再创建、查询和删除用户。
 
 > 以下示例以 Keycloak 17+（Quarkus 发行版）为准，默认上下文路径为 `/`，故 URL **不带** `/auth` 前缀。若你的部署用 `http-relative-path=/auth` 兼容了旧客户端，请在每条 URL 前补回 `/auth`。`localhost:8080` 仅用于本地演示，生产请改用 `https://<域名>`。
 

@@ -6,7 +6,9 @@ sidebar:
   order: 62
 ---
 
-按当前信号决定放行、拦截或加验。密钥、令牌、会话和攻击面见[安全实践](/docs/advanced-topics/security-best-practices/)。零信任架构以及 PE、PA、PEP 的位置见[零信任](/docs/advanced-topics/zero-trust-identity/)。入口网关干什么、不干什么见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。
+条件访问看的是这次访问当下的信号，比如设备、位置、时间和风险，再决定放行、拦截，还是再验一次。
+
+密钥、令牌、会话和攻击面见[安全实践](/docs/advanced-topics/security-best-practices/)。零信任架构以及 PE、PA、PEP 的位置见[零信任](/docs/advanced-topics/zero-trust-identity/)。入口网关干什么、不干什么见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。
 
 ## 条件访问解决什么问题
 

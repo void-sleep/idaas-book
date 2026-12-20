@@ -7,7 +7,9 @@ sidebar:
 ---
 
 
-Keycloak 上的 Passkey 落地。MFA 方法对比见 [多因素认证要求至少两类不同因素](/docs/core-capabilities/multi-factor-authentication/)。口令还能不能设、备用口令受什么约束，见 [密码策略只约束口令，不替代 MFA 与 Passkey](/docs/core-capabilities/password-policy/)。口令规则见密码策略页。
+在 Keycloak 上落地 Passkey，要配认证流、注册、恢复，以及出问题时怎么退回原登录方式。
+
+MFA 方法对比见 [多因素认证要求至少两类不同因素](/docs/core-capabilities/multi-factor-authentication/)。口令还能不能设、备用口令受什么约束，见 [密码策略只约束口令，不替代 MFA 与 Passkey](/docs/core-capabilities/password-policy/)。
 
 ## 场景描述
 

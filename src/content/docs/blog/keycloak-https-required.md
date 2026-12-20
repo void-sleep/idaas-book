@@ -2,7 +2,7 @@
 title: "Keycloak HTTPS Required 错误与反向代理排错指南"
 description: "Keycloak 报 HTTPS required 或 Invalid redirect_uri 的排查：核对 KC_PROXY_HEADERS、KC_HOSTNAME 与反向代理 X-Forwarded-* 头。"
 date: 2024-04-01T00:00:00+08:00
-lastmod: 2024-04-01T00:00:00+08:00
+lastmod: 2026-12-20T00:00:00+08:00
 tags: ["keycloak", "auth"]
 sidebar:
   order: 40
@@ -11,7 +11,7 @@ sidebar:
 
 ## 问题描述
 
-以 Http 方式登录，页面错误提示如下。
+用 HTTP 登录时，页面会给出下面这个错误。
 
 `We're sorry... HTTPS required.`
 
