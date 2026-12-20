@@ -1,6 +1,6 @@
 ---
 title: "IAM SAML 2.0 身份联邦 — 断言、绑定、元数据与 SSO 流程图解"
-description: "企业 IAM SAML 2.0 深度解读：SP-Initiated 与 IdP-Initiated SSO 时序图、断言结构、元数据交换、与 OIDC 选型对比及 IAM 安全最佳实践"
+description: "SAML 2.0 用 XML 断言完成浏览器单点登录。写清两种发起流程、断言校验字段，以及它和 OIDC、OAuth 2.0 在登录与调用 API 上的分工。"
 date: 2024-02-03T00:00:00+08:00
 lastmod: 2026-12-20T00:00:00+08:00
 sidebar:
@@ -10,14 +10,16 @@ sidebar:
 
 ## 历史与现状
 
-在企业 IAM（身份与访问管理）体系中，SAML（Security Assertion Markup Language）是由 OASIS 标准组织制定的基于 XML 的身份联邦协议。SAML 2.0 于 2005 年发布（[SAML 2.0 Core](https://docs.oasis-open.org/security/saml/v2.0/saml-core-2.0-os.pdf)），是 Web 浏览器 SSO 的行业先驱，至今仍是 IAM 身份联邦场景中与 OIDC 并列的两大支柱协议之一。
+SAML 2.0 用 XML 断言把浏览器里的登录结果交给应用。它回答的是这次登录是谁、在什么时间完成。调用 API 时，资源服务器要验的是 Access Token；那是 OAuth 2.0 的事，不是 SAML 断言，也不是 OIDC 的 ID Token。
 
-尽管 OIDC 在新应用中的采用率已远超 SAML，但 SAML 2.0 在企业级应用中依然占有重要地位。特别是在以下场景：
+SAML（Security Assertion Markup Language）由 OASIS 制定。SAML 2.0 在 2005 年发布（[SAML 2.0 Core](https://docs.oasis-open.org/security/saml/v2.0/saml-core-2.0-os.pdf)）。浏览器单点登录里，它和 OIDC 都还在用。
 
-- 金融、政府、教育等传统行业
+下面这些环境里，应用或客户的身份提供方往往只提供 SAML：
+
+- 金融、政府、教育
 - 大型企业的遗留应用
-- 需要与 Microsoft AD FS 集成的场景
-- 教育和研究联邦（如 eduGAIN、InCommon，基于 Shibboleth）
+- 要接 Microsoft AD FS
+- 教育联邦 eduGAIN、InCommon，实现常用 Shibboleth
 
 ### SAML vs OIDC 的历史视角
 
@@ -33,7 +35,7 @@ sidebar:
 | 复杂度 | 高 | 低 |
 | 行业采用 | 传统企业 | 现代应用 |
 
-一句话总结：**遗留系统用 SAML，新系统用 OIDC，作为 IDaaS 平台两者都要支持。** 但多协议共存时，SAML `NameID` 不应随意选择可变的 email 作为跨系统主键；应先定义不可变业务标识和映射策略，参见 [IAM 多协议集成实战](/docs/solution-blogs/iam-multi-protocol-integration/)。
+浏览器登录可以继续用 SAML。客户的身份提供方已经支持 OIDC 时，新应用的登录协议先看 OIDC。平台要同时接两种登录协议时，不要把 SAML `NameID` 里可变的 email 当成跨系统主键。先定不可变标识和映射，见 [IAM 多协议集成实战](/docs/solution-blogs/iam-multi-protocol-integration/)。
 
 ## SAML 的核心概念
 
@@ -153,7 +155,7 @@ sequenceDiagram
 
 因为没有 AuthnRequest（无 InResponseTo），SP 无法将断言与一次特定的认证请求绑定。攻击者如果能获取一个有效的 SAML Assertion（例如通过中间人攻击、日志泄露、或浏览器历史），可以在断言有效期内向 SP 重放。
 
-因此安全最佳实践中通常建议：
+能选 SP-Initiated 时，不要改用 IdP-Initiated：
 - **优先使用 SP-Initiated SSO**（有 InResponseTo 防重放）
 - 如需支持 IdP-Initiated，必须配合极短的断言有效期（建议 ≤ 2 分钟）
 - SP 端启用「禁止未请求的断言」（Unsolicited Response 检测），若配置允许则应记录审计日志
@@ -319,30 +321,30 @@ IdP 使用自己的私钥对断言进行数字签名，SP 用 IdP 元数据中�
 用户 → AD FS（IdP）→ SAML → Salesforce/Workday/Jira（SP）
 ```
 
-用户使用域账号登录，通过 AD FS 签发 SAML 断言，无缝访问 SaaS 应用。
+用户用域账号登录后，AD FS 签发 SAML 断言，SaaS 应用按断言建立自己的会话。
 
 > 趋势提示：微软在 AD FS 概述文档中明确建议迁移到 Microsoft Entra ID（原 Azure AD），而不是升级到 AD FS 新版本；AD FS 本身仍是 Windows Server 角色，支持周期随所承载的 Windows Server 版本。新部署优先考虑 Entra ID 作为 SAML/OIDC IdP，已有 AD FS 可经联邦与 Entra ID 共存过渡。迁移的两条线（域联邦转托管、应用 claims 映射）、NameID 限制与回滚路径见 [AD FS 迁移 Microsoft Entra ID](/docs/solution-blogs/adfs-migration-entra-id/)。
 
 ### 教育联邦（Shibboleth）
 
-Shibboleth 是教育和研究领域的 SAML 实现标准。eduGAIN、InCommon 等教育身份联邦使用 Shibboleth 实现跨机构身份认证（注：eduroam 属于基于 RADIUS 的无线网络漫游联邦，与 SAML 协议不同，不应混淆）。近年来 Shibboleth IdP（v4+）也增加了 OIDC 支持，不少教育联邦正在 SAML 与 OIDC 双协议运行。Shibboleth IdP 干什么、不干什么，见 [Shibboleth IdP 签发 SAML 断言，面向联邦](/docs/implementation/shibboleth-idp-deep-dive/)。
+Shibboleth 是教育和研究领域的 SAML 实现。eduGAIN、InCommon 这类教育身份联邦用 Shibboleth 做跨机构登录。eduroam 是用 RADIUS 做的无线网络漫游，不是 SAML。近年来 Shibboleth IdP（v4+）也增加了 OIDC 支持，不少教育联邦正在 SAML 与 OIDC 双协议运行。Shibboleth IdP 干什么、不干什么，见 [Shibboleth IdP 签发 SAML 断言，面向联邦](/docs/implementation/shibboleth-idp-deep-dive/)。
 
 ### 中国场景（CAS + SAML）
 
-Apereo CAS 同时支持 SAML 和 OIDC，在高校和政务场景中广泛使用。我们将在[Apereo CAS](/docs/implementation/cas-apereo/)详细讨论 CAS。
+Apereo CAS 同时支持 SAML 和 OIDC，高校和政务场景里常见。CAS 的定位见 [Apereo CAS](/docs/implementation/cas-apereo/)。
 
 ## SAML vs OIDC 选型指南
 
-[历史与现状](#历史与现状)里的对比表给出了协议层面的差异，但实际选型需要的不仅是格式对比。下面是一个面向工程决策的对比矩阵和常见问题。
+前面那张表比较的是报文格式。选型还要看应用怎么登录，以及调用 API 时用什么令牌。
 
 ### 选型决策矩阵
 
 | 决策维度 | SAML 2.0 | OIDC | 建议 |
 |---|---|---|---|
-| 应用类型 | 传统 Web 应用（服务器端渲染） | SPA、移动 App、API 优先应用 | 新项目偏向 OIDC；遗留企业 Web 应用用 SAML |
+| 应用类型 | 传统 Web 应用（服务器端渲染） | SPA、移动 App | 浏览器登录：遗留企业 Web 应用可继续用 SAML；新的 SPA 和移动应用用 OIDC |
 | 移动端支持 | 无原生支持，需额外适配 | 原生支持（AppAuth SDK 等） | 移动端优先 OIDC |
 | SPA / 前端应用 | 不支持（无 JS 友好的 Token 格式） | 原生支持（BFF 模式推荐） | 必须用 OIDC |
-| API / 微服务 | 不适用（SAML 断言不是 API Token） | 适用（JWT Access Token） | 必须用 OIDC |
+| API / 微服务 | 不适用。SAML 断言不是给资源服务器验的访问令牌 | OIDC 的 ID Token 只证明登录，不能当 API 凭证 | 调用 API 用 OAuth 2.0 Access Token。登录协议另选 |
 | 企业 SaaS 集成 | 大多数企业 SaaS 首选（Salesforce、Workday、Jira） | 新 SaaS 通常同时提供，但 SAML 仍是企业默认 | 看 SaaS 支持什么；两者都支持时优先 OIDC |
 | AD / LDAP 集成 | AD FS 原生支持 SAML；传统企业标准 | 通过 IdP（如 Keycloak）桥接 | 已有 AD FS 可继续 SAML；新部署推荐 OIDC 桥接 |
 | 教育/研究联邦 | 主流标准（Shibboleth、eduGAIN、InCommon） | 部分支持（Shibboleth v4+），占比仍在增长 | 教育联邦以 SAML 为主，OIDC 逐渐补充 |
@@ -350,20 +352,20 @@ Apereo CAS 同时支持 SAML 和 OIDC，在高校和政务场景中广泛使用�
 | 单点登出（SLO） | 协议原生支持（但实现复杂、互操作差） | OIDC 有 [RP-Initiated Logout](https://openid.net/specs/openid-connect-rpinitiated-1_0.html) 与 [Back-Channel Logout](https://openid.net/specs/openid-connect-backchannel-1_0.html) Final 规范 | SAML SLO 理论更强但落地差；OIDC 逐步完善 |
 | 部署复杂度 | 高（XML 配置、证书管理、元数据交换） | 中（JSON 配置、发现文档自动获取） | OIDC 集成成本更低 |
 | Token 格式 | XML（SAML Assertion） | JSON（JWT） | 现代技术栈天然倾向 JSON |
-| 安全模型 | XML DSig + XML Enc | JWS + JWE + Token Binding（DPoP） | 两者均可安全；OIDC 安全扩展更活跃 |
+| 安全模型 | XML DSig + XML Enc | JWS + JWE。访问令牌可再用 DPoP 做持有证明 | 两者都能做安全的浏览器登录。DPoP 约束的是 OAuth 令牌，不是 SAML 断言 |
 | 标准活跃度 | 稳定，几乎不再演进 | 活跃演进（OAuth 2.1、FAPI、OpenID Federation） | 长期看 OIDC 生态更健康 |
 
 ### 常见问题（FAQ）
 
 **Q1: 新项目应该选 SAML 还是 OIDC？**
 
-如果应用是 SPA、移动 App、或者需要保护 API，只有 OIDC 可选。如果应用是传统服务器端渲染的企业 Web 应用，且需要对接已有 AD FS 或企业 SAML IdP，可以用 SAML。总体趋势是：**新项目默认选 OIDC，只有在集成遗留 SAML 基础设施时使用 SAML**。
+应用要在浏览器里登录，SAML 和 OIDC 都能做。客户的身份提供方或现有应用只提供 SAML 时，用 SAML。新的 SPA 和移动应用，登录用 OIDC，并走 Authorization Code + PKCE。应用还要调用 API 时，资源服务器校验的是 OAuth 2.0 Access Token，不要把 SAML 断言或 ID Token 送去当调用凭证。
 
 **Q2: 已有 SAML 应用要不要迁移到 OIDC？**
 
 不需要为了迁移而迁移。SAML 2.0 是成熟稳定标准，只要 IdP 和 SP 都正常工作，没有安全漏洞，无须强行迁移。迁移时机通常是：
 - 应用从服务端渲染改为 SPA/移动端
-- 需要支持 API / 微服务认证
+- 应用从只做浏览器登录，变成还要让别的服务拿令牌调用 API
 - 原 SAML IdP 退役（如 AD FS 迁移到 Microsoft Entra ID）
 - 运维团队对 XML 证书管理感到难以维护
 
@@ -375,11 +377,11 @@ Apereo CAS 同时支持 SAML 和 OIDC，在高校和政务场景中广泛使用�
 
 **Q4: SAML 和 OIDC 的 SSO 体验有区别吗？**
 
-对终端用户来说，SSO 体验基本相同——都是一次登录、多点访问。差异主要在幕后：OIDC 的登录流程通常更快（轻量 JSON，无 XML 解析），移动端体验明显更好（有 AppAuth 等成熟 SDK）。SAML 的 SLO（单点登出）在协议层面定义更完整，但实际落地中双方的 SLO 体验都取决于 IdP 实现质量。
+用户看到的都是一次登录、多个应用可进。差别在实现：OIDC 的报文是 JSON，移动端有 AppAuth 这类库；SAML 的报文是 XML。SAML 的 SLO 在协议里有定义，实际能不能退干净，取决于身份提供方和应用各自的实现。
 
 **Q5: SAML 和 OIDC 可以共存于同一个应用吗？**
 
-技术上一个应用通常只对接一种协议。但如果应用前端是多种形态（Web + 移动 App），可以在 IdP 层统一后分别暴露：Web 用 SAML，移动 App 用 OIDC，后端 API 统一用 OIDC/JWT。Keycloak 等 IdP 支持这种多协议同时暴露。
+一个应用的浏览器登录通常只接一种协议。同一产品既有网页又有移动应用时，可以让身份提供方同时开出两种登录：网页用 SAML，移动应用用 OIDC。后端 API 仍然验 OAuth 2.0 Access Token，不验登录断言，也不验 ID Token。Keycloak 可以同时开出 SAML 和 OIDC。
 
 ### 迁移路径参考
 
@@ -411,11 +413,11 @@ Apereo CAS 同时支持 SAML 和 OIDC，在高校和政务场景中广泛使用�
 - 对 SAML 应用暴露 OIDC 接口（IdP-Proxy 模式）
 - 对 OIDC 应用暴露 SAML 接口
 
-Keycloak 的 Identity Brokering 实现中支持这种转换，我们将在[Keycloak 架构](/docs/implementation/keycloak-architecture/)详细讨论。
+这种转换发生在身份提供方的身份代理里。Keycloak 的 Identity Brokering 见 [Keycloak 架构](/docs/implementation/keycloak-architecture/)。
 
 ## 安全最佳实践
 
-> **深度分析**：SAML 的安全挑战远不止这七条。XML 签名包装（XSW）、断言重放、XXE 注入和元数据伪造是 SAML 独有的攻击面。完整分析见 [SAML 2.0 攻击面与安全防护](/docs/protocols/saml2-attack-surface/)，包含每个攻击面的 Mermaid 攻击流程图、检测代码和 NIST 800-63 合规检查清单。
+> 下面七条是集成时要核对的项。XML 签名包装、断言重放、XXE 和元数据伪造，见 [SAML 2.0 攻击面与安全防护](/docs/protocols/saml2-attack-surface/)。
 
 1. **始终使用 HTTPS**：SAML 消息通过用户浏览器传输（POST Binding），HTTPS 是基础保护。
 2. **启用断言签名和加密**：签名防止篡改，加密防止敏感信息泄露。
@@ -429,7 +431,7 @@ Keycloak 的 Identity Brokering 实现中支持这种转换，我们将在[Keycl
 
 **Q1: IAM 系统中 SAML 和 OIDC 到底怎么选？**
 
-SAML 用于已有企业基础设施（AD FS、Shibboleth、传统 SaaS），OIDC 用于新开发的 Web/移动/SPA 应用。作为 IAM 平台，两者都要支持，但新项目默认用 OIDC。详细对比见 [IAM 协议选型指南](/docs/advanced-topics/iam-protocol-selection-guide/)。
+客户的身份提供方或现有应用只提供 SAML 时，登录用 SAML。新的网页、移动应用和 SPA，登录用 OIDC。调用 API 用 OAuth 2.0 Access Token，不跟着登录协议走。协议怎么分，见 [IAM 协议选型指南](/docs/advanced-topics/iam-protocol-selection-guide/)。
 
 **Q2: IAM 身份联邦中 SAML metadata 多久更新一次？**
 
@@ -437,7 +439,7 @@ metadata 中的证书有过期时间，建议在证书到期前至少 30 天完�
 
 **Q3: 为什么很多企业 IAM 架构还离不开 SAML？**
 
-因为大量商业 SaaS（Salesforce、Workday、ServiceNow）和传统企业内部系统（SharePoint、Jira 本地部署）只支持 SAML。对于 IAM 管理员来说，不是「要不要 SAML」的问题，而是「还要维持 SAML 多久」。Microsoft 已宣布 AD FS 不再新增功能，迁移窗口正在收窄，但短期内 SAML 仍是 IAM 必须覆盖的协议。
+大量商业 SaaS（Salesforce、Workday、ServiceNow）和部分企业内部系统（SharePoint、本地部署的 Jira）只提供 SAML 登录。要接这些应用，就还要维持 SAML。Microsoft 已说明 AD FS 不再新增功能，但现有 SAML 应用不会因此自动改用 OIDC。
 
 **Q4: IAM 系统中的 SAML 和 LDAP 有什么关系？**
 
@@ -445,7 +447,7 @@ LDAP 是身份数据的存储和查询协议，SAML 是身份认证的联邦协�
 
 ## 小结
 
-SAML 2.0 虽然承载着 XML 的"沉重遗产"，但在企业级 IAM 身份联邦中仍是常见选择。理解 SAML 的关键是掌握断言、协议、绑定和元数据这四个核心概念，以及它们在实际 SSO 流程中如何协同工作。作为 IAM 实践者，不需要手写 SAML XML，但需要理解 SAML 的工作原理以诊断集成问题、评估安全风险和进行正确的系统设计。
+排查 SAML 登录时，先看断言、绑定和元数据是否对得上，再看 `InResponseTo`、`Audience` 和有效期。不需要手写 XML。应用还要调用 API 时，另看资源服务器是否在验 OAuth 2.0 Access Token。
 
 ## 参考规范
 
