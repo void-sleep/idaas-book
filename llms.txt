@@ -1,0 +1,66 @@
+# IDaaS Book
+
+> 中文 IDaaS / IAM 专业书籍：从身份基础与 OAuth、OIDC、SAML，写到单点登录、权限治理、安全与零信任落地。
+
+Base URL: https://idaas.xlabs.club/
+
+正文按问题拆开，说明从哪一页开始读、如何判断。站点语言是简体中文。内容许可是 CC BY-NC 4.0。全站页面列表见 sitemap。
+
+## 入口
+
+- [IDaaS Book](/): 首页，按问题和目标给出阅读路径。
+- [阅读指南](/docs/): 适合谁读、各部分写什么，以及按角色从哪一页开始。
+- [术语表：IAM、OAuth、OIDC、SAML 与 SCIM](/docs/glossary/): 身份领域术语速查。
+- [博客](/blog/): 排障与生产问题短文。
+
+## 各部分
+
+- [IDaaS 基础](/docs/fundamentals/): IDaaS 与 IAM、认证与授权、身份生命周期。
+- [协议与标准](/docs/protocols/): OAuth 2.0、OpenID Connect、SAML 2.0、LDAP、SCIM 与 DPoP。
+- [核心能力](/docs/core-capabilities/): 单点登录、密码策略、多因素认证、联邦、审计、IGA、PAM、机器身份、密钥证书、设备信任与服务间 mTLS。
+- [实现与实践](/docs/implementation/): 市场分层、开源身份软件定位、集成模式，以及以 Keycloak 为例的 Kubernetes 生产部署。
+- [Keycloak 实战指南](/docs/keycloak/): 主题定制、Admin API、安全防护、高级特性与第三方开源软件集成。
+- [高级主题](/docs/advanced-topics/): 授权模型、IAM 架构、安全实践、零信任、条件访问、等保落地和去中心化身份。
+- [解决方案](/docs/solution-blogs/): 可复现的配置、验证与回滚笔记。
+
+## 协议
+
+- [OAuth 2.0 用授权模式签发和约束令牌](/docs/protocols/oauth2-deep-dive/): 授权方式与安全边界。
+- [OpenID Connect — ID Token、UserInfo 端点与认证流程](/docs/protocols/openid-connect/): ID Token、UserInfo 与认证流程。
+- [IAM SAML 2.0 身份联邦 — 断言、绑定、元数据与 SSO 流程图解](/docs/protocols/saml2/): 断言、绑定、元数据与 SSO。
+- [SCIM 2.0 是跨域身份同步标准](/docs/protocols/scim-protocol/): 跨域身份同步协议。
+- [IAM 认证协议选型：OAuth、OIDC、SAML、LDAP、SCIM](/docs/advanced-topics/iam-protocol-selection-guide/): 协议怎么选。
+
+## 能力与边界
+
+- [IAM 是能力范畴，IDaaS 是交付形态](/docs/fundamentals/iam-vs-idaas/): IAM 与 IDaaS 的差别。
+- [IAM 认证与授权深度辨析 — AuthN vs AuthZ 的核心区别与设计原则](/docs/fundamentals/authentication-vs-authorization/): 认证与授权的边界。
+- [IAM 单点登录（SSO）架构模式、会话管理与跨域方案](/docs/core-capabilities/sso-single-sign-on/): SSO 架构、会话与跨域。
+- [多因素认证要求至少两类不同因素](/docs/core-capabilities/multi-factor-authentication/): MFA 与 Passkey 的边界。
+- [IAM RBAC、ABAC、ReBAC 授权模型对比与选型指南](/docs/advanced-topics/authorization-models/): 授权模型怎么选。
+- [机器身份证明非人客户端是谁，不是人的登录](/docs/core-capabilities/machine-identity/): 机器身份的能力边界。
+- [零信任 IAM 架构 — 身份驱动的持续安全验证体系](/docs/advanced-topics/zero-trust-identity/): 零信任从身份侧怎么落地。
+
+## 选型与落地
+
+- [IDaaS 市场先分成托管服务与开源自建](/docs/implementation/other-idaas-solutions/): 托管与自建的市场分层。
+- [开源身份软件按职责选型，不按功能多少排名](/docs/advanced-topics/opensource-iam-comparison/): 自建之后按职责选型。
+- [Keycloak 的身份配置按 Realm 隔离，扩展走 SPI](/docs/implementation/keycloak-architecture/): Keycloak 运行时结构。
+- [IDaaS 集成模式与实践 — 网关、BFF 与 Sidecar 架构模式](/docs/implementation/integration-patterns/): 网关、BFF 与 Sidecar。
+- [Kubernetes 生产部署：以 Keycloak 为例](/docs/implementation/kubernetes-production/): 生产部署。
+- [SCIM 实战写供应配置与失败路径](/docs/solution-blogs/iam-scim-provisioning-guide/): 供应配置和失败路径。
+
+## 博客
+
+- [IAM 网关 Keycloak 重定向循环与 401 排错](/blog/keycloak-redirect-loop-troubleshooting/): Cookie、反向代理 Header、OIDC 回调、TLS 终结和 SameSite。
+- [IAM 单点登出排错：Keycloak 登出不彻底的原因与修复](/blog/keycloak-single-logout/): RP-Initiated Logout 与 Back-Channel Logout。
+- [IAM 会话超时排错：Keycloak SSO/Client Session 约束](/blog/keycloak-session-timeouts/): SSO Session 与 Client Session 的取值优先级。
+- [Keycloak HTTPS Required 错误与反向代理排错指南](/blog/keycloak-https-required/): HTTPS required 与反向代理头。
+- [IAM 网关 oauth2-proxy 常见错误排错](/blog/oauth2-proxy-common-errors/): CSRF Cookie、audience、redirect loop 与 401。
+- [Keycloak 排障先分清症状再进对应博客](/docs/keycloak/troubleshooting/): Keycloak 排障索引。
+
+## Optional
+
+- [Sitemap](https://idaas.xlabs.club/sitemap-index.xml): 全站页面列表。
+- [GitHub](https://github.com/void-sleep/idaas-book): 源码与勘误入口。
+- [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): 内容许可。
