@@ -5,6 +5,17 @@ date: 2026-07-09T00:00:00+08:00
 ---
 
 
+## 适用 / 不适用
+
+| 适用 | 不适用 |
+|------|--------|
+| 应用已经用 Supabase Auth，又要接企业 SAML / LDAP 或统一审计 | 只有 C 端邮箱登录，Supabase Auth 已经够用 |
+| 要把 Keycloak 当作 Supabase 的外部 OIDC 源 | 要把 Supabase 当成企业 IdP 去接 SAML 应用 |
+
+## 回滚
+
+把 Supabase 的外部 OIDC / Keycloak 登录关掉，恢复原来的邮箱或社交登录。Keycloak 侧停用给 Supabase 用的 client，或把 redirect URI 撤掉。回滚后用原来的登录方式进一次应用，确认不再跳到 Keycloak。已经在两边各建过的账号不会自动合并，要另做账号关联。
+
 ## 背景
 
 **Supabase** 是 Firebase 的开源替代品，内置了基于 GoTrue 的 Auth 系统，开箱即用地支持邮箱密码登录、Magic Link、社交登录（Google/GitHub 等）、手机验证码。

@@ -1,5 +1,5 @@
 ---
-title: "Keycloak 生产数据库配置指南 — PostgreSQL 部署与 IAM 高可用实践"
+title: "Keycloak 生产库用 PostgreSQL"
 description: "Keycloak 生产环境 PostgreSQL 配置完整指南：从 H2 迁移步骤、Kubernetes/Docker 部署示例、连接池调优与 Liquibase 自动升级"
 date: 2026-07-10T00:00:00+08:00
 sidebar:

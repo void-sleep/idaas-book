@@ -1,5 +1,5 @@
 ---
-title: "IAM CIAM 区别：员工身份（Workforce IAM）vs 客户身份（CIAM）全面对比"
+title: "员工身份和客户身份不是同一套 IAM"
 description: "企业 IAM 选型必读：员工身份管理（Workforce IAM）与客户身份管理（CIAM）的核心区别、架构差异、功能对比、选型决策树和主流产品推荐。"
 date: 2026-07-12T00:00:00+08:00
 sidebar:
@@ -216,9 +216,7 @@ CIAM 的核心不是注册，是**用户生命周期的自主管理**：用户�
 
 ## 参考资料
 
-- [Okta: CIAM vs IAM](https://www.okta.com/customer-identity/ciam-vs-iam/)
 - [Auth0: What is CIAM](https://auth0.com/blog/what-is-ciam/)
-- [Gartner: Access Management 魔力象限](https://www.gartner.com/en/documents/4020831)
 - [Keycloak 多租户实践](/docs/advanced-topics/multi-tenant-iam/)
 - [IDaaS 方案全景对比](/docs/implementation/other-idaas-solutions/)
 - [Logto 面向 SaaS 客户身份，不是企业目录 IAM](/docs/implementation/logto-deep-dive/)

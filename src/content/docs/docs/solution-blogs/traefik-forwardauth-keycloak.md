@@ -1,5 +1,5 @@
 ---
-title: "IAM 入口认证：Traefik ForwardAuth + Keycloak + oauth2-proxy"
+title: "Traefik ForwardAuth 接 oauth2-proxy"
 description: "IAM 入口认证实战：用 Traefik ForwardAuth、Keycloak OIDC 和 oauth2-proxy 保护 Kubernetes 应用，覆盖转发头信任边界、配置与 401 排错"
 date: 2026-07-09T00:00:00+08:00
 lastmod: 2026-07-19T21:00:00+08:00

@@ -41,7 +41,7 @@ lastmod: 2026-12-20T00:00:00+08:00
 | [基础](/docs/fundamentals/) | IDaaS / IAM、AAA、认证与授权、身份生命周期 |
 | [协议与标准](/docs/protocols/) | OAuth 2.0 / 2.1、OIDC、SAML、LDAP、SCIM。不止讲字段，也讲安全边界和常见误区 |
 | [核心能力](/docs/core-capabilities/) | SSO、密码策略、MFA / FIDO2 / Passkey、身份联邦与代理、审计与合规 |
-| [实现与实践](/docs/implementation/) | 市场分层、开源选型，以及 Keycloak、CAS、Dex、Authentik、Casdoor、ZITADEL、Logto、Ory、Pomerium、oauth2-proxy、SuperTokens、Hanko、OpenBao 等定位页；网关 / BFF / Sidecar 与 Kubernetes 部署 |
+| [实现与实践](/docs/implementation/) | 市场分层、开源选型，以及 Keycloak、CAS、Dex、Authentik、Casdoor、ZITADEL、Logto、MaxKey、WSO2 Identity Server、Ory、Shibboleth IdP、Pomerium、oauth2-proxy、Authelia、SuperTokens、Hanko、OpenLDAP、FreeIPA、LLDAP、OpenFGA、SpiceDB、OPA、Cedar、Casbin、SPIRE、Teleport、OpenBao、Vault、step-ca、Istio 等定位页；网关 / BFF / Sidecar 与 Kubernetes 部署 |
 | [Keycloak 实战](/docs/keycloak/) | 部署、主题、管理 API、安全防护与排障 |
 | [高级主题](/docs/advanced-topics/) | RBAC / ABAC / ReBAC、安全实践、性能扩展、DID / VC、零信任 |
 | [解决方案](/docs/solution-blogs/) | 可复现的配置、验证与回滚笔记 |

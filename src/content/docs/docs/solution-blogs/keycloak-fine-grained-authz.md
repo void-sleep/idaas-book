@@ -1,6 +1,6 @@
 ---
-title: "Keycloak IAM 细粒度权限与授权策略实战 — Groups vs Roles、Authorization Services"
-description: "Keycloak IAM 细粒度授权实战：Groups 与 Roles 的选择、Composite Roles 组合角色、Authorization Services 策略配置、Policy Evaluation 调试，以及 26.7.3 FGAP v2 升级回归要点"
+title: "Keycloak 用组、角色和授权服务做细粒度权限"
+description: "Keycloak 里 Groups 与 Roles 怎么选，Composite Roles 怎么组合，Authorization Services 怎么配，以及 26.7.3 FGAP v2 升级时要回归什么。"
 date: 2026-07-09T00:00:00+08:00
 lastmod: 2026-07-09T00:00:00+08:00
 tags:

@@ -1,6 +1,6 @@
 ---
-title: "Keycloak Organizations 多租户实践：B2B 身份隔离与成员生命周期"
-description: "Keycloak Organizations 多租户落地：26.0 起正式支持的组织级隔离、managed/unmanaged 成员生命周期、邀请与 Admin REST API、organization claim 与组织组映射、存量 Realm 认证流迁移及排错表。"
+title: "Keycloak Organizations 按组织隔离租户"
+description: "Keycloak 26.0 起用 Organizations 做组织级隔离。写清成员生命周期、邀请、organization claim、存量 Realm 认证流迁移和排错。"
 date: 2026-09-11T00:00:00+08:00
 lastmod: 2026-09-11T00:00:00+08:00
 sidebar:

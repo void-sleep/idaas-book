@@ -49,6 +49,8 @@ oauth2-proxy 通常挂在已有反向代理后面，用 `auth_request` 或 Forwa
 
 和 [Dex](/docs/implementation/dex-identity/) 比，Dex 把上游身份转成 OIDC 令牌。Pomerium 验证的是 IdP 或 Dex 给出的身份，自己不当 issuer 给下游应用做登录源。
 
+和 [Authelia](/docs/implementation/authelia-deep-dive/) 比，两者都能在入口拦未登录请求。Pomerium 自己做反向代理，登录交给外部 OIDC IdP。Authelia 挂在已有反向代理后面，自己核对文件或 LDAP 里的登录和二次验证。已经有 Nginx 或 Traefik、要在反代旁边补登录和 2FA 时，看 Authelia。需要代理自己做数据面时，看 Pomerium。
+
 和 [Ory](/docs/implementation/ory-deep-dive/) 比，Oathkeeper 也是入口代理。它是 Ory 栈里的组件。Pomerium 是单独的身份感知代理，不附带 Hydra、Kratos、Keto。
 
 开源身份软件怎么按职责选，看[开源身份软件按职责选型，不按功能多少排名](/docs/advanced-topics/opensource-iam-comparison/)。

@@ -110,7 +110,7 @@ spec:
 
 ### 与现有 SCIM 章节的关系
 
-[SCIM 2.0 是跨域身份同步标准](/docs/protocols/scim-protocol/)已说明协议原理，[IAM 安全合规与等保 2.0 要求 Checklist](/docs/advanced-topics/iam-compliance-dengbao/)覆盖了用户生命周期管理的合规要求。Keycloak 26.7 的 SCIM API 让这些理论有了开箱即用的实现——你可以直接在 Keycloak 上运行 SCIM 客户端（如 [scim2-client](https://github.com/osiam/scim2-client)、Azure AD SCIM 配置等）。
+[SCIM 2.0 是跨域身份同步标准](/docs/protocols/scim-protocol/)已说明协议原理，[IAM 安全合规与等保 2.0 要求 Checklist](/docs/advanced-topics/iam-compliance-dengbao/)覆盖了用户生命周期管理的合规要求。Keycloak 26.7 的 SCIM API 让这些理论有了开箱即用的实现——你可以直接在 Keycloak 上运行 SCIM 客户端。
 
 > **生产建议**：SCIM API 是 Preview 功能，建议先在 staging 环境启用并验证与上游系统（HR、IGA）的兼容性。关注 Keycloak 后续版本的 GA 公告。
 
@@ -268,7 +268,7 @@ curl -fsS https://auth.example.com/health/ready
 - [Keycloak 26.7.0 Release Notes](https://github.com/keycloak/keycloak/releases/tag/26.7.0)
 - [Keycloak 26.7.0 升级说明](https://www.keycloak.org/docs/latest/upgrading/index.html)
 - [Keycloak Server Features](https://www.keycloak.org/server/features)
-- [Keycloak SCIM 管理文档](https://www.keycloak.org/docs/26.7.0/server_admin/#_managing_scim)
+- [Keycloak SCIM 管理文档](https://www.keycloak.org/docs/latest/server_admin/index.html)
 - [Keycloak Shared Signals Framework](https://www.keycloak.org/securing-apps/ssf-support)
 - [Keycloak AuthZEN Authorization](https://www.keycloak.org/securing-apps/authzen-authorization)
 - [SCIM 协议原理](/docs/protocols/scim-protocol/)

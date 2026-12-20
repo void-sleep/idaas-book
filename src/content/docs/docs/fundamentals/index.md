@@ -11,7 +11,7 @@ sidebar:
 - [IAM 是什么：身份与访问管理入门](/docs/fundamentals/what-is-iam/)
 - [IAM 是能力范畴，IDaaS 是交付形态](/docs/fundamentals/iam-vs-idaas/)
 - [IAM 核心理念 — AAA 模型、设计原则与身份架构](/docs/fundamentals/iam-fundamentals/)
-- [IAM 认证与授权深度辨析 — AuthN vs AuthZ 的核心区别与设计原则](/docs/fundamentals/authentication-vs-authorization/)
+- [认证回答是谁，授权回答能做什么](/docs/fundamentals/authentication-vs-authorization/)
 - [身份生命周期从创建管到注销](/docs/fundamentals/identity-lifecycle/)
 - [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)
 

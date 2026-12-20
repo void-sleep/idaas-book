@@ -2,7 +2,7 @@
 title: "Casdoor 自己存用户并签发令牌，不是认证代理"
 description: "Casdoor 是可自建的开源身份与访问管理平台：应用把登录交给它，由它认证用户并签发令牌。它干什么、不干什么，以及和 Keycloak、Authentik 的边界。"
 date: 2026-07-08T00:00:00+08:00
-lastmod: 2026-12-19T00:00:00+08:00
+lastmod: 2026-12-20T00:00:00+08:00
 sidebar:
   order: 47
 ---

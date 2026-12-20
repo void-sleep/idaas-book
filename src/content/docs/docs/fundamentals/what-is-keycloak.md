@@ -2,7 +2,7 @@
 title: "Keycloak 是开源 IAM 平台"
 description: "Keycloak 是可自建的开源身份与访问管理服务器：应用把登录交给它，由它认证用户并签发令牌。它是什么、不是什么，以及和 CAS、Dex、SaaS 身份服务的边界。"
 date: 2026-07-09T00:00:00+08:00
-lastmod: 2026-12-19T00:00:00+08:00
+lastmod: 2026-12-20T00:00:00+08:00
 sidebar:
   order: 20
 ---

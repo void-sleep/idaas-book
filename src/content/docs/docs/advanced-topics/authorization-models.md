@@ -111,7 +111,7 @@ XACML 虽然概念强大，但复杂度高、性能开销大。在新项目中�
 
 ### OPA（Open Policy Agent）
 
-OPA 是 CNCF 毕业项目，使用 Rego 语言编写策略：
+OPA 是 CNCF 毕业项目，使用 Rego 语言编写策略。它干什么、不干什么，见 [OPA 按策略回答决策，不负责登录](/docs/implementation/opa-deep-dive/)。Cedar 见 [Cedar 用策略语言判定授权，不是身份服务器](/docs/implementation/cedar-deep-dive/)。Casbin 见 [Casbin 把授权规则做进应用，不是身份服务器](/docs/implementation/casbin-deep-dive/)。
 
 ```rego
 package example.authz
@@ -193,8 +193,8 @@ Charlie 能看 document:123 吗？
 
 ### 开源实现
 
-- **OpenFGA**（原 Auth0 FGA）：ReBAC 开源实现，CNCF Sandbox 项目（截至本稿）
-- **SpiceDB**（authzed）：受 Zanzibar 启发的权限数据库
+- **[OpenFGA](/docs/implementation/openfga-deep-dive/)**：ReBAC 开源实现，CNCF Incubating。干什么、不干什么见专页
+- **[SpiceDB](/docs/implementation/spicedb-deep-dive/)**：受 Zanzibar 启发的权限数据库。干什么、不干什么见专页
 - **Ory Keto**：Ory 生态的权限服务，详见 [Ory 按组件拼认证与授权，不是开箱即用 IAM](/docs/implementation/ory-deep-dive/)
 
 ### ReBAC 适合的场景

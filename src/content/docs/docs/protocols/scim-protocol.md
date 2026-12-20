@@ -2,7 +2,7 @@
 title: "SCIM 2.0 是跨域身份同步标准"
 description: "SCIM 2.0 用 User、Group 和 REST 操作做跨域身份同步。阶段见身份生命周期；配置与失败路径见 SCIM 实战。它不代替登录，也不等于 Token 吊销。"
 date: 2024-02-05T00:00:00+08:00
-lastmod: 2026-12-19T00:00:00+08:00
+lastmod: 2026-12-20T00:00:00+08:00
 sidebar:
   order: 27
 ---

@@ -2,7 +2,7 @@
 title: "Dex 把上游身份转成 OIDC，不接管用户库"
 description: "Dex 是开源 OIDC 身份代理：把 LDAP、SAML 或其他上游身份转成下游可用的令牌。它干什么、不干什么，以及和 Keycloak、oauth2-proxy 的边界。"
 date: 2024-04-03T00:00:00+08:00
-lastmod: 2026-12-19T00:00:00+08:00
+lastmod: 2026-12-20T00:00:00+08:00
 sidebar:
   order: 43
 ---

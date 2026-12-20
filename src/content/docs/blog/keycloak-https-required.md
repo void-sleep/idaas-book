@@ -19,7 +19,7 @@ sidebar:
 
 Keycloak 各个 Realm 默认的登录设置里，`Require SSL` 为 `external requests`，对于外部请求，必须是 Https。
 非外部请求，也就是私有地址，可以是 http，如：`localhost, 127.0.0.1, 10.x.x.x, 192.168.x.x, 172.16.x.x`。
-详细参考[官方文档说明](https://www.keycloak.org/docs/latest/server_installation/index.html#setting-up-https-ssl)。
+详细参考[Configuring TLS](https://www.keycloak.org/server/enabletls)。
 
 ## 解决方案
 

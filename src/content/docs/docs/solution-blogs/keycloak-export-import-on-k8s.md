@@ -3,9 +3,8 @@ title: "Keycloak Kubernetes 导入导出与数据迁移实战"
 description: "Keycloak 在 Kubernetes 环境下 Realm 导入导出与迁移：Helm/Operator 配置、volume 挂载与命令行导入的踩坑与方案"
 date: 2024-04-01T00:00:00+08:00
 lastmod: 2024-04-01T00:00:00+08:00
-tags: ["keycloak", "kubernetes"]
 sidebar:
-  order: 42
+  order: 91
 ---
 
 
@@ -14,6 +13,17 @@ sidebar:
 ## 问题描述
 
 Keycloak 集群跑在 Kubernetes 上，初始化了一些配置，想完整地导出来备份或迁移。
+
+## 适用 / 不适用
+
+| 适用 | 不适用 |
+|------|--------|
+| 要把 Realm 配置从 Kubernetes 上的 Keycloak 导出，或在启动时导入 | 要备份用户密码哈希以外的数据库全量；导出 JSON 不含全部密钥 |
+| 集群里 `kc.sh export` 能跑，但文件拷不出来或启动导入没生效 | 还在用 WildFly 版 `standalone.sh` 迁移参数 |
+
+## 回滚
+
+导入前先留一份当前 Realm 导出和数据库快照。导入失败或导错 Realm 时，停掉这次导入，用导入前的数据库快照恢复，再确认登录和客户端回调回到导入前的状态。不要在没有快照时对生产库直接 `--import-realm`。
 
 ## 解决方案
 

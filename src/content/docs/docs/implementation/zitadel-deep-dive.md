@@ -2,7 +2,7 @@
 title: "Zitadel 用组织隔离租户，本身不是反代网关"
 description: "Zitadel 是开源身份与访问管理平台，可自建也可走官方云。应用把登录交给它，租户按组织隔离，变更写入事件存储。它干什么、不干什么，以及和 Keycloak、Authentik、Casdoor 的边界。"
 date: 2026-07-08T00:00:00+08:00
-lastmod: 2026-12-19T00:00:00+08:00
+lastmod: 2026-12-20T00:00:00+08:00
 sidebar:
   order: 49
 ---

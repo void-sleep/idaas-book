@@ -1,7 +1,8 @@
 ---
-title: "OpenID Connect — ID Token、UserInfo 端点与认证流程"
+title: "OpenID Connect 用 ID Token 证明登录"
 description: "企业 IAM OpenID Connect 身份认证协议完整解读：ID Token 结构与验证、UserInfo 端点、OAuth 2.0 与 OIDC 区别、会话管理与 SAML 2.0 对比"
 date: 2024-02-02T00:00:00+08:00
+lastmod: 2026-12-20T00:00:00+08:00
 sidebar:
   order: 25
 ---

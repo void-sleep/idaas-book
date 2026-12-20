@@ -24,6 +24,22 @@ sidebar:
 - [Hanko 把 Passkey 登录做进应用，不是完整 IdP](/docs/implementation/hanko-deep-dive/)
 - [OpenBao 管机器密钥，不是给人登录的身份提供方](/docs/implementation/openbao-deep-dive/)
 - [Istio 终止网格 mTLS 并做授权，本身不是 IdP](/docs/implementation/istio-deep-dive/)
+- [Authelia 给反向代理补登录和二次验证](/docs/implementation/authelia-deep-dive/)
+- [MaxKey 自己存用户并签发令牌，是完整 IAM](/docs/implementation/maxkey-deep-dive/)
+- [Vault 管机器密钥，当前许可证是 BSL](/docs/implementation/vault-deep-dive/)
+- [SPIRE 给已证明的工作负载签发 SVID](/docs/implementation/spire-deep-dive/)
+- [OpenFGA 按关系回答授权，不负责登录](/docs/implementation/openfga-deep-dive/)
+- [SpiceDB 用关系库回答权限，不负责登录](/docs/implementation/spicedb-deep-dive/)
+- [OPA 按策略回答决策，不负责登录](/docs/implementation/opa-deep-dive/)
+- [Casbin 把授权规则做进应用，不是身份服务器](/docs/implementation/casbin-deep-dive/)
+- [Cedar 用策略语言判定授权，不是身份服务器](/docs/implementation/cedar-deep-dive/)
+- [FreeIPA 给 Linux 域提供目录、Kerberos 和证书](/docs/implementation/freeipa-deep-dive/)
+- [OpenLDAP 用 slapd 存目录，本身不是身份服务器](/docs/implementation/openldap-deep-dive/)
+- [LLDAP 用简化 LDAP 管用户，不是完整目录](/docs/implementation/lldap-deep-dive/)
+- [Shibboleth IdP 签发 SAML 断言，面向联邦](/docs/implementation/shibboleth-idp-deep-dive/)
+- [WSO2 Identity Server 自己存用户并签发令牌](/docs/implementation/wso2-identity-server-deep-dive/)
+- [Teleport 管基础设施访问，本身不是通用 IdP](/docs/implementation/teleport-deep-dive/)
+- [step-ca 签发短期证书，不是给人登录的 IdP](/docs/implementation/step-ca-deep-dive/)
 
 集成见 [IDaaS 集成模式与实践 — 网关、BFF 与 Sidecar 架构模式](/docs/implementation/integration-patterns/)。生产部署见 [Kubernetes 生产部署：以 Keycloak 为例](/docs/implementation/kubernetes-production/)。架构决策见 [IAM 架构设计指南 — 从单体到零信任的演进](/docs/advanced-topics/iam-architecture-design/)。可复现的配置与失败路径见[解决方案](/docs/solution-blogs/)。
 

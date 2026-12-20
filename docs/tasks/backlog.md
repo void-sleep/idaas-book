@@ -92,15 +92,15 @@
 
 - [x] 64. 补 Authentik 可复现方案与失败路径。
 - [x] 65. 补 Casdoor 可复现方案与失败路径。
-- [ ] 66. 补 Authelia 与反代的可复现方案与失败路径。
-- [ ] 67. 补 OpenFGA 或 SpiceDB 的授权落地笔记。
-- [ ] 68. 补 FreeIPA 或 OpenLDAP 作为身份源的可复现笔记。
-- [ ] 69. 补非 Keycloak 的 MFA / Passkey 失败路径。
-- [ ] 70. 补 SCIM 对非 Keycloak IdP 的失败路径。
-- [ ] 71. 解决方案索引改成按问题检索。验收：不按 Keycloak 篇名排。
-- [ ] 72. 博客标签词表扩到已写产品。验收：authentik、casdoor、dex、pomerium 等按主题判定，不按提及判定。
-- [ ] 73. 排障文留在博客，解决方案只留可复现配置。验收：体裁混放的搬走。
-- [ ] 74. 每篇解决方案补「不适用」与回滚。验收：缺的补上。
+- [x] 66. 补 Authelia 与反代的可复现方案与失败路径。
+- [x] 67. 补 OpenFGA 或 SpiceDB 的授权落地笔记。
+- [x] 68. 补 FreeIPA 或 OpenLDAP 作为身份源的可复现笔记。
+- [x] 69. 补非 Keycloak 的 MFA / Passkey 失败路径。
+- [x] 70. 补 SCIM 对非 Keycloak IdP 的失败路径。
+- [x] 71. 解决方案索引改成按问题检索。验收：不按 Keycloak 篇名排。
+- [x] 72. 博客标签词表扩到已写产品。验收：authentik、casdoor、dex、pomerium 等按主题判定，不按提及判定。
+- [x] 73. 排障文留在博客，解决方案只留可复现配置。验收：体裁混放的搬走。
+- [x] 74. 每篇解决方案补「不适用」与回滚。验收：缺的补上。
 
 ## P2 缺页补写
 
@@ -108,49 +108,49 @@
 
 不单开专页：Janssen、Kanidm、LemonLDAP::NG、privacyIDEA、midPoint、389 Directory Server、Apache Syncope。完全闭源商业也不单开专页：Okta、Auth0、Microsoft Entra ID、阿里云 IDaaS、腾讯云 IDaaS、华为云 OneAccess、竹云。对比页可留一句，不展开。
 
-- [ ] 75. Authelia。对比页提到了，没有专页。
-- [ ] 76. MaxKey。以 dromara/MaxKey 为准；中文开源 IAM 常被搜到。
-- [ ] 77. Ory Oathkeeper。网关对比已点名；可先写进 Ory 栈页，不够再拆。
-- [ ] 78. HashiCorp Vault。写清与 OpenBao 的分界，以及许可证变化。
-- [ ] 79. SPIRE。
-- [ ] 80. OpenFGA。
-- [ ] 81. SpiceDB。
-- [ ] 82. Open Policy Agent。
-- [ ] 83. Casbin。
-- [ ] 84. Cedar。授权模型页已点名，没有专页。
-- [ ] 85. FreeIPA。
-- [ ] 86. OpenLDAP。LDAP 章已有实现简介；专页只讲它是干什么的。
-- [ ] 87. LLDAP。轻量 LDAP，和 OpenLDAP、FreeIPA 分界。
-- [ ] 88. Shibboleth IdP。SAML 章已提到；专页只讲它是干什么的。
-- [ ] 89. Ory Hydra / Kratos / Keto。验收：Ory 栈页先讲清三个组件各干什么；栈页讲不清再拆专页。
-- [ ] 90. WSO2 Identity Server。
-- [ ] 91. Teleport。写清它不是 IdP。
-- [ ] 92. Smallstep step-ca。
-- [ ] 93. 对比页收束完全闭源商业产品。验收：Okta、Entra ID、Auth0、国内云 IDaaS 只保留选型需要的一句边界，不展开介绍。
-- [ ] 94. 术语表收束完全闭源商业条目。验收：不再写「领导者」这类评价；可指向对比页一句。
+- [x] 75. Authelia。对比页提到了，没有专页。
+- [x] 76. MaxKey。以 dromara/MaxKey 为准；中文开源 IAM 常被搜到。
+- [x] 77. Ory Oathkeeper。网关对比已点名；可先写进 Ory 栈页，不够再拆。
+- [x] 78. HashiCorp Vault。写清与 OpenBao 的分界，以及许可证变化。
+- [x] 79. SPIRE。
+- [x] 80. OpenFGA。
+- [x] 81. SpiceDB。
+- [x] 82. Open Policy Agent。
+- [x] 83. Casbin。
+- [x] 84. Cedar。授权模型页已点名，没有专页。
+- [x] 85. FreeIPA。
+- [x] 86. OpenLDAP。LDAP 章已有实现简介；专页只讲它是干什么的。
+- [x] 87. LLDAP。轻量 LDAP，和 OpenLDAP、FreeIPA 分界。
+- [x] 88. Shibboleth IdP。SAML 章已提到；专页只讲它是干什么的。
+- [x] 89. Ory Hydra / Kratos / Keto。验收：Ory 栈页先讲清三个组件各干什么；栈页讲不清再拆专页。
+- [x] 90. WSO2 Identity Server。
+- [x] 91. Teleport。写清它不是 IdP。
+- [x] 92. Smallstep step-ca。
+- [x] 93. 对比页收束完全闭源商业产品。验收：Okta、Entra ID、Auth0、国内云 IDaaS 只保留选型需要的一句边界，不展开介绍。
+- [x] 94. 术语表收束完全闭源商业条目。验收：不再写「领导者」这类评价；可指向对比页一句。
 
 ## P2 可搜索性与知名度
 
 正文不稳时不做收录。
 
-- [ ] 95. 上线 `robots.txt`，并声明 sitemap。验收：现网不再 404。
+- [x] 95. 上线 `robots.txt`，并声明 sitemap。验收：现网不再 404。
 - [ ] 96. 向 Google、Bing、百度提交站点与 sitemap。
 - [ ] 97. 补 `og:image`，并设 GitHub social preview。
-- [ ] 98. 修首页 title。验收：不再是 `IDaaS Book | IDaaS Book`。
-- [ ] 99. 加 Book / TechArticle JSON-LD。
-- [ ] 100. 提供 `llms.txt`。
-- [ ] 101. GitHub topics 去掉 `secret`，补 `oidc`、`saml`、`oauth`、`passkey`。
+- [x] 98. 修首页 title。验收：不再是 `IDaaS Book | IDaaS Book`。
+- [x] 99. 加 Book / TechArticle JSON-LD。
+- [x] 100. 提供 `llms.txt`。
+- [x] 101. GitHub topics 去掉 `secret`，补 `oidc`、`saml`、`oauth`、`passkey`。
 - [ ] 102. 仓库补 LICENSE 文件。验收：GitHub 能识别许可证。
-- [ ] 103. 软件专页的 description 写清软件名和定位。验收：不靠标题套话做检索。
-- [ ] 104. 修死链和旧地址。
-- [ ] 105. 打开 Discussions，或固定一个「想看的主题」Issue。
+- [x] 103. 软件专页的 description 写清软件名和定位。验收：不靠标题套话做检索。
+- [x] 104. 修死链和旧地址。
+- [x] 105. 打开 Discussions，或固定一个「想看的主题」Issue。
 - [ ] 106. 向 awesome-iam、awesome-selfhosted 和中文 IAM 列表提交收录。验收：P0 完成后再提。
 
 ## P2 站点与治理
 
-- [ ] 107. CI 加构建、链接检查、frontmatter 检查。
-- [ ] 108. 协议页和产品页做过期巡检，更新 `lastmod`。
-- [ ] 109. README、站点定位句、GitHub About 保持同一句。
-- [ ] 110. `package.json` 的 description 对齐定位句。验收：不再写 `A book about IDaaS`。
-- [ ] 111. 补贡献说明：勘误、过时内容、可复现笔记怎么提。
-- [ ] 112. 每完成一批软件专页，回写选型矩阵与术语表。
+- [x] 107. CI 加构建、链接检查、frontmatter 检查。
+- [x] 108. 协议页和产品页做过期巡检，更新 `lastmod`。
+- [x] 109. README、站点定位句、GitHub About 保持同一句。
+- [x] 110. `package.json` 的 description 对齐定位句。验收：不再写 `A book about IDaaS`。
+- [x] 111. 补贡献说明：勘误、过时内容、可复现笔记怎么提。
+- [x] 112. 每完成一批软件专页，回写选型矩阵与术语表。

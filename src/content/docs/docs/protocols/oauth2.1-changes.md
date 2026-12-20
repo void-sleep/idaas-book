@@ -1,9 +1,9 @@
 ---
 slug: docs/protocols/oauth2.1-changes
-title: "OAuth 2.1 相比 OAuth 2.0 的变化 — IAM 协议升级与迁移指南"
+title: "OAuth 2.1 收紧授权码和客户端约束"
 description: "OAuth 2.1 安全最佳实践整合与 IAM 协议升级指南：PKCE 强制、Implicit 与 ROPC 废弃、Refresh Token 发件人约束、DPoP 及从 OAuth 2.0 到 2.1 的 IAM 迁移对照表"
 date: 2026-07-08T00:00:00+08:00
-lastmod: 2026-12-19T00:00:00+08:00
+lastmod: 2026-12-20T00:00:00+08:00
 sidebar:
   order: 24
 ---
@@ -15,7 +15,7 @@ OAuth 2.0 本身见 [OAuth 2.0](/docs/protocols/oauth2-deep-dive/)。
 
 ## 为什么需要 OAuth 2.1
 
-> **状态核对（2026-12-19）**：OAuth 2.1 仍是 IETF Internet-Draft，不是已发布的 RFC；IETF Datatracker 当前列出 `draft-ietf-oauth-v2-1-18`（2026-12-11 更新）。因此，“OAuth 2.1 的草案方向”和“已经可以执行的 RFC 9700 安全要求”要分开。生产整改不应等待版本号落定，也不应把实现宣传成“已通过 OAuth 2.1 认证”。
+> **状态核对（2026-12-20）**：OAuth 2.1 仍是 IETF Internet-Draft，不是已发布的 RFC；IETF Datatracker 当前列出 `draft-ietf-oauth-v2-1-18`。因此，“OAuth 2.1 的草案方向”和“已经可以执行的 RFC 9700 安全要求”要分开。生产整改不应等待版本号落定，也不应把实现宣传成“已通过 OAuth 2.1 认证”。
 
 OAuth 2.0（[RFC 6749](https://www.rfc-editor.org/rfc/rfc6749)）发布于 2012 年。在接下来近十年里，安全研究者发现了若干严重攻击面——Redirect URI 劫持、授权码拦截、CSRF、Mix-Up Attack、Token 泄露重放。社区通过一系列补充 RFC 逐个修补：
 
@@ -239,4 +239,3 @@ IAM 升级到 OAuth 2.1 的风险不在授权服务器自身（Keycloak 24+ / CA
 - [RFC 9207 — OAuth 2.0 Authorization Server Issuer Identification](https://www.rfc-editor.org/rfc/rfc9207)
 - [RFC 9449 — OAuth 2.0 Demonstrating Proof of Possession (DPoP)](https://www.rfc-editor.org/rfc/rfc9449)
 - [OAuth 2.0 Security BCP (RFC 9700)](https://www.rfc-editor.org/rfc/rfc9700)
-- [OAuth 2.1 Migration Guide — Auth0](https://auth0.com/docs/authenticate/protocols/oauth-2-1-migration-guide)

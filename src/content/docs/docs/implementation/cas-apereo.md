@@ -2,7 +2,7 @@
 title: "CAS 用服务票据做 Web SSO，不签发 ID Token"
 description: "Apereo CAS 是开源 Web SSO 认证服务器：应用把浏览器送到它，它认证用户并签发服务票据。它干什么、不干什么，CAS 协议和 OIDC、SAML 的差别，以及和 Keycloak、Dex 的边界。"
 date: 2024-04-02T00:00:00+08:00
-lastmod: 2026-12-19T00:00:00+08:00
+lastmod: 2026-12-20T00:00:00+08:00
 sidebar:
   order: 42
 ---

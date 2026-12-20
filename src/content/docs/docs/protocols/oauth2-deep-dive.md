@@ -2,6 +2,7 @@
 title: "OAuth 2.0 用授权模式签发和约束令牌"
 description: "OAuth 2.0 用授权模式签发令牌。公开客户端与机密客户端按能否保管凭证来选。Client Credentials 只给机密客户端；PKCE 不改变客户端类型。"
 date: 2024-02-01T00:00:00+08:00
+lastmod: 2026-12-20T00:00:00+08:00
 sidebar:
   order: 21
 ---

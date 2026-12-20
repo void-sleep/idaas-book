@@ -45,6 +45,8 @@ oauth2-proxy 不是 IdP。它不存企业用户库，不管密码，也不签发
 
 和 [Dex](/docs/implementation/dex-identity/) 比，Dex 把上游身份转成 OIDC 令牌。oauth2-proxy 验证的是 IdP 或 Dex 给出的身份，自己不当 issuer 给下游应用做登录源。
 
+和 [Authelia](/docs/implementation/authelia-deep-dive/) 比，两者都挂在已有反向代理后面做转发认证。oauth2-proxy 把登录交给上游 Provider。Authelia 自己核对文件或 LDAP 里的第一因素，并可以要求第二因素。已经有 IdP 时，先看 oauth2-proxy。没有单独 IdP、要在反代旁边自己做登录和二次验证时，再评估 Authelia。
+
 和 [Ory](/docs/implementation/ory-deep-dive/) 比，Oathkeeper 也是入口代理。它是 Ory 栈里的组件。oauth2-proxy 是单独的登录门，不附带 Hydra、Kratos、Keto。
 
 Nginx `auth_request` 和 Traefik ForwardAuth 是入口代理的接口，本身不做认证。它们要指向一个认证后端；oauth2-proxy 常当这个后端。开源身份软件怎么按职责选，看[开源身份软件按职责选型，不按功能多少排名](/docs/advanced-topics/opensource-iam-comparison/)。

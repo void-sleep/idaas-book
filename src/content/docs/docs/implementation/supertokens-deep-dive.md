@@ -2,7 +2,7 @@
 title: "SuperTokens 把登录和会话做进应用，不是完整 IdP"
 description: "SuperTokens 是开源认证提供者，把登录和会话做进应用。前端 SDK 只访问你自己的后端，Core 不对外暴露。它干什么、不干什么，以及和 Keycloak、Logto、Hanko 的边界。"
 date: 2026-07-10T00:00:00+08:00
-lastmod: 2026-12-19T00:00:00+08:00
+lastmod: 2026-12-20T00:00:00+08:00
 sidebar:
   order: 49
 ---

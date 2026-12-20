@@ -1,6 +1,6 @@
 ---
-title: "Pomerium Core 代理认证实战：Keycloak + JWT 验签保护内部应用"
-description: "开源版 Pomerium Core 落地代理认证：Keycloak OIDC 对接（/oauth2/callback）、最小 Docker Compose、路由与 PPL 策略、上游 X-Pomerium-Jwt-Assertion 验签、验证步骤、常见错误与回滚。"
+title: "Pomerium Core 接 Keycloak 后仍要验签 JWT"
+description: "用 Pomerium Core 对接 Keycloak OIDC，保护内部应用。写清回调、路由策略、上游对 X-Pomerium-Jwt-Assertion 的验签、常见错误和回滚。"
 date: 2026-09-11T00:00:00+08:00
 lastmod: 2026-09-11T00:00:00+08:00
 sidebar:

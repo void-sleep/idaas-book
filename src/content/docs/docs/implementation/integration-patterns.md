@@ -2,7 +2,7 @@
 title: "IDaaS 集成模式与实践 — 网关、BFF 与 Sidecar 架构模式"
 description: "IDaaS 集成模式全景与工程实践指南：深入分析网关模式、BFF 模式、Sidecar 代理模式及 SDK 嵌入式模式的架构设计与技术选型决策"
 date: 2024-04-05T00:00:00+08:00
-lastmod: 2026-07-06T00:00:00+08:00
+lastmod: 2026-12-20T00:00:00+08:00
 sidebar:
   order: 45
 ---

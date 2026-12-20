@@ -2,6 +2,7 @@
 title: "JWT 深入解读 — 结构、声明、验证与安全最佳实践"
 description: "JWT（JSON Web Token）完整技术解读：Header/Payload/Signature 结构、标准声明、JWS/JWE/JWK 区别、验证流程、常见攻击向量与防护，配合 Mermaid 生命周期图和 Keycloak 配置示例"
 date: 2026-07-12T00:00:00+08:00
+lastmod: 2026-12-20T00:00:00+08:00
 sidebar:
   order: 24
 ---

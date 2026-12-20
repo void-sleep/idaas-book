@@ -2,7 +2,7 @@
 title: "Logto 面向 SaaS 客户身份，不是企业目录 IAM"
 description: "Logto 是面向 SaaS 和 AI 应用的开源认证基础设施，应用把登录交给它，租户按 Organization 隔离。它干什么、不干什么，以及和 Keycloak、SuperTokens、Hanko 的边界。"
 date: 2026-07-10T00:00:00+08:00
-lastmod: 2026-12-19T00:00:00+08:00
+lastmod: 2026-12-20T00:00:00+08:00
 sidebar:
   order: 53
 ---

@@ -9,6 +9,13 @@ lastmod: 2026-12-19T00:00:00+08:00
 
 下面命令在 2026-12-19 用 Docker 跑过：Dex `ghcr.io/dexidp/dex:v2.46.1`，OpenLDAP `osixia/openldap:1.5.0`。改 kube-apiserver、装 kubelogin、对真实集群执行 `kubectl` 的步骤没有跑，文中单独标明。
 
+## 适用 / 不适用
+
+| 适用 | 不适用 |
+|------|--------|
+| 上游是 OpenLDAP，下游要一个 OIDC issuer，例如 Kubernetes API Server | 上游已经是 Keycloak，只差 Dex 再转一层 |
+| 要在本机核对 Dex LDAP connector 的 discovery 和登录失败 | 要改真实集群的 kube-apiserver；这一步本页没有跑 |
+
 ## 前置
 
 - Docker，能拉上面两个镜像。

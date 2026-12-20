@@ -1,6 +1,6 @@
 ---
-title: "OAuth 2.0 Token Introspection 实践 — API 网关验证 Token 的正确方式"
-description: "RFC 7662 Token Introspection 完整指南：JWT 本地验证 vs Introspection 端点，API 网关/Kong/APISIX 集成方案，Keycloak Introspection 配置，Nginx auth_request 集成，性能权衡与常见排错"
+title: "Token Introspection 让网关核对令牌是否仍有效"
+description: "RFC 7662 的 Token Introspection：JWT 本地验证和 introspection 端点怎么选，以及 Keycloak、API 网关和 Nginx auth_request 怎么接。"
 date: 2026-07-13T00:00:00+08:00
 sidebar:
   order: 58
@@ -408,6 +408,10 @@ plugins:
 一个中等规模微服务架构（几百个后端 Pod，万级 QPS），用缓存把 Introspection 调用量压到每秒几十次——对 Keycloak 几乎零压力。
 
 ---
+
+## 回滚
+
+网关或验证服务改回本地 JWT 校验：去掉 Introspection 子请求，恢复原来的签名校验、`iss`、`aud` 和 `exp` 检查。Keycloak 侧停用只给 Introspection 用的 confidential client，或把它的 secret 作废。回滚后用一枚仍有效的 Token 和一枚已吊销的 Token 各打一次受保护接口，确认有效 Token 能过、吊销 Token 的结果符合你回滚后的校验方式。
 
 > **关联阅读**
 > - [OAuth 2.0 用授权模式签发和约束令牌](/docs/protocols/oauth2-deep-dive/)：Token 类型与授权流程全景

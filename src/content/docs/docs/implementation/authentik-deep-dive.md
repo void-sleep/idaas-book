@@ -2,7 +2,7 @@
 title: "Authentik 用 Flow 编排认证，本身不是反代网关"
 description: "Authentik 是可自建的开源身份提供方，用 Flow 编排登录，用 Outpost 接 LDAP、RADIUS 和代理认证。它干什么、不干什么，以及和 Keycloak、oauth2-proxy、Pomerium 的边界。"
 date: 2026-07-08T00:00:00+08:00
-lastmod: 2026-12-19T00:00:00+08:00
+lastmod: 2026-12-20T00:00:00+08:00
 sidebar:
   order: 48
 ---

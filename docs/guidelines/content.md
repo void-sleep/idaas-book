@@ -13,7 +13,7 @@
 
   | 轴 | 词表 |
   | --- | --- |
-  | 产品 | `keycloak` / `oauth2-proxy` / `openbao` / `active-directory` |
+  | 产品 | `keycloak` / `oauth2-proxy` / `openbao` / `active-directory` / `authentik` / `casdoor` / `dex` / `pomerium` / `zitadel` / `logto` / `ory` / `hanko` / `supertokens` / `cas` / `istio` / `authelia` / `openfga` / `openldap` / `spire` |
   | 问题域 | `auth` / `database` / `kubernetes` |
 
   产品标签按文章主题判定，不按提及判定：去掉该产品名后主题仍成立，就不打。`auth` 是宽口径，登录、登出、会话、OIDC 不再拆分。报错串、单个配置项、机制名、厂商特性名不建标签。

@@ -2,6 +2,7 @@
 title: "Kubernetes 生产部署：以 Keycloak 为例"
 description: "Keycloak IAM 在 Kubernetes 上的生产级部署完整指南：Operator 自动化运维、Helm Chart 配置、高可用集群、备份恢复、Prometheus 监控指标、IAM 会话 affinity 与反向代理配置"
 date: 2024-04-06T00:00:00+08:00
+lastmod: 2026-12-20T00:00:00+08:00
 sidebar:
   order: 46
 ---
@@ -29,17 +30,16 @@ sidebar:
 
 ## 使用 Keycloak Operator
 
-> 版本提示：当前稳定版以 [keycloak.org/downloads](https://www.keycloak.org/downloads) 和 [Keycloak Releases](https://github.com/keycloak/keycloak/releases) 为准。安装 Operator 时应把 `keycloak-k8s-resources`、CRD 和 Keycloak 镜像固定到同一版本；下面的 `26.7.3` 只是示例，不要当作永久答案。Operator 安装见 [Operator 安装文档](https://www.keycloak.org/operator/installation)。26.7.3 这一补丁本身的修复差异见 [Keycloak 26.7.3 安全补丁解读](/docs/solution-blogs/keycloak-26-7-3-security-patch/)。
+> 版本提示：当前稳定版以 [keycloak.org/downloads](https://www.keycloak.org/downloads) 和 [Keycloak Releases](https://github.com/keycloak/keycloak/releases) 为准。写作时最新发布是 26.8.3。安装 Operator 时应把 `keycloak-k8s-resources`、CRD 和 Keycloak 镜像固定到同一版本。Operator 安装见 [Operator 安装文档](https://www.keycloak.org/operator/installation)。26.7.3 这一补丁本身的修复差异见 [Keycloak 26.7.3 安全补丁解读](/docs/solution-blogs/keycloak-26-7-3-security-patch/)。
 
 ### 安装 Operator
 
+官方现在用 kustomize 安装 Operator，不再提供旧的单文件 `keycloak-operator.yml` 地址。见 Operator 安装文档。
+
 ```bash
-# 安装 Operator（示例使用 26.7.3；生产环境先确认版本与 Operator/CRD 兼容）
-VERSION=26.7.3
-kubectl apply -f https://raw.githubusercontent.com/keycloak/keycloak-k8s-resources/${VERSION}/kubernetes/keycloaks.k8s.keycloak.org-v1.yml
-kubectl apply -f https://raw.githubusercontent.com/keycloak/keycloak-k8s-resources/${VERSION}/kubernetes/keycloakrealmimports.k8s.keycloak.org-v1.yml
+# 安装 Operator（示例使用 26.8.3；生产环境先确认版本与 Operator/CRD 兼容）
 kubectl create namespace keycloak
-kubectl -n keycloak apply -f https://raw.githubusercontent.com/keycloak/keycloak-k8s-resources/${VERSION}/kubernetes/keycloak-operator.yml
+kubectl apply -k 'github.com/keycloak/keycloak-k8s-resources/kubernetes?ref=26.8.3'
 # 官方推荐在 Kubernetes 环境优先通过 Operator Lifecycle Manager（OLM）安装；裸 Kubernetes 也可按上面的 kubectl 方式安装。
 ```
 
@@ -63,7 +63,7 @@ metadata:
     app: keycloak
 spec:
   instances: 3
-  image: quay.io/keycloak/keycloak:26.7.3   # 示例版本；上线前复核当前稳定版
+  image: quay.io/keycloak/keycloak:26.8.3   # 示例版本；上线前复核当前稳定版
   hostname:
     hostname: auth.example.com
   http:

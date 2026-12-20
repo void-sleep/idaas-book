@@ -67,6 +67,7 @@ export default defineConfig({
       customCss: ['./src/styles/custom.css'],
       components: {
         ThemeSelect: './src/overrides/ThemeSelect.astro',
+        Head: './src/overrides/Head.astro',
       },
       plugins: [
         starlightBlog({ title: '博客', postCount: Infinity, navigation: 'header-start' }),

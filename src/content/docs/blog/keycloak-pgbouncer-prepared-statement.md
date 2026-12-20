@@ -1,6 +1,6 @@
 ---
-title: "Keycloak + PgBouncer 排错：prepared statement does not exist 与通过环境变量配 JDBC URL 参数"
-description: "Keycloak 接 PgBouncer 事务池后报 prepared statement S_1 does not exist 的根因，以及用 KC_DB_URL_PROPERTIES 注入 prepareThreshold=0 的通用解法"
+title: "prepared statement does not exist"
+description: "Keycloak 接 PgBouncer 事务池后报 prepared statement does not exist。事务池不能复用预处理语句，可用 KC_DB_URL_PROPERTIES 注入 prepareThreshold=0。"
 date: 2026-07-17T00:00:00+08:00
 lastmod: 2026-07-17T00:00:00+08:00
 tags: ["keycloak", "database"]

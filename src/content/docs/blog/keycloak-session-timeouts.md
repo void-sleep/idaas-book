@@ -1,6 +1,6 @@
 ---
-title: "IAM 会话超时排错：Keycloak SSO/Client Session 约束"
-description: "IAM 会话超时排错实战：Keycloak SSO Session Idle/Max 与 Client Session 的取值优先级、Refresh Token 实际有效期为什么被 SSO Session Max 夹住、26.5 起的超时校验报错、最小配置与验证命令。"
+title: "Keycloak 会话超时：SSO 与 Client Session 约束"
+description: "Keycloak 的 SSO Session Idle/Max 和 Client Session 谁优先，Refresh Token 为什么被 SSO Session Max 夹住，以及 26.5 起的超时校验报错和验证命令。"
 date: 2026-09-13T00:00:00+08:00
 lastmod: 2026-09-13T22:00:00+08:00
 tags: ["keycloak", "auth"]
@@ -222,7 +222,7 @@ Access Token 是无状态 JWT，撤销不会立即生效，所以它应该短（
 ## 关键来源
 
 - Keycloak Server Administration Guide — Session and token timeouts（Sessions/Tokens 字段语义与 2 分钟宽限 NOTE）：<https://www.keycloak.org/docs/latest/server_admin/index.html#_timeouts>
-- 文档源文件（main 分支）：<https://github.com/keycloak/keycloak/blob/main/docs/documentation/server_admin/topics/sessions/timeouts.adoc>
+- 会话超时说明：<https://www.keycloak.org/docs/latest/server_admin/index.html#_timeouts>
 - 26.5 升级说明 — Validation of client session timeouts：<https://github.com/keycloak/keycloak/blob/main/docs/documentation/upgrading/topics/changes/changes-26_5_0.adoc>
 - 26.0 发布说明 — User sessions persisted by default：<https://www.keycloak.org/docs/latest/release_notes/index.html>
 - 到期计算源码：<https://github.com/keycloak/keycloak/blob/main/server-spi-private/src/main/java/org/keycloak/models/utils/SessionExpirationUtils.java>

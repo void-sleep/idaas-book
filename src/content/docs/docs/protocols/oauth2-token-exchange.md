@@ -2,6 +2,7 @@
 title: "Token Exchange 用已有令牌换受众与 scope"
 description: "RFC 8693 Token Exchange 用已有安全令牌换新令牌，通常改 audience 或 scope。delegation 保留 actor；它不替代授权码、PKCE、client credentials 或 refresh。"
 date: 2026-12-19T00:00:00+08:00
+lastmod: 2026-12-20T00:00:00+08:00
 sidebar:
   order: 34
 ---
