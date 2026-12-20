@@ -1656,7 +1656,7 @@
 &lt;li&gt;Keycloak OIDC endpoints 文档：&lt;a href=&quot;https://www.keycloak.org/securing-apps/oidc-layers&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;https://www.keycloak.org/securing-apps/oidc-layers&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 </content:encoded><category>keycloak</category><category>oauth2-proxy</category><category>auth</category></item><item><title>Keycloak HTTPS Required 错误与反向代理排错指南</title><link>https://idaas.xlabs.club/blog/keycloak-https-required/</link><guid isPermaLink="true">https://idaas.xlabs.club/blog/keycloak-https-required/</guid><description>Keycloak 报 HTTPS required 或 Invalid redirect_uri 的排查：核对 KC_PROXY_HEADERS、KC_HOSTNAME 与反向代理 X-Forwarded-* 头。</description><pubDate>Sun, 31 Mar 2024 16:00:00 GMT</pubDate><content:encoded>&lt;div&gt;&lt;h2 id=&quot;问题描述&quot;&gt;问题描述&lt;/h2&gt;&lt;/div&gt;
-&lt;p&gt;以 Http 方式登录，页面错误提示如下。&lt;/p&gt;
+&lt;p&gt;用 HTTP 登录时，页面会给出下面这个错误。&lt;/p&gt;
 &lt;p&gt;&lt;code dir=&quot;auto&quot;&gt;We&apos;re sorry... HTTPS required.&lt;/code&gt;&lt;/p&gt;
 &lt;div&gt;&lt;h2 id=&quot;问题原因&quot;&gt;问题原因&lt;/h2&gt;&lt;/div&gt;
 &lt;p&gt;Keycloak 各个 Realm 默认的登录设置里，&lt;code dir=&quot;auto&quot;&gt;Require SSL&lt;/code&gt; 为 &lt;code dir=&quot;auto&quot;&gt;external requests&lt;/code&gt;，对于外部请求，必须是 Https。
