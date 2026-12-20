@@ -7,14 +7,13 @@ sidebar:
   order: 82
 ---
 
-
 ## 场景
 
 - 集群入口已经从 Ingress 迁到 Gateway API，控制器选的是 Envoy Gateway（下文简称 EG）。现在有一组内部应用要加统一登录，Keycloak 已经在跑。
 - 你面前有两条路：沿用 `oauth2-proxy` 走 external authorization，或者直接用 `SecurityPolicy` 的 `oidc` 字段——后者由 Envoy 的 OAuth2 filter 自己完成授权码流程，网关侧不再多一个组件。
 - 你按官方 OIDC 任务页把 YAML 抄完，会撞上三个官方文档没细讲的点：`redirectURL` 必须落在被保护路由的 host + path 前缀内；同一时刻并发发起多条授权流会互相覆盖 PKCE verifier，在 Keycloak 侧表现为 `pkce_verification_failed`；以及升级 EG 会强制所有在线用户重新登录一次。
 
-本文的基线：**Envoy Gateway v1.9.1**（2026-08-28 发布，字段语义核对自 `api/v1alpha1/oidc_types.go` 的 v1.9.1 标签）、**Keycloak 26.7.x**。OAuth 2.0 授权码流程与 PKCE 的基础机制不在这里重复，见文末相关章节。
+核对基线：**Envoy Gateway v1.9.1**（2026-08-28 发布，字段语义核对自 `api/v1alpha1/oidc_types.go` 的 v1.9.1 标签）、**Keycloak 26.7.x**。OAuth 2.0 授权码流程与 PKCE 的基础机制，见文末相关章节。
 
 ## 适用与不适用
 
@@ -335,11 +334,7 @@ kubectl delete securitypolicy myapp-oidc
 - [Envoy Gateway — External Authorization 任务页](https://gateway.envoyproxy.io/docs/tasks/security/ext-auth/)：`SecurityPolicy` 的外部授权配置路径
 - [Envoy Gateway v1.8.4 release notes](https://gateway.envoyproxy.io/news/releases/notes/v1.8.4)：HTTP 不再允许作为 OIDC issuer scheme、issuer URL 校验、OAuth2/OIDC 会话 cookie 启用 AES-256-GCM 并关闭 CBC 解密路径（CVE-2026-47775）、自定义 bootstrap 需自行加 `layered_runtime` runtime flag、flow-state cookie 收敛到回调路径、PKCE verifier cookie 更名
 - [Envoy Gateway v1.9.0 release notes](https://gateway.envoyproxy.io/news/releases/notes/v1.9.0)：`SecurityPolicy.csrf`（Origin 校验、`additionalOrigins`、`shadowFraction`）、授权规则支持 CEL 与路径匹配、`mergeType` 与 `apiKeyAuth.extractFrom` 校验收紧、cookieDomain 单字符 label 校验修复
-- [Envoy Gateway v1.9.1 release](https://github.com/envoyproxy/gateway/releases/tag/v1.9.1)（2026-08-28）：本文基线版本
+- [Envoy Gateway v1.9.1 release](https://github.com/envoyproxy/gateway/releases/tag/v1.9.1)（2026-08-28）：核对基线版本
 - `envoyproxy/gateway` v1.9.1 源码 [`api/v1alpha1/oidc_types.go`](https://github.com/envoyproxy/gateway/blob/v1.9.1/api/v1alpha1/oidc_types.go)：`OIDCClientSecretKey` / `OIDCClientIDKey` 常量、`ClientSecret` 必填、`issuer` 的 HTTPS 正则校验、`redirectURL` 默认值、`refreshToken` 默认 true、`defaultTokenTTL` 默认 0、`csrfTokenTTL` 默认 10 分钟、`denyRedirect`、`forwardIDToken` 与 `forwardAccessToken` 的互斥校验、`cookieConfig.sameSite`
 - [envoyproxy/gateway#7844 — PKCE verification fails during token exchange with Keycloak](https://github.com/envoyproxy/gateway/issues/7844)（2026-01-17 关闭）：路由优先级导致静态资源被 OIDC 拦截、并发授权流互相覆盖 PKCE 的根因与拆分路由的修复、EG 要求 client secret
 - [envoyproxy/gateway#7205 — csrf token validation failed when multiple requests on the same OIDC protected domain are accessed at the same time](https://github.com/envoyproxy/gateway/issues/7205)（2025-12-31 关闭）：并发请求下 CSRF 校验失败的同类问题
-
-## 本页停在哪
-
-本页停在 Envoy Gateway 原生 OIDC 的配置、PKCE 失败和回滚。下一页读 [Pomerium Core 代理认证实战](/docs/solution-blogs/pomerium-core-keycloak-proxy-auth/)。

@@ -354,7 +354,3 @@ A: 三种方式：(1) 共享数据库 + 共享表（tenant_id 字段过滤）—
 3. **运维能力**决定了你能驾驭的复杂度上限
 
 从共享 IdP 起步，在出现独立密钥、独立存储或独立故障域需求时切换到独立 Realm，在遇到 BYO IdP 客户时引入联邦层——这是最常见的安全增长路径。在 Keycloak 上，共享 IdP 这一步从 26.0 起有了更直接的实现：用 Organizations 把租户建模成 Realm 内对象，不必再用 Group 路径约定来模拟租户边界。
-
-## 本页停在哪
-
-本页停在共享 IdP、独立 Realm 和联邦三种隔离模式。下一页读 [开源身份软件按职责选型](/docs/advanced-topics/opensource-iam-comparison/)。

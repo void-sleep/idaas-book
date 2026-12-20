@@ -1,6 +1,6 @@
 ---
 title: "Zitadel 用组织隔离租户，本身不是反代网关"
-description: "Zitadel 是开源身份与访问管理平台，可自建也可走官方云。应用把登录交给它，租户按组织隔离，变更写入事件存储。本页只写它干什么、不干什么，以及和 Keycloak、Authentik、Casdoor 的边界。"
+description: "Zitadel 是开源身份与访问管理平台，可自建也可走官方云。应用把登录交给它，租户按组织隔离，变更写入事件存储。它干什么、不干什么，以及和 Keycloak、Authentik、Casdoor 的边界。"
 date: 2026-07-08T00:00:00+08:00
 lastmod: 2026-12-19T00:00:00+08:00
 sidebar:
@@ -19,11 +19,11 @@ Zitadel 是一台可以自己部署、也可以走官方云的身份与访问管
 
 服务提供方可以把自己 Project 里的角色授给另一个 Organization，让对方自己把这些角色分给自己的用户。见 [Granted Projects](https://zitadel.com/docs/concepts/structure/granted_projects)。这是 B2B 场景里的委托，不是另一台身份提供方（Identity Provider，IdP）。
 
-变更写进只追加的事件存储。当前状态由事件算出来，审计记录和当前状态是同一份历史。见 [Event Store](https://zitadel.com/docs/concepts/eventstore/overview) 和 [Audit Trail](https://zitadel.com/docs/concepts/features/audit-trail)。软件结构用事件溯源和 CQRS；每个二进制带着接口、管理控制台和后台任务。见 [Software Architecture](https://zitadel.com/docs/concepts/architecture/software)。本页不展开命令、投影和查询视图怎么跑。
+变更写进只追加的事件存储。当前状态由事件算出来，审计记录和当前状态是同一份历史。见 [Event Store](https://zitadel.com/docs/concepts/eventstore/overview) 和 [Audit Trail](https://zitadel.com/docs/concepts/features/audit-trail)。软件结构用事件溯源和 CQRS；每个二进制带着接口、管理控制台和后台任务。见 [Software Architecture](https://zitadel.com/docs/concepts/architecture/software)。命令、投影和查询视图怎么跑，见官方架构说明。
 
 应用怎么跟 Zitadel 说话，由协议决定。新应用走 OpenID Connect / OAuth 2.0。只支持 SAML 的系统走 SAML。见 [Software Architecture](https://zitadel.com/docs/concepts/architecture/software) 里的 API 层。用户可以是 Zitadel 本地账号，也可以从外部 IdP 进来。LDAP / Active Directory 在官方文档里是一种身份提供方：登录时到 LDAP 绑定核对口令，再把属性映射进来。见 [LDAP](https://zitadel.com/docs/guides/integrate/identity-providers/ldap)。SCIM 2.0 服务端按组织接收用户供应。见 [SCIM v2.0](https://zitadel.com/docs/apis/scim2)。这些是它作为 IdP 的边界，不是功能清单。
 
-自建时需要 PostgreSQL。官方部署概览把测试环境写成不需要太多资源，并要求准备一份 PostgreSQL。见 [Deploy ZITADEL](https://zitadel.com/docs/self-hosting/deploy/overview)。本页不写安装步骤。
+自建时需要 PostgreSQL。官方部署概览把测试环境写成不需要太多资源，并要求准备一份 PostgreSQL。见 [Deploy ZITADEL](https://zitadel.com/docs/self-hosting/deploy/overview)。安装步骤见官方文档。
 
 ## 它不干什么
 
@@ -45,7 +45,7 @@ Zitadel 不是业务系统的授权引擎。令牌里可以带角色，最终「
 
 和 [oauth2-proxy](/docs/implementation/oauth2-proxy-deep-dive/)、[Pomerium](/docs/implementation/pomerium-deep-dive/) 比，后两者站在应用前面做入口认证。oauth2-proxy 不存用户、不管密码、不签发令牌。Pomerium 把认证和授权做进反向代理，IdP 另外部署。Zitadel 是那台 IdP。已经有 Keycloak、Authentik、Casdoor 或 Zitadel 当 IdP、只想给没有登录页的 HTTP 应用加一道门时，先看网关，不要把 Zitadel 本身当成反代。
 
-开源身份软件怎么按职责选，看[开源身份软件按职责选型，不按功能多少排名](/docs/advanced-topics/opensource-iam-comparison/)。本页不排名。
+开源身份软件怎么按职责选，看[开源身份软件按职责选型，不按功能多少排名](/docs/advanced-topics/opensource-iam-comparison/)。
 
 ## 何时用
 
@@ -54,7 +54,3 @@ Zitadel 不是业务系统的授权引擎。令牌里可以带角色，最终「
 应用全部能走标准 OIDC / SAML、团队已经在运维 Keycloak，并且不需要 Organization 这套租户模型时，先看 Keycloak。登录流要按应用拆成不同的 Stage 组合，或要把 LDAP、RADIUS、代理认证放到 Outpost 里跑时，先看 Authentik。权限要用 Casbin 模型来写时，先看 Casdoor。只需要把上游身份转成 OIDC 时，先看 Dex。已经有 IdP、只缺入口登录门时，看 oauth2-proxy 或 Pomerium。团队不接受自建值班、也不走官方云时，自建不是默认答案。
 
 AGPL-3.0 对通过网络对外提供服务的场景有约束。官方许可政策写明：合规由使用方自己判断；若触发义务又不打算开源自己的改动或应用，可以联系官方谈商业许可。见上文 LICENSING.md。选型时把这条单独看，不要和 Apache 2.0 的产品当成同一许可。
-
-## 本页停在哪
-
-本页只回答 Zitadel 干什么、不干什么，以及和 Keycloak、Authentik、Casdoor、oauth2-proxy、Pomerium 的边界。安装、接应用和组织配置以官方文档为准，见 [ZITADEL Documentation](https://zitadel.com/docs/) 和 [Quick Start](https://zitadel.com/docs/guides/start/quickstart)。本书还没有 Zitadel 的可复现方案页。Keycloak 的产品定位见 [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)。Authentik 的定位见 [Authentik 用 Flow 编排认证，本身不是反代网关](/docs/implementation/authentik-deep-dive/)。Casdoor 的定位见 [Casdoor 自己存用户并签发令牌，不是认证代理](/docs/implementation/casdoor-deep-dive/)。入口网关见 [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/) 和 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。下一页读 [SuperTokens 把登录和会话做进应用，不是完整 IdP](/docs/implementation/supertokens-deep-dive/)。

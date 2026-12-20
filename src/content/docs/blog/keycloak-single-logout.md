@@ -8,7 +8,6 @@ sidebar:
   order: 32
 ---
 
-
 ## 场景
 
 三个高频症状，看起来都像「登出没生效」，实际断在不同环节：
@@ -21,7 +20,7 @@ sidebar:
 
 **不适用**：SAML 客户端（SAML Single Logout 用 Redirect/POST binding，参数语义与 OIDC 完全不同，见 [SAML 2.0 协议详解](/docs/protocols/saml2/)）；仍在用 `Admin URL` 回调格式的旧 Keycloak Java adapter——Keycloak 文档明确这种回调格式不是 OIDC 标准，只被 legacy adapter 或 Elytron WildFly OIDC adapter 支持。
 
-会话分层、Token 刷新与吊销的整体模型见 [IAM 会话管理](/docs/advanced-topics/iam-session-management/)。OIDC 三份登出规范各停在哪，见 [单点登录](/docs/core-capabilities/sso-single-sign-on/) 的单点登出一节。本文只解决「为什么这个客户端没被通知」和「怎么验证通知到了」。
+会话分层、Token 刷新与吊销的整体模型见 [IAM 会话管理](/docs/advanced-topics/iam-session-management/)。OIDC 三份登出规范的边界，见 [单点登录](/docs/core-capabilities/sso-single-sign-on/) 的单点登出一节。要查的是「为什么这个客户端没被通知」和「怎么验证通知到了」。
 
 ## 四种登出机制覆盖的范围不同
 
@@ -194,5 +193,3 @@ Admin Console 的 “Sign out all active sessions”（admin REST：`POST /admin
 - [Keycloak Server Administration Guide：OIDC Logout](https://www.keycloak.org/docs/latest/server_admin/)：四种登出机制、客户端 Logout settings 行为、`Admin URL` 的适用范围
 - Keycloak 源码 `LogoutEndpoint`、`UserResource`、`OIDCConfigAttributes`（main 分支）：错误文本、确认页判定、客户端属性名与管理员登出实现
 - [oauth2-proxy Endpoints 文档](https://oauth2-proxy.github.io/oauth2-proxy/features/endpoints/)：`/oauth2/sign_out` 语义、`rd` / `X-Auth-Request-Redirect`、`--whitelist-domain` 与 `{id_token}` 占位符
-
-这篇停在 RP-Initiated、Back-Channel 和 oauth2-proxy 登出不彻底的原因与修复。会话超时字段怎么取值，看 [IAM 会话超时排错](/blog/keycloak-session-timeouts/)。

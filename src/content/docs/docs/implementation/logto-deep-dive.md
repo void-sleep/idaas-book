@@ -1,6 +1,6 @@
 ---
 title: "Logto 面向 SaaS 客户身份，不是企业目录 IAM"
-description: "Logto 是面向 SaaS 和 AI 应用的开源认证基础设施，应用把登录交给它，租户按 Organization 隔离。本页只写它干什么、不干什么，以及和 Keycloak、SuperTokens、Hanko 的边界。"
+description: "Logto 是面向 SaaS 和 AI 应用的开源认证基础设施，应用把登录交给它，租户按 Organization 隔离。它干什么、不干什么，以及和 Keycloak、SuperTokens、Hanko 的边界。"
 date: 2026-07-10T00:00:00+08:00
 lastmod: 2026-12-19T00:00:00+08:00
 sidebar:
@@ -23,7 +23,7 @@ Logto 是一台可以自己部署、也可以走官方云的身份与访问管�
 
 授权用 RBAC：角色是一组权限，权限挂在 API resource 上，用户或机器应用被授予角色。见 [Role-based access control](https://docs.logto.io/authorization/role-based-access-control)。令牌里可以带这些权限，最终放行仍由应用执行。
 
-交付分成两条：Logto Cloud 由官方托管；OSS 自建。见 Introduction 和 [Logto OSS](https://docs.logto.io/logto-oss)。自建需要 PostgreSQL，`DB_URL` 是必配项。见 [Deployment and configuration](https://docs.logto.io/logto-oss/deployment-and-configuration)。本页不写安装步骤。
+交付分成两条：Logto Cloud 由官方托管；OSS 自建。见 Introduction 和 [Logto OSS](https://docs.logto.io/logto-oss)。自建需要 PostgreSQL，`DB_URL` 是必配项。见 [Deployment and configuration](https://docs.logto.io/logto-oss/deployment-and-configuration)。安装步骤见官方文档。
 
 官方 README 还写了 Model Context Protocol（MCP）和基于 agent 的架构。文档里的 Logto MCP Server 是给 Logto Cloud 用的远程 MCP 服务：AI 工具登录 Cloud 账号后，可以查文档、给项目加认证。见 [Logto MCP Server](https://docs.logto.io/logto-cloud/logto-mcp-server)。这是 Cloud 上的接入面，不改变 Logto 作为用户库和令牌签发方的定位。
 
@@ -53,7 +53,7 @@ Logto 不是业务系统的授权引擎。RBAC 可以回答角色带哪些权限
 
 和 [oauth2-proxy](/docs/implementation/oauth2-proxy-deep-dive/)、[Pomerium](/docs/implementation/pomerium-deep-dive/) 比，后两者站在应用前面做入口认证。Logto 是那台 IdP。已经有 IdP、只想给没有登录页的 HTTP 应用加一道门时，先看网关，不要把 Logto 本身当成反代。
 
-开源身份软件怎么按职责选，看[开源身份软件按职责选型，不按功能多少排名](/docs/advanced-topics/opensource-iam-comparison/)。本页不排名。完全闭源的商业产品本书不展开介绍。
+开源身份软件怎么按职责选，看[开源身份软件按职责选型，不按功能多少排名](/docs/advanced-topics/opensource-iam-comparison/)。
 
 ## 何时用
 
@@ -62,7 +62,3 @@ Logto 不是业务系统的授权引擎。RBAC 可以回答角色带哪些权限
 应用全部能走标准 OIDC / SAML、团队已经在运维 Keycloak，并且还要把 LDAP 目录当用户联邦时，先看 Keycloak。你在写一个应用、只需要注册登录和会话、不打算对外当 IdP 时，先看 SuperTokens。登录要以 Passkey 为先、认证面收在应用里时，先看 Hanko。租户要按组织隔离、变更必须能按事件追溯时，先看 Zitadel。只需要把上游身份转成 OIDC 时，先看 Dex。已经有 IdP、只缺入口登录门时，看 oauth2-proxy 或 Pomerium。团队不接受自建值班、也不走官方云时，自建不是默认答案。
 
 MPL-2.0 是文件级许可，和 Apache 2.0、MIT、AGPL-3.0 不是同一类。具体义务以 LICENSE 为准。选型时把这条单独看。Cloud 与 OSS 的能力差异也单独看，不要把官方云的能力清单直接当成自建默认能力。
-
-## 本页停在哪
-
-本页只回答 Logto 干什么、不干什么，以及和 Keycloak、SuperTokens、Hanko、Zitadel、oauth2-proxy、Pomerium 的边界。安装、接应用和组织配置以官方文档为准，见 [Introduction](https://docs.logto.io/introduction) 和 [Get started with OSS](https://docs.logto.io/logto-oss/get-started-with-oss)。本书还没有 Logto 的可复现方案页。Keycloak 的产品定位见 [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)。SuperTokens 的定位见 [SuperTokens 把登录和会话做进应用，不是完整 IdP](/docs/implementation/supertokens-deep-dive/)。Hanko 的定位见 [Hanko 把 Passkey 登录做进应用，不是完整 IdP](/docs/implementation/hanko-deep-dive/)。入口网关见 [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/) 和 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。下一页读 [Hanko 把 Passkey 登录做进应用，不是完整 IdP](/docs/implementation/hanko-deep-dive/)。

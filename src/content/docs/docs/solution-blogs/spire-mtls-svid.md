@@ -9,7 +9,7 @@ sidebar:
 
 SPIRE 给已证明的工作负载签发短期 X.509-SVID。两端用这份 SVID 做服务间双向 TLS（mutual TLS，mTLS）时，通道只证明对端持有对应私钥，并且证书链能被本信任域的 bundle 核对。策略要点名的是证书 URI SAN 里的 SPIFFE ID。只验证链、不核对 SPIFFE ID，同一信任域里另一个工作负载的 SVID 也能把握手做完。
 
-本页在写作环境里跑过一次最小路径：Docker 24.0.6、Alpine 3.21、SPIRE 1.16.1 `linux-arm64-musl` 官方包。官方 Linux/macOS 快速入门现在在 [Quickstart for Linux and MacOS X](https://spiffe.io/docs/latest/try/getting-started-linux-macos-x/)；旧地址 `getting-started-linux-macos` 返回 404。SPIFFE ID、SVID、Workload API 的协议边界见 [SPIFFE 给工作负载签发可验证身份](/docs/protocols/spiffe/)。mTLS、工作负载身份、SPIRE、Istio 各停在哪，见 [服务间 mTLS 核对持钥对端，工作负载身份另核](/docs/core-capabilities/mtls-workload-identity/)。机器身份能力层见 [机器身份证明非人客户端是谁，不是人的登录](/docs/core-capabilities/machine-identity/)。Istio 干什么、不干什么，见 [Istio 终止网格 mTLS 并做授权，本身不是 IdP](/docs/implementation/istio-deep-dive/)。
+写作环境里跑过一次最小路径：Docker 24.0.6、Alpine 3.21、SPIRE 1.16.1 `linux-arm64-musl` 官方包。官方 Linux/macOS 快速入门现在在 [Quickstart for Linux and MacOS X](https://spiffe.io/docs/latest/try/getting-started-linux-macos-x/)；旧地址 `getting-started-linux-macos` 返回 404。SPIFFE ID、SVID、Workload API 的协议边界见 [SPIFFE 给工作负载签发可验证身份](/docs/protocols/spiffe/)。mTLS、工作负载身份、SPIRE、Istio 的边界，见 [服务间 mTLS 核对持钥对端，工作负载身份另核](/docs/core-capabilities/mtls-workload-identity/)。机器身份能力层见 [机器身份证明非人客户端是谁，不是人的登录](/docs/core-capabilities/machine-identity/)。Istio 干什么、不干什么，见 [Istio 终止网格 mTLS 并做授权，本身不是 IdP](/docs/implementation/istio-deep-dive/)。
 
 ## 场景
 
@@ -27,7 +27,7 @@ SPIRE 给已证明的工作负载签发短期 X.509-SVID。两端用这份 SVID 
 |------|--------|
 | 要在单机或单容器里核对 SPIRE 签发、取回、mTLS 成功和失败 | 要写 Kubernetes、Helm、生产 HA 或上游 CA |
 | 工作负载能读本机 Workload API，或能把 SVID 写到磁盘给现有 TLS 栈用 | 要把人的登录、OIDC、网关会话换成 SPIRE |
-| 要分清“链验过了”和“对端是这个 SPIFFE ID” | 要用本页替代 SPIFFE 协议页或 mTLS 能力页 |
+| 要分清“链验过了”和“对端是这个 SPIFFE ID” | 要用这份笔记替代 SPIFFE 协议页或 mTLS 能力页 |
 | 要一条可回滚的演示，再决定是否上生产 | 要写 Istio 网格里的 PeerAuthentication 和授权策略 |
 
 官方样例配置里的 `insecure_bootstrap = true` 只适合演示。生产要给 Agent 配可核对的 trust bundle，不要跳过 Server 证书校验。
@@ -345,7 +345,3 @@ rm -rf spire-1.16.1 spire-1.16.1-linux-arm64-musl.tar.gz
 已签发的 SVID 不能按序列号单独吊销。删掉注册条目后，Agent 不再给这个工作负载续签；已经写到磁盘或还在内存里的 SVID，要等到它的 `notAfter`，或者立刻停掉使用这份证书的进程并删掉文件。
 
 回到上一套进程身份方式：把服务的 TLS 配置改回原来的证书、密钥和信任库；如果之前用的是静态客户端证书或共享密钥，恢复那套配置并重启进程。确认新连接不再读 `/tmp/svid-*`，也不再连 Workload API socket。演示用的 `example.org` 信任域和 join token 不要带进生产。
-
-## 本页停在哪
-
-本页停在 SPIRE 1.16.1 的最小签发、两个工作负载的 mTLS、失败路径和回滚。协议字段见 [SPIFFE 给工作负载签发可验证身份](/docs/protocols/spiffe/)。mTLS 和工作负载身份的边界见 [服务间 mTLS 核对持钥对端，工作负载身份另核](/docs/core-capabilities/mtls-workload-identity/)。Istio 怎么终止 mTLS、怎么另做授权，不在本页。下一页读 [解决方案](/docs/solution-blogs/)。

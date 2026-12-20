@@ -1,13 +1,12 @@
 ---
 title: "多因素认证要求至少两类不同因素"
-description: "本页比较多因素认证方法及适用条件，并划清 MFA 与 WebAuthn、FIDO2、通行密钥的边界。MFA 要求至少两类因素；WebAuthn 是浏览器接口；FIDO2 合称该接口与 CTAP；Passkey 是凭据，不是第四种协议。"
+description: "多因素认证方法及适用条件，并划清 MFA 与 WebAuthn、FIDO2、通行密钥的边界。MFA 要求至少两类因素；WebAuthn 是浏览器接口；FIDO2 合称该接口与 CTAP；Passkey 是凭据，不是第四种协议。"
 date: 2024-03-02T00:00:00+08:00
 sidebar:
   order: 33
 ---
 
-
-本页比较 MFA 方法及适用条件，并划清 MFA、WebAuthn、FIDO2 与通行密钥（Passkey）的边界。MFA 是认证要求，不是协议。WebAuthn 是 W3C 的浏览器 API；FIDO2 是 WebAuthn 与 CTAP 的合称；Passkey 是凭据。口令能设多长、何时必须改，见 [密码策略只约束口令，不替代 MFA 与 Passkey](/docs/core-capabilities/password-policy/)。Keycloak 上的配置、恢复和踩坑见 [Keycloak 用 Passkey 做无密码登录与回滚](/docs/solution-blogs/keycloak-passkey-webauthn/)。
+MFA 方法及适用条件，以及 MFA、WebAuthn、FIDO2 与通行密钥（Passkey）的边界。MFA 是认证要求，不是协议。WebAuthn 是 W3C 的浏览器 API；FIDO2 是 WebAuthn 与 CTAP 的合称；Passkey 是凭据。口令能设多长、何时必须改，见 [密码策略只约束口令，不替代 MFA 与 Passkey](/docs/core-capabilities/password-policy/)。Keycloak 上的配置、恢复和踩坑见 [Keycloak 用 Passkey 做无密码登录与回滚](/docs/solution-blogs/keycloak-passkey-webauthn/)。
 
 ## 密码已死？
 
@@ -113,7 +112,7 @@ WebAuthn Level 3 把 Passkey 与客户端可发现凭据（discoverable credenti
 - **平台认证器**：做在客户端设备内，例如笔记本上的指纹传感器
 - **漫游认证器**：设备外，经 USB、BLE 或 NFC 接入，例如安全密钥
 
-Keycloak 上的注册、认证流、恢复和回滚见 [Keycloak 用 Passkey 做无密码登录与回滚](/docs/solution-blogs/keycloak-passkey-webauthn/)。本页不写那些步骤。
+Keycloak 上的注册、认证流、恢复和回滚见 [Keycloak 用 Passkey 做无密码登录与回滚](/docs/solution-blogs/keycloak-passkey-webauthn/)。那些步骤见 Passkey 落地页。
 
 ### 硬件安全密钥
 
@@ -228,7 +227,7 @@ Passkey 是凭据，不是 FIDO2 的别名。边界见上文「WebAuthn、FIDO2 
 - 自定义 SPI 实现短信验证码
 - 基于角色的条件认证（管理员 vs 普通用户有不同的 Flow）
 
-> 完整的条件认证（按角色/IP/场景分级）和 Step-Up 二次认证配置步骤，见 [Keycloak 条件认证与 Step-Up 实战](/docs/solution-blogs/keycloak-conditional-step-up-auth/)——涵盖三种常用模式：基于角色的条件 OTP、基于 IP 位置的条件 MFA、敏感操作 Step-Up 认证。Keycloak 上的 Passkey 配置、恢复和回滚见 [Keycloak 用 Passkey 做无密码登录与回滚](/docs/solution-blogs/keycloak-passkey-webauthn/)。协议边界以本页为准，不在那篇笔记里重写。
+> 完整的条件认证（按角色/IP/场景分级）和 Step-Up 二次认证配置步骤，见 [Keycloak 条件认证与 Step-Up 实战](/docs/solution-blogs/keycloak-conditional-step-up-auth/)——涵盖三种常用模式：基于角色的条件 OTP、基于 IP 位置的条件 MFA、敏感操作 Step-Up 认证。Keycloak 上的 Passkey 配置、恢复和回滚见 [Keycloak 用 Passkey 做无密码登录与回滚](/docs/solution-blogs/keycloak-passkey-webauthn/)。
 
 ## 小结
 
@@ -244,7 +243,3 @@ A: 应用的 MFA 是每个应用自己实现一套（密码 + 短信），各个
 
 **Q: 企业 IAM 部署 MFA 最大的坑是什么？**
 A: 恢复机制没设计好。用户换手机、丢 YubiKey、出差没带硬件密钥——这些场景天天发生。如果 Help Desk 的 MFA 重置流程是「给 IT 打个电话就能绕过」，那攻击者会把 Help Desk 作为突破口。设计恢复流程时要把它当作和主认证同等安全等级来审计。
-
-## 本页停在哪
-
-本页比较 MFA 方法及适用条件，并划清 MFA、WebAuthn、FIDO2 与 Passkey 的边界。口令规则见 [密码策略只约束口令，不替代 MFA 与 Passkey](/docs/core-capabilities/password-policy/)。下一页读 [身份联邦与代理](/docs/core-capabilities/identity-federation-brokering/)。

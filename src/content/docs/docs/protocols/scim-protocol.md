@@ -7,11 +7,11 @@ sidebar:
   order: 27
 ---
 
-本页写 SCIM 2.0 如何用 User / Group 资源和 REST 操作做跨域身份同步。身份从创建到注销有哪些阶段，见 [身份生命周期从创建管到注销](/docs/fundamentals/identity-lifecycle/)。Keycloak 与应用怎么配、失败时看什么，见 [SCIM 实战写供应配置与失败路径](/docs/solution-blogs/iam-scim-provisioning-guide/)。SCIM 同步的是目标系统里的资源状态，不代替登录协议，也不等于会话或 Token 已被吊销。
+SCIM 2.0 用 User / Group 资源和 REST 操作做跨域身份同步。身份从创建到注销有哪些阶段，见 [身份生命周期从创建管到注销](/docs/fundamentals/identity-lifecycle/)。Keycloak 与应用怎么配、失败时看什么，见 [SCIM 实战写供应配置与失败路径](/docs/solution-blogs/iam-scim-provisioning-guide/)。SCIM 同步的是目标系统里的资源状态，不代替登录协议，也不等于会话或 Token 已被吊销。
 
 ## 为什么需要 SCIM？——IAM 用户生命周期的标准化
 
-在企业 IAM（身份与访问管理）体系中，OAuth 2.0 和 OIDC 解决了认证和授权问题，SAML 解决了联邦 SSO 问题，但它们都没有回答一个 IAM 核心问题：如何标准化地创建、更新和删除用户？SCIM 把跨系统的用户创建、更新和停用收成一套 REST API。阶段怎么划分，见 [身份生命周期从创建管到注销](/docs/fundamentals/identity-lifecycle/)；这里只写同步协议。
+在企业 IAM（身份与访问管理）体系中，OAuth 2.0 和 OIDC 解决了认证和授权问题，SAML 解决了联邦 SSO 问题，但它们都没有回答一个 IAM 核心问题：如何标准化地创建、更新和删除用户？SCIM 把跨系统的用户创建、更新和停用收成一套 REST API。阶段怎么划分，见 [身份生命周期从创建管到注销](/docs/fundamentals/identity-lifecycle/)；
 
 在 SCIM 出现之前，每个系统都有自己的用户 API：
 
@@ -452,7 +452,3 @@ SCIM 2.0 是企业 IAM 体系中"用户配置"的标准语言。它将 IAM 身�
 - [RFC 9865 — Cursor-Based Pagination of SCIM Resources](https://www.rfc-editor.org/rfc/rfc9865)：更新 RFC 7643/7644，定义游标分页能力；使用前需确认服务端声明并实现该扩展。
 - [RFC 9967 — SCIM Profile for Security Event Tokens](https://www.rfc-editor.org/rfc/rfc9967)：更新 RFC 7643/7644，定义基于 SET 的异步安全事件交换；不等于自动吊销 OAuth/OIDC Token。
 - [OAuth 2.0 Security Best Current Practice](https://www.rfc-editor.org/rfc/rfc9700)：Token 生命周期和撤销设计的安全基线，不能由 SCIM `active` 字段替代。
-
-## 本页停在哪
-
-本页停在 SCIM 的资源、操作和用户生命周期同步。下一页读 [LDAP 与目录服务](/docs/protocols/ldap-directory-services/)。

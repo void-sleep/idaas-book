@@ -27,8 +27,3 @@ sidebar:
 
 集成见 [IDaaS 集成模式与实践 — 网关、BFF 与 Sidecar 架构模式](/docs/implementation/integration-patterns/)。生产部署见 [Kubernetes 生产部署：以 Keycloak 为例](/docs/implementation/kubernetes-production/)。架构决策见 [IAM 架构设计指南 — 从单体到零信任的演进](/docs/advanced-topics/iam-architecture-design/)。可复现的配置与失败路径见[解决方案](/docs/solution-blogs/)。
 
-本页只列已有入口，不展开各软件的配置步骤。
-
-## 本页停在哪
-
-本页只列已有入口，不展开各软件的配置步骤。下一页读 [IDaaS 市场先分成托管服务与开源自建](/docs/implementation/other-idaas-solutions/)。

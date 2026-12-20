@@ -263,7 +263,3 @@ NameID。Entra SAML 对 NameID 的来源和转换都有硬限制：受限于受�
 - Microsoft Docs (windowsserverdocs) — AD FS Overview 中的 `adfs-to-azure-ad-upgrade.md` include；Features Removed or No Longer Developed in Windows Server（WID）：https://learn.microsoft.com/en-us/windows-server/get-started/removed-deprecated-features-windows-server
 - Microsoft Docs (entra-docs) — Migrate to the Microsoft Authentication Library (MSAL)（AD FS 2019 之前的版本不受 MSAL 支持）：https://learn.microsoft.com/en-us/entra/identity-platform/msal-migration
 - Microsoft Learn — Microsoft Entra Connect: Cloud authentication via Staged Rollout / AD FS decommission guide：https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/decommission/adfs-decommission-guide
-
-## 本页停在哪
-
-本页停在 AD FS 到 Entra ID 的域切换、应用迁移和回滚。下一页读 [Keycloak LDAP / Active Directory 用户联邦](/docs/solution-blogs/keycloak-ldap-ad-federation/)。

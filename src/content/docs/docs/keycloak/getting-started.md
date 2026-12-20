@@ -1,15 +1,15 @@
 ---
 title: "Keycloak 入门先跑通 start-dev 和管理控制台"
-description: "启动本地 Keycloak 后，先用日志和 issuer 确认进程活着，再用管理员令牌、业务用户登录账户控制台核对成功与失败。本页停在入门，不写生产部署。"
+description: "启动本地 Keycloak 后，先用日志和 issuer 确认进程活着，再用管理员令牌、业务用户登录账户控制台核对成功与失败。"
 date: 2024-04-01T00:00:00+08:00
 lastmod: 2026-12-19T00:00:00+08:00
 sidebar:
   order: 1
 ---
 
-本页只做一件事：在本机把 Keycloak 跑起来，并用可核对的信号确认它真的能登录。它是什么，见 [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)。进程内部怎么分层，见 [Keycloak 的身份配置按 Realm 隔离，扩展走 SPI](/docs/implementation/keycloak-architecture/)。
+在本机把 Keycloak 跑起来，并用可核对的信号确认它真的能登录。它是什么，见 [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)。进程内部怎么分层，见 [Keycloak 的身份配置按 Realm 隔离，扩展走 SPI](/docs/implementation/keycloak-architecture/)。
 
-步骤按官方 [Getting Started on Docker](https://www.keycloak.org/getting-started/getting-started-docker) 收敛。镜像标签会变；下面的 `26.8.3` 是 2026-12-19 该页写出的版本，执行前以官方入门页为准。本页命令在同一天用 Docker 跑过；压缩包路径没有跑。
+步骤按官方 [Getting Started on Docker](https://www.keycloak.org/getting-started/getting-started-docker) 收敛。镜像标签会变；下面的 `26.8.3` 是 2026-12-19 该页写出的版本，执行前以官方入门页为准。这些命令在同一天用 Docker 跑过；压缩包路径没有跑。
 
 ## 前置
 
@@ -82,7 +82,7 @@ curl -s http://localhost:8080/realms/nosuch/.well-known/openid-configuration
 
 打开 [http://localhost:8080/realms/myrealm/account](http://localhost:8080/realms/myrealm/account)，用 `myuser` 和刚设的密码登录。成功时，登录完成后地址栏回到 `/realms/myrealm/account`，并带上 `code=`。未登录直接打开这个地址，页面标题也会是 `Account Management`，所以标题本身不能当成功信号。能完成这次登录，说明这个 Realm 的本地用户已经能认证。
 
-进不去时，先看你停在哪一页：
+进不去时，先看卡在哪一步：
 
 - 密码错了：仍停在 `Sign in to your account`，提示 `Invalid username or password.`。
 - 没填 Email：登录后停在 `Update Account Information`，不会进入账户控制台。
@@ -122,7 +122,3 @@ curl -s 'http://localhost:8080/realms/myrealm/protocol/openid-connect/auth?clien
 第一条在 redirect URI 匹配时返回 HTTP 200，并给出登录页。第二条故意用未登记的回调，返回 HTTP 400，页面上是 `Invalid parameter: redirect_uri`。测试应用回调失败时，先对一遍 redirect URI 是否和客户端配置一致。旧的语言适配器已经不是入门路径；还在用 Adapter 的，见 [Keycloak Adapter 弃用迁移](/docs/solution-blogs/keycloak-adapter-migration/)。
 
 本机试完可以停掉容器：`docker rm -f keycloak-dev`。
-
-## 本页停在哪
-
-本页停在本地 `start-dev`、一个业务 Realm、一个用户，以及可选的官方测试应用。不写生产数据库、TLS、主机名和集群。下一步看 [Keycloak 生产环境完整部署路线图 — 从零到高可用](/docs/solution-blogs/keycloak-production-roadmap/)；主题、Admin API、安全加固和第三方接入在 [Keycloak 实战指南](/docs/keycloak/)。

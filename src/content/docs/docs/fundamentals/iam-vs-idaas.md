@@ -7,7 +7,7 @@ sidebar:
 ---
 
 
-本页只比较 IAM 与 IDaaS 的关系和选型。定义分别见[IAM 是什么](/docs/fundamentals/what-is-iam/)和[什么是 IDaaS](/docs/fundamentals/what-is-idaas/)。
+IAM 与 IDaaS 的关系和选型。定义分别见[IAM 是什么](/docs/fundamentals/what-is-iam/)和[什么是 IDaaS](/docs/fundamentals/what-is-idaas/)。
 
 ## IAM 和 IDaaS 是什么关系
 
@@ -109,7 +109,3 @@ A: 能，但需要准备。SCIM 用于用户资源同步，不等于密码 hash 
 
 **Q: IAM 选型应该先看什么？**
 A: 先看你的约束条件：合规要求（数据能不能上云）、团队能力（有没有人运维）、用户规模（决定成本结构）、集成复杂度（需要对接多少老旧系统）。然后拿着这些约束去套上面的决策表。不要一上来就比功能——功能大家都差不多，约束才是真瓶颈。
-
-## 本页停在哪
-
-本页只比较 IAM 与 IDaaS 的关系和选型。下一页读 [IAM 核心理念](/docs/fundamentals/iam-fundamentals/)。

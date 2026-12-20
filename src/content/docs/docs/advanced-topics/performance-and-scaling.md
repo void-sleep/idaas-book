@@ -286,7 +286,3 @@ IDaaS 的性能调优是一个系统工程：数据库优化是重中之重（�
 - **> 8 节点**：InfiniSpan 的 JGroups 发现和状态同步成为新瓶颈，建议用多集群 + 流量分片替代水平堆节点
 
 详见 [Keycloak 集群缓存调优](/docs/solution-blogs/keycloak-cluster-cache-tuning/)。
-
-## 本页停在哪
-
-本页停在数据库、缓存、水平扩展和负载测试。下一页读 [IAM 监控与可观测性](/docs/advanced-topics/iam-monitoring-observability/)。

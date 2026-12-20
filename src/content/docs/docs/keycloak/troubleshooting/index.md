@@ -1,13 +1,13 @@
 ---
 title: "Keycloak 排障先分清症状再进对应博客"
-description: "先用 issuer、redirect_uri 和登录错误把 Keycloak 故障分层，再按症状进入对应博客。本页不写各故障的修复步骤，只避免一上来就改错地方。"
+description: "先用 issuer、redirect_uri 和登录错误把 Keycloak 故障分层，再按症状进入对应博客。各故障的修复步骤在对应博客。"
 date: 2024-04-01T00:00:00+08:00
 lastmod: 2026-12-19T00:00:00+08:00
 sidebar:
   order: 16
 ---
 
-排障先确认 Keycloak 这个 Realm 还活着，再看失败停在浏览器、反代、客户端配置还是数据库。症状对上后再进博客。本页不搬那些博客里的修复步骤。
+排障先确认 Keycloak 这个 Realm 还活着，再看失败停在浏览器、反代、客户端配置还是数据库。症状对上后再进博客。修复步骤在对应博客。
 
 下面两条本地检查在 Keycloak 26.8.3、`start-dev` 上跑过，日期 2026-12-19。生产地址把 `localhost:8080` 换成你的主机名。
 
@@ -56,10 +56,6 @@ curl -s 'http://localhost:8080/realms/myrealm/protocol/openid-connect/auth?clien
 
 - 不要因为登录失败就先关 `Require SSL`。本地私有地址本来就可以走 HTTP。
 - 不要把会话超时、单点登出和 redirect URI 配错当成同一件事。Idle 改了没效果，先看超时博客；退出后另一个应用还在，先看登出博客。
-- 不要在本页找各故障的完整配置。博客才写复现和修复。
+- 各故障的复现和修复在对应博客。
 
 会话三层怎么夹住 Token，见 [IAM 会话管理与 Token 生命周期](/docs/advanced-topics/iam-session-management/)。
-
-## 本页停在哪
-
-本页停在两次连通检查、redirect URI 对照，以及按症状选博客。下一页读 [Keycloak HTTPS Required 错误与反向代理排错指南](/blog/keycloak-https-required/)。

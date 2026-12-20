@@ -16,13 +16,13 @@ sidebar:
 2. 上了 BFF 之后，一个用户开两个标签页、或一次页面加载并发十几个 XHR，日志里开始零星出现 `invalid_grant`；个别用户被强制下线，重新登录后又正常，无法稳定复现。
 3. 后端已经有 `oauth2-proxy` 做认证，被问「这不就是 BFF 吗」，答不上来——结果后端要 Access Token 时拿不到，或者拿到的是一张 audience 指向别处的 Token。
 
-本文回答两件事：**浏览器端应用在 IAM 架构里到底有几种选择、各自的边界在哪**；以及 **BFF 上线后最容易踩的并发刷新故障怎么定位和回滚**。
+浏览器端应用在 IAM 架构里有几种选择、各自的边界在哪，以及 BFF 上线后并发刷新故障怎么定位和回滚。
 
 适用：SPA / 移动端 WebView 前端 + Keycloak（或任何 OIDC Provider）的组合，尤其是正准备从「前端直接持有 Token」迁到服务端会话的团队。
 
-不适用：纯后端服务间调用（用 Client Credentials 就行，与本文无关）；SAML 为主的企业应用（SAML 没有浏览器端公客户端这回事）。
+不适用：纯后端服务间调用（用 Client Credentials 就行，不走浏览器登录）；SAML 为主的企业应用（SAML 没有浏览器端公客户端这回事）。
 
-前提：OAuth 2.0 的四种角色、授权码流程与 PKCE 的密码学原理不在本文重复，见 [OAuth 2.0 授权码流程与 PKCE](/docs/protocols/oauth2-authorization-code-pkce/)；攻击面本身见 [OAuth 2.0 攻击面与防护](/docs/protocols/oauth2-attack-surface/)。
+前提：OAuth 2.0 的四种角色、授权码流程与 PKCE 的密码学原理见 [OAuth 2.0 授权码流程与 PKCE](/docs/protocols/oauth2-authorization-code-pkce/)；攻击面本身见 [OAuth 2.0 攻击面与防护](/docs/protocols/oauth2-attack-surface/)。
 
 ## 先确定你在哪条路上
 
@@ -115,7 +115,7 @@ Cookie 用 `__Host-bff=...; Secure; HttpOnly; SameSite=Strict; Path=/`（注意 
 
 ## 并发刷新：BFF 特有的故障面
 
-这是从「浏览器直连 IdP」换成 BFF 之后**新增**的风险，也是本文最主要的技术增量。
+这是从「浏览器直连 IdP」换成 BFF 之后**新增**的风险。
 
 原因在于流量形态变了：以前每个标签页各自刷新自己的 Token；现在所有前端请求都汇聚到 BFF，一次页面加载可能并发 5～10 个 `/api/*`，每个都发现 Access Token 过期 → 如果代码写成「谁发现过期谁去刷新」，就会对同一个 `sessionId` 发出 N 个并发刷新请求，用的是同一条 Refresh Token。
 
@@ -280,7 +280,3 @@ BFF 是 RFC 10017 §6.1 定义的**应用架构**，它自己就是 OAuth 客户
 - keycloak PR #51798 — 按客户端覆盖 `revoke.refresh.token` / `refresh.token.max.reuse`（已合入 main，随 26.8 发布）：<https://github.com/keycloak/keycloak/pull/51798>
 - Keycloak Server Administration Guide — Session and token timeouts（`Revoke Refresh Token` 字段语义）：<https://www.keycloak.org/docs/latest/server_admin/index.html#_timeouts>
 - oauth2-proxy 配置参考（Header Options，`set-xauthrequest` / `pass-access-token`）：<https://oauth2-proxy.github.io/oauth2-proxy/configuration/overview/>
-
-## 本页停在哪
-
-本页停在 BFF 的 Cookie / CSRF 要求、单飞刷新和回滚。下一页读 [OAuth 2.0 Token Introspection 实践](/docs/solution-blogs/oauth2-token-introspection-guide/)。

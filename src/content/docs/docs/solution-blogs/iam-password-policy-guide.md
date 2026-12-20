@@ -1,6 +1,6 @@
 ---
 title: "Keycloak 密码策略配置、校验与回滚"
-description: "本页写 Keycloak 26.x 的密码策略、Argon2 哈希、泄露黑名单、验证命令和失败回滚。口令规则与 MFA、Passkey 的边界见核心能力页。"
+description: "Keycloak 26.x 的密码策略、Argon2 哈希、泄露黑名单、验证命令和失败回滚。口令规则与 MFA、Passkey 的边界见核心能力页。"
 date: 2026-07-16T00:00:00+08:00
 sidebar:
   order: 73
@@ -15,7 +15,7 @@ sidebar:
 2. "密码哈希用的什么算法？"——你不确定，因为 Keycloak 默认用 PBKDF2，而安全团队要求 Argon2id
 3. "用户改密码时能不能拦截已泄露的密码？"——你查了一圈发现 Keycloak 有 `passwordBlacklist` 但不知道怎么用
 
-这三个问题代表了 IAM 密码安全最常见的三个盲区：策略过弱、哈希过时、泄露检测缺失。口令规则管什么、和 MFA、Passkey 差在哪，见 [密码策略只约束口令，不替代 MFA 与 Passkey](/docs/core-capabilities/password-policy/)。本页只解决 Keycloak 里怎么配、配错了什么症状、怎么验证生效。
+这三个问题代表了 IAM 密码安全最常见的三个盲区：策略过弱、哈希过时、泄露检测缺失。口令规则管什么、和 MFA、Passkey 差在哪，见 [密码策略只约束口令，不替代 MFA 与 Passkey](/docs/core-capabilities/password-policy/)。Keycloak 里怎么配、配错了什么症状、怎么验证生效。
 
 **适用**：Keycloak 26.x 生产环境，需要满足等保 2.0 三级或企业内部安全审计的 IAM 管理员。
 
@@ -310,7 +310,3 @@ PBKDF2-SHA256 with 600k+ iterations 仍然符合 NIST SP 800-63B 的最低要求
 - [密码策略只约束口令，不替代 MFA 与 Passkey](/docs/core-capabilities/password-policy/)：口令规则与 MFA、无密码、Passkey 的边界
 - [Keycloak 用 Passkey 做无密码登录与回滚](/docs/solution-blogs/keycloak-passkey-webauthn/)：无密码认证的配置、恢复与回滚
 - [IAM 最小权限原则落地指南](/docs/solution-blogs/iam-least-privilege-guide/)：权限反模式、JIT 访问与权限审计
-
-## 本页停在哪
-
-本页停在 Keycloak 密码策略的配置、校验和回滚。口令规则边界见 [密码策略只约束口令，不替代 MFA 与 Passkey](/docs/core-capabilities/password-policy/)。下一页读 [Keycloak 密码策略只在改密时生效](/docs/keycloak/security-features/password-policies/)。

@@ -1,6 +1,6 @@
 ---
 title: "Ory 按组件拼认证与授权，不是开箱即用 IAM"
-description: "Ory 是可自建的开源身份组件栈：Hydra 管 OAuth 与 OIDC，Kratos 管身份，Keto 管权限，Oathkeeper 管入口。本页先写这套栈干什么、不干什么，以及和 Keycloak 的边界。"
+description: "Ory 是可自建的开源身份组件栈：Hydra 管 OAuth 与 OIDC，Kratos 管身份，Keto 管权限，Oathkeeper 管入口。这套栈干什么、不干什么，以及和 Keycloak 的边界。"
 date: 2026-07-09T00:00:00+08:00
 lastmod: 2026-12-19T00:00:00+08:00
 sidebar:
@@ -17,7 +17,7 @@ Hydra、Kratos、Keto、Oathkeeper 的仓库 LICENSE 都是 Apache License 2.0�
 
 典型拼法是：Kratos 认证用户并维持会话；Hydra 作为 OAuth 2.0 / OIDC 提供方，把登录委托给登录与同意应用；Keto 按关系回答权限；Oathkeeper 在 HTTP 入口拦请求。Hydra 的 README 写明：它是不带用户管理的独立 OAuth 2.0 / OIDC 服务器，可以接 Kratos，也可以接你已有的身份系统。见 [ory/hydra](https://github.com/ory/hydra)。
 
-交付分成三条。Ory Open Source 由你自建。Ory Enterprise License 仍是自建，但是商业许可，带企业能力和支持。Ory Network 由官方托管。见上文 Open Source 介绍和 [Ory Enterprise License](https://www.ory.com/docs/oel/getting-started)。本页不写安装步骤。
+交付分成三条。Ory Open Source 由你自建。Ory Enterprise License 仍是自建，但是商业许可，带企业能力和支持。Ory Network 由官方托管。见上文 Open Source 介绍和 [Ory Enterprise License](https://www.ory.com/docs/oel/getting-started)。安装步骤见官方文档。
 
 ## 各组件各干什么
 
@@ -57,7 +57,7 @@ Oathkeeper 是入口代理，不是 IdP。它不存用户、不签发登录令�
 
 和 [oauth2-proxy](/docs/implementation/oauth2-proxy-deep-dive/)、[Pomerium](/docs/implementation/pomerium-deep-dive/) 比，后两者站在应用前面做入口认证。Oathkeeper 做的是同一类入口事，但它是 Ory 栈里的代理，不是整套栈。已经有 IdP、只想给没有登录页的 HTTP 应用加一道门时，先看网关；不要把 Hydra 或 Kratos 当成反代。
 
-开源身份软件怎么按职责选，看[开源身份软件按职责选型，不按功能多少排名](/docs/advanced-topics/opensource-iam-comparison/)。本页不排名。完全闭源的商业产品本书不展开介绍。
+开源身份软件怎么按职责选，看[开源身份软件按职责选型，不按功能多少排名](/docs/advanced-topics/opensource-iam-comparison/)。
 
 ## 何时用
 
@@ -66,7 +66,3 @@ Oathkeeper 是入口代理，不是 IdP。它不存用户、不签发登录令�
 需要一台部署就能用的完整 SSO、要管理台和登录页、或者要 SAML 身份提供方时，先看 Keycloak。只需要把上游身份转成 OIDC 时，先看 Dex。已经有 IdP、只缺入口登录门时，看 oauth2-proxy、Pomerium 或 Oathkeeper。团队不接受自建值班、也不走官方托管时，自建不是默认答案。
 
 开源构建、企业许可和 Ory Network 不是同一份能力清单。选型时先核对你要的是哪一条交付，不要把托管或企业版的能力直接当成开源默认能力。
-
-## 本页停在哪
-
-本页先回答 Ory 这套栈干什么、不干什么，再写 Hydra、Kratos、Keto、Oathkeeper 各自的职责，以及和 Keycloak、完整 IdP、Dex、入口网关的边界。安装和接口以官方文档为准，见 [Introduction to Ory Open Source](https://www.ory.com/docs/oss/getting-started)。本书还没有 Ory 的可复现方案页，也没有把各组件拆成专页。Keycloak 的产品定位见 [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)。入口网关见 [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/) 和 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。下一页读 [Logto 面向 SaaS 客户身份，不是企业目录 IAM](/docs/implementation/logto-deep-dive/)。

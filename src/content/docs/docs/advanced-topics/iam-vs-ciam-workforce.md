@@ -11,7 +11,7 @@ sidebar:
 
 很多团队第一次接触身份系统时，会默认「IAM 就是管账号的」——不管这个账号是员工、合作伙伴还是终端用户。但真正上手后很快发现：**员工身份管理（Workforce IAM）和客户身份管理（CIAM，Customer IAM）面对的需求几乎完全不同**。把 CIAM 需求硬塞进为员工设计的 IAM 系统，会踩遍从性能瓶颈到隐私合规的所有坑。
 
-这篇文章把两种 IAM 的差异讲透：它们分别解决什么问题、架构上有什么不同、如何选型和迁移。
+员工身份和客户身份分别解决什么问题、架构上有什么不同、如何选型和迁移。
 
 ## 两种 IAM 的定义
 
@@ -224,7 +224,3 @@ CIAM 的核心不是注册，是**用户生命周期的自主管理**：用户�
 - [Logto 面向 SaaS 客户身份，不是企业目录 IAM](/docs/implementation/logto-deep-dive/)
 - [IAM 架构设计指南](/docs/advanced-topics/iam-architecture-design/)
 - [IAM 基础概念](/docs/fundamentals/iam-fundamentals/)
-
-## 本页停在哪
-
-本页停在员工身份与客户身份的需求、架构和选型差异。下一页读 [IAM 条件访问与自适应认证](/docs/advanced-topics/iam-conditional-access/)。

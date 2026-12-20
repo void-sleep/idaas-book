@@ -23,7 +23,7 @@ sidebar:
 |------|--------|
 | 需要 IAM 审计日志用于等保 2.0 / SOC 2 / ISO 27001 合规 | 仅做功能验证的开发环境 |
 | Keycloak 22+（Quarkus 发行版） | Keycloak < 22（事件配置方式不同） |
-| 已有 ELK / Loki / Splunk 等日志平台 | 没有集中式日志平台（本文也会讲怎么用文件日志起步） |
+| 已有 ELK / Loki / Splunk 等日志平台 | 没有集中式日志平台（可用文件日志起步） |
 | Kubernetes / Docker / 裸机部署 | 不需要合规审计的单机实验 |
 
 ## 最小配置
@@ -274,7 +274,3 @@ kc.sh start --spi-events-store=none
 - [IAM 安全最佳实践](/docs/advanced-topics/security-best-practices/)
 - [Keycloak Prometheus 监控指标](/docs/solution-blogs/keycloak-prometheus-metrics/)
 - [GB/T 22239-2019 信息安全技术 网络安全等级保护基本要求](https://openstd.samr.gov.cn/bzgk/gb/std?no=1)
-
-## 本页停在哪
-
-本页停在登录审计、管理员事件和导出。下一页读 [Keycloak SMTP 邮件配置与密码重置](/docs/solution-blogs/keycloak-smtp-email-config/)。

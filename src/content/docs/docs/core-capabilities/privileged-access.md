@@ -8,7 +8,7 @@ sidebar:
 
 特权访问管理（Privileged Access Management，PAM）控制特权账号和特权会话：谁能拿到提升后的访问、能用多久、走哪条路径，以及这次会话里做了什么被记下来。它问的是特权路径怎么开、怎么关、怎么留痕。普通用户日常该有哪些权限，以及每一次访问现在是否仍该放行，都不是这页的问题。
 
-最小权限的规则和落地步骤见 [IAM 最小权限原则落地指南](/docs/solution-blogs/iam-least-privilege-guide/)。零信任架构见 [零信任 IAM 架构](/docs/advanced-topics/zero-trust-identity/)。账号和权限还该不该留，见 [IGA 审查账号与权限是否仍该保留](/docs/core-capabilities/identity-governance/)。谁在何时做了什么，见 [IDaaS 审计与合规](/docs/core-capabilities/audit-and-compliance/)。本页不写产品部署，也不写机器身份。
+最小权限的规则和落地步骤见 [IAM 最小权限原则落地指南](/docs/solution-blogs/iam-least-privilege-guide/)。零信任架构见 [零信任 IAM 架构](/docs/advanced-topics/zero-trust-identity/)。账号和权限还该不该留，见 [IGA 审查账号与权限是否仍该保留](/docs/core-capabilities/identity-governance/)。谁在何时做了什么，见 [IDaaS 审计与合规](/docs/core-capabilities/audit-and-compliance/)。
 
 ## PAM 管什么
 
@@ -16,7 +16,7 @@ NIST 术语表把 privileged account 写成：“A system account with the autho
 
 PAM 盯的是这类账号，以及它们被拿来做管理、改配置、碰安全功能时打开的那一段会话。普通员工只读自己的工单，不因为权限少就自动变成 PAM 对象。
 
-NIST SP 800-53 的 AC-6(5) 要求：“Restrict privileged accounts on the system to [personnel or roles].” 方括号里是组织要定义的人员或角色。AC-6(2) 要求持有特权账号或角色的人，在访问非安全功能时改用非特权账号或角色。AC-6(10) 要求阻止非特权用户执行特权功能。AC-6(9) 要求记录特权功能的执行。见 [NIST SP 800-53 Rev. 5](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)。本页引用的控制句取自 NIST 发布的 OSCAL 目录 SP 800-53 Rev. 5.2.0。
+NIST SP 800-53 的 AC-6(5) 要求：“Restrict privileged accounts on the system to [personnel or roles].” 方括号里是组织要定义的人员或角色。AC-6(2) 要求持有特权账号或角色的人，在访问非安全功能时改用非特权账号或角色。AC-6(10) 要求阻止非特权用户执行特权功能。AC-6(9) 要求记录特权功能的执行。见 [NIST SP 800-53 Rev. 5](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)。上面的控制句取自 NIST 发布的 OSCAL 目录 SP 800-53 Rev. 5.2.0。
 
 作为 IAM 能力，PAM 通常要能回答四件事：
 
@@ -51,20 +51,14 @@ PAM 可以给这套架构提供特权会话上的控制：提升要重新评估�
 4. 会话入口：从哪台跳板、哪个代理或哪个控制台进去
 5. 会话里的特权操作记录
 
-缺一项，事后就只能看到“管理员登录过”。审计页写日志字段和合规框架；本页只要求特权会话能对上人、时间和操作。密钥库可以保管特权凭证，但保管秘密不等于控制谁能开特权会话。密钥引擎的定位见 [OpenBao 管机器密钥，不是给人登录的身份提供方](/docs/implementation/openbao-deep-dive/)。
+缺一项，事后就只能看到“管理员登录过”。审计页写日志字段和合规框架；特权会话要能对上人、时间和操作。密钥库可以保管特权凭证，但保管秘密不等于控制谁能开特权会话。密钥引擎的定位见 [OpenBao 管机器密钥，不是给人登录的身份提供方](/docs/implementation/openbao-deep-dive/)。
 
 破窗账号是特例：正常审批路径不可用时，允许一条更短、更显眼的紧急路径。它仍要能对上人、限时，并在事后被审查。破窗不是“平时也用这个账号”的借口。
 
-## 何时不用 PAM 来解
+普通用户的角色太粗、默认允许、权限永不过期，见 [IAM 最小权限原则落地指南](/docs/solution-blogs/iam-least-privilege-guide/) 和 [IAM RBAC、ABAC、ReBAC 授权模型](/docs/advanced-topics/authorization-models/)。不要先把全员账号都收进特权会话。
 
-你要解决的是普通用户的角色太粗、默认允许、权限永不过期，去读 [IAM 最小权限原则落地指南](/docs/solution-blogs/iam-least-privilege-guide/) 和 [IAM RBAC、ABAC、ReBAC 授权模型](/docs/advanced-topics/authorization-models/)，不要先把全员账号都收进特权会话。
+审查可以判定某项特权应该收回，但真正关掉会话、收回提升，仍是特权路径的事。权限现在还该不该留，见 IGA。
 
-你要解决的是这些权限现在还该不该留、谁批准过，去读 IGA。审查可以判定某项特权应该收回，但真正关掉会话、收回提升，仍是特权路径的事。
+PAM 可以成为零信任里的一段特权会话控制，不能单独实现零信任。
 
-你要解决的是每一次访问是否仍值得信任，去读零信任页。PAM 可以成为那套架构里的一段特权会话控制，不能单独实现零信任。
-
-团队很小、特权账号很少时，可以用工单、限时和命令记录做同样的判断，不必先买专用 PAM 产品。能力还在：仍要能回答谁拿到了特权、用了多久、走了哪条路径、留下了什么记录。本页不介绍产品，也不写部署步骤。
-
-## 本页停在哪
-
-本页写 PAM 控制特权账号和特权会话，以及它和最小权限、零信任、IGA、审计的边界。下一页读 [机器身份证明非人客户端是谁，不是人的登录](/docs/core-capabilities/machine-identity/)。
+团队很小、特权账号很少时，可以用工单、限时和命令记录做同样的判断，不必先买专用 PAM 产品。仍要能回答谁拿到了特权、用了多久、走了哪条路径、留下了什么记录。

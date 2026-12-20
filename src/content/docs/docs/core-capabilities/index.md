@@ -11,8 +11,3 @@ sidebar:
 
 密码策略的能力边界见 [密码策略只约束口令，不替代 MFA 与 Passkey](/docs/core-capabilities/password-policy/)。Keycloak 内置策略何时生效见 [Keycloak 密码策略只在改密时生效](/docs/keycloak/security-features/password-policies/)。配置、校验和回滚见 [Keycloak 密码策略配置、校验与回滚](/docs/solution-blogs/iam-password-policy-guide/)。
 
-本页只列出已有入口，不展开供应流程或口令规则。
-
-## 本页停在哪
-
-本页只列出已有入口，不展开供应流程或口令规则。下一页读 [IAM 单点登录（SSO）](/docs/core-capabilities/sso-single-sign-on/)。

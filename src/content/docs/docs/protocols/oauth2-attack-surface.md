@@ -6,8 +6,7 @@ sidebar:
   order: 23
 ---
 
-
-本页只讲 OAuth 2.0 的攻击路径和防护。协议本身见 [OAuth 2.0](/docs/protocols/oauth2-deep-dive/)。
+OAuth 2.0 的攻击路径和防护。协议本身见 [OAuth 2.0](/docs/protocols/oauth2-deep-dive/)。
 
 ## 为什么需要这份攻击面分析
 
@@ -406,7 +405,7 @@ Redirect URI 校验不严格。很多实现用了「前缀匹配」或「子串�
 
 **Q: 如何验证我的 OAuth 实现是否安全？**
 
-用 BURP Suite 或 OWASP ZAP 的 OAuth 专项扫描插件，配合手动检查本页的安全清单逐项验证。重点测试：redirect_uri 绕过、state 缺失、PKCE 缺失、Token URL 传递、iss 缺失场景。
+用 BURP Suite 或 OWASP ZAP 的 OAuth 专项扫描插件，配合手动检查安全清单逐项验证。重点测试：redirect_uri 绕过、state 缺失、PKCE 缺失、Token URL 传递、iss 缺失场景。
 
 ---
 
@@ -425,7 +424,3 @@ Redirect URI 校验不严格。很多实现用了「前缀匹配」或「子串�
 - [DPoP (RFC 9449)](https://www.rfc-editor.org/rfc/rfc9449)：Token 持有证明机制
 - [OAuth 2.0 Mix-Up Mitigation (RFC 9207)](https://www.rfc-editor.org/rfc/rfc9207)：Mix-Up Attack 防护规范
 - [SAML 2.0 攻击面与安全防护](/docs/protocols/saml2-attack-surface/)：IAM 身份联邦的另一大支柱 SAML 的安全分析——XSW、断言重放、XXE 与元数据伪造
-
-## 本页停在哪
-
-本页只讲 OAuth 2.0 的攻击路径和防护。下一页读 [OAuth 2.1 相比 OAuth 2.0 的变化](/docs/protocols/oauth2.1-changes/)。

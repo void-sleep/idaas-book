@@ -1,13 +1,12 @@
 ---
 title: "IAM / IDaaS 安全最佳实践 — 密钥管理、令牌保护与攻击面防御"
-description: "本页讲 IAM 与 IDaaS 的密钥、令牌、会话和攻击面防护。按信号加验、零信任架构和入口网关分别在其他页，本页不重讲。"
+description: "IAM 与 IDaaS 的密钥管理、令牌保护、会话固定、重放和常见攻击面防护，以及上线前要核对的控制。"
 date: 2024-05-02T00:00:00+08:00
 sidebar:
   order: 52
 ---
 
-
-本页讲密钥、令牌、会话和攻击面。按当前信号决定放行、拦截或加验见[条件访问](/docs/advanced-topics/iam-conditional-access/)。零信任架构以及 PE、PA、PEP 的位置见[零信任](/docs/advanced-topics/zero-trust-identity/)。入口网关干什么、不干什么见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。
+密钥、令牌、会话和攻击面。按当前信号决定放行、拦截或加验见[条件访问](/docs/advanced-topics/iam-conditional-access/)。零信任架构以及 PE、PA、PEP 的位置见[零信任](/docs/advanced-topics/zero-trust-identity/)。入口网关干什么、不干什么见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。
 
 ## 安全总则
 
@@ -214,7 +213,7 @@ IAM 安全的核心矛盾在于：**身份系统是所有应用的入口，它�
 
 ### Q3：零信任架构下，IAM 的角色变了吗？
 
-防护清单没有换成另一套。密钥、令牌、会话和攻击面仍按本页处理。零信任把 IAM 从入口认证变成访问决策的输入，架构见[零信任](/docs/advanced-topics/zero-trust-identity/)。按信号加验见[条件访问](/docs/advanced-topics/iam-conditional-access/)。入口网关见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。
+防护清单没有换成另一套。零信任把 IAM 从入口认证变成访问决策的输入，架构见[零信任](/docs/advanced-topics/zero-trust-identity/)。按信号加验见[条件访问](/docs/advanced-topics/iam-conditional-access/)。入口网关见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。
 
 ### Q4：企业的 IAM 系统应该从哪些方面开始做安全加固？
 
@@ -257,7 +256,3 @@ Keycloak 中可以通过 Authentication Flows 按角色或组配置不同的认�
 ## 小结
 
 IDaaS 安全不是配置清单，而是一种思维方式。每个环节——密码存储、Token 管理、会话控制、传输加密、API 安全、部署安全——都需要被认真对待。最简单的安全原则：如果你不确定某个配置是否安全，就用最安全的选项，然后通过监控和审计验证它确实在工作。
-
-## 本页停在哪
-
-本页停在密钥、令牌、会话和攻击面。按信号加验见[条件访问](/docs/advanced-topics/iam-conditional-access/)，零信任架构见[零信任](/docs/advanced-topics/zero-trust-identity/)，入口网关见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。下一页读 [IAM 高可用与性能扩展](/docs/advanced-topics/performance-and-scaling/)。

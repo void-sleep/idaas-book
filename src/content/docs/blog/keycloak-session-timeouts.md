@@ -8,7 +8,6 @@ sidebar:
   order: 33
 ---
 
-
 ## 场景
 
 三个症状，配置界面里都能找到「看起来对」的字段，但改完没效果：
@@ -17,11 +16,11 @@ sidebar:
 2. 为了让移动端的 Refresh Token 活得更久，把某个客户端 Advanced 里的 **Client Session Max** 调到比 **SSO Session Max** 还大——不生效；升级到 26.5 之后保存直接报错。
 3. 客户端每次刷新都能拿到新的 `refresh_expires_in`，但某一次刷新突然返回 400 `invalid_token`，而用户在 IdP 的 SSO 会话其实还活着。
 
-本文只讲一件事：**这些超时字段之间谁覆盖谁、谁夹住谁，以及改动的生效时机**。参数语义以 Keycloak 26.7.x 官方 *Server Administration Guide* 的 Sessions / Tokens 说明为准，行为以源码与官方测试用例为证；三层会话（用户会话 / 客户端会话 / Token）的概念与吊销机制不在本文重复，见 [IAM 会话管理与 Token 生命周期](/docs/advanced-topics/iam-session-management/)。
+这些超时字段之间谁覆盖谁、谁夹住谁，以及改动的生效时机。参数语义以 Keycloak 26.7.x 官方 *Server Administration Guide* 的 Sessions / Tokens 说明为准，行为以源码与官方测试用例为证；三层会话（用户会话 / 客户端会话 / Token）的概念与吊销机制，见 [IAM 会话管理与 Token 生命周期](/docs/advanced-topics/iam-session-management/)。
 
-适用：Keycloak 26.x（本文基线 26.7.x），尤其是刚从 26.0 之前升上来、或准备升到 26.5+ 的部署。
+适用：Keycloak 26.x（核对版本 26.7.x），尤其是刚从 26.0 之前升上来、或准备升到 26.5+ 的部署。
 
-不适用：17.x 及更早版本（Admin Console 字段划分与本文不同，且没有持久化用户会话）；其他 IdP 的字段名完全不一样，但「外层会话夹住内层 Token」的约束思路是通用的。
+不适用：17.x 及更早版本（Admin Console 字段划分与 26.x 不同，且没有持久化用户会话）；其他 IdP 的字段名完全不一样，但「外层会话夹住内层 Token」的约束思路是通用的。
 
 ## 参数地图：哪个字段在哪个 Tab
 
@@ -157,7 +156,7 @@ kcadm.sh update clients/<client-uuid> -r corp \
   -s 'attributes."client.session.max.lifespan"=900'
 ```
 
-数值取舍不在这里给「标准答案」：SSO Session Max 是有上限的信任窗口，办公后台 8-12 小时、管理面 1-2 小时都是常见区间，前提是你按自己的合规要求和登出体验验证过，而不是抄一个数字。
+SSO Session Max 是有上限的信任窗口。办公后台 8-12 小时、管理面 1-2 小时都是常见区间，前提是按自己的合规要求和登出体验验证过，而不是抄一个数字。
 
 ## 验证
 
@@ -231,5 +230,3 @@ Access Token 是无状态 JWT，撤销不会立即生效，所以它应该短（
 - Realm 级校验源码：<https://github.com/keycloak/keycloak/blob/main/model/storage-private/src/main/java/org/keycloak/storage/datastore/DefaultExportImportManager.java>
 - 官方测试用例：<https://github.com/keycloak/keycloak/blob/main/tests/base/src/test/java/org/keycloak/tests/oauth/RefreshTokenTimeoutsTest.java>
 - Admin REST API（会话相关端点）：<https://www.keycloak.org/docs-api/latest/rest-api/index.html>
-
-这篇停在 SSO Session、Client Session 和 Refresh Token 的超时取值与验证。退出后另一个应用仍是登录状态，看 [IAM 单点登出排错](/blog/keycloak-single-logout/)。

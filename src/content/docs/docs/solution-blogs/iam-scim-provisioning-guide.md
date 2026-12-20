@@ -1,18 +1,18 @@
 ---
 title: "SCIM 实战写供应配置与失败路径"
-description: "本页写 SCIM 从 HR 到应用的配置、验证、排错与回滚。协议见 SCIM；阶段见身份生命周期。Keycloak 是否提供 SCIM 端点取决于扩展或网关。"
+description: "SCIM 从 HR 到应用的配置、验证、排错与回滚。协议见 SCIM；阶段见身份生命周期。Keycloak 是否提供 SCIM 端点取决于扩展或网关。"
 date: 2026-07-12T00:00:00+08:00
 sidebar:
   order: 56
 ---
 
-本页写 SCIM 从 HR 到 IdP、再到应用的配置、验证、排错和回滚。协议字段和 PATCH 语义见 [SCIM 2.0 是跨域身份同步标准](/docs/protocols/scim-protocol/)。创建到注销的阶段见 [身份生命周期从创建管到注销](/docs/fundamentals/identity-lifecycle/)。本页不重复协议设计。
+SCIM 从 HR 到 IdP、再到应用的配置、验证、排错和回滚。协议字段和 PATCH 语义见 [SCIM 2.0 是跨域身份同步标准](/docs/protocols/scim-protocol/)。创建到注销的阶段见 [身份生命周期从创建管到注销](/docs/fundamentals/identity-lifecycle/)。协议设计见 SCIM 页。
 
 ## 场景描述
 
 一个新员工入职，HR 在人事系统里录入了他的信息。第二天 IT 手动在 AD、Keycloak、GitLab、Slack、Jira 里各创建一个账号，配好权限——前提是 IT 没忘记。一周后员工调岗，IT 再手动改一遍权限。三个月后员工离职，IT 批量关账号，漏了一个 Confluence 账号，安全审计时被发现。
 
-这就是没有 **IAM 自动化身份供应（IAM Automated Identity Provisioning）** 的日常。SCIM（System for Cross-domain Identity Management）正是解决这个问题的标准协议。本文聚焦 IAM 场景下的 SCIM 落地实践：怎么让身份信息从 HR 系统自动流向 IdP、从 IdP 自动流向每个目标应用，不用人工介入。
+这就是没有 **IAM 自动化身份供应（IAM Automated Identity Provisioning）** 的日常。SCIM（System for Cross-domain Identity Management）正是解决这个问题的标准协议。SCIM 落地要让身份信息从 HR 系统自动流向 IdP、从 IdP 自动流向每个目标应用，不用人工介入。
 
 **适用场景：**
 - 企业已有人事系统（HRIS），希望自动化员工入职/调岗/离职的身份流转
@@ -76,7 +76,7 @@ SCIM 不是 Keycloak 的通用内置用户供应接口。Keycloak 的官方文�
 - **Keycloak → SaaS 应用**：先确认谁负责 SCIM Client、重试、幂等和审计。Keycloak 的登录联邦能力不能自动等价为下游用户供应能力。
 - **只需要 Keycloak 管理用户**：使用官方支持的管理接口和用户存储方案，并把它们与 SCIM Server 的兼容性单独验收。
 
-选择扩展时至少锁定三项：扩展支持的 Keycloak 版本、发布物的校验来源，以及它对 `ServiceProviderConfig`、`Users`、`Groups`、PATCH 和 Bearer Token 认证的实际测试结果。本文不固定某个社区插件版本，避免把未经持续验证的插件当成 Keycloak 官方能力。
+选择扩展时至少锁定三项：扩展支持的 Keycloak 版本、发布物的校验来源，以及它对 `ServiceProviderConfig`、`Users`、`Groups`、PATCH 和 Bearer Token 认证的实际测试结果。社区插件版本不固定，避免把未经持续验证的插件当成 Keycloak 官方能力。
 
 ### 验证 SCIM 端点
 
@@ -273,7 +273,3 @@ Azure AD（Entra ID）的 SCIM Provisioning 功能可作为 SCIM Client 向支�
 - Keycloak Server Administration Guide — https://www.keycloak.org/docs/latest/server_admin/
 - Azure AD SCIM Provisioning 文档 — https://learn.microsoft.com/en-us/entra/identity/app-provisioning/use-scim-to-provision-users-and-groups
 - Keycloak Production Configuration — https://www.keycloak.org/server/configuration-production
-
-## 本页停在哪
-
-本页停在 SCIM 从 HR 到应用的供应、排错和回滚。下一页读 [身份生命周期从创建管到注销](/docs/fundamentals/identity-lifecycle/)。

@@ -8,18 +8,17 @@ sidebar:
   order: 31
 ---
 
-
 ## 场景
 
 你按照文档配好了 oauth2-proxy + Keycloak，部署到 Kubernetes，打开浏览器——白屏、401、无限跳转、或者 "csrf cookie not found"。这些错误 oauth2-proxy 的日志里写得很直白，但**为什么发生、怎么修**才是真正的卡点。
 
-这篇文章把 oauth2-proxy 的公开 Issue 与可复现的配置逻辑整理成速查表：每条有诊断命令、根因分析和修复步骤。Issue 只能说明问题曾被报告，不能替代当前版本的验证。需要先判断 oauth2-proxy 干什么、不干什么，可先看 [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/)。auth-url、Header 复制和后端信任边界的可复现配置见 [IAM 网关：Keycloak + oauth2-proxy 集成指南](/docs/solution-blogs/keycloak-oauth2-proxy/)。
+下面按 oauth2-proxy 的公开 Issue 和可复现配置整理：每条有诊断命令、根因分析和修复步骤。Issue 只能说明问题曾被报告，不能替代当前版本的验证。需要先判断 oauth2-proxy 干什么、不干什么，可先看 [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/)。auth-url、Header 复制和后端信任边界的可复现配置见 [IAM 网关：Keycloak + oauth2-proxy 集成指南](/docs/solution-blogs/keycloak-oauth2-proxy/)。
 
-适用：oauth2-proxy 7.15.x 文档所述配置 + Keycloak，auth-url 或 ForwardAuth 模式。参数行为仍以实际部署版本为准；不要把本文的版本范围当成兼容性承诺。
+适用：oauth2-proxy 7.15.x 文档所述配置 + Keycloak，auth-url 或 ForwardAuth 模式。参数行为仍以实际部署版本为准；不要把这里的版本范围当成兼容性承诺。
 
 不适用：oauth2-proxy 旧版（v6 及以下，部分参数名不同）、非 Keycloak Provider（GitHub/Google 等 Provider 有各自特有的错误）。Keycloak 使用旧版 `/auth/realms/` 上下文路径时，应以该实例 Discovery 返回的 `issuer` 为准；新部署常见的公开路径是 `/realms/`，不能只凭产品版本猜 URL。
 
-> **参数边界**：反向代理场景应同时设置 `--reverse-proxy=true` 和受控的 `--trusted-proxy-ip`。不要把“信任转发头”理解成“信任所有客户端发送的转发头”。oauth2-proxy 官方配置说明指出，未设置 `--trusted-proxy-ip` 时会为兼容旧行为而信任所有来源；能直连 oauth2-proxy 的客户端因此可能伪造 `X-Forwarded-*`。本文参数以[官方配置文档](https://oauth2-proxy.github.io/oauth2-proxy/configuration/overview/)为准。
+> **参数边界**：反向代理场景应同时设置 `--reverse-proxy=true` 和受控的 `--trusted-proxy-ip`。不要把“信任转发头”理解成“信任所有客户端发送的转发头”。oauth2-proxy 官方配置说明指出，未设置 `--trusted-proxy-ip` 时会为兼容旧行为而信任所有来源；能直连 oauth2-proxy 的客户端因此可能伪造 `X-Forwarded-*`。参数以[官方配置文档](https://oauth2-proxy.github.io/oauth2-proxy/configuration/overview/)为准。
 
 先验证网络边界，再看 Cookie 或 `redirect_uri`：oauth2-proxy Service 应使用 ClusterIP，网络策略只允许入口代理访问；不要把“能从 Pod 内 curl 通”误当成“公网路径和转发头可信”。如果入口代理的地址来自节点、云负载均衡或多个网段，应以实际连接来源和部署文档为准逐项收敛，不能直接填整个 VPC。
 
@@ -121,11 +120,11 @@ args:
 - --trusted-proxy-ip=10.42.0.0/16
 ```
 
-`--reverse-proxy=true` 只表示按反向代理场景处理请求；它不应被当成“任意客户端都可以提交可信转发头”。oauth2-proxy 当前配置文档说明，未设置 `--trusted-proxy-ip` 时出于兼容性会信任所有来源，这允许能够直连 oauth2-proxy 的客户端伪造 `X-Forwarded-*`。这不只是 redirect_uri 显示错误：公开 issue [#3506](https://github.com/oauth2-proxy/oauth2-proxy/issues/3506) 描述了在 v7.15.3 及更早版本中，伪造 `X-Forwarded-Uri` 可能影响 `skip_auth_routes` 的匹配；相关修复 PR [#3509](https://github.com/oauth2-proxy/oauth2-proxy/pull/3509) 截至本页更新仍未合入。因此，升级版本不能替代收紧信任边界。
+`--reverse-proxy=true` 只表示按反向代理场景处理请求；它不应被当成“任意客户端都可以提交可信转发头”。oauth2-proxy 当前配置文档说明，未设置 `--trusted-proxy-ip` 时出于兼容性会信任所有来源，这允许能够直连 oauth2-proxy 的客户端伪造 `X-Forwarded-*`。这不只是 redirect_uri 显示错误：公开 issue [#3506](https://github.com/oauth2-proxy/oauth2-proxy/issues/3506) 描述了在 v7.15.3 及更早版本中，伪造 `X-Forwarded-Uri` 可能影响 `skip_auth_routes` 的匹配；相关修复 PR [#3509](https://github.com/oauth2-proxy/oauth2-proxy/pull/3509) 截至这次核对仍未合入。因此，升级版本不能替代收紧信任边界。
 
 生产环境应限制 NetworkPolicy/Service 暴露面，并配置实际代理的 IP/CIDR；如果代理地址是动态变化的，优先固定出口或用网络层阻断直连，而不是放大信任范围。升级或修改信任配置后，必须用“直连 oauth2-proxy + 伪造 `X-Forwarded-Uri`”的请求验证未认证请求仍返回 401；不要只验证正常入口能登录。
 
-如果同时启用 `--trusted-ip` 作为认证绕过白名单，必须单独审查 `--real-client-ip-header` 的来源链：客户端可直接到达 oauth2-proxy 时，不应信任它提交的 `X-Forwarded-For`。oauth2-proxy 当前仍有关于沿代理链解析该 Header 的安全改进 PR（[#3478](https://github.com/oauth2-proxy/oauth2-proxy/pull/3478)，截至本页更新尚未合入）；在确认所用版本已包含修复前，优先不要用基于转发头的 `--trusted-ip` 绕过认证，或在网络层保证只有受控代理能访问该服务。
+如果同时启用 `--trusted-ip` 作为认证绕过白名单，必须单独审查 `--real-client-ip-header` 的来源链：客户端可直接到达 oauth2-proxy 时，不应信任它提交的 `X-Forwarded-For`。oauth2-proxy 当前仍有关于沿代理链解析该 Header 的安全改进 PR（[#3478](https://github.com/oauth2-proxy/oauth2-proxy/pull/3478)，截至这次核对尚未合入）；在确认所用版本已包含修复前，优先不要用基于转发头的 `--trusted-ip` 绕过认证，或在网络层保证只有受控代理能访问该服务。
 
 如果确实在没有 HTTPS 的本地开发环境运行，才临时使用 `--cookie-secure=false`；不要把这个开关作为生产环境 TLS 终结后的修复。
 
@@ -282,7 +281,7 @@ oauth2-proxy --config=/etc/oauth2-proxy/oauth2-proxy.cfg --config-test
 
 **现象**：输入用户名密码 → Keycloak 返回 302 → 浏览器短暂闪一下应用页面 → 又被 302 到 Keycloak 登录页 → 周而复始，最终 `ERR_TOO_MANY_REDIRECTS`。
 
-这是最复杂的错误类别，根因在四个层面之一。详细排查路线图见 **[Keycloak 重定向循环与 401 排错指南](/blog/keycloak-redirect-loop-troubleshooting/)**，这里只给快速对照：
+这是最复杂的错误类别，根因在四个层面之一。详细排查路线图见 **[Keycloak 重定向循环与 401 排错指南](/blog/keycloak-redirect-loop-troubleshooting/)**，快速对照：
 
 | 层面 | 快速检查 | 高频原因 |
 |------|---------|---------|
@@ -789,5 +788,3 @@ Keycloak 是 IAM 的身份提供方（IdP）：管理用户、组、角色、密
 ### 多副本 oauth2-proxy 一定要 Redis 吗？
 
 不一定。默认 Cookie store 是无状态的，多副本共享同一个 `--cookie-secret` 即可读取会话；Redis 主要用于减小 Cookie、集中撤销会话或把状态放到服务端。启用 Redis 后，Redis 也成为 IAM 网关的运行依赖，需要配置认证、TLS、监控和备份。
-
-这篇停在 oauth2-proxy 接 Keycloak 的高频报错和修法。入口配置本身，看 [IAM 网关：Keycloak + oauth2-proxy 集成指南](/docs/solution-blogs/keycloak-oauth2-proxy/)。

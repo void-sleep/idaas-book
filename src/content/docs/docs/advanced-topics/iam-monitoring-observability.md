@@ -18,7 +18,7 @@ IAM 可观测性要回答的核心问题不是"CPU 满没满"，而是：
 - **哪些 Client 在频繁请求？** 可能是业务扩容的正常行为，也可能是一个忘记加缓存的微服务正在 DoS 你的 Token Endpoint
 - **审计日志里有没有异常模式？** 凌晨 3 点突然冒出一堆 admin 角色的 Token 签发——要不就是运维在加班，要不就是凭证泄露
 
-关于 IAM 整体架构设计（包括高可用和性能扩展）请参阅 [IAM 架构设计指南](/docs/advanced-topics/iam-architecture-design/)和 [IAM 高可用与性能扩展](/docs/advanced-topics/performance-and-scaling/)。本章专注于"怎么看到问题正在发生"。
+关于 IAM 整体架构设计（包括高可用和性能扩展）请参阅 [IAM 架构设计指南](/docs/advanced-topics/iam-architecture-design/)和 [IAM 高可用与性能扩展](/docs/advanced-topics/performance-and-scaling/)。监控要回答的是问题正在发生时怎么看见。
 
 ## IAM 可观测性三层模型
 
@@ -225,7 +225,3 @@ quarkus.log.category."org.keycloak.events".level=DEBUG
 2. **认证可用性告警必须有**——哪怕只配一条"5 分钟内没有成功登录事件 → 告警"的反向指标（heartbeat check），也比零监控强。
 
 其余 Metrics/Traces/Dashboard 可以逐步加，但上面两条必须第一天就有。
-
-## 本页停在哪
-
-本页停在指标、审计日志、追踪和告警。下一页读 [IAM 安全合规与等保 2.0](/docs/advanced-topics/iam-compliance-dengbao/)。

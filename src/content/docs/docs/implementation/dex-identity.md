@@ -1,6 +1,6 @@
 ---
 title: "Dex 把上游身份转成 OIDC，不接管用户库"
-description: "Dex 是开源 OIDC 身份代理：把 LDAP、SAML 或其他上游身份转成下游可用的令牌。本页只写它干什么、不干什么，以及和 Keycloak、oauth2-proxy 的边界。"
+description: "Dex 是开源 OIDC 身份代理：把 LDAP、SAML 或其他上游身份转成下游可用的令牌。它干什么、不干什么，以及和 Keycloak、oauth2-proxy 的边界。"
 date: 2024-04-03T00:00:00+08:00
 lastmod: 2026-12-19T00:00:00+08:00
 sidebar:
@@ -46,7 +46,3 @@ Dex 不提供用户生命周期管理，也没有 Keycloak 那种管理控制台
 目录或现有 IdP 已经在管账号，下游只会讲 OIDC，尤其是 Kubernetes API Server 或同类控制面时，再评估 Dex。需要自建用户、管理界面、MFA 策略或 SAML 下游时，看 Keycloak。需要保护没有内置登录的 HTTP 应用时，看网关，不要把 Dex 当成反向代理。
 
 SAML 上游先核对官方对 connector 的维护状态，不要默认走这条路。
-
-## 本页停在哪
-
-本页只回答 Dex 干什么、不干什么，以及和相邻软件的边界。把 OpenLDAP 接到 Dex、核对 ID Token 里的 `email` 和 `groups`，见 [用 Dex 把 OpenLDAP 接到 Kubernetes OIDC](/docs/solution-blogs/dex-identity-federation/)。上游已经是 Keycloak 时，见 [Dex + Keycloak 联合身份](/docs/solution-blogs/dex-keycloak-federation/)。

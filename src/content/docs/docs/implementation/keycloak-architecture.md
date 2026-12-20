@@ -1,6 +1,6 @@
 ---
 title: "Keycloak 的身份配置按 Realm 隔离，扩展走 SPI"
-description: "Keycloak 把身份配置放进相互隔离的 Realm，请求经认证流、SPI 和 Infinispan 缓存落到数据库。集群靠共享库和分布式会话协作。本页只讲这些运行时结构，不写产品定位和安装步骤。"
+description: "Keycloak 把身份配置放进相互隔离的 Realm，请求经认证流、SPI 和 Infinispan 缓存落到数据库。集群靠共享库和分布式会话协作。运行时结构包括请求路径、Realm、认证流、SPI 和缓存。"
 date: 2024-04-01T00:00:00+08:00
 lastmod: 2026-12-19T00:00:00+08:00
 sidebar:
@@ -24,7 +24,7 @@ sidebar:
                     → 数据库
 ```
 
-管理控制台能做的事，Admin REST API 也能做。调用方式见 [Keycloak Admin REST API](/docs/keycloak/admin-api/)。本页不写接口清单。
+管理控制台能做的事，Admin REST API 也能做。调用方式见 [Keycloak Admin REST API](/docs/keycloak/admin-api/)。接口清单见 Admin REST API 页。
 
 ## Realm 是隔离单位
 
@@ -70,7 +70,3 @@ Realm、用户、授权配置这类持久数据以数据库为准。每个节点
 ```
 
 Kubernetes 上的 Operator / Helm、反向代理和探针见 [Kubernetes 生产部署](/docs/implementation/kubernetes-production/)。缓存失效和跨站点问题见 [Keycloak 集群缓存调优](/docs/solution-blogs/keycloak-cluster-cache-tuning/)。容量不能按用户数套一张通用配置表；要在目标版本和目标拓扑上测认证峰值、延迟和故障切换。
-
-## 本页停在哪
-
-本页只写运行时结构：请求路径、Realm 隔离、认证流、SPI、缓存和集群共享的状态。本地启动和第一个 Realm，见 [Keycloak 入门先跑通 start-dev 和管理控制台](/docs/keycloak/getting-started/)。生产部署从 [Keycloak 生产环境部署路线图](/docs/solution-blogs/keycloak-production-roadmap/) 往下走。

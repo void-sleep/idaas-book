@@ -16,7 +16,7 @@ sidebar:
 - 改了 Realm 配置，另一个节点几分钟后才生效
 - 内存占用持续增长，JVM GC 频繁，怀疑缓存没设上限
 
-这些问题根因都在 **Infinispan 分布式缓存层**。本文不重复集群部署步骤，只聚焦缓存层的配置、调优和排错。
+这些问题根因都在 **Infinispan 分布式缓存层**。缓存层的配置、调优和排错。集群部署见 Kubernetes 生产部署页。
 
 ## 适用与不适用
 
@@ -370,7 +370,3 @@ bin/kc.sh start --cache=ispn --cache-stack=jdbc-ping
 - [Infinispan Configuration Guide](https://infinispan.org/docs/stable/titles/configuring/configuring.html)
 - [Keycloak HA & DR Guide](/docs/solution-blogs/keycloak-ha-dr/)
 - [Keycloak Redis 外部会话缓存](/docs/solution-blogs/keycloak-redis-session-cache/) — Infinispan 的替代方案，适合 Kubernetes 动态环境
-
-## 本页停在哪
-
-本页停在 Infinispan 缓存、JGroups 和会话亲和性。下一页读 [Keycloak Redis 会话缓存](/docs/solution-blogs/keycloak-redis-session-cache/)。

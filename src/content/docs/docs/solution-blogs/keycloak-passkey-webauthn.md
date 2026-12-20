@@ -1,19 +1,19 @@
 ---
 title: "Keycloak 用 Passkey 做无密码登录与回滚"
-description: "本页写 Keycloak 上 Passkey 的认证流、注册、恢复和回滚。协议边界见 MFA 页；口令规则见密码策略页，不在本页展开。"
+description: "Keycloak 上 Passkey 的认证流、注册、恢复和回滚。协议边界见 MFA 页；口令规则见密码策略页。"
 date: 2026-07-12T00:00:00+08:00
 sidebar:
   order: 60
 ---
 
 
-本页是 Keycloak 上的 Passkey 落地。MFA 方法对比见 [多因素认证要求至少两类不同因素](/docs/core-capabilities/multi-factor-authentication/)。口令还能不能设、备用口令受什么约束，见 [密码策略只约束口令，不替代 MFA 与 Passkey](/docs/core-capabilities/password-policy/)。本页不写口令规则。
+Keycloak 上的 Passkey 落地。MFA 方法对比见 [多因素认证要求至少两类不同因素](/docs/core-capabilities/multi-factor-authentication/)。口令还能不能设、备用口令受什么约束，见 [密码策略只约束口令，不替代 MFA 与 Passkey](/docs/core-capabilities/password-policy/)。口令规则见密码策略页。
 
 ## 场景描述
 
 你的企业正在推动「去密码化」，或者等保 2.0 要求关键系统启用双因素认证。你评估了一圈方案——短信验证码有 SIM swap 风险，TOTP 用户嫌扫码麻烦，App Push 需要额外安装——最后发现 Passkey（WebAuthn/FIDO2）是安全性和用户体验的平衡点。
 
-问题是：FIDO2 协议涉及浏览器、认证器、依赖方（RP）、Attestation、CTAP 等概念，Keycloak 的 Passkey 配置文档分散在多个版本说明中。你需要一份从协议原理到生产落地的完整指南——这正是本文要解决的。
+问题是：FIDO2 协议涉及浏览器、认证器、依赖方（RP）、Attestation、CTAP 等概念，Keycloak 的 Passkey 配置文档分散在多个版本说明中。Keycloak 上要把协议约束落到认证流、注册、恢复和回滚。
 
 ## 适用场景
 
@@ -286,7 +286,7 @@ Passkey 是基于 WebAuthn/FIDO2 的**产品化品牌名称**（由 Apple/Google
 
 ### 2. 企业 IAM 部署 Passkey 会不会有用户锁定的风险？
 
-风险可控，但必须建立恢复机制：要求用户注册 2+ 认证器（如手机 + YubiKey），启用 Recovery Codes，管理员有权限在审核后删除凭据让用户重新注册。参考本文「多设备与恢复策略」小节的四层保障。
+风险可控，但必须建立恢复机制：要求用户注册 2+ 认证器（如手机 + YubiKey），启用 Recovery Codes，管理员有权限在审核后删除凭据让用户重新注册。恢复机制见「多设备与恢复策略」。
 
 ### 3. Passkey 能在内网/离线环境中使用吗？
 
@@ -309,7 +309,3 @@ Passkey 是基于 WebAuthn/FIDO2 的**产品化品牌名称**（由 Apple/Google
 - [IAM 安全最佳实践](/docs/advanced-topics/security-best-practices/)：包括 Token 安全、会话安全、审计日志等
 - [W3C WebAuthn Level 3](https://www.w3.org/TR/webauthn-3/)：WebAuthn 规范最新版
 - [FIDO Alliance Passkey 白皮书](https://fidoalliance.org/white-paper-multiple-authenticators-for-reducing-account-recovery-needs-for-fido-enabled-consumer-accounts/)：多认证器降低账户恢复需求
-
-## 本页停在哪
-
-本页停在 Keycloak 上的 Passkey 配置、恢复和回滚。下一页读 [多因素认证要求至少两类不同因素](/docs/core-capabilities/multi-factor-authentication/)。

@@ -1,6 +1,6 @@
 ---
 title: "RFC 9470 用认证不足挑战要求更强或更新的认证"
-description: "资源服务器发现认证强度或新鲜度不够时，按 RFC 9470 用 Bearer 挑战返回 insufficient_user_authentication。acr_values 要认证上下文，max_age 要认证新鲜度。本页不写策略或网关。"
+description: "资源服务器发现认证强度或新鲜度不够时，按 RFC 9470 返回 insufficient_user_authentication。acr_values 要认证上下文，max_age 要认证新鲜度。"
 date: 2026-12-20T00:00:00+08:00
 sidebar:
   order: 65
@@ -10,7 +10,7 @@ sidebar:
 
 RFC 9470 标题是 *OAuth 2.0 Step Up Authentication Challenge Protocol*，2023 年 9 月发布，Standards Track。摘要写明：资源服务器可以告诉客户端，当前请求所带访问令牌对应的认证事件不满足它的认证要求，并进一步说明怎样才算满足。同一份文本也把客户端向授权服务器要求特定认证强度或新鲜度的做法写成规范。
 
-按当前信号决定放行、拦截或加验，见 [IAM 条件访问与自适应认证策略设计 — 从策略模型到落地实践](/docs/advanced-topics/iam-conditional-access/)。零信任架构以及 PE、PA、PEP 各停在哪，见 [零信任 IAM 架构 — 身份驱动的持续安全验证体系](/docs/advanced-topics/zero-trust-identity/)。`acr` 作为 OIDC Claim 怎么出现，见 [OpenID Connect — ID Token、UserInfo 端点与认证流程](/docs/protocols/openid-connect/)。本页只讲这条挑战边界。
+按当前信号决定放行、拦截或加验，见 [IAM 条件访问与自适应认证策略设计 — 从策略模型到落地实践](/docs/advanced-topics/iam-conditional-access/)。零信任架构以及 PE、PA、PEP 的分工，见 [零信任 IAM 架构 — 身份驱动的持续安全验证体系](/docs/advanced-topics/zero-trust-identity/)。`acr` 作为 OIDC Claim 怎么出现，见 [OpenID Connect — ID Token、UserInfo 端点与认证流程](/docs/protocols/openid-connect/)。挑战边界在这里。
 
 ## 挑战说的是认证事件不够
 
@@ -113,7 +113,7 @@ JWT 访问令牌用 `acr` 和 `auth_time` 传达这次用户认证的上下文�
 
 它也不是零信任架构。零信任要身份、设备信号、PE / PA / PEP 和持续评估，见零信任页。
 
-Keycloak 上按角色、IP 和场景做条件 OTP 与 Step-Up，见 [Keycloak 条件认证与 Step-Up 实战 — 按角色/IP/场景分级认证](/docs/solution-blogs/keycloak-conditional-step-up-auth/)。那篇是可复现配置，不替代本页的挑战边界。
+Keycloak 上按角色、IP 和场景做条件 OTP 与 Step-Up，见 [Keycloak 条件认证与 Step-Up 实战 — 按角色/IP/场景分级认证](/docs/solution-blogs/keycloak-conditional-step-up-auth/)。那篇是可复现配置。
 
 ## 参考规范
 
@@ -123,7 +123,3 @@ Keycloak 上按角色、IP 和场景做条件 OTP 与 Step-Up，见 [Keycloak �
 - [RFC 9068 JSON Web Token (JWT) Profile for OAuth 2.0 Access Tokens](https://www.rfc-editor.org/rfc/rfc9068)
 - [RFC 7662 OAuth 2.0 Token Introspection](https://www.rfc-editor.org/rfc/rfc7662)
 - [OpenID Connect Core Error Code unmet_authentication_requirements](https://openid.net/specs/openid-connect-unmet-authentication-requirements-1_0.html)
-
-## 本页停在哪
-
-本页停在 RFC 9470 的认证不足挑战，以及 `acr_values`、`max_age` 各自表达什么。按信号决定要不要加验，见条件访问页。零信任架构见零信任页。下一页读 [零信任 IAM 架构 — 身份驱动的持续安全验证体系](/docs/advanced-topics/zero-trust-identity/)。

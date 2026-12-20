@@ -7,16 +7,15 @@ sidebar:
   order: 81
 ---
 
-
 ## 场景
 
 - 安全评审要求：`redirect_uri`、`scope`、`kc_idp_hint`、`resource` 这些参数不许出现在浏览器地址栏，也不许出现在前置 Nginx / 网关的 access log 里。
 - 你在 Keycloak 客户端 Advanced settings 里打开了 **Pushed Authorization Request Required**，然后 oauth2-proxy、Dex 上游、kube-apiserver 的 OIDC 认证接连失败，用户被弹回应用并带上 `error=invalid_request&error_description=Pushed Authorization Request is only allowed.`
 - 另一个方向的误判：以为「客户端用了 PAR」就等于「参数不会被篡改」，但客户端仍然把 `state`、`kc_idp_hint` 拼在授权 URL 上发出去——参数一旦走到前置通道，谁改的都不好查。
 
-本文只回答 PAR 落地时的四个具体问题：在 Keycloak 上怎么开、开完哪些集成方会断、报错怎么区分是谁拦的、怎么退回去。PAR、JAR、JARM 各自改哪一段消息，见 [PAR 改授权请求投递，JAR 签请求，JARM 封装响应](/docs/protocols/par-jar-jarm/)。OAuth 2.0 授权码流程与 PKCE 的基础机制不在这里重复，见文末相关章节。
+PAR 落地时的四个具体问题：在 Keycloak 上怎么开、开完哪些集成方会断、报错怎么区分是谁拦的、怎么退回去。PAR、JAR、JARM 各自改哪一段消息，见 [PAR 改授权请求投递，JAR 签请求，JARM 封装响应](/docs/protocols/par-jar-jarm/)。OAuth 2.0 授权码流程与 PKCE 的基础机制，见文末相关章节。
 
-适用：Keycloak 26.x（本文基线 26.7.x，源码结论取自 `keycloak/keycloak` `main` 分支，核查日期 2026-09-13）；FAPI 2.0、金融、政企等保这类要求授权请求完整性保护的项目。
+适用：Keycloak 26.x（核对版本 26.7.x，源码结论取自 `keycloak/keycloak` `main` 分支，核查日期 2026-09-13）；FAPI 2.0、金融、政企等保这类要求授权请求完整性保护的项目。
 
 不适用：无法改造的第三方 SaaS 回调（绝大多数不支持 PAR，见下文「谁还不支持 PAR」）；纯 client credentials / service account 场景——没有前端授权请求，PAR 不参与；以及只想「让 URL 短一点」的诉求，那属于工程洁癖，不值得为它牺牲集成兼容性。
 
@@ -226,7 +225,3 @@ PAR、JAR、JARM 和 PKCE 各自改哪一段，见 [PAR / JAR / JARM 协议页](
 - [keycloak#44002 — PAR 下 `kc_idp_hint` / `acr_values` 的行为](https://github.com/keycloak/keycloak/issues/44002)：`kc_idp_hint` 支持于 26.6.0（PR #47244），`acr_values` 仍未透传
 - [keycloak#11569 — PAR 与 JAR 的同时启用](https://github.com/keycloak/keycloak/issues/11569) / [keycloak discussion #45593 — PAR 端点与 Request Object Required](https://github.com/keycloak/keycloak/discussions/45593)：`Request Object Required` 被套用到 PAR 端点的实际表现
 - 客户端支持现状核查：oauth2-proxy v7.15.4、[dex#4755](https://github.com/dexidp/dex/issues/4755)、[golang/oauth2#653](https://github.com/golang/oauth2/issues/653)、[spring-security#11301](https://github.com/spring-security/spring-security/issues/11301)、`kubernetes/kubernetes` 代码检索
-
-## 本页停在哪
-
-本页停在 Keycloak 上 PAR 的强制方式、request_uri 消费时机和回滚。协议设计见 [PAR / JAR / JARM](/docs/protocols/par-jar-jarm/)。下一页读 [Keycloak Token Exchange 实战](/docs/solution-blogs/keycloak-token-exchange/)。

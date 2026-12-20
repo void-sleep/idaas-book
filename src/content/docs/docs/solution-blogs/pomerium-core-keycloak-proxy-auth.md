@@ -12,7 +12,7 @@ sidebar:
 
 你有一组**完全没有认证能力**的内部服务（Grafana、自研管理后台、内部 API、Kibana 之类），想用一个代理把登录和访问控制都做掉：Keycloak 负责「你是谁」，Pomerium Core（开源版）负责「你能不能进、进哪个上游」，并且**上游应用能拿到可信的身份**去写审计日志、做数据行级过滤。
 
-本文用**开源版**给出可直接跑起来的最小配置。目标不是「能登录」，而是链路上每一环都可验证：
+下面是**开源版**可直接跑起来的最小配置。目标不是「能登录」，而是链路上每一环都可验证：
 
 1. 未登录访问被拦到 Keycloak；
 2. 登录成功后回到原 URL，上游拿到 `X-Pomerium-Jwt-Assertion`；
@@ -225,7 +225,3 @@ kubectl -n pomerium rollout restart deploy/pomerium   # 或 systemctl restart po
 - [Traefik ForwardAuth + Keycloak + oauth2-proxy](/docs/solution-blogs/traefik-forwardauth-keycloak/)
 - [零信任 IAM：JWT 与 Introspection 的边界](/docs/advanced-topics/zero-trust-identity/)
 - [Keycloak + oauth2-proxy 集成指南](/docs/solution-blogs/keycloak-oauth2-proxy/)
-
-## 本页停在哪
-
-本页停在 Pomerium Core 对接 Keycloak 的配置、上游验签和回滚。下一页读 [IAM BFF 模式与 SPA Token 安全](/docs/solution-blogs/iam-bff-spa-token-architecture/)。

@@ -7,7 +7,7 @@ sidebar:
 ---
 
 
-Keycloak 的界面层由 **Themes（主题）** 驱动，基于 FreeMarker（FTL）模板渲染。通过自定义主题，可以让登录页、账户中心、管理控制台和邮件通知贴合企业品牌，并修正官方中文翻译不符合国人习惯的问题。本节先讲传统的 FTL 主题结构、定制流程与生产部署实践，再介绍现代替代方案 [Keycloakify](https://github.com/keycloakify/keycloakify)——用 React 编写主题，并给出两者选型对比。
+Keycloak 的界面层由 **Themes（主题）** 驱动，基于 FreeMarker（FTL）模板渲染。通过自定义主题，可以让登录页、账户中心、管理控制台和邮件通知贴合企业品牌，并修正官方中文翻译不符合国人习惯的问题。传统做法是 FTL 主题结构、定制流程与生产部署。现代替代方案是 [Keycloakify](https://github.com/keycloakify/keycloakify)——用 React 编写主题，并给出两者选型对比。
 
 ## 主题类型
 
@@ -360,7 +360,3 @@ kc.sh start-dev --theme-cache-themes=false --theme-cache-templates=false
 ## 小结
 
 主题定制是 Keycloak 最直观的能力出口。传统路径掌握「继承 + 覆盖」模式、message bundle 国际化、JAR 打包部署三件套即可交付品牌化与中文化的登录体验；若登录 UI 复杂或需复用 React 设计系统，[Keycloakify](https://github.com/keycloakify/keycloakify) 是更现代、类型安全的选择，两条路产物同为 Keycloak 原生主题 JAR，可按主题类型混用。下一节我们转向另一条自动化路径——Admin REST API。
-
-## 本页停在哪
-
-本页停在登录、账户、管理和邮件主题的定制与部署。下一页读 [Keycloak Admin REST API 调用](/docs/keycloak/admin-api/)。

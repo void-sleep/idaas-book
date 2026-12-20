@@ -275,7 +275,7 @@ oauth2-proxy \
 
 `auth-url` 模式最容易出现的安全误配，是把 oauth2-proxy 的认证响应头和业务请求头当成同一层：
 
-| 参数/头 | 实际含义 | 本指南的处理 |
+| 参数/头 | 实际含义 | 处理 |
 |---|---|---|
 | `--pass-access-token` → `X-Auth-Request-Access-Token` | 配合 `--set-xauthrequest` 时，把 OAuth Access Token 放进认证响应，供 Ingress 选择性转发；代理模式还会向上游提供 `X-Forwarded-Access-Token` | 默认示例不启用；只有后端确实需要 Access Token 时才转发 |
 | `--set-authorization-header` → `Authorization` | 在认证响应中设置 Bearer 头，供支持 auth-request 响应头复制的代理使用 | 不在最小示例启用，避免和后端原有 `Authorization` 语义冲突 |
@@ -573,7 +573,7 @@ Mapper 只影响后续签发的 Token；浏览器现有的加密 Cookie 不会�
 
 ### 为什么不能把 `__Host-` Cookie 前缀直接套到共享子域名方案？
 
-`__Host-` 前缀要求 Cookie 使用 `Secure`、`Path=/`，并且**不能设置 `Domain`**；因此它只适合单一 host 的会话。本文的多应用共享方案需要 `--cookie-domain=.example.com`，这两项约束互相冲突，不能同时使用。若要采用 `__Host-`，应取消跨子域共享、改用 host-only Cookie，并为每个应用设计独立的登录入口和会话；不要只改 Cookie 名称而保留 `Domain`，浏览器会拒绝不符合前缀约束的 Cookie。
+`__Host-` 前缀要求 Cookie 使用 `Secure`、`Path=/`，并且**不能设置 `Domain`**；因此它只适合单一 host 的会话。多应用共享需要 `--cookie-domain=.example.com`，这两项约束互相冲突，不能同时使用。若要采用 `__Host-`，应取消跨子域共享、改用 host-only Cookie，并为每个应用设计独立的登录入口和会话；不要只改 Cookie 名称而保留 `Domain`，浏览器会拒绝不符合前缀约束的 Cookie。
 
 ## 回滚方式
 
@@ -612,7 +612,3 @@ kcadm.sh get clients/<client-id> -r <realm> > client-backup.json
 - [oauth2-proxy Integration：Nginx auth_request 与 Set-Cookie 分片转发](https://oauth2-proxy.github.io/oauth2-proxy/configuration/integrations/nginx)
 - [oauth2-proxy Issue #2808：audience 缺失时的错误处理](https://github.com/oauth2-proxy/oauth2-proxy/issues/2808)
 - [Keycloak 反向代理配置](https://www.keycloak.org/server/reverseproxy)
-
-## 本页停在哪
-
-本页停在 Keycloak + oauth2-proxy 的最小配置、验证和回滚。下一页读 [IAM 入口认证：Traefik ForwardAuth + Keycloak + oauth2-proxy](/docs/solution-blogs/traefik-forwardauth-keycloak/)。

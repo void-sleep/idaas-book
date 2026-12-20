@@ -453,7 +453,3 @@ SAML 2.0 虽然承载着 XML 的"沉重遗产"，但在企业级 IAM 身份联�
 - [SAML 2.0 Bindings](https://docs.oasis-open.org/security/saml/v2.0/saml-bindings-2.0-os.pdf)
 - [SAML 2.0 Metadata](https://docs.oasis-open.org/security/saml/v2.0/saml-metadata-2.0-os.pdf)
 - [SAML 2.0 Security and Privacy Considerations](https://docs.oasis-open.org/security/saml/v2.0/saml-sec-consider-2.0-os.pdf)
-
-## 本页停在哪
-
-本页停在 SAML 2.0 的断言、绑定、元数据和 SSO 流程。下一页读 [SAML 2.0 攻击面与安全防护](/docs/protocols/saml2-attack-surface/)。

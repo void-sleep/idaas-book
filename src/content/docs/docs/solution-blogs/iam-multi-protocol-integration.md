@@ -18,7 +18,7 @@ sidebar:
 
 你不可能为每种协议部署一套独立的 IdP——运维成本会爆炸。你需要一个**统一的身份平台**：用户在一处管理，协议在背后自动适配。
 
-本文不重复每种协议的细节（那些在[协议与标准](/docs/protocols/)部分已有完整阐述），而是聚焦于**把这些协议放在一起时，架构怎么设计、会话怎么统一、坑在哪里**。
+多种协议放在一起时，架构怎么设计、会话怎么统一、坑在哪里。各协议细节见[协议与标准](/docs/protocols/)。
 
 ## 适用与不适用
 
@@ -358,7 +358,3 @@ Keycloak 的 SAML 签名证书在 Realm Settings > Keys > SAML 2.0 Identity Prov
 - [SAML 2.0 协议详解](/docs/protocols/saml2/) — SAML 协议细节
 - [身份联邦与中介](/docs/core-capabilities/identity-federation-brokering/) — 跨域身份联合
 - [Keycloak 架构深度解析](/docs/implementation/keycloak-architecture/) — Keycloak 内部架构
-
-## 本页停在哪
-
-本页停在 OIDC、SAML 与 OAuth 的身份键、会话和属性映射。下一页读 [Keycloak 社交登录配置](/docs/solution-blogs/keycloak-social-identity-providers/)。

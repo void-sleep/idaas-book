@@ -1,6 +1,6 @@
 ---
 title: "Hanko 把 Passkey 登录做进应用，不是完整 IdP"
-description: "Hanko 是开源认证与用户管理系统，把 Passkey 登录和用户管理做进应用。SAML 企业登录里它当服务提供方，不当身份提供方。本页只写它干什么、不干什么，以及和 SuperTokens、Keycloak 的边界。"
+description: "Hanko 是开源认证与用户管理系统，把 Passkey 登录和用户管理做进应用。SAML 企业登录里它当服务提供方，不当身份提供方。它干什么、不干什么，以及和 SuperTokens、Keycloak 的边界。"
 date: 2026-07-10T00:00:00+08:00
 lastmod: 2026-12-19T00:00:00+08:00
 sidebar:
@@ -17,7 +17,7 @@ Hanko 是一套开源认证与用户管理系统。官方文档把它写成：�
 
 官方把 Passkey 放在防钓鱼认证方式里。README 写的隐私原则是数据最小化和防钓鱼。文档入口也写：Hanko 走隐私优先，关注数据最小化和 Passkey 这类防钓鱼认证。见 Welcome 和 README。Passkey 按 WebAuthn 做。后端 README 把核心 API 写成 Passkey（WebAuthn）、密码、验证码，以及 JWT 管理。见 [Hanko backend](https://github.com/teamhanko/hanko/blob/main/backend/README.md)。
 
-接入面分三块。backend 是认证 API。Hanko Elements 是 Web Components，用来加注册、登录和资料设置。见 [Hanko Elements guide](https://docs.hanko.io/guides/hanko-elements/introduction)。Frontend SDK 给自己写登录页的人用。见 README。本页不写嵌入步骤。
+接入面分三块。backend 是认证 API。Hanko Elements 是 Web Components，用来加注册、登录和资料设置。见 [Hanko Elements guide](https://docs.hanko.io/guides/hanko-elements/introduction)。Frontend SDK 给自己写登录页的人用。见 README。嵌入步骤见官方文档。
 
 登录成功后，Hanko 建会话。会话用 JWT 表示，令牌里带 `session_id`；服务端按这个标识查库，因此可以远程吊销。受保护请求把会话令牌放在 Cookie 或 `Authorization: Bearer` 里。应用后端用 JWKS 核对 Hanko 签发的 JWT。见 [Sessions and tokens in Hanko](https://docs.hanko.io/guides/session-management) 和 [Get JSON Web Key Set](https://docs.hanko.io/api-reference/public/well-known/get-json-web-key-set)。这是它作为应用会话层的边界，不是功能清单。
 
@@ -25,9 +25,9 @@ Hanko 是一套开源认证与用户管理系统。官方文档把它写成：�
 
 SAML 企业登录是另一条路。官方写明：Hanko 支持兼容 SAML 2.0 的 IdP；接入时，Hanko 项目是服务提供方（SP），外部系统是 IdP。见 [Using SAML SSO with Hanko](https://docs.hanko.io/guides/enterprise-sso/introduction)。公开接口里的 SAML metadata 也写成下载 SAML service provider metadata。见 [Get SAML Metadata](https://docs.hanko.io/api-reference/public/saml/get-saml-metadata)。README 写了 SAML SSO，指的是这条企业登录，不是把 Hanko 写成对外的 SAML IdP。
 
-交付分两条：自建，或者 Hanko Cloud。自建时后端要接数据库；官方 backend README 目前写支持 PostgreSQL 和 MySQL。见 Hanko backend。本页不写安装步骤。
+交付分两条：自建，或者 Hanko Cloud。自建时后端要接数据库；官方 backend README 目前写支持 PostgreSQL 和 MySQL。见 Hanko backend。安装步骤见官方文档。
 
-只想给已有用户加 Passkey、不换整套认证时，官方另有 Passkey API。文档写明：Passkey API 不是完整认证方案，要和另一套认证系统一起用。见 [Introduction to Passkey API](https://docs.hanko.io/passkey-api/introduction)。那是另一件产品，不是本页的 Hanko 认证系统。
+只想给已有用户加 Passkey、不换整套认证时，官方另有 Passkey API。文档写明：Passkey API 不是完整认证方案，要和另一套认证系统一起用。见 [Introduction to Passkey API](https://docs.hanko.io/passkey-api/introduction)。那是另一件产品，不是 Hanko 认证系统。
 
 ## 它不干什么
 
@@ -55,7 +55,7 @@ Hanko 不是完整 IAM。官方把它写成认证与用户管理，不是给许�
 
 和 [oauth2-proxy](/docs/implementation/oauth2-proxy-deep-dive/)、[Pomerium](/docs/implementation/pomerium-deep-dive/) 比，后两者站在应用前面做入口认证，自己不是 IdP。Hanko 不替代这道门。已经有 IdP、只想给没有登录页的 HTTP 应用加一道门时，先看网关。
 
-开源身份软件怎么按职责选，看[开源身份软件按职责选型，不按功能多少排名](/docs/advanced-topics/opensource-iam-comparison/)。本页不排名。完全闭源的商业产品本书不展开介绍。
+开源身份软件怎么按职责选，看[开源身份软件按职责选型，不按功能多少排名](/docs/advanced-topics/opensource-iam-comparison/)。
 
 ## 何时用
 
@@ -64,7 +64,3 @@ Hanko 不是完整 IAM。官方把它写成认证与用户管理，不是给许�
 需要一台带用户库、管理面和多协议下游的完整 IdP 时，先看 Keycloak。你在写一个应用、只需要注册登录和会话、前端只跟自己的后端说话时，先看 SuperTokens。产品是多租户 SaaS、应用把登录委托出去时，先看 Logto。只需要把上游身份转成 OIDC 时，先看 Dex。已经有 IdP、只缺入口登录门时，看 oauth2-proxy 或 Pomerium。只想给已有账号加 Passkey、不换整套认证时，看官方 Passkey API，不要把 Hanko 整套认证系统当成那一件事。团队不接受自建值班、也不走 Hanko Cloud 时，自建不是默认答案。
 
 自建前先核对许可证：backend 是 AGPL-3.0，Elements 和 Frontend SDK 是 MIT。网络服务上的修改版，AGPL-3.0 对源码提供有额外要求，以 LICENSE 为准。SAML 企业登录按 SP 来接，不要按 IdP 来接。
-
-## 本页停在哪
-
-本页只回答 Hanko 干什么、不干什么，以及和 SuperTokens、Keycloak、Logto、oauth2-proxy、Pomerium 的边界。安装、接应用和会话配置以官方文档为准，见 [Welcome to the Hanko documentation](https://docs.hanko.io/) 和 [Hanko backend](https://github.com/teamhanko/hanko/blob/main/backend/README.md)。本书还没有 Hanko 的可复现方案页。Keycloak 的产品定位见 [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)。SuperTokens 的定位见 [SuperTokens 把登录和会话做进应用，不是完整 IdP](/docs/implementation/supertokens-deep-dive/)。Logto 的定位见 [Logto 面向 SaaS 客户身份，不是企业目录 IAM](/docs/implementation/logto-deep-dive/)。入口网关见 [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/) 和 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。下一页读 [OpenBao 管机器密钥，不是给人登录的身份提供方](/docs/implementation/openbao-deep-dive/)。

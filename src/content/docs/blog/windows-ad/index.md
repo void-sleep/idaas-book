@@ -1,6 +1,6 @@
 ---
 title: "测试 Windows AD 装完要核对 LDAP 与 LDAPS"
-description: "在实验用 Windows Server 上安装 AD DS 并提升为新林域控后，用 389 和 636 端口确认 LDAP 与 LDAPS 真的在听。本页只服务测试环境，不写生产林设计。"
+description: "在实验用 Windows Server 上安装 AD DS 并提升为新林域控后，用 389 和 636 端口确认 LDAP 与 LDAPS 真的在听。只覆盖测试环境，不写生产林设计。"
 date: 2020-12-14T23:54:37+08:00
 lastmod: 2026-12-19T00:00:00+08:00
 tags: ["active-directory", "auth"]
@@ -8,7 +8,7 @@ tags: ["active-directory", "auth"]
 
 角色装上不等于目录已经能给 Keycloak 用。提升完成并重启之后，先确认 389 能搜到测试用户，再确认 636 上有证书。636 连不上时，不要把 Keycloak 的 Connection URL 改成 `ldaps://` 碰运气。
 
-本页只搭测试林。截图来自 Windows Server 2012 R2，域名是 `iam.local`。更新的 Server Manager 菜单文字会不一样，要做的仍是：加角色、提升为新林、重启、建用户、核对 LDAP / LDAPS。下面的 PowerShell 和端口检查没有在本机跑过，因为当前环境没有 Windows Server。
+实验环境是测试林。截图来自 Windows Server 2012 R2，域名是 `iam.local`。更新的 Server Manager 菜单文字会不一样，要做的仍是：加角色、提升为新林、重启、建用户、核对 LDAP / LDAPS。下面的 PowerShell 和端口检查没有在本机跑过，因为当前环境没有 Windows Server。
 
 协议本身见 [LDAP 与目录服务 — IAM 身份源集成、Active Directory 对接与目录同步](/docs/protocols/ldap-directory-services/)。Keycloak 怎么接这个目录，见 [Keycloak LDAP / Active Directory 用户联邦 — 配置、同步与排错](/docs/solution-blogs/keycloak-ldap-ad-federation/)。
 
@@ -36,7 +36,7 @@ tags: ["active-directory", "auth"]
 
 安装结束会要求重启。没提示也手动重启。重启后用域账号登录，例如 `IAM\Administrator`。
 
-也可以用 PowerShell。下面命令未在本页环境执行：
+也可以用 PowerShell。下面命令未在这次环境执行：
 
 ```powershell
 Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools
@@ -106,7 +106,7 @@ openssl s_client -connect dc.iam.local:636 -verify_hostname dc.iam.local </dev/n
 
 636 不通时，先看域控有没有合格证书，不要先改 Keycloak。证书主机名和你连接用的名字不一致，后面会出现 `SSLHandshakeException`。排错步骤见 [Troubleshoot LDAP over SSL](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/ldap-over-ssl-connection-issues)。
 
-测试环境可以暂时用 `ldap://` 验证用户搜得到，但 Keycloak 联邦页写明生产要用 `ldaps://`。本页停在测试林能被 389 / 636 核对，不写生产证书链。
+测试环境可以暂时用 `ldap://` 验证用户搜得到，但 Keycloak 联邦页写明生产要用 `ldaps://`。
 
 ## 失败时怎么判断
 
@@ -115,7 +115,3 @@ openssl s_client -connect dc.iam.local:636 -verify_hostname dc.iam.local </dev/n
 - 389 通、用户搜不到：用户不在 `CN=Users,DC=iam,DC=local`，或 `sAMAccountName` 不是你搜的那个。
 - 389 通、636 不通：还没有合格的 LDAPS 证书。
 - 截图里的域名是 `iam.local`。你如果改成别的域名，后面所有 DN 都要跟着改，不要混用两套名字。
-
-## 本页停在哪
-
-本页停在测试用 Windows AD 的安装、一个测试用户，以及 LDAP 389 / LDAPS 636 的核对。不写生产林、站点复制和组策略。下一页读 [Keycloak LDAP / Active Directory 用户联邦 — 配置、同步与排错](/docs/solution-blogs/keycloak-ldap-ad-federation/)。

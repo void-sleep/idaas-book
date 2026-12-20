@@ -18,7 +18,7 @@ sidebar:
 
 这三种症状的根因是同一个：**Keycloak 26 的 hostname v2 把 URL 生成权从「请求头」收回到「显式配置」**。hostname v1 在 Keycloak 25 弃用，**26.0.0 已彻底移除**（`hostname-url`、`hostname-path`、`hostname-port`、`hostname-strict-backchannel`、`hostname-strict-https`，以及 `proxy` 一起被删）。旧文档和旧博客里的参数照抄过来，在 26 上不是「不生效」，而是启动校验直接拒绝。
 
-本文只解决一个具体问题：**在 26.x 上把 hostname 配对，并在配错时知道是哪一条校验挂了**。
+在 26.x 上把 hostname 配对，并在配错时知道是哪一条校验挂了。
 
 ## 适用 / 不适用
 
@@ -248,9 +248,5 @@ kubectl -n keycloak rollout status statefulset/keycloak   # 确认回滚后 Pod 
 - [Keycloak 官方文档 — Configuring the hostname (v2)](https://www.keycloak.org/server/hostname)：选项语义、校验规则、`hostname-debug`
 - [Keycloak Upgrading Guide — Hostname v1 feature removed](https://www.keycloak.org/docs/latest/upgrading/)：26.0.0 移除清单与迁移要求
 - [Red Hat build of Keycloak — Migration changes](https://docs.redhat.com/en/documentation/red_hat_build_of_keycloak/26.0/html/upgrading_guide/migration-changes)：v1 → v2 选项对照表、backchannel 行为变化
-- `HostnameV2ProviderFactory` 与 `HostnameV2PropertyMappers`（Keycloak `26.7.3` tag）：本文的启动错误文本与 misconfiguration 警告取自上游源码校验逻辑
+- `HostnameV2ProviderFactory` 与 `HostnameV2PropertyMappers`（Keycloak `26.7.3` tag）：启动错误文本与 misconfiguration 警告取自上游源码校验逻辑
 - [Keycloak Operator — Advanced configuration](https://www.keycloak.org/operator/advanced-configuration)：CR `spec.hostname` 字段
-
-## 本页停在哪
-
-本页停在 hostname v2 的选项映射、拓扑配置和回滚。下一页读 [Keycloak 高可用集群部署与灾难恢复](/docs/solution-blogs/keycloak-ha-dr/)。

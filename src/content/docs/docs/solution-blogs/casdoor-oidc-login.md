@@ -9,9 +9,9 @@ sidebar:
 
 Casdoor 是身份提供方（Identity Provider，IdP）。应用把浏览器送到它的 OpenID Connect（OIDC）授权端点，用户在对应组织里登录后，应用用授权码换令牌，再读 userinfo。未登录请求会停在 Casdoor 的登录页；登录成功后，组织、回调和声明对得上，应用才能认这个人。它默认不拦应用前的 HTTP。
 
-本页在写作环境里跑过一次最小路径：Docker 24.0.6。官方快速体验镜像是 `casbin/casdoor-all-in-one`，见 [Run Casdoor with Docker](https://casdoor.ai/docs/basic/try-with-docker)。本次拉到的 `latest` digest 是 `sha256:de268dd84370fcd0886b2afb17c4135b04dbfe0f27f08deef49a9741c16b1c85`。`GET /api/get-version-info` 返回 `version` 为 `v4.38.0`，`commitId` 为 `78b83703df8867333232d071d330b4dd7ce4e1b4`。官方 Docker 文档写的是 `casbin/casdoor-all-in-one`，没有钉版本 tag。本次实际跑的是 `latest`。OIDC 端点见 [OAuth 2.0](https://casdoor.ai/docs/how-to-connect/oauth)，发现文档见 [Connect a standard OIDC client](https://casdoor.ai/docs/how-to-connect/oidc-client)。定位和边界见 [Casdoor 自己存用户并签发令牌，不是认证代理](/docs/implementation/casdoor-deep-dive/)。
+写作环境里跑过一次最小路径：Docker 24.0.6。官方快速体验镜像是 `casbin/casdoor-all-in-one`，见 [Run Casdoor with Docker](https://casdoor.ai/docs/basic/try-with-docker)。本次拉到的 `latest` digest 是 `sha256:de268dd84370fcd0886b2afb17c4135b04dbfe0f27f08deef49a9741c16b1c85`。`GET /api/get-version-info` 返回 `version` 为 `v4.38.0`，`commitId` 为 `78b83703df8867333232d071d330b4dd7ce4e1b4`。官方 Docker 文档写的是 `casbin/casdoor-all-in-one`，没有钉版本 tag。本次实际跑的是 `latest`。OIDC 端点见 [OAuth 2.0](https://casdoor.ai/docs/how-to-connect/oauth)，发现文档见 [Connect a standard OIDC client](https://casdoor.ai/docs/how-to-connect/oidc-client)。定位和边界见 [Casdoor 自己存用户并签发令牌，不是认证代理](/docs/implementation/casdoor-deep-dive/)。
 
-开源部分是 [Apache License 2.0](https://github.com/casdoor/casdoor/blob/master/LICENSE)。`ee/` 和 `web/src/ee/` 另有 [Casdoor Enterprise License](https://github.com/casdoor/casdoor/blob/master/ee/LICENSE)。本次 `GET /api/get-license` 的 `edition` 是 `Community`。本页只用开源核心能跑通的能力。
+开源部分是 [Apache License 2.0](https://github.com/casdoor/casdoor/blob/master/LICENSE)。`ee/` 和 `web/src/ee/` 另有 [Casdoor Enterprise License](https://github.com/casdoor/casdoor/blob/master/ee/LICENSE)。本次 `GET /api/get-license` 的 `edition` 是 `Community`。只用开源核心能跑通的能力。
 
 ## 场景
 
@@ -37,7 +37,7 @@ Casdoor 是身份提供方（Identity Provider，IdP）。应用把浏览器送�
 
 ## 最小配置
 
-官方把 all-in-one 镜像写成评估用：容器里带 SQLite 和示例数据，容器删掉数据也没了，不用于生产。生产用标准镜像 `casbin/casdoor` 加自己的数据库。仓库里的 `docker-compose.yml` 会从源码构建，并带上 `mysql:8.0`；本页没有走那条路。密码在运行时生成，不要写进笔记或镜像。
+官方把 all-in-one 镜像写成评估用：容器里带 SQLite 和示例数据，容器删掉数据也没了，不用于生产。生产用标准镜像 `casbin/casdoor` 加自己的数据库。仓库里的 `docker-compose.yml` 会从源码构建，并带上 `mysql:8.0`；这次没有走那条路。密码在运行时生成，不要写进笔记或镜像。
 
 ```bash
 mkdir casdoor-oidc-demo && cd casdoor-oidc-demo
@@ -232,7 +232,7 @@ userinfo 里的 `name` 是显示名 `Demo User`，`preferred_username` 是 `demo
 | token 端点返回 `invalid_client`，`client_secret is invalid for application: [admin/demo-app]` | 机密客户端的 Client Secret 写错，或者根本没交。本次两种情况都是 HTTP 401 | 在 token 请求里带上正确的 secret |
 | 登录返回 `user-not-found`，`The user: built-in/demo-user doesn't exist` | 登录表里的组织和用户所属组织不一致。本次 `demo-user` 属于 `demo-org`，却用 `built-in` 去登 | 组织、用户、应用要对上。用户只属于一个组织 |
 | 登录返回 `The user: demo-org/demo-user is not allowed to sign in to the application: app-built-in by the permissions of the organization: built-in` | 用另一个组织的应用去登录。本次 `demo-user` 打的是 `app-built-in` | 应用的 Organization 要和用户组织一致，或者把应用设成共享应用 |
-| 访问 `/api/forward-auth` 得到 `403`，正文 `Casdoor forward auth error: no site with a Casdoor application is found for host: 127.0.0.1:8000` | 把 Casdoor 当成应用前的反代。本次没有配好可用的 Site；应用端口 8080 在 RP 启动前也没有人在听 | 会讲 OIDC 的应用走 `/login/oauth/authorize`。入口登录门看 oauth2-proxy。Sites 是另一条入口，不是本页这条 OIDC 路径 |
+| 访问 `/api/forward-auth` 得到 `403`，正文 `Casdoor forward auth error: no site with a Casdoor application is found for host: 127.0.0.1:8000` | 把 Casdoor 当成应用前的反代。本次没有配好可用的 Site；应用端口 8080 在 RP 启动前也没有人在听 | 会讲 OIDC 的应用走 `/login/oauth/authorize`。入口登录门看 oauth2-proxy。Sites 是另一条入口，不是这条 OIDC 路径 |
 | `GET /api/get-security-overview` 返回 `edition-required`，`Security dashboard and reports needs an enterprise edition license` | 把企业功能当成开源核心能力。本次 `edition` 是 `Community`。`GET /api/get-access-reviews` 同样返回 `edition-required` | 先对 `ee/LICENSE`。没有许可证密钥时，不要按企业文档开功能 |
 | 把证书 `keyStorage` 改成 `HSM` 返回 `Hardware security module needs an enterprise edition license` | HSM 在企业许可里 | 开源核心用普通证书签 JWT |
 | 把组织 `securityPolicy.adaptiveRisk` 设成 `true` 返回 `Security policy needs a commercial or enterprise edition license` | 安全策略不在 Community 版里 | 不要把企业安全策略写进开源部署清单 |
@@ -268,7 +268,3 @@ rm -rf runtime.env demo_rp.py
 ```
 
 回到上一套登录：把应用的 issuer、client id、client secret、redirect URI 改回原来的 IdP；如果之前是本地账号，恢复那套配置并重启应用。确认应用不再请求 `http://127.0.0.1:8000/login/oauth/authorize`。演示用的 `localhost`、`demo-user` 和运行时生成的密码不要带进生产。
-
-## 本页停在哪
-
-本页停在 Casdoor v4.38.0 的最小 OIDC 登录、验证、失败路径和回滚。它干什么、不干什么，见 [Casdoor 自己存用户并签发令牌，不是认证代理](/docs/implementation/casdoor-deep-dive/)。Keycloak 的定位见 [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)。Authentik 的定位见 [Authentik 用 Flow 编排认证，本身不是反代网关](/docs/implementation/authentik-deep-dive/)。入口网关见 [oauth2-proxy 在应用前拦登录，本身不是 IdP](/docs/implementation/oauth2-proxy-deep-dive/)。下一页读 [解决方案](/docs/solution-blogs/)。

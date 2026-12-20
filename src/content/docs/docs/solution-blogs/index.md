@@ -68,7 +68,3 @@ sidebar:
 | [SPIRE 签发 SVID 后，mTLS 仍要核对 SPIFFE ID](/docs/solution-blogs/spire-mtls-svid/) | SPIRE 1.16.1、X.509-SVID、SPIFFE ID、服务间 mTLS、未证明工作负载、信任域不一致、SVID 过期、回滚 |
 | [Authentik 签发 OIDC 身份后，应用仍要核对回调与声明](/docs/solution-blogs/authentik-oidc-login/) | Authentik 2026.11.1、OIDC、redirect URI、confidential / public client、Flow / Policy 拒绝、Proxy Outpost、Enterprise 许可、回滚 |
 | [Casdoor 签发 OIDC 身份后，应用仍要核对组织与回调](/docs/solution-blogs/casdoor-oidc-login/) | Casdoor v4.38.0、OIDC、redirect URI、组织与应用、client secret、forward-auth、edition-required、回滚 |
-
-## 本页停在哪
-
-本页只列解决方案笔记的入口，不展开各篇配置。下一页读 [IAM 网关：Keycloak + oauth2-proxy 集成指南](/docs/solution-blogs/keycloak-oauth2-proxy/)。

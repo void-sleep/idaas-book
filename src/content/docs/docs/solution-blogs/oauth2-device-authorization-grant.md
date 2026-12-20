@@ -369,7 +369,3 @@ Refresh Token 是长期凭证，需要安全存储。对于 CLI 工具，推荐�
 - [Keycloak Device Authorization Endpoint 源码](https://github.com/keycloak/keycloak/blob/main/services/src/main/java/org/keycloak/protocol/oidc/endpoints/DeviceAuthorizationEndpoint.java)
 - [AWS CLI SSO 实现（基于 Device Authorization Grant）](https://docs.aws.amazon.com/cli/latest/userguide/sso-configure-token.html)
 - [GitHub CLI OAuth Device Flow 实现](https://docs.github.com/en/developers/apps/building-oauth-apps/authorizing-oauth-apps#device-flow)
-
-## 本页停在哪
-
-本页停在 Device Code 流程、Keycloak 配置和 CLI 接入。下一页读 [Keycloak PAR 实战](/docs/solution-blogs/keycloak-par-pushed-authorization-requests/)。

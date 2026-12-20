@@ -12,7 +12,7 @@ sidebar:
 
 ## 场景
 
-网关或 BFF 拿到用户 access token 后要调用下游服务，但 token 的 `aud` 只包含网关自己，下游按 audience 校验直接拒绝；或者下游只需要读权限，而手上的 token 权限过大。重新走一次授权码流程不合理——用户已经登录了。Token Exchange 用已有令牌换新令牌，协议设计见 [Token Exchange 用已有令牌换受众与 scope](/docs/protocols/oauth2-token-exchange/)。本页只写 Keycloak 上怎么开、怎么验、失败时看到什么。
+网关或 BFF 拿到用户 access token 后要调用下游服务，但 token 的 `aud` 只包含网关自己，下游按 audience 校验直接拒绝；或者下游只需要读权限，而手上的 token 权限过大。重新走一次授权码流程不合理——用户已经登录了。Token Exchange 用已有令牌换新令牌，协议设计见 [Token Exchange 用已有令牌换受众与 scope](/docs/protocols/oauth2-token-exchange/)。Keycloak 上怎么开、怎么验、失败时看到什么。
 
 Keycloak 的 token endpoint 同时实现两套机制，请求都是同一个端点：
 
@@ -259,7 +259,3 @@ access token 不会（没有撤销链），refresh token 会（撤销会连带�
 - Keycloak Server Administration Guide：Downscoping 与 Client Policies（`downscope-assertion-grant-enforcer`）
 - keycloak/keycloak discussion #40870（`Requested audience not available` 的实际成因与 client scope 修法）、issues #35902 / #25788 / #16965（V1 impersonation 权限文档与实际行为不一致）
 - RFC 8693 OAuth 2.0 Token Exchange；RFC 7800 Proof-of-Possession Key Semantics
-
-## 本页停在哪
-
-本页停在 Standard V2 的配置、audience 收窄、失败路径和 V1 迁移。协议设计见 [Token Exchange 用已有令牌换受众与 scope](/docs/protocols/oauth2-token-exchange/)。下一页读 [IAM：Keycloak Adapter 弃用迁移指南](/docs/solution-blogs/keycloak-adapter-migration/)。

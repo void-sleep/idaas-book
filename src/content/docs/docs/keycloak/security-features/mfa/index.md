@@ -9,7 +9,7 @@ sidebar:
 
 默认浏览器流里看得到 OTP，不等于每个用户登录都要输动态口令。用户还没有 OTP 凭证时，条件子流不执行，密码正确就会回到应用。要强制某个用户先注册，给他加 Required Action `Configure OTP`，然后用一次登录确认停在配置页。
 
-下面的浏览器流和跳转来自 Keycloak 26.8.3 本地 Realm，2026-12-19 跑过。OTP 策略路径以官方 [One Time Password (OTP) policies](https://www.keycloak.org/docs/latest/server_admin/#one-time-password-otp-policies) 为准。本页不展开 Passkey 落地，那是 [Keycloak 用 Passkey 做无密码登录与回滚](/docs/solution-blogs/keycloak-passkey-webauthn/) 的事。MFA 能力边界见 [多因素认证要求至少两类不同因素](/docs/core-capabilities/multi-factor-authentication/)。
+下面的浏览器流和跳转来自 Keycloak 26.8.3 本地 Realm，2026-12-19 跑过。OTP 策略路径以官方 [One Time Password (OTP) policies](https://www.keycloak.org/docs/latest/server_admin/#one-time-password-otp-policies) 为准。Passkey 落地见 [Keycloak 用 Passkey 做无密码登录与回滚](/docs/solution-blogs/keycloak-passkey-webauthn/)。MFA 能力边界见 [多因素认证要求至少两类不同因素](/docs/core-capabilities/multi-factor-authentication/)。
 
 OTP 是 One-Time Password。TOTP 按时间窗口计算，见 [RFC 6238](https://www.rfc-editor.org/rfc/rfc6238)。26.8.3 新 Realm 默认 `otpPolicyType` 是 `totp`，6 位，周期 30 秒。
 
@@ -48,8 +48,4 @@ OTP 是 One-Time Password。TOTP 按时间窗口计算，见 [RFC 6238](https://
 - 用户已经有 OTP，登录却不问动态口令：检查绑定的是不是还是默认 **browser** 流，以及 **Browser - Conditional 2FA** 是否被改成 `DISABLED`。
 - 令牌接口用密码换令牌：走的是 Direct Grant，不是浏览器流。不要用它判断浏览器登录有没有问 OTP。
 
-默认流里 WebAuthn 是关的。要把安全密钥或平台认证器当第二因素，或者做 Passkey 无密码登录，先复制浏览器流再改，不要直接改内置流。本页不写这些步骤。
-
-## 本页停在哪
-
-本页停在默认条件 OTP、用 **Configure OTP** 强制注册，以及用登录跳转核对。下一页读 [Keycloak 高级特性 — 自定义 SPI、事件监听与扩展开发](/docs/keycloak/advanced-features/)。
+默认流里 WebAuthn 是关的。要把安全密钥或平台认证器当第二因素，或者做 Passkey 无密码登录，先复制浏览器流再改，不要直接改内置流。这些步骤见 Passkey 落地页。

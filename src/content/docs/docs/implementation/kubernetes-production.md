@@ -6,7 +6,6 @@ sidebar:
   order: 46
 ---
 
-
 ## 部署方式选择
 
 在 Kubernetes 上部署 IDaaS（以 Keycloak 为例），有三种主流方式：
@@ -99,7 +98,7 @@ spec:
     - name: metrics-enabled
       value: "true"
     - name: health-enabled
-      value: "true"   # 启用 /health/* 端点（见本页「健康检查」）
+      value: "true"   # 启用 /health/* 端点（见「健康检查」）
 ```
 
 > 拓扑说明：上面采用「Ingress/LB 终结 TLS → 明文转发到 Keycloak」的常见部署，故 `httpEnabled: true` + `proxy.headers: xforwarded`；若改为「Keycloak 自身终结 TLS」，则 `httpEnabled: false` + `http.tlsSecret` 指定证书，通常不再需要 `proxy.headers`（除非前面还有一层 LB 转发头）。两种拓扑二选一，不要混用。Keycloak 官方反向代理文档还强调：只代理 8443（或启用 HTTP 后的 8080）业务端口，不要把 9000 management 端口暴露给外部调用者，健康检查和 metrics 应在集群内采集。
@@ -261,7 +260,7 @@ curl -X POST "https://auth.example.com/admin/realms/myrealm/partial-export" \
 
 ## 监控与可观测性
 
-> 本章节提供生产监控的快速配置和告警。更详细的指标解读、ServiceMonitor 配置、Grafana Dashboard 导入和常见排错方法，见 [Keycloak 用 Prometheus 指标做启用、采集与告警](/docs/solution-blogs/keycloak-prometheus-metrics/)。
+> 生产监控先配采集和告警。指标解读、ServiceMonitor、Grafana Dashboard 和排错，见 [Keycloak 用 Prometheus 指标做启用、采集与告警](/docs/solution-blogs/keycloak-prometheus-metrics/)。
 
 ### Prometheus Metrics
 
@@ -419,7 +418,3 @@ spec:
 - [Keycloak 高可用集群部署与灾难恢复实战](/docs/solution-blogs/keycloak-ha-dr/) — 多节点集群、JGroups 发现机制、InfiniSpan 缓存一致性、备份恢复演练流程
 - [Keycloak 用 Prometheus 指标做启用、采集与告警](/docs/solution-blogs/keycloak-prometheus-metrics/) — 监控指标采集和告警规则
 - [IDaaS 性能与扩展性](/docs/advanced-topics/performance-and-scaling/) — 缓存策略与容量规划
-
-## 本页停在哪
-
-本页停在 Keycloak 在 Kubernetes 上的 Operator / Helm、高可用、备份和上线检查。下一页读 [Casdoor 自己存用户并签发令牌，不是认证代理](/docs/implementation/casdoor-deep-dive/)。

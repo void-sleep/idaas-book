@@ -8,7 +8,7 @@ sidebar:
 
 密钥和证书在身份系统里做三件不同的事。签名密钥让身份提供方（Identity Provider，IdP）或授权服务器证明一张令牌或一份断言来自它。TLS 证书认证对端服务器；双向 TLS（mutual TLS，mTLS）还可以认证客户端。加密密钥保护数据或令牌的内容。这三件事都不等于用户已经登录，也不等于某个进程已经有了机器身份。
 
-令牌怎么签、`kid` 怎么对上公钥，见 [JWT 深入解读 — 结构、声明、验证与安全最佳实践](/docs/protocols/jwt-deep-dive/)。工作负载怎么出示 SVID 证书，见 [SPIFFE 给工作负载签发可验证身份](/docs/protocols/spiffe/)。密钥引擎产品定位见 [OpenBao 管机器密钥，不是给人登录的身份提供方](/docs/implementation/openbao-deep-dive/)。非人客户端怎么证明自己是谁，见 [机器身份证明非人客户端是谁，不是人的登录](/docs/core-capabilities/machine-identity/)。令牌绑到持有证明，见 [OAuth 2.0 DPoP 深度解析 — Sender-Constrained Token 的原理与实战](/docs/protocols/oauth2-dpop/)。本页不写产品部署，也不写中国落地约束。
+令牌怎么签、`kid` 怎么对上公钥，见 [JWT 深入解读 — 结构、声明、验证与安全最佳实践](/docs/protocols/jwt-deep-dive/)。工作负载怎么出示 SVID 证书，见 [SPIFFE 给工作负载签发可验证身份](/docs/protocols/spiffe/)。密钥引擎产品定位见 [OpenBao 管机器密钥，不是给人登录的身份提供方](/docs/implementation/openbao-deep-dive/)。非人客户端怎么证明自己是谁，见 [机器身份证明非人客户端是谁，不是人的登录](/docs/core-capabilities/machine-identity/)。令牌绑到持有证明，见 [OAuth 2.0 DPoP 深度解析 — Sender-Constrained Token 的原理与实战](/docs/protocols/oauth2-dpop/)。
 
 ## 签名密钥证明令牌或断言来自签发方
 
@@ -18,7 +18,7 @@ JSON Web Signature（JWS）用数字签名或消息认证码保护内容。RFC 7
 
 OpenID Connect Discovery 1.0 把 `jwks_uri` 定为 REQUIRED，并写明它是 OP 的 JWK Set 文档地址：“This contains the signing key(s) the RP uses to validate signatures from the OP.” 同一条还写明：“The JWK Set MUST NOT contain private or symmetric key values.” 见 [OpenID Connect Discovery 1.0](https://openid.net/specs/openid-connect-discovery-1_0.html)。依赖方拿到的是公钥，不是 IdP 的签名私钥。
 
-`kid` 用来对上具体密钥。RFC 7517 第 4.5 节写明：“The "kid" (key ID) parameter is used to match a specific key. This is used, for instance, to choose among a set of keys within a JWK Set during key rollover.” RFC 7515 第 4.1.4 节把 JWS 头里的 `kid` 写成提示：“a hint indicating which key was used to secure the JWS.” 轮换期间，校验方要能同时认出新旧公钥；结构和验证步骤以 JWT 页为准。本页不重写那一章。
+`kid` 用来对上具体密钥。RFC 7517 第 4.5 节写明：“The "kid" (key ID) parameter is used to match a specific key. This is used, for instance, to choose among a set of keys within a JWK Set during key rollover.” RFC 7515 第 4.1.4 节把 JWS 头里的 `kid` 写成提示：“a hint indicating which key was used to secure the JWS.” 轮换期间，校验方要能同时认出新旧公钥；结构和验证步骤以 JWT 页为准。结构和验证步骤见 JWT 页。
 
 SAML 断言的签名与来源，见 [IAM SAML 2.0 身份联邦 — 断言、绑定、元数据与 SSO 流程图解](/docs/protocols/saml2/)。人登录之后的会话，见 [IAM 单点登录（SSO）架构模式、会话管理与跨域方案](/docs/core-capabilities/sso-single-sign-on/)。签名过的令牌或断言可以被会话使用，它本身不是那段会话。
 
@@ -42,7 +42,7 @@ TLS 握手建立的共享密钥用来保护应用层流量。信道加密之后�
 
 ## 密钥库产品管材料，不定义这项能力
 
-密钥管理产品负责存放、签发、轮换和吊销密钥与证书。OpenBao 官方把自己写成 “identity-based secrets and encryption management system”。secret 包括 API tokens、encryption keys、passwords 和 certificates。它集中存放秘密；动态秘密在租约到期后自动吊销；官方也把吊销写成协助 key rolling。客户端先认证，再按策略取秘密或调加密能力。见 [What is OpenBao?](https://openbao.org/docs/what-is-openbao/)。产品定位、引擎和与 Keycloak 的边界，以 OpenBao 页为准。本页不写安装、解封或引擎挂载。
+密钥管理产品负责存放、签发、轮换和吊销密钥与证书。OpenBao 官方把自己写成 “identity-based secrets and encryption management system”。secret 包括 API tokens、encryption keys、passwords 和 certificates。它集中存放秘密；动态秘密在租约到期后自动吊销；官方也把吊销写成协助 key rolling。客户端先认证，再按策略取秘密或调加密能力。见 [What is OpenBao?](https://openbao.org/docs/what-is-openbao/)。产品定位、引擎和与 Keycloak 的边界，以 OpenBao 页为准。安装、解封和引擎挂载见 OpenBao 页。
 
 产品页回答的是这套软件干什么、不干什么。能力页回答的是身份系统为什么需要签名密钥、TLS 证书和加密密钥，以及它们各自证明什么。没有上 OpenBao，IdP 仍然要有签名密钥，HTTPS 仍然要有服务器证书。上了密钥库，也不等于令牌已经签对、证书已经被对端核对、或者用户会话已经建立。
 
@@ -52,7 +52,7 @@ TLS 握手建立的共享密钥用来保护应用层流量。信道加密之后�
 
 密钥存在哪里，不是机器身份这项能力本身。进程配置里有一把私钥，只说明它拿着秘密。对端仍可能不知道这个进程是谁，也不知道这把钥对应哪个主体、还能不能用。反过来，工作负载出示了可核对的身份，也不等于私钥已经从配置文件里拿掉。机器身份页写过：保管秘密和控制谁能证明自己，是两件事。
 
-DPoP 把访问令牌绑到客户端持有的私钥上，证明的是这次请求的持有者，不是用户会话。DPoP 与 mTLS 的对比见 DPoP 页。本页不重写那张对照表。
+DPoP 把访问令牌绑到客户端持有的私钥上，证明的是这次请求的持有者，不是用户会话。DPoP 与 mTLS 的对比见 DPoP 页。对照表见 DPoP 页。
 
 ## 一次能核对的密钥或证书要对上这些对象
 
@@ -64,20 +64,12 @@ DPoP 把访问令牌绑到客户端持有的私钥上，证明的是这次请求
 
 缺用途，就会把加密密钥当成签名密钥，或把服务器证书当成用户登录凭证。
 
-## 何时不用这页来解
+签名和 JWKS 说明密钥在身份系统里的角色。JWT 的 Header、声明、验证顺序和常见攻击，见 JWT 页。
 
-你要解决的是 JWT 的 Header、声明、验证顺序和常见攻击，去读 JWT 页。本页只用签名和 JWKS 说明密钥在身份系统里的角色。
+SPIFFE ID、SVID 和 Workload API，见 SPIFFE 协议页。
 
-你要解决的是 SPIFFE ID 怎么写、SVID 怎么验、Workload API 怎么取回身份，去读 SPIFFE 协议页。
+OpenBao 是产品定位，不是这项能力的定义。数据库密码、API Key 和证书的存放与轮换，见 OpenBao 定位页。
 
-你要解决的是数据库密码、API Key、证书放哪、怎么轮换，去读 OpenBao 定位页。那是产品定位，不是这项能力的定义。
+持有私钥可以参与机器身份证明，密钥存储不是机器身份。
 
-你要解决的是服务、工作负载或非人客户端如何证明自己是谁，去读机器身份页。持有私钥可以参与这份证明，密钥存储不是机器身份。
-
-你要解决的是令牌被窃走之后还能不能重放，去读 DPoP 页。mTLS 证书绑定令牌的协议细节以 RFC 8705 和 DPoP 页的对照为准。
-
-你要解决的是员工怎么登录、会话何时过期，去读 SSO 和会话管理页。证书不是用户会话。
-
-## 本页停在哪
-
-本页写密钥与证书在身份系统里各自证明什么，以及它们和会话、加密、密钥库产品、机器身份的边界。下一页读 [设备身份与设备信任核对设备，不是人的登录](/docs/core-capabilities/device-trust/)。
+证书不是用户会话。mTLS 证书绑定令牌的协议细节，以 RFC 8705 和 DPoP 页的对照为准。

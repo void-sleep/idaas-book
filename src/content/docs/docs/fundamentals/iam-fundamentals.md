@@ -7,7 +7,7 @@ sidebar:
 ---
 
 
-本页讲 AAA 模型和设计原则。IAM 与 IDaaS 的定义分别见[IAM 是什么](/docs/fundamentals/what-is-iam/)和[什么是 IDaaS](/docs/fundamentals/what-is-idaas/)。
+AAA 模型和设计原则。IAM 与 IDaaS 的定义分别见[IAM 是什么](/docs/fundamentals/what-is-iam/)和[什么是 IDaaS](/docs/fundamentals/what-is-idaas/)。
 
 ## IAM 的定义与范畴
 
@@ -245,7 +245,3 @@ AAA 是 IAM 最经典的三要素模型：
 IAM 不仅是一套技术，更是一套管理哲学。好的 IAM 实践让安全成为业务的助推器，而不是绊脚石。理解 IAM 的核心概念——身份、认证、授权、审计，以及最小权限、职责分离、纵深防御、安全默认、可用性优先的设计原则，是进入 IDaaS 世界的基础。
 
 > **延伸**：认证通过后，如何管理会话的生命周期？见 [IAM 会话管理与 Token 生命周期](/docs/advanced-topics/iam-session-management/)——SSO 会话架构、Token 刷新与吊销。
-
-## 本页停在哪
-
-本页停在 AAA 模型和设计原则。下一页读 [IAM 认证与授权](/docs/fundamentals/authentication-vs-authorization/)。

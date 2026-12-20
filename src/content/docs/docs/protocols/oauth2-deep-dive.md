@@ -7,7 +7,7 @@ sidebar:
 ---
 
 
-本页讲 OAuth 2.0 的授权模式、令牌和安全边界，并判断公开客户端与机密客户端怎么选。授权码与 PKCE 见[授权码与 PKCE](/docs/protocols/oauth2-authorization-code-pkce/)，版本差异见 [OAuth 2.1](/docs/protocols/oauth2.1-changes/)，持有证明见 [DPoP](/docs/protocols/oauth2-dpop/)，攻击路径见[攻击面](/docs/protocols/oauth2-attack-surface/)。
+OAuth 2.0 的授权模式、令牌和安全边界，并判断公开客户端与机密客户端怎么选。授权码与 PKCE 见[授权码与 PKCE](/docs/protocols/oauth2-authorization-code-pkce/)，版本差异见 [OAuth 2.1](/docs/protocols/oauth2.1-changes/)，持有证明见 [DPoP](/docs/protocols/oauth2-dpop/)，攻击路径见[攻击面](/docs/protocols/oauth2-attack-surface/)。
 
 ## 设计哲学
 
@@ -368,7 +368,3 @@ OAuth 2.0 是 IDaaS 世界的"授权语言"。理解它不仅仅是记住四种�
 - [RFC 9449 — DPoP](https://www.rfc-editor.org/rfc/rfc9449)
 - [RFC 9700 — OAuth 2.0 Security Best Current Practice](https://www.rfc-editor.org/rfc/rfc9700)
 - [draft-ietf-oauth-v2-1](https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/)
-
-## 本页停在哪
-
-本页停在 OAuth 2.0 的授权模式、令牌和安全边界。下一页读 [OAuth 2.0 授权码流程与 PKCE](/docs/protocols/oauth2-authorization-code-pkce/)。

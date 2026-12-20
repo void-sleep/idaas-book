@@ -161,7 +161,3 @@ sidebar:
 | **[中国落地约束](/docs/advanced-topics/china-landing-constraints/)** | 等保、信创、企业微信 / 飞书 / 钉钉要分开核对。过了其中一项，其余两项仍要单独看 |
 | **[SOC 2](/docs/core-capabilities/audit-and-compliance/)** | 服务组织控制 2 报告（安全审计标准） |
 | **[ISO 27001](/docs/core-capabilities/audit-and-compliance/)** | 信息安全管理体系国际标准 |
-
-## 本页停在哪
-
-本页只给术语的短释义和已有正文链接，不展开协议或产品。下一页读 [阅读指南](/docs/)。
