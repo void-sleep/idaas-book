@@ -6,7 +6,9 @@ sidebar:
   order: 23
 ---
 
-OAuth 2.0 的攻击路径和防护。协议本身见 [OAuth 2.0](/docs/protocols/oauth2-deep-dive/)。
+OAuth 2.0 跑起来之后，授权码、回调地址和令牌都可能被截走或掉包。这页按攻击路径讲怎么防。
+
+协议本身见 [OAuth 2.0](/docs/protocols/oauth2-deep-dive/)。
 
 ## 为什么需要这份攻击面分析
 

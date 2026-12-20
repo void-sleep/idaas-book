@@ -6,7 +6,9 @@ sidebar:
   order: 54
 ---
 
-DID 与 VC 的数据模型。钱包从签发方取凭证走 OpenID4VCI，验证方请求出示走 OpenID4VP。OAuth 2.0 的授权模式和令牌见 [OAuth 2.0 用授权模式签发和约束令牌](/docs/protocols/oauth2-deep-dive/)。
+DID 用来标识一个主体，VC 用来装可核验的凭证。钱包从签发方取凭证走 OpenID4VCI，验证方请求出示走 OpenID4VP。
+
+OAuth 2.0 的授权模式和令牌见 [OAuth 2.0 用授权模式签发和约束令牌](/docs/protocols/oauth2-deep-dive/)。
 
 ## 当前身份模型的根本缺陷
 

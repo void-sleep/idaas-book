@@ -9,7 +9,9 @@ sidebar:
 ---
 
 
-OAuth 2.1 相对 2.0 的变化和迁移。OAuth 2.0 本身见 [OAuth 2.0](/docs/protocols/oauth2-deep-dive/)。
+OAuth 2.1 把 2.0 里已经证明必要的安全要求收成默认项，并拿掉几种容易出事的授权方式。从 2.0 迁过来时，先对这几处变化。
+
+OAuth 2.0 本身见 [OAuth 2.0](/docs/protocols/oauth2-deep-dive/)。
 
 ## 为什么需要 OAuth 2.1
 

@@ -7,7 +7,9 @@ sidebar:
 ---
 
 
-OAuth 2.0 的授权模式、令牌和安全边界，并判断公开客户端与机密客户端怎么选。授权码与 PKCE 见[授权码与 PKCE](/docs/protocols/oauth2-authorization-code-pkce/)，版本差异见 [OAuth 2.1](/docs/protocols/oauth2.1-changes/)，持有证明见 [DPoP](/docs/protocols/oauth2-dpop/)，攻击路径见[攻击面](/docs/protocols/oauth2-attack-surface/)。
+OAuth 2.0 用不同的授权模式给客户端发令牌，并限制这张令牌能干什么。公开客户端和机密客户端，按能不能保管凭证来选。
+
+授权码与 PKCE 见[授权码与 PKCE](/docs/protocols/oauth2-authorization-code-pkce/)，版本差异见 [OAuth 2.1](/docs/protocols/oauth2.1-changes/)，持有证明见 [DPoP](/docs/protocols/oauth2-dpop/)，攻击路径见[攻击面](/docs/protocols/oauth2-attack-surface/)。
 
 ## 设计哲学
 

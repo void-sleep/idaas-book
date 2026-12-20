@@ -6,7 +6,9 @@ sidebar:
   order: 10
 ---
 
-IAM 管什么。IDaaS 是其中一种交付形态，见[什么是 IDaaS](/docs/fundamentals/what-is-idaas/)；二者差别见[IAM 和 IDaaS 区别](/docs/fundamentals/iam-vs-idaas/)。
+IAM 管的是谁能进哪些系统，进去以后能做什么，人走了以后权限怎么收回。
+
+IDaaS 是把这套能力做成云服务的一种交付方式，见[什么是 IDaaS](/docs/fundamentals/what-is-idaas/)。两者差在哪，见[IAM 和 IDaaS 区别](/docs/fundamentals/iam-vs-idaas/)。
 
 ## IAM 是什么
 

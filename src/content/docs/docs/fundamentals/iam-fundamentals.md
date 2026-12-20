@@ -7,7 +7,9 @@ sidebar:
 ---
 
 
-AAA 模型和设计原则。IAM 与 IDaaS 的定义分别见[IAM 是什么](/docs/fundamentals/what-is-iam/)和[什么是 IDaaS](/docs/fundamentals/what-is-idaas/)。
+IAM 落地时，通常先把认证、授权和审计这三件事分开看，再定最小权限这类设计原则。
+
+IAM 与 IDaaS 的定义分别见[IAM 是什么](/docs/fundamentals/what-is-iam/)和[什么是 IDaaS](/docs/fundamentals/what-is-idaas/)。
 
 ## IAM 的定义与范畴
 

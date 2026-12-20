@@ -7,7 +7,9 @@ sidebar:
 ---
 
 
-IAM 与 IDaaS 的关系和选型。定义分别见[IAM 是什么](/docs/fundamentals/what-is-iam/)和[什么是 IDaaS](/docs/fundamentals/what-is-idaas/)。
+IDaaS 是 IAM 的一种交付形态。IAM 说的是要管谁能访问什么；IDaaS 说的是把这套能力做成云服务来交付。
+
+定义分别见[IAM 是什么](/docs/fundamentals/what-is-iam/)和[什么是 IDaaS](/docs/fundamentals/what-is-idaas/)。
 
 ## IAM 和 IDaaS 是什么关系
 

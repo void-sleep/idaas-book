@@ -6,7 +6,9 @@ sidebar:
   order: 33
 ---
 
-MFA 方法及适用条件，以及 MFA、WebAuthn、FIDO2 与通行密钥（Passkey）的边界。MFA 是认证要求，不是协议。WebAuthn 是 W3C 的浏览器 API；FIDO2 是 WebAuthn 与 CTAP 的合称；Passkey 是凭据。口令能设多长、何时必须改，见 [密码策略只约束口令，不替代 MFA 与 Passkey](/docs/core-capabilities/password-policy/)。Keycloak 上的配置、恢复和踩坑见 [Keycloak 用 Passkey 做无密码登录与回滚](/docs/solution-blogs/keycloak-passkey-webauthn/)。
+多因素认证要求一次登录至少用上两类不同因素。WebAuthn、FIDO2 和通行密钥（Passkey）经常被一起提起，它们分属不同层：MFA 是认证要求，WebAuthn 是 W3C 的浏览器 API，FIDO2 是 WebAuthn 与 CTAP 的合称，Passkey 是凭据。
+
+口令能设多长、何时必须改，见 [密码策略只约束口令，不替代 MFA 与 Passkey](/docs/core-capabilities/password-policy/)。Keycloak 上的配置、恢复和踩坑见 [Keycloak 用 Passkey 做无密码登录与回滚](/docs/solution-blogs/keycloak-passkey-webauthn/)。
 
 ## 密码已死？
 

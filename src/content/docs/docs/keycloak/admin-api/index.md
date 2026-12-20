@@ -7,7 +7,7 @@ sidebar:
 ---
 
 
-Keycloak 提供完整的 **Admin REST API**，几乎覆盖管理控制台的全部能力——Realm、Client、User、Role、Group、认证流、事件等均可通过 HTTP 调用管理。认证方式、核心端点、CRUD 和 SDK 决定脚本或服务怎么调用这些接口。
+Keycloak 提供完整的 **Admin REST API**，管理控制台里能做的事，大多也能用 HTTP 调用完成：Realm、Client、User、Role、Group、认证流和事件都可以管。脚本或服务怎么调这些接口，取决于认证方式、核心端点和 SDK。
 
 > Keycloak 17（Quarkus）起默认上下文路径为 `/`，API 前缀为 `/admin/realms`；旧版本（WildFly）前缀为 `/auth/admin/realms`。下文以 Quarkus 新路径为准，旧版自行补 `/auth`。
 

@@ -8,7 +8,9 @@ sidebar:
 ---
 
 
-SSO 的模式和登出。会话与 Token 的创建、刷新、吊销见[会话管理](/docs/advanced-topics/iam-session-management/)。Keycloak 登出失败的排障见[单点登出](/blog/keycloak-single-logout/)。
+单点登录让人登一次，就能进多个已接入的应用。这页讲常见架构模式，以及登出时会话怎么清。
+
+会话与 Token 的创建、刷新、吊销见[会话管理](/docs/advanced-topics/iam-session-management/)。Keycloak 登出失败的排障见[单点登出](/blog/keycloak-single-logout/)。
 
 ## IAM SSO 的核心理念
 

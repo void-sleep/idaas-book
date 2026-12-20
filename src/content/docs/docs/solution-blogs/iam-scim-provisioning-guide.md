@@ -6,7 +6,9 @@ sidebar:
   order: 56
 ---
 
-SCIM 从 HR 到 IdP、再到应用的配置、验证、排错和回滚。协议字段和 PATCH 语义见 [SCIM 2.0 是跨域身份同步标准](/docs/protocols/scim-protocol/)。创建到注销的阶段见 [身份生命周期从创建管到注销](/docs/fundamentals/identity-lifecycle/)。协议设计见 SCIM 页。
+用户从 HR 进到 IdP，再同步到应用，中间靠 SCIM 把账号状态传下去。这页写配置、验证、排错和回滚。
+
+协议字段和 PATCH 语义见 [SCIM 2.0 是跨域身份同步标准](/docs/protocols/scim-protocol/)。创建到注销的阶段见 [身份生命周期从创建管到注销](/docs/fundamentals/identity-lifecycle/)。
 
 ## 场景描述
 

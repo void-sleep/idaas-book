@@ -6,7 +6,9 @@ sidebar:
   order: 15
 ---
 
-身份从创建、使用、变更、暂停到注销的阶段，以及自动化做到哪一层。权限和账号是否仍该保留，见 [IGA 审查账号与权限是否仍该保留](/docs/core-capabilities/identity-governance/)。它不写 SCIM 的资源模型和 HTTP 操作，也不写 Keycloak 或应用里怎么配置。
+一个身份从创建、使用、变更、暂停，一直管到注销。自动化能做到哪一层，决定了入职开通和离职回收会不会漏。
+
+权限和账号是否仍该保留，见 [IGA 审查账号与权限是否仍该保留](/docs/core-capabilities/identity-governance/)。
 
 跨域同步的协议见 [SCIM 2.0 是跨域身份同步标准](/docs/protocols/scim-protocol/)。Keycloak 与应用的配置、验证和失败路径见 [SCIM 实战写供应配置与失败路径](/docs/solution-blogs/iam-scim-provisioning-guide/)。
 

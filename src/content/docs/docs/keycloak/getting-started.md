@@ -7,7 +7,9 @@ sidebar:
   order: 1
 ---
 
-在本机把 Keycloak 跑起来，并用可核对的信号确认它真的能登录。它是什么，见 [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)。进程内部怎么分层，见 [Keycloak 的身份配置按 Realm 隔离，扩展走 SPI](/docs/implementation/keycloak-architecture/)。
+先在本机把 Keycloak 跑起来，再用日志和登录结果确认它真的能用。
+
+它是什么，见 [Keycloak 是开源 IAM 平台](/docs/fundamentals/what-is-keycloak/)。进程内部怎么分层，见 [Keycloak 的身份配置按 Realm 隔离，扩展走 SPI](/docs/implementation/keycloak-architecture/)。
 
 步骤按官方 [Getting Started on Docker](https://www.keycloak.org/getting-started/getting-started-docker) 收敛。镜像标签会变；下面的 `26.8.3` 是 2026-12-19 该页写出的版本，执行前以官方入门页为准。这些命令在同一天用 Docker 跑过；压缩包路径没有跑。
 

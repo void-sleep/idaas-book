@@ -6,7 +6,9 @@ sidebar:
   order: 55
 ---
 
-零信任架构：身份作为访问决策输入，以及 NIST SP 800-207 里 PE、PA、PEP 的位置。Keycloak 签发令牌，不是 PEP。密钥、令牌、会话和攻击面见[安全实践](/docs/advanced-topics/security-best-practices/)。按当前信号决定放行、拦截或加验见[条件访问](/docs/advanced-topics/iam-conditional-access/)。入口网关干什么、不干什么见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。工作负载身份见 [SPIFFE 给工作负载签发可验证身份](/docs/protocols/spiffe/)。
+零信任把身份当成每次访问决策的输入。NIST SP 800-207 里，策略引擎、策略管理器和策略执行点（PE、PA、PEP）各管一段。Keycloak 签发令牌，它本身不是 PEP。
+
+密钥、令牌、会话和攻击面见[安全实践](/docs/advanced-topics/security-best-practices/)。按当前信号决定放行、拦截或加验见[条件访问](/docs/advanced-topics/iam-conditional-access/)。入口网关干什么、不干什么见 [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/)。工作负载身份见 [SPIFFE 给工作负载签发可验证身份](/docs/protocols/spiffe/)。
 
 ## 从城堡到零信任
 
