@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-y2on5323><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>术语表：IAM、OAuth、OIDC、SAML 与 SCIM | IDaaS Book</title><link rel="canonical" href="https://idaas.xlabs.club/docs/glossary/"/><link rel="sitemap" href="/sitemap-index.xml"/><link href="https://idaas.xlabs.club/blog/rss.xml" rel="alternate" title="博客" type="application/rss+xml"/><link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.2"/><meta name="generator" content="Starlight v0.43.3"/><meta property="og:title" content="术语表：IAM、OAuth、OIDC、SAML 与 SCIM"/><meta property="og:type" content="article"/><meta property="og:url" content="https://idaas.xlabs.club/docs/glossary/"/><meta property="og:locale" content="zh-CN"/><meta property="og:description" content="IDaaS 核心术语速查表：IAM、OAuth 2.0、OIDC、SAML、SCIM、JWT、PKCE 等身份与访问管理领域关键术语的中英文定义与简短解释"/><meta property="og:site_name" content="IDaaS Book"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="IDaaS 核心术语速查表：IAM、OAuth 2.0、OIDC、SAML、SCIM、JWT、PKCE 等身份与访问管理领域关键术语的中英文定义与简短解释"/><meta property="og:image" content="https://idaas.xlabs.club/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://idaas.xlabs.club/og.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"术语表：IAM、OAuth、OIDC、SAML 与 SCIM","description":"IDaaS 核心术语速查表：IAM、OAuth 2.0、OIDC、SAML、SCIM、JWT、PKCE 等身份与访问管理领域关键术语的中英文定义与简短解释","inLanguage":"zh-CN","url":"https://idaas.xlabs.club/docs/glossary/","isPartOf":{"@type":"Book","name":"IDaaS Book","url":"https://idaas.xlabs.club/"}}</script><script>
+<!DOCTYPE html><html lang="zh-CN" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-y2on5323><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>术语表：IAM、OAuth、OIDC、SAML 与 SCIM | IDaaS Book</title><link rel="canonical" href="https://idaas.xlabs.club/docs/glossary/"/><link rel="sitemap" href="/sitemap-index.xml"/><link href="https://idaas.xlabs.club/blog/rss.xml" rel="alternate" title="博客" type="application/rss+xml"/><link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.2"/><meta name="generator" content="Starlight v0.43.3"/><meta property="og:title" content="术语表：IAM、OAuth、OIDC、SAML 与 SCIM"/><meta property="og:type" content="article"/><meta property="og:url" content="https://idaas.xlabs.club/docs/glossary/"/><meta property="og:locale" content="zh-CN"/><meta property="og:description" content="术语表按协议和产品名速查。IDaaS 是第三方托管并负责运维的 IAM；自己部署并值守的 Keycloak 是自建 IAM，不是 IDaaS。"/><meta property="og:site_name" content="IDaaS Book"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="术语表按协议和产品名速查。IDaaS 是第三方托管并负责运维的 IAM；自己部署并值守的 Keycloak 是自建 IAM，不是 IDaaS。"/><meta property="og:image" content="https://idaas.xlabs.club/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://idaas.xlabs.club/og.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"术语表：IAM、OAuth、OIDC、SAML 与 SCIM","description":"术语表按协议和产品名速查。IDaaS 是第三方托管并负责运维的 IAM；自己部署并值守的 Keycloak 是自建 IAM，不是 IDaaS。","inLanguage":"zh-CN","url":"https://idaas.xlabs.club/docs/glossary/","isPartOf":{"@type":"Book","name":"IDaaS Book","url":"https://idaas.xlabs.club/"}}</script><script>
 	(() => {
 		const storedTheme =
 			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
@@ -387,12 +387,12 @@
 <tr>
 <td><strong><a href="/docs/fundamentals/what-is-iam/">IAM</a></strong></td>
 <td>Identity and Access Management</td>
-<td>身份与访问管理</td>
+<td>身份与访问管理。管谁能访问什么；自建还是托管，不改变这套能力本身</td>
 </tr>
 <tr>
 <td><strong><a href="/docs/fundamentals/what-is-idaas/">IDaaS</a></strong></td>
 <td>Identity as a Service</td>
-<td>身份即服务</td>
+<td>第三方托管并负责运维的 IAM。自己部署并值守的身份软件是自建 IAM，不因为对外提供登录就变成 IDaaS</td>
 </tr>
 <tr>
 <td><strong><a href="/docs/fundamentals/identity-lifecycle/">身份生命周期</a></strong></td>
@@ -534,7 +534,7 @@
 <tbody>
 <tr>
 <td><strong><a href="/docs/fundamentals/what-is-keycloak/">Keycloak</a></strong></td>
-<td>Red Hat 主导开源的 IAM/IDaaS 平台，企业自建身份中台的事实标准之一</td>
+<td>可自建的开源 IAM 服务器。应用把登录交给它，由它认证用户并签发令牌。自己部署并值守时是自建 IAM，不是 IDaaS</td>
 </tr>
 <tr>
 <td><strong><a href="/docs/implementation/cas-apereo/">CAS</a></strong></td>
