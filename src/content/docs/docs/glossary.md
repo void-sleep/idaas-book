@@ -1,6 +1,6 @@
 ---
 title: "术语表：IAM、OAuth、OIDC、SAML 与 SCIM"
-description: "IDaaS 核心术语速查表：IAM、OAuth 2.0、OIDC、SAML、SCIM、JWT、PKCE 等身份与访问管理领域关键术语的中英文定义与简短解释"
+description: "术语表按协议和产品名速查。IDaaS 是第三方托管并负责运维的 IAM；自己部署并值守的 Keycloak 是自建 IAM，不是 IDaaS。"
 date: 2024-05-05T00:00:00+08:00
 sidebar:
   order: 99
@@ -83,8 +83,8 @@ sidebar:
 
 | 术语 | 全称 | 说明 |
 |-----|------|------|
-| **[IAM](/docs/fundamentals/what-is-iam/)** | Identity and Access Management | 身份与访问管理 |
-| **[IDaaS](/docs/fundamentals/what-is-idaas/)** | Identity as a Service | 身份即服务 |
+| **[IAM](/docs/fundamentals/what-is-iam/)** | Identity and Access Management | 身份与访问管理。管谁能访问什么；自建还是托管，不改变这套能力本身 |
+| **[IDaaS](/docs/fundamentals/what-is-idaas/)** | Identity as a Service | 第三方托管并负责运维的 IAM。自己部署并值守的身份软件是自建 IAM，不因为对外提供登录就变成 IDaaS |
 | **[身份生命周期](/docs/fundamentals/identity-lifecycle/)** | Identity Lifecycle | 身份从创建、变更、暂停到注销的阶段；不是 SCIM 报文，也不是产品配置 |
 | **[用户供应](/docs/fundamentals/identity-lifecycle/)** | Provisioning | 把账号建到目标系统并随后变更、停用。阶段见身份生命周期；协议见 [SCIM](/docs/protocols/scim-protocol/)；配置见 [SCIM 实战](/docs/solution-blogs/iam-scim-provisioning-guide/) |
 | **[JIT Provisioning](/docs/fundamentals/identity-lifecycle/)** | Just-In-Time Provisioning | 用户首次登录时才在依赖方创建本地账户；和 [最小权限](/docs/solution-blogs/iam-least-privilege-guide/) 里的 JIT 临时提权不是同一件事 |
@@ -118,7 +118,7 @@ sidebar:
 
 | 术语 | 说明 |
 |-----|------|
-| **[Keycloak](/docs/fundamentals/what-is-keycloak/)** | Red Hat 主导开源的 IAM/IDaaS 平台，企业自建身份中台的事实标准之一 |
+| **[Keycloak](/docs/fundamentals/what-is-keycloak/)** | 可自建的开源 IAM 服务器。应用把登录交给它，由它认证用户并签发令牌。自己部署并值守时是自建 IAM，不是 IDaaS |
 | **[CAS](/docs/implementation/cas-apereo/)** | Apereo CAS，教育领域广泛使用的 SSO 服务器 |
 | **[Dex](/docs/implementation/dex-identity/)** | 最初由 CoreOS 开发、现由 dexidp 社区维护的轻量级 OIDC 身份代理 |
 | **[OpenLDAP](/docs/implementation/openldap-deep-dive/)** | 开源 LDAP 实现。slapd 存目录，本身不是身份服务器。协议见 [LDAP 与目录服务](/docs/protocols/ldap-directory-services/) |
