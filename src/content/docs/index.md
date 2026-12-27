@@ -29,7 +29,7 @@ lastmod: 2026-12-20T00:00:00+08:00
 | 退出后另一个应用仍是登录状态？ | [单点登出](/blog/keycloak-single-logout/)：RP-Initiated 与 Back-Channel、验证清单 |
 | 授权参数不能出现在浏览器 URL 和网关日志里？ | [PAR](/docs/solution-blogs/keycloak-par-pushed-authorization-requests/)：错误码、客户端支持与回滚 |
 | RBAC 够用吗？何时需要 ABAC 或 ReBAC？ | [授权模型](/docs/advanced-topics/authorization-models/) |
-| 多租户怎么设计账号体系？ | [集成模式](/docs/implementation/integration-patterns/) · [身份生命周期](/docs/fundamentals/identity-lifecycle/) |
+| 多租户怎么设计账号体系？ | [多租户 IAM 架构设计与方案对比 — 隔离模式、实现与选型](/docs/advanced-topics/multi-tenant-iam/) |
 | 入职要建号、离职要回收，用户供应从哪读？ | 阶段见 [身份生命周期](/docs/fundamentals/identity-lifecycle/)；协议见 [SCIM](/docs/protocols/scim-protocol/)；配置与失败路径见 [SCIM 实战](/docs/solution-blogs/iam-scim-provisioning-guide/) |
 | 零信任是什么，怎么落地？ | [零信任 IAM 架构 — 身份驱动的持续安全验证体系](/docs/advanced-topics/zero-trust-identity/) → [IAM 条件访问与自适应认证策略设计 — 从策略模型到落地实践](/docs/advanced-topics/iam-conditional-access/) → [SPIFFE 给工作负载签发可验证身份](/docs/protocols/spiffe/) → [Pomerium 把认证授权做进反向代理，本身不是 IdP](/docs/implementation/pomerium-deep-dive/) |
 | 等保和 ISO 27001 对身份系统有什么要求？ | [审计与合规](/docs/core-capabilities/audit-and-compliance/) |
