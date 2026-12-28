@@ -1,45 +1,45 @@
 ---
 title: "Kubernetes 生产部署：以 Keycloak 为例"
-description: "Keycloak IAM 在 Kubernetes 上的生产级部署完整指南：Operator 自动化运维、Helm Chart 配置、高可用集群、备份恢复、Prometheus 监控指标、IAM 会话 affinity 与反向代理配置"
+description: "在 Kubernetes 上部署自建 Keycloak：Operator 示例版本、社区 Helm 实际装到的版本、外部数据库、反向代理和健康检查。"
 date: 2024-04-06T00:00:00+08:00
-lastmod: 2026-12-20T00:00:00+08:00
+lastmod: 2026-12-28T00:00:00+08:00
 sidebar:
   order: 46
 ---
 
 ## 部署方式选择
 
-在 Kubernetes 上部署 IDaaS（以 Keycloak 为例），有三种主流方式：
+在 Kubernetes 上部署自己值守的 Keycloak，常见有三条路：官方 Operator、社区 Helm chart、自己维护的 YAML。自己部署并升级的 Keycloak 是自建 IAM。交付边界见 [什么是 IDaaS](/docs/fundamentals/what-is-idaas/)。
 
-| 方式 | 适用场景 | 优点 | 缺点 |
-|-----|---------|------|------|
-| Helm Chart | 一般场景 | 简单、社区维护 | 定制受限 |
-| Keycloak Operator | 生产环境 | 云原生、自动管理 | 学习曲线 |
-| 手动 YAML | 特殊需求 | 完全控制 | 运维负担大 |
+| 方式 | 适用 | 你要自己核对的事 |
+|-----|------|------|
+| Keycloak Operator | 要跟官方发行版和 CRD | 先装 CRD 和 Operator；数据库仍要自己准备 |
+| 社区 Helm chart | 团队已经用 Helm 交付 | chart 里的 Keycloak 版本可能落后官方稳定版 |
+| 手写 YAML | Operator 和现有 chart 都不适用 | 升级、探针和回滚都要自己写 |
 
-**推荐**：生产环境优先使用 Keycloak Operator（原生支持 Quarkus 发行版，建议跟随当前稳定版）。如果组织已经有成熟 Helm 交付体系，可以使用 Helm，但要把数据库、反向代理、健康检查、监控和升级回滚纳入同一套发布流程。
+要跟当前 Keycloak 稳定版，用 Operator，并把镜像、CRD 和 Operator 固定到同一版本。团队已经用 Helm 时可以继续用社区 chart，但安装前先核对该 chart 的 `appVersion`。不要用 Operator 和 Helm 同时管同一个 Keycloak 实例。
 
 ### 生产部署快速决策表
 
 | 问题 | 推荐做法 | 风险提示 |
 |-----|---------|---------|
-| Operator 还是 Helm？ | 长期运行、需要自动化滚动升级和 CRD 管理时优先 Operator；短期 PoC 或已有 Helm 平台可选 Helm | 不要同时用 Operator 和 Helm 管理同一个 Keycloak 实例，控制面会打架 |
-| 数据库放哪里？ | 使用外部 PostgreSQL 或云数据库，独立备份与监控 | Operator 不负责创建和维护生产数据库；把数据库塞进同一个无状态发布包，迟早会在恢复演练里交学费 |
-| TLS 在哪里终结？ | 通常在 Ingress/LB 终结 TLS，Keycloak 仅解析可信代理头 | `proxy.headers: xforwarded` 只应信任受控代理；不要把 management 端口暴露到公网 |
+| Operator 还是 Helm？ | 要跟官方稳定版时用 Operator。已有 Helm 平台可以用社区 chart，但先核对 `appVersion` | 不要同时用 Operator 和 Helm 管理同一个 Keycloak 实例。官方另有 experimental 的 Operator Helm chart，装的是 Operator，不是 Keycloak 服务器 |
+| 数据库放哪里？ | 使用外部 PostgreSQL 或云数据库，独立备份与监控 | Operator 不创建、也不维护生产数据库。数据库若跟无状态发布包一起删掉，恢复时没有独立备份点 |
+| TLS 在哪里终结？ | 通常在 Ingress/LB 终结 TLS，Keycloak 只解析可信代理头 | `proxy.headers: xforwarded` 只信任受控代理。不要把 management 端口暴露到公网 |
 | 版本如何选择？ | Keycloak 镜像、Operator 资源和 CRD 使用同一稳定版本，并先在预发环境演练升级 | 跳版本升级前先读 release notes 和迁移指南，准备数据库备份与回滚窗口 |
 
 ## 使用 Keycloak Operator
 
-> 版本提示：当前稳定版以 [keycloak.org/downloads](https://www.keycloak.org/downloads) 和 [Keycloak Releases](https://github.com/keycloak/keycloak/releases) 为准。写作时最新发布是 26.8.3。安装 Operator 时应把 `keycloak-k8s-resources`、CRD 和 Keycloak 镜像固定到同一版本。Operator 安装见 [Operator 安装文档](https://www.keycloak.org/operator/installation)。26.7.3 这一补丁本身的修复差异见 [Keycloak 26.7.3 安全补丁解读](/docs/solution-blogs/keycloak-26-7-3-security-patch/)。
+> 版本提示：2026-12-21 发布的 26.8.4 修了重定向 URI 域名允许列表绕过（CVE-2026-118425）、部分登录入口未强制 PKCE（CVE-2026-125652），以及用户停用后完成 consent 仍可能签发令牌（CVE-2026-133220）。完整列表见 [26.8.4 发布说明](https://www.keycloak.org/2026/12/keycloak-2684-released)。下面示例固定 26.8.4。上线前仍以 [keycloak.org/downloads](https://www.keycloak.org/downloads) 和 [Keycloak Releases](https://github.com/keycloak/keycloak/releases) 的当前稳定版为准，并把 `keycloak-k8s-resources`、CRD 和 Keycloak 镜像固定到同一版本。Operator 安装见 [Operator 安装文档](https://www.keycloak.org/operator/installation)。
 
 ### 安装 Operator
 
 官方现在用 kustomize 安装 Operator，不再提供旧的单文件 `keycloak-operator.yml` 地址。见 Operator 安装文档。
 
 ```bash
-# 安装 Operator（示例使用 26.8.3；生产环境先确认版本与 Operator/CRD 兼容）
+# 安装 Operator（示例使用 26.8.4；生产环境先确认版本与 Operator/CRD 兼容）
 kubectl create namespace keycloak
-kubectl apply -k 'github.com/keycloak/keycloak-k8s-resources/kubernetes?ref=26.8.3'
+kubectl apply -k 'github.com/keycloak/keycloak-k8s-resources/kubernetes?ref=26.8.4'
 # 官方推荐在 Kubernetes 环境优先通过 Operator Lifecycle Manager（OLM）安装；裸 Kubernetes 也可按上面的 kubectl 方式安装。
 ```
 
@@ -63,7 +63,7 @@ metadata:
     app: keycloak
 spec:
   instances: 3
-  image: quay.io/keycloak/keycloak:26.8.3   # 示例版本；上线前复核当前稳定版
+  image: quay.io/keycloak/keycloak:26.8.4   # 示例版本；上线前复核当前稳定版
   hostname:
     hostname: auth.example.com
   http:
@@ -121,10 +121,11 @@ stringData:
 
 ## 使用 Helm Chart
 
-对于不想用 Operator 的场景：
+Bitnami chart 是社区打包，不是 Keycloak 官方发行渠道。2026-12-28 核对时，`bitnami/keycloak` chart 25.2.0 的 `appVersion` 是 26.3.3，落后于当时的 26.8.4。安装前执行 `helm search repo bitnami/keycloak`，确认 `appVersion`。chart 仍停在旧版本时，这条命令不会带上 26.8.4 的安全修复。
 
 ```bash
 helm repo add bitnami https://charts.bitnami.com/bitnami
+helm search repo bitnami/keycloak
 helm install keycloak bitnami/keycloak \
   --set auth.adminUser=admin \
   --set auth.adminPassword=<password> \
@@ -393,6 +394,7 @@ spec:
 上线前至少完成以下检查，避免“能登录一次”被误判为生产就绪：
 
 - [ ] Keycloak 镜像、Operator CRD 与 Operator Deployment 使用同一稳定版本；升级前已读 release notes。
+- [ ] 若走社区 Helm chart，已核对该 chart 的 `appVersion`，没有把它默认当成官方当前稳定版。
 - [ ] 外部 PostgreSQL 已启用备份、恢复演练、连接池上限和慢查询监控。
 - [ ] Realm、Client、Identity Provider、认证流等配置有导出或 IaC 管理方式。
 - [ ] Ingress/LB 的 TLS 终结与 `proxy.headers` 配置一致，只信任受控代理来源。
@@ -403,18 +405,18 @@ spec:
 
 ## 小结
 
-生产环境下 Keycloak 的 Kubernetes 部署，核心关注点：
-- 使用 Operator 简化运维
-- 外部数据库（PostgreSQL）代替嵌入式数据库
-- 至少 2 副本 + 反亲和 + PDB
-- 定期数据库备份 + Realm 配置导出
-- Prometheus + Grafana 监控 + 告警规则
-- NetworkPolicy 和 Secrets 管理加强安全
-- cert-manager 自动化 TLS 证书管理
+生产部署先把版本钉住，再谈副本和监控。
+
+- 要跟官方稳定版，用 Operator，镜像、CRD 和 Operator 同一版本。社区 Helm chart 先看 `appVersion`。
+- 数据库用外部 PostgreSQL，并单独备份。Operator 不替你建库。
+- 至少 2 个副本，加上反亲和和 PDB。
+- 定期备份数据库，并导出 Realm 配置。
+- 在集群内采集 Prometheus 指标，management 端口不对公网开放。
+- 用 NetworkPolicy 限制入口，数据库密码放进 Secret，不要写进清单正文。
 
 ## 延伸阅读
 
-- [Keycloak IAM 架构深度解析](/docs/implementation/keycloak-architecture/) — Realm/Client/Role/Group 组织模型、认证流引擎、SPI 扩展机制和集群架构全景
-- [Keycloak 高可用集群部署与灾难恢复实战](/docs/solution-blogs/keycloak-ha-dr/) — 多节点集群、JGroups 发现机制、InfiniSpan 缓存一致性、备份恢复演练流程
-- [Keycloak 用 Prometheus 指标做启用、采集与告警](/docs/solution-blogs/keycloak-prometheus-metrics/) — 监控指标采集和告警规则
-- [IDaaS 性能与扩展性](/docs/advanced-topics/performance-and-scaling/) — 缓存策略与容量规划
+- [Keycloak 的身份配置按 Realm 隔离，扩展走 SPI](/docs/implementation/keycloak-architecture/)：Realm、认证流、SPI 和集群缓存
+- [Keycloak 高可用集群部署与灾难恢复实战](/docs/solution-blogs/keycloak-ha-dr/)：多节点、缓存和备份恢复
+- [Keycloak 用 Prometheus 指标做启用、采集与告警](/docs/solution-blogs/keycloak-prometheus-metrics/)：指标采集和告警
+- [IAM 高可用与 IDaaS 性能扩展](/docs/advanced-topics/performance-and-scaling/)：缓存策略与容量规划
