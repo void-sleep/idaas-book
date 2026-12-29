@@ -2,7 +2,7 @@
 title: "IDaaS Book"
 description: "中文 IDaaS / IAM 专业书籍：从身份基础与 OAuth、OIDC、SAML，写到单点登录、权限治理、安全与零信任落地。"
 date: 2023-09-07T16:33:54+02:00
-lastmod: 2026-12-20T00:00:00+08:00
+lastmod: 2026-12-29T00:00:00+08:00
 ---
 
 这是一本中文 IDaaS / IAM 专业书，从身份基础和 OAuth、OIDC、SAML，写到单点登录、权限治理、安全与零信任落地。
@@ -11,7 +11,7 @@ lastmod: 2026-12-20T00:00:00+08:00
 
 ## 为什么写这本书
 
-身份领域的材料分散在协议文档、产品手册和排障记录里。收成一条主线后，更容易建立整体认识。
+协议文档、产品手册和排障记录分开读时，概念边界对不上。这本书按问题把它们收成一条阅读顺序。
 
 入门难在概念和边界：认证和授权、OAuth 和 OIDC、SSO 和联邦，容易混在一起。协议要讲清为什么这样设计。正文按问题拆开，说明从哪一页开始读、如何判断。
 
@@ -24,7 +24,7 @@ lastmod: 2026-12-20T00:00:00+08:00
 | OAuth 2.0 授权码、隐式、客户端凭证，用哪个？ | [OAuth 2.0](/docs/protocols/oauth2-deep-dive/)：授权方式与安全边界 |
 | OIDC 和 OAuth 2.0 差在哪？ID Token 里有什么？ | [OpenID Connect](/docs/protocols/openid-connect/) |
 | SAML 还在用吗？和 OIDC 怎么选？ | [SAML 2.0](/docs/protocols/saml2/) · [IAM 认证协议选型：OAuth、OIDC、SAML、LDAP、SCIM](/docs/advanced-topics/iam-protocol-selection-guide/) |
-| 身份平台怎么在生产环境部署？Operator 还是 Helm？ | [Keycloak 架构](/docs/implementation/keycloak-architecture/) · [Kubernetes](/docs/implementation/kubernetes-production/) |
+| 身份平台怎么在生产环境部署？Operator 还是 Helm？ | [Kubernetes 生产部署](/docs/implementation/kubernetes-production/)：Operator 与社区 Helm 怎么选 |
 | 升级后启动失败、issuer 变成内网地址、邮件链接不对？ | [Hostname 配置](/docs/solution-blogs/keycloak-hostname-v2-config/)：选项映射与校验错误 |
 | 退出后另一个应用仍是登录状态？ | [单点登出](/blog/keycloak-single-logout/)：RP-Initiated 与 Back-Channel、验证清单 |
 | 授权参数不能出现在浏览器 URL 和网关日志里？ | [PAR](/docs/solution-blogs/keycloak-par-pushed-authorization-requests/)：错误码、客户端支持与回滚 |
@@ -39,7 +39,7 @@ lastmod: 2026-12-20T00:00:00+08:00
 | 部分 | 内容 |
 |------|------|
 | [基础](/docs/fundamentals/) | IDaaS / IAM、AAA、认证与授权、身份生命周期 |
-| [协议与标准](/docs/protocols/) | OAuth 2.0 / 2.1、OIDC、SAML、LDAP、SCIM。不止讲字段，也讲安全边界和常见误区 |
+| [协议与标准](/docs/protocols/) | OAuth 2.0 / 2.1、OIDC、SAML、LDAP、SCIM。各自的字段、安全边界和常见误区 |
 | [核心能力](/docs/core-capabilities/) | SSO、密码策略、MFA / FIDO2 / Passkey、身份联邦与代理、审计与合规 |
 | [实现与实践](/docs/implementation/) | 市场分层、开源选型，以及 Keycloak、CAS、Dex、Authentik、Casdoor、ZITADEL、Logto、MaxKey、WSO2 Identity Server、Ory、Shibboleth IdP、Pomerium、oauth2-proxy、Authelia、SuperTokens、Hanko、OpenLDAP、FreeIPA、LLDAP、OpenFGA、SpiceDB、OPA、Cedar、Casbin、SPIRE、Teleport、OpenBao、Vault、step-ca、Istio 等定位页；网关 / BFF / Sidecar 与 Kubernetes 部署 |
 | [Keycloak 实战](/docs/keycloak/) | 部署、主题、管理 API、安全防护与排障 |
