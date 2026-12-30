@@ -1,15 +1,17 @@
 ---
 title: "Kubernetes 生产部署：以 Keycloak 为例"
-description: "在 Kubernetes 上部署自建 Keycloak：Operator 示例版本、社区 Helm 实际装到的版本、外部数据库、反向代理和健康检查。"
+description: "在 Kubernetes 上部署自建 Keycloak：Operator CR 用 v2beta1，社区 Helm 先核 appVersion，并写外部数据库、反向代理和健康检查。"
 date: 2024-04-06T00:00:00+08:00
-lastmod: 2026-12-28T00:00:00+08:00
+lastmod: 2026-12-30T00:00:00+08:00
 sidebar:
   order: 46
 ---
 
+在 Kubernetes 上部署自己值守的 Keycloak，要跟官方稳定版就用 Operator，并把 Keycloak CR 写成 `k8s.keycloak.org/v2beta1`。26.8.4 的 CRD 仍接收 `v2alpha1`，但已标记弃用，提示迁移到 `v2beta1`。
+
 ## 部署方式选择
 
-在 Kubernetes 上部署自己值守的 Keycloak，常见有三条路：官方 Operator、社区 Helm chart、自己维护的 YAML。自己部署并升级的 Keycloak 是自建 IAM。交付边界见 [什么是 IDaaS](/docs/fundamentals/what-is-idaas/)。
+部署自己值守的 Keycloak，可以走官方 Operator、社区 Helm chart，或自己维护 YAML。自己部署并升级的 Keycloak 是自建 IAM。交付边界见 [什么是 IDaaS](/docs/fundamentals/what-is-idaas/)。
 
 | 方式 | 适用 | 你要自己核对的事 |
 |-----|------|------|
@@ -26,7 +28,7 @@ sidebar:
 | Operator 还是 Helm？ | 要跟官方稳定版时用 Operator。已有 Helm 平台可以用社区 chart，但先核对 `appVersion` | 不要同时用 Operator 和 Helm 管理同一个 Keycloak 实例。官方另有 experimental 的 Operator Helm chart，装的是 Operator，不是 Keycloak 服务器 |
 | 数据库放哪里？ | 使用外部 PostgreSQL 或云数据库，独立备份与监控 | Operator 不创建、也不维护生产数据库。数据库若跟无状态发布包一起删掉，恢复时没有独立备份点 |
 | TLS 在哪里终结？ | 通常在 Ingress/LB 终结 TLS，Keycloak 只解析可信代理头 | `proxy.headers: xforwarded` 只信任受控代理。不要把 management 端口暴露到公网 |
-| 版本如何选择？ | Keycloak 镜像、Operator 资源和 CRD 使用同一稳定版本，并先在预发环境演练升级 | 跳版本升级前先读 release notes 和迁移指南，准备数据库备份与回滚窗口 |
+| 版本如何选择？ | Keycloak 镜像、Operator 资源和 CRD 使用同一稳定版本，并先在预发环境演练升级 | 跳版本升级前先读 release notes 和迁移指南，准备数据库备份与回滚窗口。新写的 Keycloak CR 用 `v2beta1` |
 
 ## 使用 Keycloak Operator
 
@@ -53,8 +55,10 @@ kubectl -n keycloak logs deploy/keycloak-operator --tail=50
 
 ### 部署 Keycloak
 
+下面示例按 26.8.4 的 CRD 写。`v2beta1` 是当前存储版本；`v2alpha1` 仍能提交，但 CRD 已标记弃用。
+
 ```yaml
-apiVersion: k8s.keycloak.org/v2alpha1
+apiVersion: k8s.keycloak.org/v2beta1
 kind: Keycloak
 metadata:
   name: production-keycloak
@@ -393,7 +397,7 @@ spec:
 
 上线前至少完成以下检查，避免“能登录一次”被误判为生产就绪：
 
-- [ ] Keycloak 镜像、Operator CRD 与 Operator Deployment 使用同一稳定版本；升级前已读 release notes。
+- [ ] Keycloak 镜像、Operator CRD 与 Operator Deployment 使用同一稳定版本；升级前已读 release notes。新写的 Keycloak CR 使用 `apiVersion: k8s.keycloak.org/v2beta1`。
 - [ ] 若走社区 Helm chart，已核对该 chart 的 `appVersion`，没有把它默认当成官方当前稳定版。
 - [ ] 外部 PostgreSQL 已启用备份、恢复演练、连接池上限和慢查询监控。
 - [ ] Realm、Client、Identity Provider、认证流等配置有导出或 IaC 管理方式。
@@ -407,7 +411,7 @@ spec:
 
 生产部署先把版本钉住，再谈副本和监控。
 
-- 要跟官方稳定版，用 Operator，镜像、CRD 和 Operator 同一版本。社区 Helm chart 先看 `appVersion`。
+- 要跟官方稳定版，用 Operator，镜像、CRD 和 Operator 同一版本。Keycloak CR 用 `v2beta1`。社区 Helm chart 先看 `appVersion`。
 - 数据库用外部 PostgreSQL，并单独备份。Operator 不替你建库。
 - 至少 2 个副本，加上反亲和和 PDB。
 - 定期备份数据库，并导出 Realm 配置。
