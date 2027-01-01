@@ -1,8 +1,8 @@
 ---
 title: "OAuth 2.0 攻击面与防护 — IAM 安全威胁分析与防御指南"
-description: "IAM OAuth 2.0 五大攻击面完整分析：Redirect URI 劫持、CSRF/State 伪造、授权码拦截、Mix-Up 攻击与 Token 泄露。附 IAM 安全防御措施、Mermaid 图解与生产检查清单"
+description: "OAuth 2.0 的回调、授权码和令牌会被怎样截走。刷新令牌被重用时，吊销的是当前仍有效的那枚，合法客户端要重新授权。"
 date: 2026-07-08T00:00:00+08:00
-lastmod: 2026-12-20T00:00:00+08:00
+lastmod: 2027-01-01T00:00:00+08:00
 sidebar:
   order: 23
 ---
@@ -11,11 +11,11 @@ OAuth 2.0 跑起来之后，授权码、回调地址和令牌都可能被截走�
 
 协议本身见 [OAuth 2.0](/docs/protocols/oauth2-deep-dive/)。
 
-## 为什么需要这份攻击面分析
+## RFC 6749 没按公开客户端来写
 
-OAuth 2.0 是 IDaaS 世界的授权语言，但它不是「用了就安全」的银弹。[RFC 6749](https://www.rfc-editor.org/rfc/rfc6749) 在 2012 年发布时，某些安全假设（如「机密客户端不会运行在不可信环境」）在移动和 SPA 时代已经被打破。
+[RFC 6749](https://www.rfc-editor.org/rfc/rfc6749) 在 2012 年发布时，把机密客户端当成不会跑在不可信环境里。移动应用和 SPA 把这个假设打破了：客户端密钥藏不住，回调地址也可以被别的应用抢走。
 
-理解 OAuth 的攻击面不是为了「破解 OAuth」，而是为了**正确地实现它**。以下五个攻击面是过去十年里真实发生过的漏洞模式，每一个都配有攻击流程图和防护措施。
+下面五条路径都在生产里出现过。每条先写攻击怎么走完，再写哪一步校验能把它截住。
 
 ## 五大攻击面总览
 
@@ -49,7 +49,7 @@ sequenceDiagram
     Attacker->>AS: 6. POST /token<br/>code=AUTH_CODE（若为 public client<br/>或无 PKCE，攻击者成功换取 Token）
 ```
 
-### 为什么这很严重
+### 授权码会落到攻击者手里
 
 - 用户看到的是合法授权页面，没有任何异常提示
 - 如果客户端是 public client 或未启用 PKCE，攻击者拿到 code 就能换 Token
@@ -285,10 +285,10 @@ sequenceDiagram
 
 1. **短有效期 Access Token**：5-15 分钟，最小化泄露窗口
 
-2. **Refresh Token Rotation**：
-   - 每次用 Refresh Token 换取新 Access Token 时，同时发放新的 Refresh Token
-   - 旧的 Refresh Token 立即失效
-   - 如果检测到已失效的 Refresh Token 被使用（replay），立即吊销该用户的所有 Token
+2. **Refresh Token 轮换**：
+   - 每次用 Refresh Token 换新的 Access Token 时，授权服务器再发一枚新的 Refresh Token，并作废刚用过的那枚
+   - 已作废的 Refresh Token 再被提交，授权服务器知道这条刷新链出了问题。它分不出是攻击者先用，还是合法客户端先用，所以吊销当前仍有效的那枚 Refresh Token。合法客户端要重新取得授权。见 [RFC 9700 §4.14.2](https://www.rfc-editor.org/rfc/rfc9700#section-4.14.2)
+   - 该用户在其他客户端上的令牌不在这次吊销范围内。会话、轮换和验收怎么对，见 [会话和 Token 从签发管到吊销](/docs/advanced-topics/iam-session-management/)
 
 3. **Sender-Constrained Token**：将 Token 绑定到特定客户端，即使泄露也无法在其他客户端使用。两种主流方案：
 
@@ -366,7 +366,7 @@ graph TD
 - [ ] **iss 验证**：客户端验证授权响应中的 `iss`（或 OIDC 的等价 issuer 绑定）与预期一致
 - [ ] **短有效期 Access Token**：Access Token ≤ 15 分钟，Refresh Token 启用轮换
 - [ ] **Token 不在 URL**：禁止在 URL query string 中传递 Token
-- [ ] **Refresh Token Rotation**：每次刷新返回新 RT，检测 RT 重放并吊销相关 Token
+- [ ] **Refresh Token 轮换**：每次刷新返回新的 Refresh Token。已作废的 Refresh Token 再被提交时，吊销当前仍有效的那枚，合法客户端要重新授权
 - [ ] **DPoP 或 mTLS**：高安全场景启用 sender-constraining Token
 - [ ] **HTTPS 强制**：所有 Token 传输通过 HTTPS，HSTS 头配置
 - [ ] **CORS 严格配置**：不开放 `Access-Control-Allow-Origin: *` 的资源返回 Token
@@ -388,27 +388,17 @@ graph TD
 
 ---
 
-## FAQ
+## 上线前还要核对的几件事
 
-**Q: 最容易被忽略的 OAuth 安全漏洞是什么？**
+最容易漏的是 redirect_uri 校验。不少实现用前缀匹配或子串匹配，URL parser 对同一串字符的切法不一致，攻击者就能绕过。RFC 9700 要求对预注册 URI 做精确字符串匹配。
 
-Redirect URI 校验不严格。很多实现用了「前缀匹配」或「子串匹配」，攻击者利用 URL parser 差异就能绕过。RFC 9700 要求对预注册 URI 做精确字符串匹配，但大量旧实现仍存在此漏洞。
+state 和 PKCE 防的不是同一件事。state 把回调绑回发起授权的那次会话，用来挡 CSRF。PKCE 要求换令牌时出示 `code_verifier`，截到授权码的人换不出 Token。只做其中一个，另一条路径还在。
 
-**Q: PKCE 和 state 参数有什么区别？不能只用一个吗？**
+Access Token 能碰到金融交易、医疗记录或个人隐私，并且泄露后在有效期内就能造成损害时，用 DPoP 或 mTLS 把令牌绑到持有证明。只读、且数据不敏感的内部工具，短有效期加上 HTTPS 通常够用。
 
-不行——它们防御不同的攻击。state 防 CSRF，PKCE 防授权码拦截。state 是 HTTP 层面的一次性令牌，PKCE 是密码学层面的挑战-响应。两个都需要。
+截至 2026 年 7 月，OAuth 2.1（draft-ietf-oauth-v2-1）还不是 RFC。已经发布的 RFC 9700 单独给出可执行要求：客户端不应使用 Implicit Grant，不得使用 ROPC，授权码流程应采用 PKCE。草案里的措辞不要写成已发布规范。
 
-**Q: 什么时候必须用 DPoP？**
-
-如果你的 Access Token 可以访问用户敏感数据（金融交易、医疗记录、个人隐私），且 Token 的生命周期内一旦泄露会造成实质性损害，就应该使用 DPoP 或 mTLS。对于只读非敏感数据的内部工具应用，短有效期 + HTTPS 通常足够。
-
-**Q: OAuth 2.1 什么时候成为正式 RFC？**
-
-截至 2026 年 7 月，OAuth 2.1（draft-ietf-oauth-v2-1）尚未成为 RFC。已经正式发布的 RFC 9700（OAuth 2.0 Security BCP）给出了独立可执行的安全要求：客户端不应使用 Implicit Grant，ROPC 不得使用，授权码流程应采用 PKCE；不要把草案中的措辞或未来状态写成已发布规范。
-
-**Q: 如何验证我的 OAuth 实现是否安全？**
-
-用 BURP Suite 或 OWASP ZAP 的 OAuth 专项扫描插件，配合手动检查安全清单逐项验证。重点测试：redirect_uri 绕过、state 缺失、PKCE 缺失、Token URL 传递、iss 缺失场景。
+验收时用 Burp Suite 或 OWASP ZAP 的 OAuth 扫描，再按上面的检查清单手测。至少覆盖 redirect_uri 绕过、state 缺失、PKCE 缺失、Token 出现在 URL，以及授权响应缺少 `iss`。
 
 ---
 
